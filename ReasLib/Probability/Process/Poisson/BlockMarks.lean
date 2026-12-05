@@ -9,6 +9,16 @@ module
 public import ReasLib.Probability.Process.Poisson
 public import ReasLib.Probability.Process.Poisson.UniformMarks
 
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.Probability.Independence.InfinitePi
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Order.ProjIcc
+import ReasLib.Probability.Independence.Blocks
+import ReasLib.Probability.Independence.Measurable
+import ReasLib.Probability.RandomSum
+
 /-!
 # A Poisson process from uniform marks in unit blocks
 
@@ -24,16 +34,6 @@ intensity.
 
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 5.
 -/
-
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Probability.Independence.InfinitePi
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Order.ProjIcc
-import ReasLib.Probability.Independence.Blocks
-import ReasLib.Probability.Independence.Measurable
-import ReasLib.Probability.RandomSum
 
 public section
 

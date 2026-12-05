@@ -9,6 +9,9 @@ module
 public import ReasLib.Probability.Distributions.Beta
 public import ReasLib.Probability.Independence.ConditionalBernoulli
 
+import Mathlib.Data.Fin.Embedding
+import ReasLib.Probability.Moments.Determinacy
+
 /-!
 # The beta directing law for a Pólya urn
 
@@ -23,9 +26,6 @@ colors, the two shape parameters are those initial counts.
 
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 12.
 -/
-
-import Mathlib.Data.Fin.Embedding
-import ReasLib.Probability.Moments.Determinacy
 
 public section
 

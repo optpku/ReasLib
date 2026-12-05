@@ -10,6 +10,11 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import ReasLib.Probability.Process.PartialSum
 
+import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+import Mathlib.Order.Filter.AtTopBot.Archimedean
+import Mathlib.Topology.Algebra.Order.Field
+import ReasLib.Probability.Process.PartialSum.Filtration
+
 /-!
 # Partial sums with eventually zero increments
 
@@ -25,11 +30,6 @@ sums therefore converge to zero in measure.
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 7 and 15
   (applications to almost sure convergence and central limit examples).
 -/
-
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Topology.Algebra.Order.Field
-import ReasLib.Probability.Process.PartialSum.Filtration
 
 open Filter MeasureTheory
 open scoped Topology
