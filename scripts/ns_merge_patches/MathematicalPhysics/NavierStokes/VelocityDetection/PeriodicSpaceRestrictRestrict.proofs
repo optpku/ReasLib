@@ -33,3 +33,6 @@
 62:80-71	norm_normalAverageDerivative	ReasLib.norm_sum_smul_le_sum_norm_mul (fun i => momentKernel i Y)
     (fun i => translate (r • Y) (differentiate i J))
     (fun i => by rw [norm_translate]; exact norm_differentiate_le i J)
+268:67-272	extendedDuhamel_eq	ReasLib.duhamelIntegral_congr_of_nonneg (K := heatExtension ν)
+    (L := fun s J => heat ν s (restrict (by omega : a ≤ a + 2) J))
+    (F := F) ht (fun s hs J => heatExtension_of_nonneg ν hs J)

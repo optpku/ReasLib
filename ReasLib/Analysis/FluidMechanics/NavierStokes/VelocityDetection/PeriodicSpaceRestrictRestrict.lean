@@ -209,11 +209,10 @@ def extendedDuhamel {a : ℕ} (ν : ℝ) (F : ℝ → compatibleJets 2 (a + 2)) 
     compatibleJets 2 a := ∫ r in (0 : ℝ)..t, heatExtension ν (t-r) (F r)
 
 theorem extendedDuhamel_eq {a : ℕ} (ν : ℝ) (F : ℝ → compatibleJets 2 (a + 2))
-    {t : ℝ} (ht : 0 ≤ t) : extendedDuhamel ν F t = duhamel ν F t := by
-  apply intervalIntegral.integral_congr
-  intro r hr
-  rw [uIcc_of_le ht] at hr
-  exact heatExtension_of_nonneg ν (sub_nonneg.mpr hr.2) (F r)
+    {t : ℝ} (ht : 0 ≤ t) : extendedDuhamel ν F t = duhamel ν F t :=
+  ReasLib.duhamelIntegral_congr_of_nonneg (K := heatExtension ν)
+    (L := fun s J => heat ν s (restrict (by omega : a ≤ a + 2) J))
+    (F := F) ht (fun s hs J => heatExtension_of_nonneg ν hs J)
 
 theorem hasDerivAt_extendedDuhamel {a : ℕ} {ν : ℝ} (hν : 0 < ν)
     {F : ℝ → compatibleJets 2 (a + 2)} (hF : Continuous F) (t : ℝ) :

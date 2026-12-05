@@ -1,4 +1,4 @@
-0ef7c32878e6786aa9520de795759d24cee64cf95288525dbddaed87edf48e70 ReasLib.Analysis.Calculus.Deriv.AffineExtension ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
+0ef7c32878e6786aa9520de795759d24cee64cf95288525dbddaed87edf48e70 ReasLib.Analysis.Calculus.Deriv.AffineExtension ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
 60:80-89	hasDerivAt_heatExtension	ReasLib.hasDerivAt_affineExtension (d := fun r => ν • heat ν r (laplaceJet J))
     (fun _ h => heatExtension_of_nonpos hν.le h J)
     (fun _ h => heatExtension_of_nonneg ν h J)
@@ -12,3 +12,7 @@
     simp only [heatExtension_of_nonneg ν le_rfl, heat_zero] at h
     convert h using 1
     rfl
+98:67-102	extendedDuhamel_eq	ReasLib.duhamelIntegral_congr_of_nonneg (K := heatExtension ν)
+    (L := fun s J => heat ν s (restrict (by omega : a ≤ a + 2) J))
+    (F := F) ht (fun s hs J => heatExtension_of_nonneg ν hs J)
+205:27-224	hasDerivAt_of_evaluations	ReasLib.hasDerivAt_of_separatingEvaluations evaluate value_injective hG hd t

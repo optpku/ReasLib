@@ -97,4 +97,15 @@ theorem integral_timeLag_congr {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   intro s hs
   exact h s hs ⟨sub_nonneg.mpr hs.2, (sub_le_self _ hs.1.le).trans ht⟩
 
+/-- The time-translated kernel in a Duhamel integral on `0..t` is evaluated
+only at nonnegative elapsed times when `t ≥ 0`. -/
+theorem duhamelIntegral_congr_of_nonneg {X E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {K L : ℝ → X → E} {F : ℝ → X} {t : ℝ}
+    (ht : 0 ≤ t) (h : ∀ s ≥ 0, ∀ x, K s x = L s x) :
+    (∫ r in (0 : ℝ)..t, K (t - r) (F r)) = ∫ r in (0 : ℝ)..t, L (t - r) (F r) := by
+  apply intervalIntegral.integral_congr
+  intro r hr
+  rw [uIcc_of_le ht] at hr
+  exact h (t - r) (sub_nonneg.mpr hr.2) (F r)
+
 end ReasLib

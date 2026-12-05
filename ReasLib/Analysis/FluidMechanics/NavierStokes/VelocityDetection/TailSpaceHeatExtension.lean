@@ -3,6 +3,7 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceR
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TimeIntegral
 import ReasLib.Analysis.Calculus.Deriv.AffineExtension
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Duhamel
+import ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
 
 namespace OAI
 
@@ -74,11 +75,10 @@ def extendedDuhamel {a : ℕ} (ν : ℝ) (F : ℝ → compatibleJets 2 (a + 2)) 
     compatibleJets 2 a := ∫ r in (0 : ℝ)..t, heatExtension ν (t-r) (F r)
 
 theorem extendedDuhamel_eq {a : ℕ} (ν : ℝ) (F : ℝ → compatibleJets 2 (a + 2))
-    {t : ℝ} (ht : 0 ≤ t) : extendedDuhamel ν F t = duhamel ν F t := by
-  apply intervalIntegral.integral_congr
-  intro r hr
-  rw [uIcc_of_le ht] at hr
-  exact heatExtension_of_nonneg ν (sub_nonneg.mpr hr.2) (F r)
+    {t : ℝ} (ht : 0 ≤ t) : extendedDuhamel ν F t = duhamel ν F t :=
+  ReasLib.duhamelIntegral_congr_of_nonneg (K := heatExtension ν)
+    (L := fun s J => heat ν s (restrict (by omega : a ≤ a + 2) J))
+    (F := F) ht (fun s hs J => heatExtension_of_nonneg ν hs J)
 
 theorem hasDerivAt_extendedDuhamel {a : ℕ} {ν : ℝ} (hν : 0 < ν)
     {F : ℝ → compatibleJets 2 (a + 2)} (hF : Continuous F) (t : ℝ) :
@@ -175,26 +175,8 @@ open scoped Topology
 theorem hasDerivAt_of_evaluations {a : ℕ} {F G : ℝ → compatibleJets 2 a}
     (hG : Continuous G)
     (hd : ∀ t X, HasDerivAt (fun s => value (F s) X) (value (G t) X) t) (t : ℝ) :
-    HasDerivAt F (G t) t := by
-  have he (s : ℝ) : F s = F 0 + ∫ r in (0:ℝ)..s, G r := by
-    apply value_injective
-    funext X
-    change value (F s) X = evaluate X (F 0 + ∫ r in (0:ℝ)..s, G r)
-    rw [map_add]
-    have hh := (evaluate (a := a) X).intervalIntegral_comp_comm (μ := volume)
-      (hG.intervalIntegrable 0 s)
-    rw [← hh]
-    simp only [evaluate_apply]
-    have hc : Continuous (fun r : ℝ => value (G r) X) := (evaluate X).continuous.comp hG
-    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun r _ => hd r X)
-      (hc.intervalIntegrable 0 s)]
-    ring
-  let : SecondCountableTopologyEither ℝ (compatibleJets 2 a) :=
-    secondCountableTopologyEither_of_left _ _
-  have hh := (intervalIntegral.integral_hasDerivAt_right (E := compatibleJets 2 a)
-    (hG.intervalIntegrable 0 t) hG.stronglyMeasurable.stronglyMeasurableAtFilter
-    hG.continuousAt).const_add (F 0)
-  exact hh.congr_of_eventuallyEq (Eventually.of_forall he)
+    HasDerivAt F (G t) t :=
+  ReasLib.hasDerivAt_of_separatingEvaluations evaluate value_injective hG hd t
 
 end VelocityDetection.TailSpace.Jets
 end
