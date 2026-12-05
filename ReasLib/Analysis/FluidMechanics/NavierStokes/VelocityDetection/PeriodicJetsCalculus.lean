@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/PeriodicJetsCalculus.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.SmoothExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicJets
+import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 
 namespace OAI
 
@@ -419,15 +420,9 @@ theorem value_directional {n a : ℕ} (v : Coord n) (J : compatibleJets n (a + 1
   exact Finset.sum_congr rfl (fun i _ => mul_comm _ _)
 
 theorem norm_directional_le {n a : ℕ} (v : Coord n) (J : compatibleJets n (a + 1)) :
-    ‖directional v J‖ ≤ (∑ i : Fin n, ‖v i‖) * ‖J‖ := by
-  calc
-    ‖directional v J‖ ≤ ∑ i : Fin n, ‖v i • differentiate i J‖ := norm_sum_le _ _
-    _ ≤ ∑ i : Fin n, ‖v i‖ * ‖J‖ := by
-      apply Finset.sum_le_sum
-      intro i _
-      rw [norm_smul]
-      exact mul_le_mul_of_nonneg_left (norm_differentiate_le i J) (norm_nonneg _)
-    _ = _ := by rw [Finset.sum_mul]
+    ‖directional v J‖ ≤ (∑ i : Fin n, ‖v i‖) * ‖J‖ :=
+  ReasLib.norm_sum_smul_le_sum_norm_mul (fun i : Fin n => v i)
+    (fun i => differentiate i J) (fun i => norm_differentiate_le i J)
 
 theorem continuous_directional {n a : ℕ} (J : compatibleJets n (a + 1)) :
     Continuous (fun v : Coord n => directional v J) := by

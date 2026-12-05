@@ -1,0 +1,3 @@
+30fc381740fc7014b99651eea8c454e27c6d920a6cb5f93433794f72c9d238f2 ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
+421:53-429	norm_directional_le	ReasLib.norm_sum_smul_le_sum_norm_mul (fun i : Fin n => v i)
+    (fun i => differentiate i J) (fun i => norm_differentiate_le i J)

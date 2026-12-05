@@ -1,2 +1,4 @@
-8ce39b480fe83963c6370826e37e68ffa49c56a2cfbae192259ef74cfa4cc848 ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations
+8ce39b480fe83963c6370826e37e68ffa49c56a2cfbae192259ef74cfa4cc848 ReasLib.Analysis.Calculus.Deriv.SeparatingEvaluations ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
 25:28-41	hasDerivAt_of_values	ReasLib.hasDerivAt_of_separatingEvaluations (E := ↥(compatibleJets n a)) (evaluate (n := n) (a := a)) value_injective hdF hder t
+54:53-62	norm_directional_le	ReasLib.norm_sum_smul_le_sum_norm_mul (fun i : Fin n => v i)
+    (fun i => differentiate i J) (fun i => norm_differentiate_le i J)
