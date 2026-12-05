@@ -24,3 +24,7 @@ f5c6ba03281f72bc78fb0d04ba657c9a0a2508a1d8df878d1190521592a1e6d0 ReasLib.Analysi
     exact norm_integral_smul_le_of_ae_norm_le _hk
       ((continuous_translate J).comp (continuous_id.const_smul s)).aestronglyMeasurable
       (ae_of_all _ fun Y => (norm_translate (s • Y) J).le)
+341:73-353	continuous_average	continuous_integral_smul_of_norm_le (f := fun s Y => translate (s • Y) J) hk
+    (fun s => (integrable_average hk s J).aestronglyMeasurable)
+    (fun s Y => (norm_translate (s • Y) J).le)
+    (fun _ => (continuous_translate J).comp (continuous_id.smul continuous_const))

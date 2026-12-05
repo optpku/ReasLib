@@ -128,4 +128,19 @@ public theorem norm_integral_smul_le_of_ae_norm_le {E : Type*}
       exact (norm_smul _ _).trans_le (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
     _ = _ := integral_mul_const C _
 
+/-- Weighted averages with uniformly bounded, pointwise continuous values vary
+continuously with a real parameter. -/
+public theorem continuous_integral_smul_of_norm_le {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {w : α → ℝ}
+    {f : ℝ → α → E} {C : ℝ}
+    (hw : Integrable w μ) (hm : ∀ s, AEStronglyMeasurable (fun x => w x • f s x) μ)
+    (hb : ∀ s x, ‖f s x‖ ≤ C) (hc : ∀ x, Continuous (fun s => f s x)) :
+    Continuous (fun s => ∫ x, w x • f s x ∂μ) := by
+  refine continuous_of_dominated (F := fun s x => w x • f s x)
+    (bound := fun x => ‖w x‖ * C) hm ?_ (hw.norm.mul_const C) ?_
+  · exact fun s => ae_of_all _ fun x => by
+      rw [norm_smul]
+      exact mul_le_mul_of_nonneg_left (hb s x) (norm_nonneg _)
+  · exact ae_of_all _ fun x => (hc x).const_smul (w x)
+
 end MeasureTheory

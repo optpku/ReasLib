@@ -292,19 +292,11 @@ theorem norm_convolve_le {n a : ℕ} {k : Coord n → ℝ} (hk : Integrable k)
   norm_average_le hk (-1) J
 
 theorem continuous_average {n a : ℕ} {k : Coord n → ℝ} (hk : Integrable k)
-    (J : compatibleJets n a) : Continuous (fun s : ℝ => average k s J) := by
-  apply continuous_of_dominated (bound := fun Y => ‖k Y‖ * ‖J‖)
-  · intro s
-    exact (integrable_average hk s J).aestronglyMeasurable
-  · intro s
-    filter_upwards [] with Y
-    simp only [norm_smul, norm_translate, le_refl]
-  · exact hk.norm.mul_const ‖J‖
-  · filter_upwards [] with Y
-    have hs : Continuous (fun s : ℝ => s • Y) := continuous_id.smul continuous_const
-    have ht : Continuous (fun s : ℝ => translate (s • Y) J) :=
-      (continuous_translate J).comp hs
-    exact ht.const_smul (k Y)
+    (J : compatibleJets n a) : Continuous (fun s : ℝ => average k s J) :=
+  continuous_integral_smul_of_norm_le (f := fun s Y => translate (s • Y) J) hk
+    (fun s => (integrable_average hk s J).aestronglyMeasurable)
+    (fun s Y => (norm_translate (s • Y) J).le)
+    (fun _ => (continuous_translate J).comp (continuous_id.smul continuous_const))
 
 @[simp] theorem average_zero_scale {n a : ℕ} (k : Coord n → ℝ)
     (J : compatibleJets n a) : average k 0 J = (∫ Y, k Y) • J := by
