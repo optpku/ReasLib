@@ -126,5 +126,30 @@ lemma divergence_eq {n : ℕ} {ψ : EuclideanSpace ℝ (Fin n) → ℝ} {σ : �
   rw [hcancel]
   rw [mul_sub, ← mul_assoc σ σ _, ← mul_assoc σ σ _, hσ]
   ring
+
+/-- The pure signed graph shear on product coordinates is injective. -/
+lemma chart_injective
+    {n : ℕ}
+    {σ : ℝ}
+    (hσ_cases : σ = 1 ∨ σ = -1)
+    (ψ : EuclideanSpace ℝ (Fin n) → ℝ) :
+    Function.Injective (chart ψ σ) := by
+  intro q r hqr
+  change (q.1, ψ q.1 + σ * q.2) = (r.1, ψ r.1 + σ * r.2) at hqr
+  have hpair_inj : q.1 = r.1 ∧ ψ q.1 + σ * q.2 = ψ r.1 + σ * r.2 := by
+    exact Prod.mk.inj hqr
+  have hfst : q.1 = r.1 := hpair_inj.1
+  have hsnd : ψ q.1 + σ * q.2 = ψ r.1 + σ * r.2 := hpair_inj.2
+  have hsecond : q.2 = r.2 := by
+    -- Once the base coordinates agree, the sign normalization cancels the vertical shear.
+    have hsnd' : σ * q.2 = σ * r.2 := by
+      simpa [hfst] using hsnd
+    rcases hσ_cases with hσ | hσ
+    · subst σ
+      simpa using hsnd'
+    · subst σ
+      simpa using hsnd'
+  exact Prod.ext hfst hsecond
+
 end GraphFlattening
 end VariationalRegularization
