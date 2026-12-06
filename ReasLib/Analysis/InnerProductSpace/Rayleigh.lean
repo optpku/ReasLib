@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -15,6 +16,9 @@ For a bounded self-adjoint operator on a real Hilbert space, the operator
 norm is the supremum of the absolute value of its quadratic form on the
 closed unit ball. The proof uses invariance of the Rayleigh quotient under
 nonzero rescaling to evaluate it on unit vectors.
+
+For algebraic linear endomorphisms, the module defines the Rayleigh quotient and its
+infimum and supremum on the nonzero vectors of a subspace.
 
 ## References
 
@@ -76,3 +80,178 @@ theorem norm_eq_sSup_abs_inner_closedBall {T : H →L[ℝ] H} (hT : IsSelfAdjoin
     exact le_csSup hs_bdd ⟨y, hy_mem, rfl⟩
 
 end IsSelfAdjoint
+
+namespace LinearMap
+
+variable {𝕜 E : Type*} [RCLike 𝕜]
+variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+
+/-- The Rayleigh quotient `Re <Tx, x> / ‖x‖²` of a linear endomorphism. -/
+@[expose] noncomputable def rayleighQuotient (T : E →ₗ[𝕜] E) (x : E) : ℝ :=
+  RCLike.re (inner 𝕜 (T x) x) / ‖x‖ ^ 2
+
+/-- The linear-map Rayleigh quotient agrees with Mathlib's continuous-linear-map version. -/
+theorem rayleighQuotient_toContinuousLinearMap [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) (x : E) :
+    LinearMap.rayleighQuotient T x = T.toContinuousLinearMap.rayleighQuotient x := by
+  rfl
+
+/-- Rayleigh quotients are linear in the operator argument. -/
+theorem rayleighQuotient_sub (A B : E →ₗ[𝕜] E) (x : E) :
+    rayleighQuotient (A - B) x =
+      rayleighQuotient A x - rayleighQuotient B x := by
+  unfold rayleighQuotient
+  simp [LinearMap.sub_apply, inner_sub_left, sub_div]
+
+/-- Rayleigh quotients change by at most the operator norm of the perturbation. -/
+theorem abs_rayleighQuotient_sub_le_opNorm [FiniteDimensional 𝕜 E]
+    (A B : E →ₗ[𝕜] E) (x : E) :
+    |rayleighQuotient A x - rayleighQuotient B x| ≤
+      ‖(A - B).toContinuousLinearMap‖ := by
+  rw [← rayleighQuotient_sub]
+  rw [(A - B).rayleighQuotient_toContinuousLinearMap x]
+  exact (A - B).toContinuousLinearMap.rayleighQuotient_le_norm x
+
+/-- The Rayleigh quotient is unchanged under nonzero scalar multiplication. -/
+theorem rayleighQuotient_smul [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) (x : E) {c : 𝕜} (hc : c ≠ 0) :
+    rayleighQuotient T (c • x) = rayleighQuotient T x := by
+  rw [T.rayleighQuotient_toContinuousLinearMap (c • x),
+    T.rayleighQuotient_toContinuousLinearMap x]
+  exact T.toContinuousLinearMap.rayleigh_smul x hc
+
+/-- The Rayleigh quotients of a finite-dimensional linear endomorphism are bounded above. -/
+theorem bddAbove_range_rayleighQuotient [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) :
+    BddAbove (Set.range fun x : { x : E // x ≠ 0 } => LinearMap.rayleighQuotient T x) := by
+  refine ⟨‖T.toContinuousLinearMap‖, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  change LinearMap.rayleighQuotient T (x : E) ≤ ‖T.toContinuousLinearMap‖
+  rw [T.rayleighQuotient_toContinuousLinearMap (x : E)]
+  exact le_trans (le_abs_self _)
+    (T.toContinuousLinearMap.rayleighQuotient_le_norm (x : E))
+
+/-- The Rayleigh quotients of a finite-dimensional linear endomorphism are bounded below. -/
+theorem bddBelow_range_rayleighQuotient [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) :
+    BddBelow (Set.range fun x : { x : E // x ≠ 0 } => LinearMap.rayleighQuotient T x) := by
+  refine ⟨-‖T.toContinuousLinearMap‖, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  change -‖T.toContinuousLinearMap‖ ≤ LinearMap.rayleighQuotient T (x : E)
+  rw [T.rayleighQuotient_toContinuousLinearMap (x : E)]
+  have h := T.toContinuousLinearMap.rayleighQuotient_le_norm (x : E)
+  exact neg_le.mp (le_trans (neg_le_abs _) h)
+
+/-- The infimum of the Rayleigh quotient over the nonzero vectors of a subspace. -/
+@[expose] noncomputable def minRayleighQuotientOn (T : E →ₗ[𝕜] E) (U : Submodule 𝕜 E) : ℝ :=
+  ⨅ x : { x : U // (x : E) ≠ 0 }, rayleighQuotient T x
+
+/-- The supremum of the Rayleigh quotient over the nonzero vectors of a subspace. -/
+@[expose] noncomputable def maxRayleighQuotientOn (T : E →ₗ[𝕜] E) (U : Submodule 𝕜 E) : ℝ :=
+  ⨆ x : { x : U // (x : E) ≠ 0 }, rayleighQuotient T x
+
+/-- Rayleigh quotients restricted to a subspace are bounded above. -/
+theorem bddAbove_range_rayleighQuotientOn [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) (U : Submodule 𝕜 E) :
+    BddAbove (Set.range fun x : { x : U // (x : E) ≠ 0 } => rayleighQuotient T x) := by
+  obtain ⟨C, hC⟩ := bddAbove_range_rayleighQuotient T
+  refine ⟨C, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact hC ⟨⟨(x : E), x.property⟩, rfl⟩
+
+/-- Rayleigh quotients restricted to a subspace are bounded below. -/
+theorem bddBelow_range_rayleighQuotientOn [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) (U : Submodule 𝕜 E) :
+    BddBelow (Set.range fun x : { x : U // (x : E) ≠ 0 } => rayleighQuotient T x) := by
+  obtain ⟨C, hC⟩ := bddBelow_range_rayleighQuotient T
+  refine ⟨C, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact hC ⟨⟨(x : E), x.property⟩, rfl⟩
+
+/-- The restricted Rayleigh infimum is bounded above by the quotient of every nonzero vector in the subspace. -/
+theorem minRayleighQuotientOn_le_of_mem [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) {U : Submodule 𝕜 E} {x : E} (hxU : x ∈ U) (hx0 : x ≠ 0) :
+    minRayleighQuotientOn T U ≤ rayleighQuotient T x := by
+  exact ciInf_le (bddBelow_range_rayleighQuotientOn T U) ⟨⟨x, hxU⟩, hx0⟩
+
+/-- The restricted Rayleigh supremum is bounded below by the quotient of every nonzero vector in the subspace. -/
+theorem le_maxRayleighQuotientOn_of_mem [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) {U : Submodule 𝕜 E} {x : E} (hxU : x ∈ U) (hx0 : x ≠ 0) :
+    rayleighQuotient T x ≤ maxRayleighQuotientOn T U := by
+  exact le_ciSup (bddAbove_range_rayleighQuotientOn T U) ⟨⟨x, hxU⟩, hx0⟩
+
+/-- On a nonzero line, every nonzero vector has the same Rayleigh quotient as the generator. -/
+theorem rayleighQuotient_eq_of_mem_span_singleton [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) {x y : E} (hy : y ∈ 𝕜 ∙ x) (hy0 : y ≠ 0) :
+    rayleighQuotient T y = rayleighQuotient T x := by
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hy
+  have hc : c ≠ 0 := by
+    intro hc
+    exact hy0 (by simp [hc])
+  exact rayleighQuotient_smul T x hc
+
+/-- The infimum of the Rayleigh quotient over a nonzero line is the generator's Rayleigh quotient. -/
+theorem minRayleighQuotientOn_span_singleton [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) {x : E} (hx : x ≠ 0) :
+    minRayleighQuotientOn T (𝕜 ∙ x) = rayleighQuotient T x := by
+  have hSubspace : Nonempty { y : (𝕜 ∙ x : Submodule 𝕜 E) // (y : E) ≠ 0 } :=
+    ⟨⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩⟩
+  unfold minRayleighQuotientOn
+  apply le_antisymm
+  · exact ciInf_le (bddBelow_range_rayleighQuotientOn T (𝕜 ∙ x))
+      ⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩
+  · refine (@le_ciInf _ _ _ hSubspace) fun y => ?_
+    exact (rayleighQuotient_eq_of_mem_span_singleton T y.val.property y.property).ge
+
+/-- The supremum of the Rayleigh quotient over a nonzero line is the generator's Rayleigh quotient. -/
+theorem maxRayleighQuotientOn_span_singleton [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] E) {x : E} (hx : x ≠ 0) :
+    maxRayleighQuotientOn T (𝕜 ∙ x) = rayleighQuotient T x := by
+  have hSubspace : Nonempty { y : (𝕜 ∙ x : Submodule 𝕜 E) // (y : E) ≠ 0 } :=
+    ⟨⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩⟩
+  unfold maxRayleighQuotientOn
+  apply le_antisymm
+  · refine (@ciSup_le _ _ _ hSubspace) fun y => ?_
+    exact (rayleighQuotient_eq_of_mem_span_singleton T y.val.property y.property).le
+  · exact le_ciSup (bddAbove_range_rayleighQuotientOn T (𝕜 ∙ x))
+      ⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩
+
+/-- On the full subspace, the subspace infimum is the global Rayleigh infimum. -/
+theorem minRayleighQuotientOn_top [FiniteDimensional 𝕜 E] [Nontrivial E]
+    (T : E →ₗ[𝕜] E) :
+    minRayleighQuotientOn T (⊤ : Submodule 𝕜 E) =
+      ⨅ x : { x : E // x ≠ 0 }, rayleighQuotient T x := by
+  have hAmbient : Nonempty { x : E // x ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨x, hx⟩⟩
+  have hSubspace : Nonempty { x : (⊤ : Submodule 𝕜 E) // (x : E) ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨⟨x, trivial⟩, hx⟩⟩
+  unfold minRayleighQuotientOn
+  apply le_antisymm
+  · refine (@le_ciInf _ _ _ hAmbient) fun x => ?_
+    exact ciInf_le (bddBelow_range_rayleighQuotientOn T (⊤ : Submodule 𝕜 E))
+      ⟨⟨(x : E), trivial⟩, x.property⟩
+  · refine (@le_ciInf _ _ _ hSubspace) fun x => ?_
+    exact ciInf_le (bddBelow_range_rayleighQuotient T) ⟨(x : E), x.property⟩
+
+/-- On the full subspace, the subspace supremum is the global Rayleigh supremum. -/
+theorem maxRayleighQuotientOn_top [FiniteDimensional 𝕜 E] [Nontrivial E]
+    (T : E →ₗ[𝕜] E) :
+    maxRayleighQuotientOn T (⊤ : Submodule 𝕜 E) =
+      ⨆ x : { x : E // x ≠ 0 }, rayleighQuotient T x := by
+  have hAmbient : Nonempty { x : E // x ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨x, hx⟩⟩
+  have hSubspace : Nonempty { x : (⊤ : Submodule 𝕜 E) // (x : E) ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨⟨x, trivial⟩, hx⟩⟩
+  unfold maxRayleighQuotientOn
+  apply le_antisymm
+  · refine (@ciSup_le _ _ _ hSubspace) fun x => ?_
+    exact le_ciSup (bddAbove_range_rayleighQuotient T) ⟨(x : E), x.property⟩
+  · refine (@ciSup_le _ _ _ hAmbient) fun x => ?_
+    exact le_ciSup (bddAbove_range_rayleighQuotientOn T (⊤ : Submodule 𝕜 E))
+      ⟨⟨(x : E), trivial⟩, x.property⟩
+
+end LinearMap

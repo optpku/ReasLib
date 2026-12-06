@@ -1,11 +1,13 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Data.Real.Sqrt
 public import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -23,6 +25,9 @@ The module also shows how to reach a smaller prescribed sum by lowering
 one component or by lowering every component of a nonempty finite family.
 A strict gap at one component gives a strict inequality of sums when
 it exceeds the total slack at the other components.
+
+A nonempty finite maximum is attained. Its absolute value and the exponential
+of any real multiple are bounded by finite sums.
 
 ## References
 
@@ -357,5 +362,99 @@ lemma sum_lt_sum_of_slack_lt_gap {ι : Type*} [Fintype ι] [DecidableEq ι] {β 
   linarith
 
 end Real
+
+open scoped BigOperators
+
+open Real in
+/-- Exponentiating a real multiple of a nonempty finite maximum is bounded by the sum
+of the exponentials at that same tilt. The maximum is attained, so the tilt can have either sign. -/
+theorem exp_mul_sup'_le_sum {ι : Type*} {s : Finset ι} (hs : s.Nonempty)
+    (f : ι → ℝ) (t : ℝ) :
+    exp (t * s.sup' hs f) ≤ ∑ i ∈ s, exp (t * f i) := by
+  obtain ⟨j, hj, hmax⟩ := Finset.exists_mem_eq_sup' hs f
+  rw [hmax]
+  apply Finset.single_le_sum _ hj
+  intro i _
+  exact (exp_pos _).le
+
+/-- Bound `|sup' f| ≤ ∑ |fᵢ|` for finite sets. -/
+theorem abs_sup'_le_sum {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (f : ι → ℝ) :
+    |s.sup' hs f| ≤ ∑ i ∈ s, |f i| := by
+  obtain ⟨j, hj, hmax⟩ := Finset.exists_mem_eq_sup' hs f
+  rw [hmax]
+  apply Finset.single_le_sum _ hj
+  intro i _
+  exact abs_nonneg _
+
+namespace Real
+
+/-- A nonempty finite maximum is bounded above by the sum of the absolute values. -/
+lemma sup'_le_sum_abs {ι : Type*} {s : Finset ι} (hs : s.Nonempty)
+    {f : ι → ℝ} :
+    s.sup' hs f ≤ ∑ i ∈ s, |f i| :=
+  (le_abs_self _).trans (abs_sup'_le_sum hs f)
+
+/-- The exponential of a nonempty finite maximum is bounded by the sum of the exponentials. -/
+theorem exp_sup'_le_sum {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (f : ι → ℝ) :
+    exp (s.sup' hs f) ≤ ∑ i ∈ s, exp (f i) := by
+  simpa only [one_mul] using exp_mul_sup'_le_sum hs f 1
+
+end Real
+
+/-- For a nonnegative sequence `f`, the sum of `f (k + 1) + f (k + 2)` over `k < K`
+is at most twice the sum of `f` over indices below `K + 2`. Each shifted index occurs
+at most twice. -/
+lemma sum_shifted_le_two_sum {f : ℕ → ℝ} (hf : ∀ k, 0 ≤ f k) (K : ℕ) :
+    ∑ k ∈ Finset.range K, (f (k + 1) + f (k + 2)) ≤
+    2 * ∑ k ∈ Finset.range (K + 2), f k := by
+  -- Split the sum: Σ (f(k+1) + f(k+2)) = Σ f(k+1) + Σ f(k+2)
+  have hsplit : ∑ k ∈ Finset.range K, (f (k + 1) + f (k + 2)) =
+      ∑ k ∈ Finset.range K, f (k + 1) + ∑ k ∈ Finset.range K, f (k + 2) :=
+    Finset.sum_add_distrib
+  rw [hsplit]
+  -- Each shifted sum is a subset of the full range [0, K+2)
+  have h1 : ∑ k ∈ Finset.range K, f (k + 1) ≤ ∑ k ∈ Finset.range (K + 2), f k := by
+    -- Σ_{k<K} f(k+1) sums over f(1), f(2), ..., f(K)
+    -- which is a subset of f(0), f(1), ..., f(K+1) = range (K+2)
+    -- Reindex: the shifted range maps to {1, ..., K} ⊆ {0, ..., K+1}
+    set s : Finset ℕ := Finset.map ⟨(· + 1), add_left_injective 1⟩ (Finset.range K) with hs_def
+    have hbij : ∑ k ∈ Finset.range K, f (k + 1) = ∑ j ∈ s, f j := by
+      rw [hs_def, Finset.sum_map]; rfl
+    rw [hbij]
+    have hsub : s ⊆ Finset.range (K + 2) := by
+      intro x hx
+      rw [hs_def] at hx
+      simp only [Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk] at hx
+      obtain ⟨y, hy, rfl⟩ := hx
+      simp only [Finset.mem_range]; omega
+    -- sum over subset ≤ sum over superset when extra terms are nonnegative
+    have hdiff : ∑ j ∈ s, f j = ∑ j ∈ Finset.range (K + 2), f j -
+        ∑ j ∈ (Finset.range (K + 2) \ s), f j := by
+      rw [← Finset.sum_sdiff hsub]; ring
+    rw [hdiff]
+    have hnn : 0 ≤ ∑ j ∈ (Finset.range (K + 2) \ s), f j := Finset.sum_nonneg (fun i _ => hf i)
+    linarith
+  have h2 : ∑ k ∈ Finset.range K, f (k + 2) ≤ ∑ k ∈ Finset.range (K + 2), f k := by
+    -- Σ_{k<K} f(k+2) sums over f(2), f(3), ..., f(K+1)
+    -- which is a subset of f(0), f(1), ..., f(K+1) = range (K+2)
+    set s : Finset ℕ := Finset.map ⟨(· + 2), add_left_injective 2⟩ (Finset.range K) with hs_def
+    have hbij : ∑ k ∈ Finset.range K, f (k + 2) = ∑ j ∈ s, f j := by
+      rw [hs_def, Finset.sum_map]; rfl
+    rw [hbij]
+    have hsub : s ⊆ Finset.range (K + 2) := by
+      intro x hx
+      rw [hs_def] at hx
+      simp only [Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk] at hx
+      obtain ⟨y, hy, rfl⟩ := hx
+      simp only [Finset.mem_range]; omega
+    have hdiff : ∑ j ∈ s, f j = ∑ j ∈ Finset.range (K + 2), f j -
+        ∑ j ∈ (Finset.range (K + 2) \ s), f j := by
+      rw [← Finset.sum_sdiff hsub]; ring
+    rw [hdiff]
+    have hnn : 0 ≤ ∑ j ∈ (Finset.range (K + 2) \ s), f j := Finset.sum_nonneg (fun i _ => hf i)
+    linarith
+  calc ∑ k ∈ Finset.range K, f (k + 1) + ∑ k ∈ Finset.range K, f (k + 2)
+    _ ≤ ∑ k ∈ Finset.range (K + 2), f k + ∑ k ∈ Finset.range (K + 2), f k := add_le_add h1 h2
+    _ = 2 * ∑ k ∈ Finset.range (K + 2), f k := by ring
 
 end

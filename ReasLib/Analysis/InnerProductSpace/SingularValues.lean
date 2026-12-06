@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -12,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.SingularValues
 import ReasLib.Analysis.InnerProductSpace.Adjoint
 
 /-!
-# Operator norm and preimage bounds from singular values
+# Singular quotients, operator norms, and preimage bounds
 
 For a linear map between finite-dimensional real inner product spaces, the
 operator norm is its largest singular value. This follows by comparing the
@@ -22,6 +23,9 @@ For a continuous linear map between finite-dimensional real or complex inner
 product spaces, positivity of the adjoint’s least singular value gives a
 preimage of every right-hand side. Its norm is bounded by the norm of the
 right-hand side divided by that least singular value.
+
+For algebraic linear maps the module also defines the singular quotient and its
+infimum and supremum on the nonzero vectors of a subspace.
 
 ## References
 
@@ -86,3 +90,153 @@ theorem ContinuousLinearMap.exists_preimage_norm_le_of_adjoint_minimalSingularVa
   obtain ⟨x, _, hx, hnorm⟩ :=
     A.exists_preimage_norm_le_of_adjoint_lower_bound hA (A†).minimalSingularValue_mul_norm_le b
   exact ⟨x, hx, hnorm⟩
+
+namespace LinearMap
+
+variable {𝕜 E F : Type*} [RCLike 𝕜]
+variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+variable [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+
+/-- The singular-value quotient `‖Tx‖ / ‖x‖`. -/
+noncomputable def singularQuotient (T : E →ₗ[𝕜] F) (x : E) : ℝ :=
+  ‖T x‖ / ‖x‖
+
+/-- The singular quotient is unchanged under nonzero scalar multiplication. -/
+theorem singularQuotient_smul [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) (x : E) {c : 𝕜} (hc : c ≠ 0) :
+    singularQuotient T (c • x) = singularQuotient T x := by
+  unfold singularQuotient
+  rw [map_smul, norm_smul, norm_smul, mul_div_mul_left _ _ (norm_ne_zero_iff.mpr hc)]
+
+/-- The infimum of the singular quotient over the nonzero vectors of a subspace. -/
+noncomputable def minSingularQuotientOn (T : E →ₗ[𝕜] F) (U : Submodule 𝕜 E) : ℝ :=
+  ⨅ x : { x : U // (x : E) ≠ 0 }, singularQuotient T x
+
+/-- The supremum of the singular quotient over the nonzero vectors of a subspace. -/
+noncomputable def maxSingularQuotientOn (T : E →ₗ[𝕜] F) (U : Submodule 𝕜 E) : ℝ :=
+  ⨆ x : { x : U // (x : E) ≠ 0 }, singularQuotient T x
+
+/-- Singular quotients of a finite-dimensional linear map are bounded above. -/
+theorem bddAbove_range_singularQuotient [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) :
+    BddAbove (Set.range fun x : { x : E // x ≠ 0 } => singularQuotient T x) := by
+  refine ⟨‖T.toContinuousLinearMap‖, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  unfold singularQuotient
+  have hx : 0 < ‖(x : E)‖ := norm_pos_iff.mpr x.property
+  exact (div_le_iff₀ hx).mpr (T.toContinuousLinearMap.le_opNorm (x : E))
+
+/-- Singular quotients of a finite-dimensional linear map are bounded below. -/
+theorem bddBelow_range_singularQuotient [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) :
+    BddBelow (Set.range fun x : { x : E // x ≠ 0 } => singularQuotient T x) := by
+  refine ⟨0, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  unfold singularQuotient
+  positivity
+
+/-- Singular quotients restricted to a subspace are bounded above. -/
+theorem bddAbove_range_singularQuotientOn [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) (U : Submodule 𝕜 E) :
+    BddAbove (Set.range fun x : { x : U // (x : E) ≠ 0 } => singularQuotient T x) := by
+  obtain ⟨C, hC⟩ := bddAbove_range_singularQuotient T
+  refine ⟨C, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact hC ⟨⟨(x : E), x.property⟩, rfl⟩
+
+/-- Singular quotients restricted to a subspace are bounded below. -/
+theorem bddBelow_range_singularQuotientOn [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) (U : Submodule 𝕜 E) :
+    BddBelow (Set.range fun x : { x : U // (x : E) ≠ 0 } => singularQuotient T x) := by
+  obtain ⟨C, hC⟩ := bddBelow_range_singularQuotient T
+  refine ⟨C, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact hC ⟨⟨(x : E), x.property⟩, rfl⟩
+
+/-- The restricted singular-quotient infimum is bounded above by the quotient of every nonzero vector in the subspace. -/
+theorem minSingularQuotientOn_le_of_mem [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) {U : Submodule 𝕜 E} {x : E} (hxU : x ∈ U) (hx0 : x ≠ 0) :
+    minSingularQuotientOn T U ≤ singularQuotient T x := by
+  exact ciInf_le (bddBelow_range_singularQuotientOn T U) ⟨⟨x, hxU⟩, hx0⟩
+
+/-- The restricted singular-quotient supremum is bounded below by the quotient of every nonzero vector in the subspace. -/
+theorem le_maxSingularQuotientOn_of_mem [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) {U : Submodule 𝕜 E} {x : E} (hxU : x ∈ U) (hx0 : x ≠ 0) :
+    singularQuotient T x ≤ maxSingularQuotientOn T U := by
+  exact le_ciSup (bddAbove_range_singularQuotientOn T U) ⟨⟨x, hxU⟩, hx0⟩
+
+/-- On a nonzero line, every nonzero vector has the same singular quotient as the generator. -/
+theorem singularQuotient_eq_of_mem_span_singleton [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) {x y : E} (hy : y ∈ 𝕜 ∙ x) (hy0 : y ≠ 0) :
+    singularQuotient T y = singularQuotient T x := by
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hy
+  have hc : c ≠ 0 := by
+    intro hc
+    exact hy0 (by simp [hc])
+  exact singularQuotient_smul T x hc
+
+/-- The infimum of the singular quotient over a nonzero line is the generator's singular quotient. -/
+theorem minSingularQuotientOn_span_singleton [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) {x : E} (hx : x ≠ 0) :
+    minSingularQuotientOn T (𝕜 ∙ x) = singularQuotient T x := by
+  have hSubspace : Nonempty { y : (𝕜 ∙ x : Submodule 𝕜 E) // (y : E) ≠ 0 } :=
+    ⟨⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩⟩
+  unfold minSingularQuotientOn
+  apply le_antisymm
+  · exact ciInf_le (bddBelow_range_singularQuotientOn T (𝕜 ∙ x))
+      ⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩
+  · refine (@le_ciInf _ _ _ hSubspace) fun y => ?_
+    exact (singularQuotient_eq_of_mem_span_singleton T y.val.property y.property).ge
+
+/-- The supremum of the singular quotient over a nonzero line is the generator's singular quotient. -/
+theorem maxSingularQuotientOn_span_singleton [FiniteDimensional 𝕜 E]
+    (T : E →ₗ[𝕜] F) {x : E} (hx : x ≠ 0) :
+    maxSingularQuotientOn T (𝕜 ∙ x) = singularQuotient T x := by
+  have hSubspace : Nonempty { y : (𝕜 ∙ x : Submodule 𝕜 E) // (y : E) ≠ 0 } :=
+    ⟨⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩⟩
+  unfold maxSingularQuotientOn
+  apply le_antisymm
+  · refine (@ciSup_le _ _ _ hSubspace) fun y => ?_
+    exact (singularQuotient_eq_of_mem_span_singleton T y.val.property y.property).le
+  · exact le_ciSup (bddAbove_range_singularQuotientOn T (𝕜 ∙ x))
+      ⟨⟨x, Submodule.mem_span_singleton_self x⟩, hx⟩
+
+/-- On the full subspace, the subspace infimum is the global singular-quotient infimum. -/
+theorem minSingularQuotientOn_top [FiniteDimensional 𝕜 E] [Nontrivial E]
+    (T : E →ₗ[𝕜] F) :
+    minSingularQuotientOn T (⊤ : Submodule 𝕜 E) =
+      ⨅ x : { x : E // x ≠ 0 }, singularQuotient T x := by
+  have hAmbient : Nonempty { x : E // x ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨x, hx⟩⟩
+  have hSubspace : Nonempty { x : (⊤ : Submodule 𝕜 E) // (x : E) ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨⟨x, trivial⟩, hx⟩⟩
+  unfold minSingularQuotientOn
+  apply le_antisymm
+  · refine (@le_ciInf _ _ _ hAmbient) fun x => ?_
+    exact ciInf_le (bddBelow_range_singularQuotientOn T (⊤ : Submodule 𝕜 E))
+      ⟨⟨(x : E), trivial⟩, x.property⟩
+  · refine (@le_ciInf _ _ _ hSubspace) fun x => ?_
+    exact ciInf_le (bddBelow_range_singularQuotient T) ⟨(x : E), x.property⟩
+
+/-- On the full subspace, the subspace supremum is the global singular-quotient supremum. -/
+theorem maxSingularQuotientOn_top [FiniteDimensional 𝕜 E] [Nontrivial E]
+    (T : E →ₗ[𝕜] F) :
+    maxSingularQuotientOn T (⊤ : Submodule 𝕜 E) =
+      ⨆ x : { x : E // x ≠ 0 }, singularQuotient T x := by
+  have hAmbient : Nonempty { x : E // x ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨x, hx⟩⟩
+  have hSubspace : Nonempty { x : (⊤ : Submodule 𝕜 E) // (x : E) ≠ 0 } := by
+    obtain ⟨x, hx⟩ := exists_ne (0 : E)
+    exact ⟨⟨⟨x, trivial⟩, hx⟩⟩
+  unfold maxSingularQuotientOn
+  apply le_antisymm
+  · refine (@ciSup_le _ _ _ hSubspace) fun x => ?_
+    exact le_ciSup (bddAbove_range_singularQuotient T) ⟨(x : E), x.property⟩
+  · refine (@ciSup_le _ _ _ hAmbient) fun x => ?_
+    exact le_ciSup (bddAbove_range_singularQuotientOn T (⊤ : Submodule 𝕜 E))
+      ⟨⟨(x : E), trivial⟩, x.property⟩
+
+end LinearMap

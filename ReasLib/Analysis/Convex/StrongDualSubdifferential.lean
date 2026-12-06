@@ -66,7 +66,7 @@ when its underlying algebraic functional belongs to the algebraic subdifferentia
 
 /-- Membership in the subdifferential of a real-valued function is exactly the affine-support
 inequality `f y ≥ f x + ξ (y - x)` for every `y`. -/
-theorem mem_subdifferential_iff
+theorem mem_subdifferentialAt_iff
     (f : E → ℝ) (x : E) (ξ : StrongDual ℝ E) :
     ξ ∈ subdifferentialAt f x ↔ ∀ y : E, f y ≥ f x + ξ (y - x) := by
   rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
@@ -80,7 +80,7 @@ theorem ContinuousLinearEquiv.mem_subdifferentialAt_comp_symm_iff
     (e : E ≃L[ℝ] F) (h : E → ℝ) (y : E) (lam : StrongDual ℝ F) :
     lam ∈ subdifferentialAt (h ∘ e.symm) (e y) ↔
       lam.comp e.toContinuousLinearMap ∈ subdifferentialAt h y := by
-  rw [mem_subdifferential_iff, mem_subdifferential_iff]
+  rw [mem_subdifferentialAt_iff, mem_subdifferentialAt_iff]
   constructor
   · intro hmem z
     simpa [Function.comp, map_sub] using hmem (e z)
@@ -96,7 +96,7 @@ theorem subgradient_eval_to_minimizer_lt_zero
     (hgk : gk ∈ subdifferentialAt f xk) :
     gk (xStar - xk) < 0 := by
   -- Compare the affine support inequality at the minimizer with the strict objective gap.
-  have h_support := (mem_subdifferential_iff f xk gk).mp hgk xStar
+  have h_support := (mem_subdifferentialAt_iff f xk gk).mp hgk xStar
   have h_gap := hxStar.lt_of_not_isMinOn_univ hxk
   linarith
 

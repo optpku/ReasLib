@@ -36,6 +36,32 @@ lemma Module.Basis.sumExtend_apply_inl {ι : Type*} {K : Type*} {V : Type*}
   simp [Module.Basis.sumExtend, Module.Basis.reindex_apply, Module.Basis.extend_apply_self]
   rfl
 
+/-- Extend a nonzero vector `v` in a finite-dimensional space over a division ring
+to a basis indexed by a finite type of the same cardinality as the dimension,
+with `v` at the designated index `j`. -/
+noncomputable def Module.Basis.withVectorAt
+    {ι K V : Type*} [Fintype ι] [DivisionRing K] [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] (card_ι : Fintype.card ι = Module.finrank K V)
+    (j : ι) (v : V) (hv : v ≠ 0) : { b : Module.Basis ι K V // b j = v } := by
+  classical
+  let s : Set V := {v}
+  have hs : LinearIndepOn K id s := by
+    simpa [s] using (LinearIndepOn.singleton (R := K) (v := id) hv)
+  let b := Module.Basis.extend hs
+  let idxV : hs.extend (Set.subset_univ s) :=
+    ⟨v, hs.subset_extend (Set.subset_univ s) (by simp [s])⟩
+  have finiteIndex : Finite (hs.extend (Set.subset_univ s)) :=
+    Module.Finite.finite_basis b
+  have hcard : Fintype.card ι = Nat.card (hs.extend (Set.subset_univ s)) :=
+    card_ι.trans (Module.finrank_eq_nat_card_basis b)
+  let e₀ := (Fintype.equivFinOfCardEq hcard).trans (@Finite.equivFin _ finiteIndex).symm
+  let e := e₀.trans (Equiv.swap (e₀ j) idxV)
+  refine ⟨b.reindex e.symm, ?_⟩
+  rw [Module.Basis.reindex_apply, Equiv.symm_symm]
+  change b (Equiv.swap (e₀ j) idxV (e₀ j)) = v
+  rw [Equiv.swap_apply_left]
+  exact Module.Basis.extend_apply_self hs idxV
+
 /-- Linearly independent families on a common finite index type in finite-dimensional
 spaces of equal finrank can be matched by a linear equivalence. Extend both families to
 bases and match the additional basis vectors using equality of their cardinalities. -/

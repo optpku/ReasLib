@@ -310,7 +310,7 @@ theorem subdifferential_pushforward_value_le_clarkeDirectionalDerivReal_comp
     -- The subgradient inequality makes `x` a global minimizer of the minorant.
     rw [isMinOn_univ_iff]
     intro z
-    have h_subgrad := (mem_subdifferential_iff h (f x) ξ).mp hξ (f z)
+    have h_subgrad := (mem_subdifferentialAt_iff h (f x) ξ).mp hξ (f z)
     dsimp [minorant, correction]
     have h_map_sub : ξ (f z - f x) = ξ (f z) - ξ (f x) := by
       simp

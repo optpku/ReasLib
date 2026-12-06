@@ -6,9 +6,11 @@ Authors: ReasBook Team
 
 module
 
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # Almost-everywhere convergence from summable integrals
@@ -16,7 +18,8 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 If the lower integrals of a sequence of nonnegative, almost-everywhere
 measurable real functions have finite sum, the pointwise series is
 finite almost everywhere. Its terms therefore converge to zero
-almost everywhere.
+almost everywhere. For integrable, measurable functions that are nonnegative
+almost everywhere, summable Bochner integrals give almost-everywhere summability.
 
 With geometric bounds `(1 / 4) ^ n` on the integrals for `n ≥ 1`,
 the module gives pointwise convergence outside a measurable set
@@ -24,7 +27,7 @@ whose measure is at most any prescribed positive tolerance.
 -/
 
 open Filter
-open scoped ENNReal Topology
+open scoped ENNReal MeasureTheory Topology
 
 public section
 
@@ -53,6 +56,37 @@ theorem ae_tendsto_zero_of_tsum_lintegral_ofReal_ne_top (μ : Measure α)
   change Tendsto (fun n => (ENNReal.ofReal (f n x)).toReal) atTop (𝓝 (0 : ENNReal).toReal) at ht
   rw [hreal, ENNReal.toReal_zero] at ht
   exact ht
+
+/-
+The following notice applies to ae_summable_of_summable_integral.
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
+Authors: Shangtong Zhang
+-/
+
+/-- If a sequence of measurable, integrable real functions is termwise nonnegative almost
+everywhere and its integrals are summable, then the pointwise series is summable almost
+everywhere. -/
+theorem ae_summable_of_summable_integral
+    {Ω : Type*} [m₀ : MeasurableSpace Ω] {μ : Measure Ω} {f : ℕ → Ω → ℝ}
+    (hf : ∀ i, Integrable (f i) μ)
+    (hfm : ∀ i, Measurable (f i))
+    (hfnonneg : ∀ n, 0 ≤ᵐ[μ] f n)
+    (hfsum : Summable (fun n => ∫ ω, f n ω ∂μ)) :
+    ∀ᵐ ω ∂μ, Summable (fun n => f n ω) := by
+  let g : ℕ → Ω → ℝ≥0∞ := fun n ω => ENNReal.ofReal (f n ω)
+  have hg : ∀ n, AEMeasurable (g n) μ := fun n => (hfm n).aemeasurable.ennreal_ofReal
+  have hcoe (n : ℕ) :
+      ((∫ ω, f n ω ∂μ).toNNReal : ℝ≥0∞) = ∫⁻ ω, g n ω ∂μ := by
+    change ENNReal.ofReal (∫ ω, f n ω ∂μ) = ∫⁻ ω, ENNReal.ofReal (f n ω) ∂μ
+    rw [integral_eq_lintegral_of_nonneg_ae (hfnonneg n) (hf n).aestronglyMeasurable]
+    exact ENNReal.ofReal_toReal (hf n).lintegral_lt_top.ne
+  have hfinite : (∫⁻ ω, ∑' n, g n ω ∂μ) ≠ ⊤ := by
+    rw [lintegral_tsum hg, ← tsum_congr hcoe]
+    exact ENNReal.tsum_coe_ne_top_iff_summable.mpr hfsum.toNNReal
+  filter_upwards [ae_lt_top' (AEMeasurable.tsum hg) hfinite, ae_all_iff.mpr hfnonneg] with ω hω hnonneg
+  refine (ENNReal.summable_toReal hω.ne).congr fun n => ?_
+  exact ENNReal.toReal_ofReal (hnonneg n)
 
 /-- If nonnegative real-valued functions are almost-everywhere measurable and their lower
 integrals are bounded by `(1/4)^n` for `n ≥ 1`, they converge pointwise to zero outside

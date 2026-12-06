@@ -27,15 +27,14 @@ shared place for definitions and results that can be used across projects.
 
 ## Library at a glance
 
+The library contains 32,169 Lean modules, with source and declaration counts as follows.
+
 | Lean source inventory | Count |
 | --- | ---: |
-| Modules | 31,863 |
-| Lean source lines | 3,734,522 |
-| Definitions and abbreviations | 50,421 |
-| Theorems and lemmas | 109,278 |
-
-Counts cover `ReasLib.lean` and `ReasLib/`, including private declarations.
-Source lines include blank lines and comments.
+| Modules | 32,169 |
+| Lean source lines | 3,995,252 |
+| Definitions and abbreviations | 51,780 |
+| Theorems and lemmas | 112,542 |
 
 ## Mathematical coverage
 
@@ -66,36 +65,73 @@ The source tree follows these subject areas. [Browse the Lean modules](ReasLib/)
 
 ## Search ReasLib
 
-ReasLib Search is a ReasAtlas service that pairs English descriptions of
-ReasLib results with their Lean declarations. Semantic search lets you start
-from a proof goal or a mathematical question before you know a declaration's
-name. Each hit includes the Lean type, import module, English statement, and
-a link to the Lean source.
+Use a mathematical statement to find its Lean formalization, or search for
+a known declaration by name.
+[Open ReasLib Search in your browser](https://atlas.reaslab.io/search.html?source=reaslib)
 
-Include the mathematical setting and the step you need. For example, specify
-that the objective has two blocks and ask how the second proximal gradient
-update uses the first block.
+This semantic search takes a gradient descent theorem statement as input.
 
 ```sh
 curl --fail-with-body --silent --show-error --max-time 30 \
   https://atlas.reaslab.io/api/v1/search/reaslib/search \
   -H 'Content-Type: application/json' \
   --data '{
-    "query": ["For a composite objective in two blocks, how does the second proximal gradient update use the updated first block?"],
-    "num_results": 10,
+    "query": ["Let f be differentiable on a real Hilbert space with L-Lipschitz gradient, where L > 0. Then f(x - (1/L) * grad f(x)) <= f(x) - ||grad f(x)||^2 / (2*L) for every x."],
+    "num_results": 5,
     "mode": "semantic"
   }'
 ```
 
-Semantic search is the default. The examples request up to 10 hits per query.
-The HTTP API uses 6 when `num_results` is omitted. The response has one array
-of ranked hits per query, in input order. The first hit's declaration is
-in `[0][0].result`. Join `module_name` and `name` separately with dots to obtain
-the import path and declaration name. Open `doc_url` to retrieve the Lean
-source.
+Each hit's `result` contains `module_name` and `name` as arrays. Join each
+with dots for the import path and declaration name. Compare the returned
+`type` with your statement and check the declaration in your pinned ReasLib
+revision. A matching Lean declaration for this statement is below.
 
-If you already know the Lean identifier or need to match an exact phrase,
-repeat the HTTP request with `"mode": "keyword"`.
+```lean
+import ReasLib.Optimization.Algorithms.GradientDescent.Descent
+
+#check gradient_step_value_descent_of_lipschitzGradient
+```
+
+<details>
+<summary>HTTP request and response options</summary>
+
+| Field | Meaning |
+| --- | --- |
+| `query` | An array of 1–8 nonempty search strings, each up to 2,000 characters. |
+| `num_results` | Maximum hits per query, from 1 to 100. Defaults to 6. |
+| `mode` | Use `semantic` (default) for mathematical statements and `keyword` for Lean names, theorem titles, or distinctive phrases. |
+
+The HTTP response contains one ranked array per query, in input order. An
+unmatched query has an empty array. When the first query has a match,
+`[0][0].result` contains its highest-ranked declaration. Other fields include
+`informal_statement` for the English statement, `doc_url` and `source_url`
+for source links, and `source_commit` for the indexed revision.
+
+</details>
+
+<details>
+<summary>Search with Python or LeanSearchClient</summary>
+
+### ReasLib Python client
+
+From the ReasLib checkout root, run the bundled Python 3 client.
+
+```sh
+python3 .agents/skills/reaslib-search/scripts/query.py \
+  'Let f be differentiable on a real Hilbert space with L-Lipschitz gradient, where L > 0. Then f(x - (1/L) * grad f(x)) <= f(x) - ||grad f(x)||^2 / (2*L) for every x.' \
+  --mode semantic --limit 5
+
+python3 .agents/skills/reaslib-search/scripts/query.py \
+  'gradient_step_value_descent_of_lipschitzGradient' --mode keyword --limit 5
+```
+
+The client returns the ranked arrays from the HTTP API. The full ReasAtlas
+client also supports record lookup. From the ReasAtlas checkout root, run
+`python3 reasatlas-query/scripts/query.py reaslib-search` with the query and
+search options. Its response includes `data` and `links`. For a reproducible
+lookup, open the hit's `record_url` when available or run the same client with
+`detail --source reaslib` and the hit's `--id` and `--snapshot` values.
 
 ### From Lean
 
@@ -109,13 +145,15 @@ export LEANSEARCHCLIENT_LEANSEARCH_API_URL=https://atlas.reaslab.io/api/v1/searc
 ```lean
 import LeanSearchClient
 
-set_option leansearch.queries 10
+set_option leansearch.queries 5
 
-#leansearch "For a composite objective in two blocks, how does the second proximal gradient update use the updated first block?"
+#leansearch "Let f be differentiable on a real Hilbert space with L-Lipschitz gradient, where L > 0. Then f(x - (1/L) * grad f(x)) <= f(x) - ||grad f(x)||^2 / (2*L) for every x."
 ```
 
 Agents can use the [ReasLib Search skill](.agents/skills/reaslib-search/SKILL.md)
 to search and verify declarations against a local checkout.
+
+</details>
 
 ## Build and import
 
@@ -137,12 +175,31 @@ import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 
 The library also provides the [top-level entry point](ReasLib.lean).
 
+## Contributing
+
+We welcome reusable Lean definitions, lemmas, and theorems, as well as proof
+fixes and documentation improvements. Changes to Lean source or build
+configuration must pass a full `lake build` before merge. See the
+[contribution guide](CONTRIBUTING.md) for branch selection, attribution, and
+validation steps.
+
 ## Sources and license
 
-ReasLib includes material from textbook and paper formalizations and from the
-Stacks Project. The Lean code is distributed under Apache License 2.0.
-Attribution and source-specific license terms are documented separately.
+ReasLib includes material from textbook and paper formalizations. ReasLib’s
+own code is distributed under the Apache License 2.0. Third-party source
+notices are preserved, including the [MIT license for Lean RL Theory](LICENSES/LeanRLTheory.LICENSE).
 [Attribution](ATTRIBUTION.md) · [License](LICENSE)
+
+## Acknowledgement
+
+We thank the contributors to the following projects for the Lean
+formalizations that ReasLib builds on.
+
+- [**ReasBook**](https://github.com/optpku/ReasBook)
+- Matrix decomposition formalizations from [**MatDecompFormal**](https://github.com/wl-ma/MatDecompFormal)
+- Statistical learning theory from [**lean-stat-learning-theory**](https://github.com/YuanheZ/lean-stat-learning-theory)
+- Fixed-point iteration results from [**fixed-point-iterations-in-lean**](https://github.com/TTony2019/fixed-point-iterations-in-lean)
+- Reinforcement learning theory from [**rl-theory-in-lean**](https://github.com/ShangtongZhang/rl-theory-in-lean)
 
 ## Contributors
 

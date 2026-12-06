@@ -17,6 +17,7 @@ public import ReasLib.Analysis.Fourier.PositiveDefinite
 public import ReasLib.Analysis.InnerProductSpace.ScalarCoordinate
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.Convex.Integral
+import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Tactic
@@ -33,7 +34,7 @@ product spaces, a frequency where the characteristic function equals one
 gives an almost-sure phase constraint and a period of the function.
 The module also establishes positive semidefiniteness for finite Euclidean
 measures, affine transformation and reflection formulas on the real line,
-and uniform equicontinuity for tight families of Euclidean probability
+a finite-product sum formula, and uniform equicontinuity for tight families of Euclidean probability
 measures.
 -/
 
@@ -763,6 +764,22 @@ theorem charFun_map_affine_eq [IsFiniteMeasure P] (hX : Measurable X) (a : ℝ)
     rw [show (fun ω ↦ a • X ω + b) = (· + b) ∘ fun ω ↦ a • X ω from rfl, ← Measure.map_map]
     all_goals fun_prop
   rw [hmap, charFun_map_add_const, charFun_map_smul_comp hX.aemeasurable]
+
+/-- The characteristic function of the sum under an `n`-fold product of a real finite
+measure is the `n`th power of the characteristic function of its common marginal. -/
+lemma charFun_map_sum_pi_const (μ : Measure ℝ) [IsFiniteMeasure μ] (n : ℕ) (t : ℝ) :
+    charFun ((Measure.pi fun (_ : Fin n) ↦ μ).map fun x ↦ ∑ i, x i) t = charFun μ t ^ n := by
+  induction n with
+  | zero => simp [Measure.map_const, charFun_apply]
+  | succ n ih =>
+    rw [pow_succ', ← ih, ← charFun_conv]
+    congr 1
+    have h := (measurePreserving_piFinSuccAbove (fun (_ : Fin (n + 1)) ↦ μ) 0).map_eq
+    nth_rw 2 [← μ.map_id]
+    rw [Measure.conv, Measure.map_prod_map, ← h, Measure.map_map, Measure.map_map]
+    · congr 1 with x
+      apply Fin.sum_univ_succ
+    all_goals { fun_prop }
 
 /-- The characteristic function of a real measure pushed forward by `x ↦ a * x + d`
 is the original characteristic function at frequency `a * t` times the translation phase. -/

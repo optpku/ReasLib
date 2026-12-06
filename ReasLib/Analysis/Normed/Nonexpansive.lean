@@ -7,8 +7,8 @@ Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
-public import Mathlib.Topology.MetricSpace.Lipschitz
 public import ReasLib.Logic.Function.FixedPoints
+public import ReasLib.Topology.EMetricSpace.Nonexpansive
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -35,6 +35,35 @@ is strictly quasi-nonexpansive.
 universe u
 
 open Set
+
+section
+
+variable {α β : Type*} [NormedAddCommGroup α] [NormedAddCommGroup β] {T : α → β}
+
+/-- A map with Lipschitz constant one does not increase the norm of differences. -/
+theorem LipschitzWith.norm_sub_le_of_one (h : LipschitzWith 1 T) (x y : α) :
+    ‖T x - T y‖ ≤ ‖x - y‖ := by
+  simpa only [dist_eq_norm] using h.dist_le_of_one x y
+
+/-- A map with Lipschitz constant one on `D` does not increase the norm of differences
+between points of `D`. -/
+theorem LipschitzOnWith.norm_sub_le_of_one {D : Set α} (h : LipschitzOnWith 1 T D) (x y : α)
+    (hx : x ∈ D) (hy : y ∈ D) : ‖T x - T y‖ ≤ ‖x - y‖ := by
+  simpa only [dist_eq_norm] using h.dist_le_of_one x y hx hy
+
+/-- Between normed additive commutative groups, strict nonexpansiveness is equivalent to
+strict decrease of the norm of differences between distinct inputs. -/
+theorem strictlyNonexpansive_iff_norm_sub_lt (T : α → β) :
+    StrictlyNonexpansive T ↔ ∀ x y, x ≠ y → ‖T x - T y‖ < ‖x - y‖ := by
+  simpa only [dist_eq_norm] using strictlyNonexpansive_iff_dist_lt T
+
+/-- A strictly nonexpansive map strictly decreases the norm of the difference between
+distinct inputs. -/
+theorem StrictlyNonexpansive.norm_sub_lt (h : StrictlyNonexpansive T) (x y : α) (hxy : x ≠ y) :
+    ‖T x - T y‖ < ‖x - y‖ :=
+  (strictlyNonexpansive_iff_norm_sub_lt T).1 h x y hxy
+
+end
 
 variable {H : Type u} [NormedAddCommGroup H]
 

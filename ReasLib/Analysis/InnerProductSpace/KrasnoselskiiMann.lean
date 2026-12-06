@@ -1012,9 +1012,10 @@ section
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable {D : Set H}
 
-/-- For a nonexpansive map, one Krasnosel'skii-Mann step decreases the squared distance to
-a fixed point by at least the relaxation weight times the squared residual norm. -/
-private theorem convexOrbit_sqdist_step_le
+/-- For a nonexpansive self-map of a convex set, a Krasnosel'skii–Mann step decreases the
+squared distance to a fixed point by at least `λₙ (1 - λₙ)‖T xₙ - xₙ‖²` when
+`λₙ ∈ [0, 1]`. -/
+theorem convexOrbit_sqdist_step_le
     (hD_convex : Convex ℝ D) (T : D → D) (hT : LipschitzWith 1 T)
     (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1) (x₀ : D)
     (y : fixedPoints T) (n : ℕ) :

@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Xuanzhi Ren
+Authors: Xuanzhi Ren, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -10,6 +11,9 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Probability.Moments.MGFAnalytic
 
 import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.Convex.Integral
+import Mathlib.Probability.Independence.Integration
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -24,6 +28,9 @@ the domain. For a random variable that is not almost surely constant, the functi
 convex on a symmetric open interval of exponential integrability. With positive
 mean, any nonzero root in that interval is negative.
 
+For a probability measure, exponential Jensen bounds the mean by the
+cumulant-generating function divided by a positive tilt.
+
 ## References
 
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 6, 10, and 23.
@@ -32,7 +39,7 @@ mean, any nonzero root in that interval is negative.
 public section
 
 open MeasureTheory Set
-open scoped ProbabilityTheory Topology
+open scoped BigOperators ProbabilityTheory Topology
 
 namespace ProbabilityTheory
 
@@ -218,4 +225,82 @@ theorem cgf_root_neg_of_mean_pos {θStar : ℝ}
 
 end
 
+open Real
+
+/-- Under a probability measure, the exponential of the mean is at most the mean
+of the exponential when both the variable and its exponential are integrable. -/
+private theorem jensen_exp {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : Ω → ℝ} (hX_int : Integrable X μ) (hexpX_int : Integrable (fun ω => exp (X ω)) μ) :
+    exp (∫ ω, X ω ∂μ) ≤ ∫ ω, exp (X ω) ∂μ := by
+  have hconv : ConvexOn ℝ Set.univ exp := convexOn_exp
+  have hcont : ContinuousOn exp Set.univ := continuous_exp.continuousOn
+  have hclosed : IsClosed (Set.univ : Set ℝ) := isClosed_univ
+  exact hconv.map_integral_le hcont hclosed (by simp) hX_int hexpX_int
+
+/-- For a positive tilt `t`, the mean of an integrable random variable is at most
+`(1/t) · log E[exp(tX)]` when the tilted exponential is integrable. This follows
+from exponential Jensen under the probability measure. -/
+theorem mean_le_log_mgf {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {X : Ω → ℝ} (hX_int : Integrable X μ)
+    {t : ℝ} (ht : 0 < t) (hexpX_int : Integrable (fun ω => exp (t * X ω)) μ) :
+    ∫ ω, X ω ∂μ ≤ (1/t) * log (∫ ω, exp (t * X ω) ∂μ) := by
+  have htX_int : Integrable (fun ω => t * X ω) μ := hX_int.const_mul t
+  have h := jensen_exp htX_int hexpX_int
+  have h1 : ∫ ω, t * X ω ∂μ = t * ∫ ω, X ω ∂μ := integral_const_mul t X
+  -- h : exp (∫ x, t * X x ∂μ) ≤ ∫ x, exp (t * X x) ∂μ
+  have h2 : t * ∫ ω, X ω ∂μ ≤ log (∫ ω, exp (t * X ω) ∂μ) := by
+    have hexp_bound : exp (t * ∫ ω, X ω ∂μ) ≤ ∫ ω, exp (t * X ω) ∂μ := h1 ▸ h
+    calc t * ∫ ω, X ω ∂μ = log (exp (t * ∫ ω, X ω ∂μ)) := (log_exp _).symm
+      _ ≤ log (∫ ω, exp (t * X ω) ∂μ) := log_le_log (exp_pos _) hexp_bound
+  have h3 : ∫ ω, X ω ∂μ ≤ (1/t) * log (∫ ω, exp (t * X ω) ∂μ) := by
+    have h2' : (∫ ω, X ω ∂μ) * t ≤ log (∫ ω, exp (t * X ω) ∂μ) := by linarith
+    calc ∫ ω, X ω ∂μ = (∫ ω, X ω ∂μ) * t / t := by field_simp
+      _ ≤ log (∫ ω, exp (t * X ω) ∂μ) / t := by apply div_le_div_of_nonneg_right h2' (le_of_lt ht)
+      _ = (1/t) * log (∫ ω, exp (t * X ω) ∂μ) := by ring
+  exact h3
+
+/-- Multiplying a real random variable by `a` multiplies the argument of its CGF by `a`. -/
+lemma cgf_const_mul {μ : Measure Ω} {Y : Ω → ℝ} (a θ : ℝ) :
+    cgf (fun ω => a * Y ω) μ θ = cgf Y μ (a * θ) := by
+  rw [cgf, cgf, mgf_const_mul]
+
+/-- A finite sum of independent, almost-everywhere measurable real variables has an
+integrable exponential tilt whenever each summand has an integrable tilt at the same parameter. -/
+lemma iIndepFun.integrable_exp_mul_sum₀ {ι : Type*} {μ : Measure Ω} [IsFiniteMeasure μ]
+    {X : ι → Ω → ℝ}
+    (h_indep : iIndepFun X μ) (h_meas : ∀ i, AEMeasurable (X i) μ)
+    {s : Finset ι} {t : ℝ}
+    (h_int : ∀ i ∈ s, Integrable (fun ω => exp (t * X i ω)) μ) :
+    Integrable (fun ω => exp (t * (∑ i ∈ s, X i) ω)) μ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp
+  | insert i s hi_notin_s h_rec =>
+      have h_int_s : ∀ j ∈ s, Integrable (fun ω : Ω => exp (t * X j ω)) μ :=
+        fun j hj => h_int j (Finset.mem_insert_of_mem hj)
+      specialize h_rec h_int_s
+      rw [Finset.sum_insert hi_notin_s]
+      refine IndepFun.integrable_exp_mul_add ?_ (h_int i (Finset.mem_insert_self _ _)) h_rec
+      exact (h_indep.indepFun_finsetSum_of_notMem₀ h_meas hi_notin_s).symm
+
 end ProbabilityTheory
+
+open ProbabilityTheory Real in
+/-- If `exp(l * Y)` is integrable for all `l : ℝ`, then `Y` is integrable.
+
+This follows from the fact that when `integrableExpSet Y μ = univ`, we have
+`0 ∈ interior(integrableExpSet Y μ)`, and Mathlib provides that `Y^p` is
+integrable for any `p ≥ 0` in this case. -/
+lemma integrable_of_integrable_exp_all {Ω : Type*} [MeasurableSpace Ω]
+    {Y : Ω → ℝ} {μ : Measure Ω}
+    (h : ∀ l : ℝ, Integrable (fun ω => exp (l * Y ω)) μ) :
+    Integrable Y μ := by
+  have h_set_eq : integrableExpSet Y μ = Set.univ := by
+    ext t
+    simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    exact h t
+  have h_interior : (0 : ℝ) ∈ interior (integrableExpSet Y μ) := by
+    rw [h_set_eq, interior_univ]
+    exact Set.mem_univ _
+  exact integrable_of_mem_interior_integrableExpSet h_interior

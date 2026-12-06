@@ -271,6 +271,17 @@ lemma translate_smul_unitBall_subset_translate_smul_unitBall (n : Nat)
   have hz'' : z ∈ Metric.closedBall x ε := hsubset hz'
   simpa [hball_x_big] using hz''
 
+/-- The inclusion of a real normed subspace maps its closed ball at zero onto the
+intersection of the ambient closed ball at zero with the subspace. -/
+theorem Submodule.image_subtypeL_closedBall_zero
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (V : Submodule ℝ E) (r : ℝ) :
+    V.subtypeL '' Metric.closedBall (0 : V) r = Metric.closedBall (0 : E) r ∩ (V : Set E) := by
+  have hpre : V.subtypeL ⁻¹' Metric.closedBall (0 : E) r = Metric.closedBall (0 : V) r := by
+    simpa only [map_zero, Submodule.coe_subtypeL, Submodule.coe_subtypeₗᵢ] using
+      V.subtypeₗᵢ.isometry.preimage_closedBall (0 : V) r
+  have hrange : Set.range (V.subtypeL : V → E) = (V : Set E) := Subtype.range_coe
+  rw [← hpre, Set.image_preimage_eq_inter_range, hrange]
+
 /-- A norm minimizer on the intersection of a set with a closed ball centered at zero
 also minimizes the norm on the entire set. -/
 theorem Set.norm_le_of_min_on_closedBall_inter

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: the contributors to this file
+Authors: the contributors to this file, MatDecompFormal, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -71,6 +71,43 @@ matrix associated with some permutation of its index type. -/
     exact ⟨σ, rfl⟩
   · rintro ⟨σ, rfl⟩
     exact permMatrix_mem_permutationMatrices σ
+
+/-- Simultaneously reindexing the rows and columns of the matrix of `σ` along `e`
+gives the matrix of the conjugate permutation `e.permCongr σ`. -/
+theorem permMatrix_reindex {ι ι' R : Type*} [Zero R] [One R] [DecidableEq ι] [DecidableEq ι']
+    (e : ι ≃ ι') (σ : Equiv.Perm ι) :
+    (σ.permMatrix R).reindex e e = (e.permCongr σ).permMatrix R := by
+  classical
+  ext i j
+  simp [Matrix.reindex_apply, PEquiv.toMatrix_apply,
+    Equiv.permCongr_apply, Equiv.eq_symm_apply]
+
+/-- Reindexing both axes along the same equivalence preserves and reflects membership
+in the set of permutation matrices. -/
+theorem mem_permutationMatrices_reindex {ι ι' R : Type*} [Zero R] [One R]
+    [DecidableEq ι] [DecidableEq ι'] (e : ι ≃ ι') (A : Matrix ι ι R) :
+    A ∈ permutationMatrices ι R ↔ A.reindex e e ∈ permutationMatrices ι' R := by
+  simp only [mem_permutationMatrices_iff]
+  constructor
+  · rintro ⟨σ, rfl⟩
+    exact ⟨e.permCongr σ, permMatrix_reindex e σ⟩
+  · rintro ⟨σ, hσ⟩
+    refine ⟨e.symm.permCongr σ, ?_⟩
+    calc
+      A = (A.reindex e e).reindex e.symm e.symm :=
+        ((Matrix.reindex e e).symm_apply_apply A).symm
+      _ = (e.symm.permCongr σ).permMatrix R := by rw [hσ, permMatrix_reindex]
+
+/-- Permutation matrices over a nonassociative semiring on a finite index type are closed
+under matrix multiplication. The product corresponds to the permutations multiplied in reverse
+order. -/
+theorem mul_mem_permutationMatrices {ι : Type u} {R : Type v}
+    [Fintype ι] [DecidableEq ι] [NonAssocSemiring R] (A B : Matrix ι ι R)
+    (hA : A ∈ permutationMatrices ι R) (hB : B ∈ permutationMatrices ι R) :
+    A * B ∈ permutationMatrices ι R := by
+  rcases (mem_permutationMatrices_iff A).1 hA with ⟨σA, rfl⟩
+  rcases (mem_permutationMatrices_iff B).1 hB with ⟨σB, rfl⟩
+  exact (mem_permutationMatrices_iff _).2 ⟨σB * σA, (permMatrix_mul ..).symm⟩
 
 end Matrix
 

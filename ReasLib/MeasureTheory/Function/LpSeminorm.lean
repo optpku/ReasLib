@@ -12,8 +12,10 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import ReasLib.Topology.Algebra.Support
 
 /-!
@@ -26,7 +28,9 @@ lower-exponent seminorm and the essential bound. If a function belongs to
 `Lᵖ` for some positive finite exponent, its extended seminorms converge to
 the essential supremum as the exponent tends to infinity. The module also
 gives an `L¹` formula for indicators and an error bound for cutting off an
-approximant by a function equal to one on the target’s support.
+approximant by a function equal to one on the target’s support. Uniform
+convergence with eventual support in a set of finite measure gives an
+extended `L²` limit.
 -/
 
 @[expose] public section
@@ -100,6 +104,71 @@ open Filter Set
 open scoped ENNReal Topology
 
 variable {μ : Measure α}
+
+/-- Uniform convergence on a set of finite measure implies convergence in the extended
+`L²` seminorm when the differences are eventually supported in that set. -/
+theorem tendsto_eLpNorm_sub_of_tendstoUniformlyOn
+    {ι F : Type*} [NormedAddCommGroup F] {l : Filter ι}
+    {f : ι → α → F} {g : α → F} {s : Set α} (hμ : μ s < ⊤)
+    (hfg : TendstoUniformlyOn f g l s)
+    (hs : ∀ᶠ i in l, Function.support (f i - g) ⊆ s) :
+    Tendsto (fun i => eLpNorm (f i - g) 2 μ) l (𝓝 0) := by
+  let c : ℝ≥0∞ := μ s ^ ((2 : ℝ≥0∞).toReal⁻¹)
+  have hc : c ≠ ⊤ := (ENNReal.rpow_lt_top_of_nonneg (by positivity) hμ.ne).ne
+  have hη : Tendsto (fun η : ℝ => c * ENNReal.ofReal η) (𝓝 0) (𝓝 0) := by
+    have h := ENNReal.continuous_ofReal.tendsto (0 : ℝ)
+    simpa using ENNReal.Tendsto.const_mul (a := c) h (Or.inr hc)
+  refine tendsto_order.2 ⟨fun a ha => (not_lt_zero ha).elim, fun b hb => ?_⟩
+  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp (hη.eventually (Iio_mem_nhds hb))
+  have hhalf : δ / 2 ∈ Metric.ball (0 : ℝ) δ := by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hδ)]
+    exact half_lt_self hδ
+  filter_upwards [hs, Metric.tendstoUniformlyOn_iff.mp hfg (δ / 2) (half_pos hδ)]
+    with i hi huni
+  have hbound : ∀ x, ‖(f i - g) x‖ ≤ δ / 2 := by
+    intro x
+    by_cases hx : x ∈ s
+    · simpa only [Pi.sub_apply, ← dist_eq_norm, dist_comm (f i x)] using (huni x hx).le
+    · have hzero : (f i - g) x = 0 :=
+        Function.notMem_support.mp (fun h => hx (hi h))
+      simpa only [hzero, norm_zero] using (half_pos hδ).le
+  rw [← eLpNorm_restrict_eq_of_support_subset hi]
+  have hLp := eLpNorm_le_of_ae_bound (p := 2) (μ := μ.restrict s) (ae_of_all _ hbound)
+  rw [Measure.restrict_apply_univ] at hLp
+  exact hLp.trans_lt (hball hhalf)
+
+/-- At a positive finite exponent, the extended `Lᵖ` seminorm tends to zero along a
+countably generated filter if the functions converge to zero almost everywhere, are eventually
+almost everywhere strongly measurable, and are eventually dominated almost everywhere
+by the norm of a function in `MemLp`. -/
+theorem tendsto_eLpNorm_zero_of_dominated
+    {ι E G : Type*} [NormedAddCommGroup E] [NormedAddCommGroup G]
+    {l : Filter ι} [l.IsCountablyGenerated] {p : ℝ≥0∞} {F : ι → α → E} {g : α → G}
+    (hp : 0 < p) (hp_top : p ≠ ∞) (hg : MemLp g p μ)
+    (h_meas : ∀ᶠ i in l, AEStronglyMeasurable (F i) μ)
+    (h_bound : ∀ᶠ i in l, ∀ᵐ x ∂μ, ‖F i x‖ ≤ ‖g x‖)
+    (h_lim : ∀ᵐ x ∂μ, Tendsto (fun i ↦ F i x) l (𝓝 0)) :
+    Tendsto (fun i ↦ eLpNorm (F i) p μ) l (𝓝 0) := by
+  have hp_real : 0 < p.toReal := ENNReal.toReal_pos hp.ne' hp_top
+  have h_integral :
+      Tendsto (fun i ↦ ∫⁻ x, ‖F i x‖ₑ ^ p.toReal ∂μ) l (𝓝 0) := by
+    simpa only [lintegral_zero] using
+      (tendsto_lintegral_filter_of_dominated_convergence'
+        (μ := μ) (F := fun i x ↦ ‖F i x‖ₑ ^ p.toReal) (f := fun _ ↦ 0)
+        (fun x ↦ ‖g x‖ₑ ^ p.toReal)
+        (h_meas.mono fun i hi ↦
+          ENNReal.continuous_rpow_const.measurable.comp_aemeasurable hi.enorm)
+        (h_bound.mono fun i hi ↦ hi.mono fun x hx ↦
+          ENNReal.rpow_le_rpow (enorm_le_iff_norm_le.mpr hx) hp_real.le)
+        (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top hp.ne' hp_top hg.eLpNorm_lt_top).ne
+        (h_lim.mono fun x hx ↦ by
+          have hx_norm : Tendsto (fun i ↦ ‖F i x‖ₑ) l (𝓝 0) := by
+            simpa only [enorm_zero] using hx.enorm
+          simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos hp_real] using
+            (ENNReal.continuous_rpow_const (y := p.toReal)).continuousAt.tendsto.comp hx_norm))
+  simp_rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp.ne' hp_top]
+  simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.mpr hp_real)] using
+    (ENNReal.continuous_rpow_const (y := 1 / p.toReal)).continuousAt.tendsto.comp h_integral
 
 /-- If a real threshold lies strictly below the extended `L^∞` seminorm, the set on which
 the pointwise extended norm exceeds that threshold has positive measure. -/

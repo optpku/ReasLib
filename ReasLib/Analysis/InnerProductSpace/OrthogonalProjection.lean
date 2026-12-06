@@ -1,12 +1,14 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Topology.MetricSpace.Projection
@@ -22,6 +24,7 @@ For a submodule admitting orthogonal projection, the projected point is
 characterized by membership in the submodule and a residual in its
 orthogonal complement. It is the unique best approximation. The distance
 to either submodule is the norm of the component projected onto the other.
+A finite orthonormal basis gives a pointwise expansion of the ambient projection.
 
 Finite-dimensional submodules of a real Hilbert space are Chebyshev.
 For the span of a finite real orthonormal family, the projection is the
@@ -39,7 +42,7 @@ public section
 
 namespace Submodule
 
-open scoped InnerProductSpace
+open scoped BigOperators InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
@@ -112,6 +115,21 @@ theorem isChebyshev_of_finiteDimensional
   refine ⟨C.starProjection x, (C.isBestApproximation_iff_eq_starProjection x).2 rfl, ?_⟩
   intro p hp
   exact (C.isBestApproximation_iff_eq_starProjection x).1 hp
+
+section
+
+variable (U : Submodule 𝕜 E) [U.HasOrthogonalProjection]
+variable {ι : Type*} [Fintype ι]
+
+/-- The ambient orthogonal projection of `x` onto `U` is the sum of the finite orthonormal
+basis vectors weighted by their inner products with `x`. -/
+theorem starProjection_apply_eq_sum (b : OrthonormalBasis ι 𝕜 U) (x : E) :
+    U.starProjection x =
+      ∑ i : ι, inner 𝕜 (b i : E) x • (b i : E) := by
+  rw [Submodule.starProjection_apply]
+  simpa [map_sum] using congrArg Subtype.val (b.orthogonalProjectionOnto_apply_eq_sum x)
+
+end
 
 end Submodule
 

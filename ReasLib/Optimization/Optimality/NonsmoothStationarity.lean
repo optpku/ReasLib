@@ -355,7 +355,7 @@ theorem ConvexOn.isLocalMin_of_zero_mem_clarkeDifferential
     IsLocalMin f xStar := by
   have h_min : IsMinOn f Set.univ xStar := by
     simpa [isMinOn_univ_iff] using
-      (mem_subdifferential_iff f xStar 0).1 <| by
+      (mem_subdifferentialAt_iff f xStar 0).1 <| by
         rwa [← clarkeDifferential_eq_subdifferential_of_convexOn_of_locallyLipschitzAt
           f xStar h_convex h_local]
   exact h_min.isLocalMin (by simp)

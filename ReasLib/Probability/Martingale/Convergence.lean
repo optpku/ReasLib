@@ -9,6 +9,7 @@ module
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Probability.Martingale.Convergence
 public import ReasLib.MeasureTheory.Function.LpConvergence
+public import ReasLib.MeasureTheory.Integral.SeriesConvergence
 public import ReasLib.Probability.Process.Filtration
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Mathlib.Probability.Martingale.BorelCantelli
@@ -25,7 +26,8 @@ A real submartingale with bounded positive-part expectations and a nonnegative
 supermartingale each converge almost surely to an integrable limit. Under uniform
 integrability, the module gives conditional expectation comparisons with these limits
 and extensions to a terminal time at infinity. For nonnegative martingales, preservation
-of expectation in the limit characterizes uniform integrability.
+of expectation in the limit characterizes uniform integrability. A one-step drift bound
+with summable errors gives almost-sure convergence and summability of the decrements.
 
 For `p > 1`, a martingale bounded in `Lᵖ` converges almost surely and in `Lᵖ` to its
 canonical limit. If the pathwise supremum of the absolute increments is integrable,
@@ -479,6 +481,109 @@ public theorem integrable_limitProcess_and_ae_tendsto_of_bddAbove_integral_posPa
   refine ⟨(hX.memLp_limitProcess hR).integrable le_rfl, hX.ae_tendsto_limitProcess hR⟩
 
 end Submartingale
+
+/-
+The following notice applies to ae_exists_tendsto_and_summable_of_condExp_le.
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
+Authors: Shangtong Zhang
+-/
+
+/-- On a finite measure space, let an adapted real process and a sequence of decrements
+both have integrable, almost surely nonnegative terms. If the one-step conditional
+expectation of the process is bounded above by its current value minus the decrement
+plus a deterministic nonnegative summable error, then almost every path has a finite
+limit and a summable sequence of decrements. -/
+public theorem ae_exists_tendsto_and_summable_of_condExp_le
+    {D : ℕ → Ω → ℝ} {e : ℕ → ℝ}
+    (hAdapt : Adapted ℱ X)
+    (hXInt : ∀ n, Integrable (X n) μ)
+    (hXNonneg : ∀ n, 0 ≤ᵐ[μ] X n)
+    (hDInt : ∀ n, Integrable (D n) μ)
+    (hDNonneg : ∀ n, 0 ≤ᵐ[μ] D n)
+    (heNonneg : ∀ n, 0 ≤ e n)
+    (heSum : Summable e)
+    (hDrift : ∀ n,
+      μ[X (n + 1) | ℱ n] ≤ᵐ[μ] (fun ω => X n ω - D n ω + e n)) :
+    ∀ᵐ ω ∂μ, (∃ c : ℝ, Tendsto (fun n => X n ω) atTop (𝓝 c)) ∧
+      Summable (fun n => D n ω) := by
+  let tail : ℕ → ℝ := fun n => ∑' k, e (k + n)
+  have htail (n : ℕ) : tail n = e n + tail (n + 1) := by
+    have h₁ : (∑ k ∈ Finset.range n, e k) + tail n = ∑' k, e k :=
+      heSum.sum_add_tsum_nat_add n
+    have h₂ : (∑ k ∈ Finset.range (n + 1), e k) + tail (n + 1) = ∑' k, e k :=
+      heSum.sum_add_tsum_nat_add (n + 1)
+    rw [Finset.sum_range_succ] at h₂
+    linarith
+  have htailZero : Tendsto tail atTop (𝓝 0) := by
+    simpa only [sub_self] using
+      (heSum.tendsto_sum_tsum_nat.const_sub (∑' k, e k)).congr
+        (fun n => (eq_sub_of_add_eq' (heSum.sum_add_tsum_nat_add n)).symm)
+  let W : ℕ → Ω → ℝ := fun n ω => -(X n ω + tail n)
+  have hWInt (n : ℕ) : Integrable (W n) μ :=
+    ((hXInt n).add (integrable_const (tail n))).neg
+  have hWNonpos (n : ℕ) : W n ≤ᵐ[μ] 0 := by
+    filter_upwards [hXNonneg n] with ω hω
+    exact neg_nonpos.mpr (add_nonneg hω (tsum_nonneg fun k => heNonneg (k + n)))
+  have hWStep (n : ℕ) : W n + D n ≤ᵐ[μ] μ[W (n + 1) | ℱ n] := by
+    have hCond :
+        μ[W (n + 1) | ℱ n] =ᵐ[μ] (fun ω => -(μ[X (n + 1) | ℱ n] ω + tail (n + 1))) := by
+      change μ[-(X (n + 1) + fun _ => tail (n + 1)) | ℱ n] =ᵐ[μ] _
+      refine (condExp_neg _ _).trans ?_
+      have hAdd := condExp_add (hXInt (n + 1)) (integrable_const (tail (n + 1))) (ℱ n)
+      rw [condExp_const (ℱ.le n)] at hAdd
+      exact hAdd.neg
+    filter_upwards [hDrift n, hCond] with ω hω hEq
+    change -(X n ω + tail n) + D n ω ≤ μ[W (n + 1) | ℱ n] ω
+    rw [hEq, htail n]
+    linarith
+  have hWSub : Submartingale W ℱ μ := by
+    refine submartingale_nat (fun n => ((hAdapt n).stronglyMeasurable.add
+      stronglyMeasurable_const).neg) hWInt ?_
+    intro n
+    filter_upwards [hWStep n, hDNonneg n] with ω hStep hNonneg
+    exact le_trans (le_add_of_nonneg_right hNonneg) hStep
+  have hPosBound : BddAbove (Set.range fun n => μ[fun ω => (W n ω)⁺]) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    apply integral_nonpos_of_ae
+    filter_upwards [hWNonpos n] with ω hω
+    exact (posPart_eq_zero.2 hω).le
+  obtain ⟨R, hR⟩ := hWSub.exists_eLpNorm_one_le_of_bddAbove_integral_posPart hPosBound
+  have hExpStep (n : ℕ) : μ[D n] ≤ μ[W (n + 1)] - μ[W n] := by
+    have h := integral_mono_ae ((hWInt n).add (hDInt n)) integrable_condExp (hWStep n)
+    rw [integral_add' (hWInt n) (hDInt n), integral_condExp (ℱ.le n)] at h
+    exact le_sub_iff_add_le'.mpr h
+  have hExpSum : Summable (fun n => μ[D n]) := by
+    let a : ℕ → ℝ := fun n => μ[D n]
+    let b : ℕ → ℝ := fun n => μ[W n]
+    refine summable_of_sum_range_le (f := a) (c := -b 0)
+      (fun n => integral_nonneg_of_ae (hDNonneg n)) ?_
+    intro n
+    calc
+      (∑ k ∈ Finset.range n, a k) ≤ ∑ k ∈ Finset.range n, (b (k + 1) - b k) :=
+        Finset.sum_le_sum fun k _ => hExpStep k
+      _ = b n - b 0 := Finset.sum_range_sub b n
+      _ ≤ -b 0 := by
+        have hb : b n ≤ 0 := integral_nonpos_of_ae (hWNonpos n)
+        linarith
+  let Dm : ℕ → Ω → ℝ := fun n => (hDInt n).aemeasurable.mk (D n)
+  have hDm (n : ℕ) : D n =ᵐ[μ] Dm n := (hDInt n).aemeasurable.ae_eq_mk
+  have hDmSum : Summable (fun n => μ[Dm n]) :=
+    hExpSum.congr fun n => integral_congr_ae (hDm n)
+  have hDmAe := ae_summable_of_summable_integral
+    (fun n => (hDInt n).congr (hDm n))
+    (fun n => (hDInt n).aemeasurable.measurable_mk)
+    (fun n => (hDNonneg n).trans_eq (hDm n)) hDmSum
+  filter_upwards [hWSub.exists_ae_tendsto_of_bdd hR, hDmAe, ae_all_iff.mpr hDm]
+    with ω hW hSum hEq
+  obtain ⟨c, hc⟩ := hW
+  refine ⟨⟨-c, ?_⟩, hSum.congr fun n => (hEq n).symm⟩
+  have hConv := (hc.neg.sub htailZero)
+  rw [sub_zero] at hConv
+  refine hConv.congr fun n => ?_
+  dsimp [W]
+  ring
 
 /-- On a finite measure space, the canonical limit process of a uniformly integrable
 submartingale is integrable. This applies to martingales via `Martingale.submartingale`. -/

@@ -1,13 +1,18 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+Authors: Zichen Wang, Wanli Ma, Zaiwen Wen, ReasLib, lean-stat-learning-theory,
+  Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # The real exponential power series
@@ -15,7 +20,8 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 For every real `x`, the series with terms `x^n / n!` converges absolutely
 and sums to `exp x`. Its value at zero is one, and differentiating the sum
 recovers the sum itself. Evaluating at one gives Euler's number as the sum
-of the reciprocal factorials.
+of the reciprocal factorials. A signed quadratic bound controls the exponential
+when the argument has absolute value less than three.
 
 ## References
 
@@ -76,5 +82,99 @@ lemma hasDerivAt_expSeriesSum (x : ℝ) :
     HasDerivAt expSeriesSum (expSeriesSum x) x := by
   rw [show expSeriesSum = exp from funext expSeriesSum_eq_exp]
   exact Real.hasDerivAt_exp x
+
+private lemma exp_le_taylor_four_add_abs_fifth_of_abs_le_three {u : ℝ}
+    (hu : |u| ≤ 3) :
+    Real.exp u ≤ (∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ)) + |u| ^ 5 / 60 := by
+  have hcomplex :
+      ‖Complex.exp (u : ℂ) -
+          ∑ m ∈ Finset.range 5, (u : ℂ) ^ m / (m.factorial : ℂ)‖ ≤
+        ‖(u : ℂ)‖ ^ 5 / (Nat.factorial 5 : ℝ) * 2 := by
+    apply Complex.exp_bound'
+    rw [Complex.norm_real, Real.norm_eq_abs]
+    norm_num
+    nlinarith [abs_nonneg u, hu]
+  have hcast :
+      ((Real.exp u - ∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ) : ℝ) : ℂ) =
+        Complex.exp (u : ℂ) -
+          ∑ m ∈ Finset.range 5, (u : ℂ) ^ m / (m.factorial : ℂ) := by
+    simp [Complex.ofReal_exp, Complex.ofReal_sum, Complex.ofReal_pow]
+  have hreal_abs :
+      |Real.exp u - ∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ)| ≤
+        |u| ^ 5 / (Nat.factorial 5 : ℝ) * 2 := by
+    rw [← Real.norm_eq_abs]
+    rw [← Complex.norm_real
+      (Real.exp u - ∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ))]
+    rw [hcast]
+    simpa [Complex.norm_real, Real.norm_eq_abs] using hcomplex
+  have hupper := (abs_sub_le_iff.mp hreal_abs).1
+  calc
+    Real.exp u ≤ (∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ)) +
+        |u| ^ 5 / (Nat.factorial 5 : ℝ) * 2 := by
+          linarith
+    _ = (∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ)) + |u| ^ 5 / 60 := by
+          ring
+
+/-- For `|u| < 3`, the real exponential is bounded by the Bernstein quadratic
+envelope `1 + u + (u² / 2) / (1 - |u| / 3)`. -/
+lemma exp_le_bernstein_quadratic_of_abs_lt_three {u : ℝ} (hu : |u| < 3) :
+    Real.exp u ≤ 1 + u + (u ^ 2 / 2) / (1 - |u| / 3) := by
+  have htaylor := exp_le_taylor_four_add_abs_fifth_of_abs_le_three (le_of_lt hu)
+  have hpoly :
+      (∑ m ∈ Finset.range 5, u ^ m / (m.factorial : ℝ)) + |u| ^ 5 / 60 ≤
+        1 + u + (u ^ 2 / 2) / (1 - |u| / 3) := by
+    by_cases hu_nonneg : 0 ≤ u
+    · have habs : |u| = u := abs_of_nonneg hu_nonneg
+      have hdenpos : 0 < 1 - u / 3 := by
+        have hu_lt : u < 3 := by simpa [habs] using hu
+        linarith
+      rw [habs]
+      norm_num [Finset.sum_range_succ, Nat.factorial]
+      have htail :
+          u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 + u ^ 5 / 60 ≤
+            (u ^ 2 / 2) / (1 - u / 3) := by
+        rw [le_div_iff₀ hdenpos]
+        ring_nf
+        have hquad : 0 ≤ 5 - u + 2 * u ^ 2 := by
+          nlinarith [sq_nonneg (u - 1 / 4)]
+        nlinarith [mul_nonneg (sq_nonneg (u ^ 2)) hquad]
+      linarith
+    · have hu_nonpos : u ≤ 0 := le_of_lt (not_le.mp hu_nonneg)
+      have habs : |u| = -u := abs_of_nonpos hu_nonpos
+      have hneg_lt : -u < 3 := by
+        have h := (abs_lt.mp hu).1
+        linarith
+      have hdenpos : 0 < 1 - (-u) / 3 := by linarith
+      rw [habs]
+      norm_num [Finset.sum_range_succ, Nat.factorial]
+      let v : ℝ := -u
+      have hv_nonneg : 0 ≤ v := by simp [v, hu_nonpos]
+      have hv_lt : v < 3 := by simpa [v] using hneg_lt
+      have hv_le : v ≤ 3 := hv_lt.le
+      have hdenpos_v : 0 < 1 - v / 3 := by linarith
+      have htail_v :
+          v ^ 2 / 2 - v ^ 3 / 6 + v ^ 4 / 24 + v ^ 5 / 60 ≤
+            (v ^ 2 / 2) / (1 - v / 3) := by
+        rw [le_div_iff₀ hdenpos_v]
+        ring_nf
+        have hv_sq_le_three_mul : v ^ 2 ≤ 3 * v := by
+          nlinarith [mul_nonneg hv_nonneg (sub_nonneg.mpr hv_le)]
+        have hv_sq_le : v ^ 2 ≤ 9 := by nlinarith
+        have hv_cube_nonneg : 0 ≤ v ^ 3 := by
+          nlinarith [mul_nonneg hv_nonneg (sq_nonneg v)]
+        have hfactor : 0 ≤ 120 - 35 * v - v ^ 2 + 2 * v ^ 3 := by
+          nlinarith
+        nlinarith [mul_nonneg (mul_nonneg hv_nonneg (sq_nonneg v)) hfactor]
+      have htail_raw :
+          (-u) ^ 2 / 2 - (-u) ^ 3 / 6 + (-u) ^ 4 / 24 + (-u) ^ 5 / 60 ≤
+            ((-u) ^ 2 / 2) / (1 - (-u) / 3) := by
+        simpa [v] using htail_v
+      have htail_simpl :
+          u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 + (-u) ^ 5 / 60 ≤
+            (u ^ 2 / 2) / (1 - -u / 3) := by
+        ring_nf at htail_raw ⊢
+        exact htail_raw
+      nlinarith [htail_simpl]
+  exact htaylor.trans hpoly
 
 end Real

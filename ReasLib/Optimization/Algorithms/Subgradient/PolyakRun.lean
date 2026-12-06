@@ -209,7 +209,7 @@ lemma polyak_sqdist_step_le
     (mem_unconstrained_problem_solutions_iff_eq_iInf f h_solution y).1 hy
   have h_subgrad :
       f y ≥ f (x (k + 1)) + g (k + 1) (y - x (k + 1)) :=
-    (mem_subdifferential_iff f (x (k + 1)) (g (k + 1))).1 (h_method.subgradient_mem k) y
+    (mem_subdifferentialAt_iff f (x (k + 1)) (g (k + 1))).1 (h_method.subgradient_mem k) y
   have h_eval :
       g (k + 1) (y - x (k + 1)) ≤ -gap := by
     dsimp [gap] at *

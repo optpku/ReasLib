@@ -1,7 +1,9 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Copyright (c) 2025 Yifan Bai, Yantao Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang, Zaiwen Wen, Yifan Bai, Xuanzhi Ren
+Authors: Chenyi Li, Min Cui, Qiming Dai, Shu Miao, Wanli Ma, Yi Yuan, Zichen Wang, Ziyu Wang, Zaiwen Wen, Yifan Bai, Xuanzhi Ren, ReasLib, fixed-point-iterations-in-lean, lean-stat-learning-theory, Yantao Li, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -67,6 +69,59 @@ public lemma limsup_nonneg_of_nonneg {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u n) :
     rw [Filter.limsup_eq, hset_empty, Real.sInf_empty]
 
 open Filter
+
+/-- If a real sequence `u` converges to `L` and lies pointwise below an eventually
+lower-bounded sequence `v` whose extended-real liminf is below `⊤`, then `L` is at most
+the real liminf of `v`. -/
+public theorem Real.le_liminf_of_tendsto_of_le {u v : ℕ → ℝ} {L : ℝ}
+    (hu : Filter.Tendsto u Filter.atTop (nhds L))
+    (h : ∀ n, u n ≤ v n)
+    (hv_bdd_below : Filter.IsBoundedUnder (· ≥ ·) Filter.atTop v)
+    (hv_liminf_ereal_ne_top : Filter.liminf (fun n => (v n : EReal)) Filter.atTop ≠ ⊤) :
+    L ≤ Filter.liminf v Filter.atTop := by
+  -- Use EReal for monotonicity, then convert back using the finite liminf assumption
+  have h_liminf_ne_bot : Filter.liminf (fun n => (v n : EReal)) Filter.atTop ≠ ⊥ := by
+    obtain ⟨M, hM⟩ := hv_bdd_below
+    rw [Filter.eventually_map] at hM
+    intro h_eq
+    have h_le_M : (M : EReal) ≤ Filter.liminf (fun n => (v n : EReal)) Filter.atTop := by
+      apply Filter.le_liminf_of_le
+      · simp only [Filter.IsCoboundedUnder, Filter.IsCobounded]; use ⊤; intro a _; exact le_top
+      · filter_upwards [hM] with n hn; exact EReal.coe_le_coe_iff.mpr hn
+    rw [h_eq] at h_le_M; exact (EReal.bot_lt_coe M).not_ge h_le_M
+  -- Now convert EReal liminf to Real liminf
+  rw [Filter.liminf_eq]
+  have h_bdd_above : BddAbove {a | ∀ᶠ n in Filter.atTop, a ≤ v n} := by
+    use (Filter.liminf (fun n => (v n : EReal)) Filter.atTop).toReal + 1
+    intro a ha; simp only [Set.mem_setOf_eq] at ha
+    have h_a_le : (a : EReal) ≤ Filter.liminf (fun n => (v n : EReal)) Filter.atTop := by
+      apply Filter.le_liminf_of_le
+      · simp only [Filter.IsCoboundedUnder, Filter.IsCobounded]; use ⊤; intro b _; exact le_top
+      · filter_upwards [ha] with n hn; exact EReal.coe_le_coe_iff.mpr hn
+    have h_toReal_eq := EReal.coe_toReal hv_liminf_ereal_ne_top h_liminf_ne_bot
+    rw [← h_toReal_eq] at h_a_le
+    exact le_of_lt (lt_of_le_of_lt (EReal.coe_le_coe_iff.mp h_a_le) (by linarith))
+  have h_dense : ∀ ε > 0, L - ε ≤ sSup {a | ∀ᶠ n in Filter.atTop, a ≤ v n} := by
+    intro ε hε
+    have h_L_eps_in : L - ε ∈ {a | ∀ᶠ n in Filter.atTop, a ≤ v n} := by
+      simp only [Set.mem_setOf_eq]
+      have h_ev : ∀ᶠ n in Filter.atTop, L - ε < u n :=
+        hu.eventually (Ioi_mem_nhds (by linarith : L - ε < L))
+      filter_upwards [h_ev] with n hn
+      exact le_of_lt (lt_of_lt_of_le hn (h n))
+    exact le_csSup h_bdd_above h_L_eps_in
+  by_contra h_neg; push Not at h_neg
+  specialize h_dense ((L - sSup {a | ∀ᶠ n in Filter.atTop, a ≤ v n}) / 2) (by linarith)
+  linarith
+
+/-- If a real sequence `x` converges to `p` and `x n ≤ y n` for every `n`,
+then `p` is at most the limit inferior of `y` in the extended real line. -/
+public lemma EReal.limit_le_liminf (x y : ℕ → ℝ) (p : ℝ) (h : Tendsto x atTop (nhds p))
+    (hxy : ∀ n, x n ≤ y n) : Real.toEReal p ≤ liminf (fun n => Real.toEReal (y n)) atTop := by
+  have hcoe : Tendsto (fun n => Real.toEReal (x n)) atTop (nhds (Real.toEReal p)) :=
+    (continuous_coe_real_ereal.tendsto p).comp h
+  rw [← hcoe.liminf_eq]
+  exact Filter.liminf_le_liminf (Eventually.of_forall fun n => EReal.coe_le_coe_iff.mpr (hxy n))
 
 /-- Joint continuity at a product point gives an eventual nested real epsilon band. -/
 private lemma eventually_Ioo_of_continuousAt_prod

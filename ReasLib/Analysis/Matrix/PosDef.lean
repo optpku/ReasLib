@@ -7,6 +7,8 @@ Authors: ReasBook Team
 module
 
 public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Convex.Basic
+import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Normed.VectorNorm
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.Star.Module
@@ -619,3 +621,23 @@ theorem posDef_exists_quadraticForm_bounds {n : ℕ}
   constructor
   · simpa only [mul_pow, Real.sq_sqrt hq_nonneg] using hlower_sq
   · simpa only [mul_pow, Real.sq_sqrt hq_nonneg] using hupper_sq
+
+namespace Matrix
+
+/-- The domain of positive definite real symmetric matrices. -/
+@[expose] public def positiveDefiniteSymmetricMatrices (n : Type*) : Set (Matrix n n ℝ) :=
+  {X | X.PosDef}
+
+/-- The positive-definite cone is convex. -/
+public theorem positiveDefiniteSymmetricMatrices_convex {n : Type*} :
+    Convex ℝ (positiveDefiniteSymmetricMatrices n) := by
+  intro X hX Y hY a b ha hb hab
+  rcases eq_or_lt_of_le ha with rfl | ha_pos
+  · have hb_one : b = 1 := by linarith
+    simpa [positiveDefiniteSymmetricMatrices, hb_one] using hY
+  rcases eq_or_lt_of_le hb with rfl | hb_pos
+  · have ha_one : a = 1 := by linarith
+    simpa [positiveDefiniteSymmetricMatrices, ha_one] using hX
+  exact Matrix.PosDef.add (Matrix.PosDef.smul hX ha_pos) (Matrix.PosDef.smul hY hb_pos)
+
+end Matrix
