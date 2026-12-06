@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "e057d30740142b6f9bc133876f5fb168b2976e28d1fbc69741435a4f9c842ef3",
+      "before_sha256": "45e4ec1f6dbf79bd40ec04b70cb855b9a42f323ac5d6286444de4fd9b9fed654",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Definition_4_2.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw.hasSum_measure_fiber",
+      "owner_file": "ReasLib/Probability/DiscreteLaw.lean",
+      "source_name": "ProbabilityTheory.hasSumDiscretePointProbabilities"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_2",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "e057d30740142b6f9bc133876f5fb168b2976e28d1fbc69741435a4f9c842ef3",
+  "source_digest_before": "45e4ec1f6dbf79bd40ec04b70cb855b9a42f323ac5d6286444de4fd9b9fed654",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Definition_4_2.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Definition_4_2.lean",
+      "ReasLib/Probability/DiscreteLaw.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

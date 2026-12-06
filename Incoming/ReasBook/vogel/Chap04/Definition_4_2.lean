@@ -6,30 +6,17 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_2.DiscreteRandomVariable
+public import ReasLib.Probability.DiscreteLaw
 
-public section
+/-!
+# Point probabilities of a discrete real random variable
 
-namespace ProbabilityTheory
+The point probabilities of a real-valued function with a discrete law sum to one.
+-/
 
 universe u
 
-/-- Helper for Definition 4.2: the point probabilities of a discrete real random variable sum to
-`1`. -/
-lemma hasSumDiscretePointProbabilities
-    {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ}
-    (hX : IsDiscreteRandomVariable μ X) :
-    HasSum (fun x : ℝ ↦ μ {ω | X ω = x}) 1 := by
-  classical
-  rcases isDiscreteRandomVariable_iff.mp hX with ⟨p, hp⟩
-  -- Transport the mass function law to point probabilities of `X`.
-  convert p.hasSum_coe_one using 1
-  ext x
-  calc
-    μ {ω | X ω = x} = p.toMeasure {y | y = x} :=
-      hp.measure_eq (measurableSet_singleton x)
-    _ = p x := by
-      simpa using p.toMeasure_apply_singleton x (measurableSet_singleton x)
-
-
-end ProbabilityTheory
+/- vogel | Chap04.Definition_4_2 | ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_2 -/
+#check (_root_.ProbabilityTheory.HasDiscreteLaw.hasSum_measure_fiber :
+  ∀ {Ω : Type u} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ},
+    ProbabilityTheory.HasDiscreteLaw μ X → HasSum (fun x : ℝ ↦ μ {ω | X ω = x}) 1)
