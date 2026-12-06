@@ -9,6 +9,7 @@ module
 public import ReasLib.Analysis.Calculus.Gateaux.Segment
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.Choose
 
@@ -119,7 +120,7 @@ theorem meanValue_exists_component_parameters
             ((F' (AffineMap.lineMap x y t) (y - x)) i)
             t := by
         -- Compose the vector-valued derivative with the coordinate projection.
-        exact (proj.hasFDerivAt.comp_hasDerivAt t hseg)
+        exact HasFDerivAt.comp_hasDerivAt t proj.hasFDerivAt hseg
       simpa [g, proj, AffineMap.lineMap_apply_module', add_comm] using hproj
     obtain ⟨t, ht, hmvt⟩ :=
       exists_hasDerivAt_eq_slope g

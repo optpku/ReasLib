@@ -554,30 +554,22 @@ theorem of_norm_rpow {r : ℝ} (hf : UniformIntegrable (fun i x ↦ ‖f i x‖ 
     (hr : 0 < r) (hfm : ∀ i, AEStronglyMeasurable (f i) μ) :
     UniformIntegrable f (ENNReal.ofReal r) μ := by
   have hr_inv : 0 ≤ r⁻¹ := (inv_pos.mpr hr).le
-  have hnorm (g : α → β) :
-      (eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 μ) ^ r⁻¹ = eLpNorm g (ENNReal.ofReal r) μ := by
-    rw [show eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 μ = eLpNorm g (ENNReal.ofReal r) μ ^ r by
-      simpa only [one_mul] using eLpNorm_norm_rpow (p := 1) (μ := μ) g hr]
+  have hnorm {ν : Measure α} (g : α → β) (hg : AEStronglyMeasurable g ν) :
+      (eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 ν) ^ r⁻¹ = eLpNorm g (ENNReal.ofReal r) ν := by
+    rw [show eLpNorm (fun x ↦ ‖g x‖ ^ r) 1 ν = eLpNorm g (ENNReal.ofReal r) ν ^ r by
+      simpa only [one_mul] using eLpNorm_norm_rpow (p := 1) (μ := ν) g hg hr]
     rw [← ENNReal.rpow_mul, mul_inv_cancel₀ hr.ne', ENNReal.rpow_one]
-  obtain ⟨C, hC⟩ := hf.2.2
-  refine ⟨hfm, ?_, C ^ r⁻¹, fun i ↦ ?_⟩
+  obtain ⟨C, hC⟩ := hf.2
+  refine ⟨unifIntegrable_iff.2 ?_, C ^ r⁻¹, fun i ↦ ?_⟩
   · intro ε hε
-    obtain ⟨δ, hδ, hbound⟩ := hf.unifIntegrable (Real.rpow_pos_of_pos hε r)
-    refine ⟨δ, hδ, fun i s hs hμs ↦ ?_⟩
-    have hindicator :
-        s.indicator (fun x ↦ ‖f i x‖ ^ r) = fun x ↦ ‖s.indicator (f i) x‖ ^ r := by
-      funext x
-      by_cases hx : x ∈ s <;> simp [hx, Real.zero_rpow hr.ne']
+    obtain ⟨δ, hδ, hbound⟩ := unifIntegrable_iff.1 hf.unifIntegrable (ε ^ r)
+      (ENNReal.rpow_pos_of_nonneg hε hr.le)
+    refine ⟨δ, hδ, fun i s hs ↦ ?_⟩
+    rw [← hnorm (f i) (hfm i).restrict]
     calc
-      eLpNorm (s.indicator (f i)) (ENNReal.ofReal r) μ =
-          eLpNorm (s.indicator (fun x ↦ ‖f i x‖ ^ r)) 1 μ ^ r⁻¹ := by
-        rw [hindicator, hnorm]
-      _ ≤ (ENNReal.ofReal (ε ^ r)) ^ r⁻¹ :=
-        ENNReal.rpow_le_rpow (hbound i s hs hμs) hr_inv
-      _ = ENNReal.ofReal ε := by
-        rw [ENNReal.ofReal_rpow_of_nonneg (Real.rpow_nonneg hε.le _) hr_inv,
-          ← Real.rpow_mul hε.le, mul_inv_cancel₀ hr.ne', Real.rpow_one]
-  · rw [← hnorm (f i), ENNReal.coe_rpow_of_nonneg C hr_inv]
+      _ ≤ (ε ^ r) ^ r⁻¹ := ENNReal.rpow_le_rpow (hbound i s hs) hr_inv
+      _ = ε := by rw [← ENNReal.rpow_mul, mul_inv_cancel₀ hr.ne', ENNReal.rpow_one]
+  · rw [← hnorm (f i) (hfm i), ENNReal.coe_rpow_of_nonneg C hr_inv]
     exact ENNReal.rpow_le_rpow (hC i) hr_inv
 
 /-- The pointwise sum of two uniformly integrable families with the same index is uniformly
@@ -628,9 +620,8 @@ theorem indicator_family {s : ι → Set α}
 /-- Restricting the measure to a set preserves uniform integrability at the same exponent. -/
 theorem restrict (hf : UniformIntegrable f p μ) (s : Set α) :
     UniformIntegrable f p (μ.restrict s) := by
-  refine ⟨fun i ↦ (hf.aestronglyMeasurable i).mono_measure Measure.restrict_le_self,
-    hf.unifIntegrable.restrict s, ?_⟩
-  rcases hf.2.2 with ⟨C, hC⟩
+  refine ⟨hf.unifIntegrable.restrict s, ?_⟩
+  rcases hf.2 with ⟨C, hC⟩
   refine ⟨C, fun i ↦ ?_⟩
   exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans (hC i)
 
@@ -718,7 +709,7 @@ theorem tendsto_setIntegral_of_uniformIntegrable
       (fun n ↦ (hfi n).aestronglyMeasurable.mono_measure Measure.restrict_le_self)
       hg_mem hf_UI_restrict.unifIntegrable hfg
   -- Once the restricted family converges in `L¹`, the restricted integrals converge as well.
-  exact MeasureTheory.tendsto_integral_of_L1' g hg.restrict.aestronglyMeasurable
+  exact MeasureTheory.tendsto_integral_of_L1' g
     (Filter.Eventually.of_forall fun n ↦ (hfi n).restrict) hLp
 section IntegralConvergence
 
@@ -741,7 +732,7 @@ lemma tendsto_restrictedIntegral_of_tendsto_L1
       exact eLpNorm_mono_measure _ Measure.restrict_le_self
   -- Proof comment: after transferring the `L¹` convergence to `μ.restrict s`, continuity of the
   -- integral on `L¹` yields convergence of the restricted integrals.
-  exact tendsto_integral_of_L1' g hg.restrict.aestronglyMeasurable
+  exact tendsto_integral_of_L1' g
     (Filter.Eventually.of_forall fun n ↦ (hfi n).restrict) hL1_restrict
 
 /-- A family with integrable squares and a common upper bound on their integrals is
@@ -773,10 +764,10 @@ lemma tendsto_integral_of_uniformIntegrable_of_tendsto_ae
   have hL1 :
       Tendsto (fun n ↦ eLpNorm (f n - g) 1 μ) atTop (𝓝 0) :=
     tendsto_Lp_finite_of_tendsto_ae le_rfl ENNReal.one_ne_top hf_meas
-      (memLp_one_iff_integrable.2 hg_int) hUI.2.1 hfg
+      (memLp_one_iff_integrable.2 hg_int) hUI.unifIntegrable hfg
   -- Proof comment: once the difference tends to zero in `L¹`, continuity of the Bochner integral
   -- gives convergence of expectations.
-  exact tendsto_integral_of_L1' g hg_int.aestronglyMeasurable
+  exact tendsto_integral_of_L1' g
     (Filter.Eventually.of_forall fun n ↦ (hUI.memLp n).integrable le_rfl) hL1
 
 end IntegralConvergence

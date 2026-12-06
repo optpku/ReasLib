@@ -88,7 +88,7 @@ noncomputable def edgeFamilySubgraph_edgeEquiv (G : SimpleGraph V) (F : Set G.ed
   let hset : ((↑) '' F : Set (Sym2 V)) = (edgeFamilySubgraph G F).spanningCoe.edgeSet := by
     -- Rewrite the spanning graph edge set back to the chosen underlying edge family.
     rw [Subgraph.edgeSet_spanningCoe, edgeFamilySubgraph_edgeSet]
-  exact (Equiv.Set.image (↑) F Subtype.val_injective).trans (Equiv.setCongr hset)
+  exact (Equiv.Set.image (↑) F Subtype.val_injective).trans (Set.equivOfEq hset)
 
 /-- The canonical edge equivalence preserves the underlying edge
 in `Sym2 V`. -/

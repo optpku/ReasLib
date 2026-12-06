@@ -600,9 +600,10 @@ theorem exists_nontrivial_resetWalkInvariantMeasure_iff_tprod_eq_zero
         rfl
       rw [hmass0]
       exact zero_lt_one
-    · -- Proof comment: the same singleton mass is finite because it is exactly `1`.
+    · -- The initial singleton mass is the finite mass `1`.
       rw [resetWalkInvariantMeasure_apply_singleton, resetWalkInvariantMass_apply]
-      simp [resetWalkPrefixProduct_zero, resetWalkPrefixProductENNReal]
+      simp [resetWalkPrefixProduct_zero, resetWalkPrefixProductENNReal] <;>
+        exact ENNReal.coe_lt_top
 
 -- Proof sketch: under `0 < p_n ≤ 1`, the logarithmic criterion for infinite products identifies
 -- vanishing of `∏' n, p n` with divergence of the nonnegative defect series `∑ (1 - p_n)`.

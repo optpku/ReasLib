@@ -128,10 +128,10 @@ private lemma duplicatedColumnFiber_card
       have hj' : j' = j := by simpa using ha
       subst hj'
       refine Finset.mem_map.2 ?_
-      exact ⟨b, by simp, by simp [emb]⟩
+      exact ⟨b, by simp, rfl⟩
     · intro ha
       rcases Finset.mem_map.1 ha with ⟨x, -, hx⟩
-      simpa [emb] using (congrArg Sigma.fst hx).symm
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (congrArg Sigma.fst hx).symm⟩
   -- The fixed-`j` fiber is exactly the image of `Fin (u j)` under the obvious embedding.
   rw [hfiber, Finset.card_map, Finset.card_univ]
   simp
@@ -289,7 +289,7 @@ private lemma duplicatedColorCount_eq_sigmaFilterCard
       have hj' : j' = j := by simpa using hmem.2.2
       subst hj'
       refine Finset.mem_map.2 ?_
-      exact ⟨h, by simpa using hmem.2.1, by simp [emb]⟩
+      exact ⟨h, by simpa using hmem.2.1, rfl⟩
     · intro ha
       rcases Finset.mem_map.1 ha with ⟨h', hh', hEq⟩
       have hcolor : κFin (Fintype.equivFin (Σ j', Fin (u j')) ⟨j, h'⟩) = t :=

@@ -480,9 +480,15 @@ enumerations and of the decision procedures used to compute its incidence finset
 lemma incidence_filter_sum_eq_of_fintype (x : G.edgeSet → ℝ) (v : V)
     (a b : Fintype G.edgeSet) (n₁ n₂ : Fintype (G.neighborSet v)) (d₁ d₂ : DecidableEq V) :
     ((@Finset.univ G.edgeSet a).filter
-      fun e : G.edgeSet ↦ (e : Sym2 V) ∈ @SimpleGraph.incidenceFinset V G v n₁ d₁).sum x =
+      fun e : G.edgeSet ↦ (e : Sym2 V) ∈ (letI := n₁
+        letI := d₁
+        letI := Fintype.ofEquiv (G.neighborSet v) (G.incidenceSetEquivNeighborSet v).symm
+        G.incidenceFinset v)).sum x =
     ((@Finset.univ G.edgeSet b).filter
-      fun e : G.edgeSet ↦ (e : Sym2 V) ∈ @SimpleGraph.incidenceFinset V G v n₂ d₂).sum x := by
+      fun e : G.edgeSet ↦ (e : Sym2 V) ∈ (letI := n₂
+        letI := d₂
+        letI := Fintype.ofEquiv (G.neighborSet v) (G.incidenceSetEquivNeighborSet v).symm
+        G.incidenceFinset v)).sum x := by
   refine congrArg (fun s : Finset G.edgeSet ↦ s.sum x) ?_
   ext e
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, mem_incidenceFinset]

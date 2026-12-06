@@ -169,22 +169,15 @@ theorem stepKernel_apply_singleton (p : I) (x y : ℤ) :
   · by_cases hy_left : y = x - 1
     · have hy_sub : y - x = -1 := by
         omega
-      have hp_nonneg : 0 ≤ (p : ℝ) := p.2.1
       have hbranch : x - 1 ≠ x + 1 := by
         omega
-      have hcoe : ENNReal.ofNNReal (unitInterval.toNNReal p) = ENNReal.ofReal (p : ℝ) := by
-        simpa [unitInterval.toNNReal] using! (ENNReal.ofReal_eq_coe_nnreal hp_nonneg).symm
       rw [hy_sub]
       -- Proof comment: on the left-jump branch the complementary Bernoulli mass is `1 - p`.
       simp [stepPMF, PMF.map_apply, PMF.bernoulli_apply, hy_left]
       rw [if_neg hbranch]
-      calc
-        1 - ENNReal.ofNNReal (unitInterval.toNNReal p)
-            = 1 - ENNReal.ofReal (p : ℝ) := by
-                rw [hcoe]
-        _ = ENNReal.ofReal (1 - (p : ℝ)) := by
-              symm
-              simpa using (ENNReal.ofReal_sub 1 hp_nonneg)
+      rw [ENNReal.ofReal_eq_coe_nnreal (sub_nonneg.mpr p.2.2)] <;>
+        exact congrArg (fun q : NNReal => (q : ℝ≥0∞))
+          (Subtype.ext (unitInterval.coe_symm_eq p))
     · have hy_sub_one : y - x ≠ 1 := by
         omega
       have hy_sub_negOne : y - x ≠ -1 := by

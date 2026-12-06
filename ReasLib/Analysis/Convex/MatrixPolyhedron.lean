@@ -111,7 +111,8 @@ private theorem polyhedronLeSet_inter_eq_append
   · rintro ⟨hxA, hxC⟩
     rw [mem_primal_feasible_region_iff A b x] at hxA
     rw [mem_primal_feasible_region_iff C d x] at hxC
-    rw [mem_primal_feasible_region_iff]
+    apply (mem_primal_feasible_region_iff
+      (Fin.append (fun i j => A i j) (fun i j => C i j)) (Fin.append b d) x).2
     -- Each block of the appended system is discharged by the matching input polyhedron.
     intro i
     refine Fin.addCases ?_ ?_ i
@@ -120,16 +121,17 @@ private theorem polyhedronLeSet_inter_eq_append
     · intro i
       simpa [Matrix.mulVec] using hxC i
   · intro hx
-    rw [mem_primal_feasible_region_iff] at hx
+    have hrows := (mem_primal_feasible_region_iff
+      (Fin.append (fun i j => A i j) (fun i j => C i j)) (Fin.append b d) x).1 hx
     refine ⟨?_, ?_⟩
     · -- Restrict the stacked system to the first block of rows.
       rw [mem_primal_feasible_region_iff]
       intro i
-      simpa [Matrix.mulVec] using hx (Fin.castAdd p i)
+      simpa [Matrix.mulVec] using hrows (Fin.castAdd p i)
     · -- Restrict the stacked system to the second block of rows.
       rw [mem_primal_feasible_region_iff]
       intro i
-      simpa [Matrix.mulVec] using hx (Fin.natAdd m i)
+      simpa [Matrix.mulVec] using hrows (Fin.natAdd m i)
 
 /-- The intersection of two polyhedra is a polyhedron. -/
 theorem is_polyhedron.inter

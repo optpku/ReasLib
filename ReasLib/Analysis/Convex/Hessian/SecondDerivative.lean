@@ -51,7 +51,8 @@ theorem convexOn_iff_iteratedFDeriv_nonneg
   rw [convexOn_iff_bilinearIteratedFDerivWithinTwo_isPosSemidef hS_open hS_convex hC2]
   have hdiag (x : E) (hx : x ∈ S) (u : E) :
       bilinearIteratedFDerivWithinTwo ℝ f S x u u = iteratedFDeriv ℝ 2 f x ![u, u] := by
-    rw [bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv f hS_open.uniqueDiffOn hx,
+    rw [bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv f
+          (show UniqueDiffOn ℝ S from hS_open.uniqueDiffOn) hx,
       iteratedFDerivWithin_eq_iteratedFDeriv hS_open.uniqueDiffOn
         (hC2.contDiffAt (hS_open.mem_nhds hx)) hx]
   constructor
@@ -70,7 +71,8 @@ theorem convexOn_iff_iteratedFDeriv_nonneg
             iteratedFDerivWithin ℝ 2 f S x ![v, u] :=
         hsymm.iteratedFDerivWithin_cons hS_open.uniqueDiffOn hx
       simpa only [RingHom.id_apply,
-        bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv f hS_open.uniqueDiffOn hx] using hswap
+        bilinearIteratedFDerivWithinTwo_eq_iteratedFDeriv f
+          (show UniqueDiffOn ℝ S from hS_open.uniqueDiffOn) hx] using hswap
     · intro u
       rw [hdiag x hx u]
       exact h x hx u

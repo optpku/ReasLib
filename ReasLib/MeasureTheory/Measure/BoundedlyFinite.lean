@@ -328,8 +328,10 @@ noncomputable def representativeOn
       ∀ n : ℕ, X ω (Metric.ball x0 ((n : ℝ) + 1)) < ∞)
     {ω : Omega} (hω : ω ∈ Good) :
     (representativeOn X decGood x0 hfinite ω : Measure F) = X ω := by
-  unfold representativeOn
-  rw [dif_pos hω]
+  have hrep : representativeOn X decGood x0 hfinite ω =
+      of_centerBallFinite x0 (X ω) (hfinite hω) :=
+    dite_eq_left (h := decGood ω) hω
+  rw [hrep]
   rfl
 
 /-- The underlying measure of the representative is zero outside `Good`. -/
@@ -340,8 +342,10 @@ noncomputable def representativeOn
       ∀ n : ℕ, X ω (Metric.ball x0 ((n : ℝ) + 1)) < ∞)
     {ω : Omega} (hω : ω ∉ Good) :
     (representativeOn X decGood x0 hfinite ω : Measure F) = 0 := by
-  unfold representativeOn
-  rw [dif_neg hω]
+  have hrep : representativeOn X decGood x0 hfinite ω =
+      (⟨0, zero_measure_isBoundedlyFinite⟩ : BoundedlyFiniteMeasure F) :=
+    dite_eq_right (h := decGood ω) hω
+  rw [hrep]
   rfl
 
 variable [MeasurableSpace Omega]
@@ -408,8 +412,8 @@ theorem map_representative_law
     (hcoe :
       (fun ω ↦ ((Xbf ω : BoundedlyFiniteMeasure F) : Measure F)) =ᵐ[(P : Measure Omega)] X) :
     Measure.map (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F))
-        (P.map hXbf.aemeasurable : Measure (BoundedlyFiniteMeasure F)) =
-      (P.map hX.aemeasurable : Measure (Measure F)) := by
+        (P.map Xbf : Measure (BoundedlyFiniteMeasure F)) =
+      (P.map X : Measure (Measure F)) := by
   have hmeasCoe : Measurable fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F) := by
     refine Measure.measurable_of_measurable_coe _ ?_
     intro A hA
@@ -418,7 +422,8 @@ theorem map_representative_law
     · have hzero : (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F) A) =
           fun _ ↦ (0 : ℝ≥0∞) := by
         funext ν
-        exact @Measure.apply_eq_zero_of_isEmpty F hF _ (ν : Measure F) A
+        letI : IsEmpty F := hF
+        exact Measure.apply_eq_zero_of_isEmpty (ν : Measure F) A
       rw [hzero]
       exact measurable_const
     · obtain ⟨x⟩ := hF
@@ -435,7 +440,7 @@ theorem map_representative_law
         (hA.inter measurableSet_closedBall) (Metric.isBounded_closedBall.subset Set.inter_subset_right)
   -- Proof comment: collapse the two successive pushforwards and then use the almost-sure coercion
   -- equality of the representative.
-  rw [ProbabilityMeasure.toMeasure_map]
+  simp only [ProbabilityMeasure.toMeasure_map]
   rw [AEMeasurable.map_map_of_aemeasurable hmeasCoe.aemeasurable hXbf.aemeasurable]
   exact MeasureTheory.Measure.map_congr hcoe
 

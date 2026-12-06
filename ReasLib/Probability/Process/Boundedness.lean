@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
+import ReasLib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 
@@ -151,19 +152,9 @@ lemma uniformIntegrable_of_boundedProcess
     exact Filter.Eventually.of_forall fun ω ↦ hC t ω
   have hconst : UniformIntegrable (fun _ : NNReal ↦ g) 1 μ :=
     uniformIntegrable_const le_rfl (by simp) (memLp_one_iff_integrable.2 hg)
-  refine ⟨hX_meas, ?_, ?_⟩
-  · intro ε hε
-    obtain ⟨δ, hδ, hδ_bound⟩ := hconst.2.1 hε
-    refine ⟨δ, hδ, fun t s hs hμs ↦ ?_⟩
-    refine (eLpNorm_mono_ae ?_).trans (hδ_bound t s hs hμs)
-    filter_upwards [hdom t] with ω hω
-    by_cases hmem : ω ∈ s
-    · simpa [Set.indicator_of_mem, hmem, Real.norm_eq_abs] using (show |X t ω| ≤ |g ω| from hω.trans (le_abs_self _))
-    · simp [Set.indicator_of_notMem, hmem]
-  · rcases hconst.2.2 with ⟨K, hK⟩
-    refine ⟨K, fun t ↦ ?_⟩
-    exact (eLpNorm_mono_ae ((hdom t).mono fun ω hω ↦ by
-      simpa only [Real.norm_eq_abs] using hω.trans (le_abs_self _))).trans (hK t)
+  refine hconst.of_ae_norm_le hX_meas fun t ↦ ⟨t, (hdom t).mono ?_⟩
+  intro ω hω
+  simpa only [Real.norm_eq_abs] using hω.trans (le_abs_self _)
 
 end
 

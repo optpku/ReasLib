@@ -305,7 +305,8 @@ lemma Matrix.exists_nonintegral_rat_inv_col
       (C.map (Int.castRingHom ℚ))⁻¹ = Z.map (Int.castRingHom ℚ) := by
     -- Columnwise integrality of the inverse rebuilds it as the cast of an integral matrix.
     ext i j
-    simpa [Z] using (congrFun (hz j) i).symm
+    change ((C.map (Int.castRingHom ℚ))⁻¹) i j = (z j i : ℚ)
+    exact (congrFun (hz j) i).symm
   have hdetQ_unit : IsUnit ((C.map (Int.castRingHom ℚ)).det) := by
     -- Over `ℚ`, a nonzero determinant is automatically a unit.
     rw [show (C.map (Int.castRingHom ℚ)).det = (C.det : ℚ) by

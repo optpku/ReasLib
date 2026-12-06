@@ -62,7 +62,8 @@ theorem Set.isPolyhedral_iff_exists_matrix (S : Set (EuclideanSpace ℝ (Fin n))
   · rintro ⟨m, a, β, rfl⟩
     refine ⟨m, fun j i ↦ -(a i j), WithLp.toLp 2 (fun i ↦ -β i), ?_⟩
     ext x
-    rw [Set.mem_setOf_eq, mem_linearlyConstrainedPolyhedron_iff]
+    change (∀ i, inner ℝ (a i) x ≤ β i) ↔
+      (∀ i, -β i ≤ dotProduct (-(a i).ofLp) x.ofLp)
     apply forall_congr'
     intro i
     change inner ℝ (a i) x ≤ β i ↔ -β i ≤ dotProduct (-(a i).ofLp) x.ofLp

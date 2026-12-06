@@ -65,10 +65,18 @@ private abbrev addCommGroup (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → ℝ) :
     AddCommGroup (NeumannCarrier n N) :=
   (equiv n N).addCommGroup
 
+/-- Unwrapping identifies the transported additive group with the matrix additive group. -/
+private abbrev addEquiv (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → ℝ) :=
+  letI : AddCommGroup (NeumannCarrier n N) := addCommGroup n N
+  { toEquiv := equiv n N, map_add' := fun _ _ => rfl :
+    NeumannCarrier n N ≃+ Matrix (Fin n) (Fin n) ℝ }
+
 /-- The real module obtained by transporting the ordinary matrix scalar action. -/
 private abbrev realModule (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → ℝ) :
     @Module ℝ (NeumannCarrier n N) _ (addCommGroup n N).toAddCommMonoid :=
-  (equiv n N).module ℝ
+  by
+    letI : AddCommGroup (NeumannCarrier n N) := addCommGroup n N
+    exact (addEquiv n N).module ℝ
 
 /-- The ring obtained by transporting square matrix multiplication and addition. -/
 private abbrev ring (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → ℝ) :
@@ -98,7 +106,9 @@ private def linearEquiv (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → ℝ) :
     @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
       (NeumannCarrier n N) (Matrix (Fin n) (Fin n) ℝ)
       (addCommGroup n N).toAddCommMonoid _ (realModule n N) _ :=
-  (equiv n N).linearEquiv ℝ
+  by
+    letI : AddCommGroup (NeumannCarrier n N) := addCommGroup n N
+    exact (addEquiv n N).linearEquiv ℝ
 
 /-- The transported real module is finite-dimensional by linear equivalence with matrices. -/
 private theorem finiteDimensional (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → ℝ) :

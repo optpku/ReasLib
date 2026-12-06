@@ -1407,9 +1407,11 @@ private lemma tendsto_cubeClippedDyadicApproxCoordinate
         (nhds (x + T)) := by
     -- Proof comment: first use the clipped dyadic ceiling approximation theorem on `[0, 2T]`,
     -- then coerce the limit from `NNReal` back to `ℝ`.
-    simpa [Real.toNNReal_of_nonneg hx_nonneg, Function.comp_def] using
-      (continuous_subtype_val.continuousAt.tendsto.comp
-        (TimePartition.tendsto_clippedDyadicCeilPoint (2 * T) ⟨bot_le, hx_le⟩))
+    have hcont : Continuous (fun z : ℝ≥0 ↦ (z : ℝ)) := continuous_subtype_val
+    have h := (hcont.continuousAt (x := Real.toNNReal (x + T))).tendsto.comp
+      (TimePartition.tendsto_clippedDyadicCeilPoint (2 * T) ⟨bot_le, hx_le⟩)
+    rw [Real.coe_toNNReal (x + T) hx_nonneg] at h
+    exact h
   -- Proof comment: subtracting the fixed translation parameter `T` recovers the original cube
   -- coordinate.
   have hshift :

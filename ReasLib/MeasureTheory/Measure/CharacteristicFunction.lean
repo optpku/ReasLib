@@ -1317,7 +1317,7 @@ private lemma aemeasurable_realToEuclidean1 (μ : Measure ℝ) : AEMeasurable re
 the canonical embedding. -/
 @[expose] noncomputable def pushRealToEuclidean1 (μ : ProbabilityMeasure ℝ) :
     ProbabilityMeasure (EuclideanSpace ℝ (Fin 1)) :=
-  μ.map EuclideanSpace.Scalar.continuous_realToEuclidean1.measurable.aemeasurable
+  μ.map realToEuclidean1
 
 /-- Pushing a real probability law along `realToEuclidean1` preserves its characteristic
 function after reading the unique coordinate. -/

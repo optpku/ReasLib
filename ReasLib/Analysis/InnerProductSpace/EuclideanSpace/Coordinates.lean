@@ -986,7 +986,7 @@ noncomputable def coordinateSubspace_affineEquiv {n m : Nat} (hmn : m ≤ n) :
   let e_n : EuclideanSpace Real (Fin n) ≃L[Real] (Fin n → Real) :=
     EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)
   let A' : (Fin m → Real) →ₗ[Real] (Fin n → Real) :=
-    Function.ExtendByZero.linearMap Real (Fin.castLE hmn)
+    Function.ExtendByZero.linearMap Real Real (Fin.castLE hmn)
   let g' : (Fin n → Real) →ₗ[Real] (Fin m → Real) :=
     LinearMap.funLeft Real Real (Fin.castLE hmn)
   let A : EuclideanSpace Real (Fin m) →ₗ[Real] EuclideanSpace Real (Fin n) :=

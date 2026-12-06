@@ -81,7 +81,7 @@ lemma segmentHasDerivWithinAt_of_isGateauxDerivativeWithinAt
         ((1 : ℝ) • F' z (y - x))
         (Set.Icc (0 : ℝ) 1)
         t := by
-    exact hraw.scomp_of_eq t hshift hmaps (by simp)
+    exact HasDerivWithinAt.scomp_of_eq t hraw hshift hmaps (by simp)
   have hcomp1 :
       HasDerivWithinAt
         (fun s : ℝ ↦ F (z + (s - t) • (y - x)))

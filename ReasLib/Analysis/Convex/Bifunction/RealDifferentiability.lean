@@ -77,12 +77,19 @@ lemma uncurriedDifferentiableAt_iff_packedRealDifferentiableAt
   have hPackEq : packedRealKernel K ∘ pack = Function.uncurry K := by
     funext p
     rcases p with ⟨x, y⟩
-    simp [pack, packedRealKernel, Function.uncurry]
+    change K (fun i => Fin.append x y (Fin.castAdd n i))
+      (fun j => Fin.append x y (Fin.natAdd m j)) = K x y
+    simp
   constructor
   · intro h
     -- Restrict the uncurried map along the linear splitting of packed coordinates.
+    have hsplit : split (Fin.append u v) = (u, v) := by
+      change ((fun i => Fin.append u v (Fin.castAdd n i)),
+        (fun j => Fin.append u v (Fin.natAdd m j))) = (u, v)
+      simp
     have h' : DifferentiableAt ℝ (Function.uncurry K) (split (Fin.append u v)) := by
-      simpa [split] using h
+      rw [hsplit]
+      exact h
     have hcomp : DifferentiableAt ℝ ((Function.uncurry K) ∘ split) (Fin.append u v) :=
       h'.comp (Fin.append u v) split.differentiableAt
     exact hcomp

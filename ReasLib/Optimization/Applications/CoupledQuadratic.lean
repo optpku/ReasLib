@@ -10,6 +10,8 @@ public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import ReasLib.Optimization.Algorithms.Newton.MatrixStep
 public import ReasLib.Optimization.LineSearch.Step
 public import Mathlib.Data.Fin.VecNotation
+import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.LinearAlgebra.Matrix.Notation

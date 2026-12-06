@@ -3998,8 +3998,7 @@ theorem map_dirichletTailBeta_eq_dirichletVectorMeasure {m : ℕ} {η : Fin (m +
   let assemble : (Fin (m + 1) → ℝ) × ℝ → Fin (m + 2) → ℝ :=
     fun p ↦ Fin.cons p.2 (fun i ↦ (1 - p.2) * p.1 i)
   have hassemble_meas : Measurable assemble := by
-    refine measurable_pi_lambda _ ?_
-    intro i
+    refine Measurable.of_eval fun i ↦ ?_
     refine Fin.cases ?_ ?_ i
     · simpa [assemble] using measurable_snd
     · intro j
@@ -4044,7 +4043,7 @@ theorem hasLaw_dirichletVector_head_beta
   have hmeas : Measurable (fun y : Fin (m + 1) → ℝ ↦ fun i ↦ y i / ∑ j, y j) :=
     measurable_pi_iff.2 fun i ↦
       (measurable_pi_apply i).div (Finset.measurable_sum _ fun j _ ↦ measurable_pi_apply j)
-  let ν := tail.map hmeas.aemeasurable
+  let ν := tail.map (fun y : Fin (m + 1) → ℝ ↦ fun i ↦ y i / ∑ j, y j)
   have hν : (ν : Measure (Fin (m + 1) → ℝ)) = dirichletVectorMeasure η := by
     simp only [ν, ProbabilityMeasure.toMeasure_map, tail, dirichletGammaProduct,
       ProbabilityMeasure.toMeasure_pi, ProbabilityMeasure.coe_mk, dirichletVectorMeasure_def]

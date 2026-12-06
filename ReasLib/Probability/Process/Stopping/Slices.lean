@@ -109,7 +109,7 @@ theorem measurable_futurePathAfterStoppingTime
     {ℱ : Filtration I mΩ} {X : I → Ω → E} (hX : ∀ t, Measurable (X t))
     {τ : Ω → WithTop I} (hτ : IsStoppingTime ℱ τ) :
     Measurable (futurePathAfterStoppingTime X τ) := by
-  refine measurable_pi_lambda _ fun t ↦ ?_
+  refine Measurable.of_eval fun t ↦ ?_
   exact measurable_stoppedValue_of_countable (X := fun s ↦ X (s + t)) (fun s ↦ hX (s + t)) hτ
 
 end ProbabilityTheory

@@ -492,7 +492,7 @@ lemma measurable_processPrefix
     (X : ℕ → Ω → E) (hX_meas : ∀ n, Measurable (X n)) (k : ℕ) :
     Measurable (processPrefix X k) := by
   -- Proof comment: measurability on the finite product is coordinatewise.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa [processPrefix] using hX_meas i
 
 /-- The time-`k` generated filtration is the pullback sigma-algebra of

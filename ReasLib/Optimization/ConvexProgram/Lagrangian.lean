@@ -486,9 +486,9 @@ theorem lagrangianAtCoordinates_eq_extendedObjective
     P.lagrangianAtCoordinates u x = P.extendedKuhnTuckerObjective u x := by
   by_cases hx : x ∈ P.constraintSet
   · have hu' : ∀ i : Fin r, 0 ≤ P.inequalityMultipliers u i := hu
-    simp only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian,
+    simp [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian,
       extendedKuhnTuckerObjective, asOrdinaryConvexProgram, splitMultipliers,
-      if_pos hx, if_pos hu', OrdinaryConvexProgram.weightedObjective, kuhnTuckerObjective]
+      hx, hu', OrdinaryConvexProgram.weightedObjective, kuhnTuckerObjective]
   · simp [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian,
       extendedKuhnTuckerObjective, asOrdinaryConvexProgram, hx]
 

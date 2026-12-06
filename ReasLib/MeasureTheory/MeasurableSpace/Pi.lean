@@ -85,15 +85,11 @@ lemma piCongrLeft_orderEmb_eq_restrict [LinearOrder I] [MeasurableSpace E]
   -- into the canonical finite restriction map.
   dsimp
   ext j
-  have hindex :
-      J.orderEmbOfFin rfl ((J.orderIsoOfFin rfl).symm j) = j.1 := by
-    exact congrArg Subtype.val ((J.orderIsoOfFin rfl).apply_symm_apply j)
-  change
-    ((Equiv.piCongrLeft (fun _ : J ↦ E) ((J.orderIsoOfFin rfl).toEquiv))
-        (fun i ↦ y (J.orderEmbOfFin rfl i)) j) =
-      J.restrict y j
-  rw [Equiv.piCongrLeft_apply]
-  simp [hindex]
+  obtain ⟨i, rfl⟩ := (J.orderIsoOfFin rfl).toEquiv.surjective j
+  change (Equiv.piCongrLeft (fun _ : J ↦ E) (J.orderIsoOfFin rfl).toEquiv)
+      (fun k ↦ y (J.orderEmbOfFin rfl k)) ((J.orderIsoOfFin rfl).toEquiv i) =
+    J.restrict y ((J.orderIsoOfFin rfl).toEquiv i)
+  rw [Equiv.piCongrLeft_apply_apply] <;> rfl
 
 section CoordinateRestriction
 

@@ -271,9 +271,8 @@ lemma exists_affineIndependent_combination_obj_le {n k : Nat}
         { toFun := fun i => i
           inj' := by intro i j h; simpa using h }
       refine ⟨k, hm, e, w, hw, hwnz, ?_, hAff, ?_⟩
-      · simpa [e] using hx
-      ·
-        simp [e]
+      · exact hx
+      · exact le_rfl
     ·
       cases k with
       | zero =>
@@ -300,11 +299,11 @@ lemma exists_affineIndependent_combination_obj_le {n k : Nat}
                 intro i j h
                 exact e2.injective (e1.injective h) }
           refine ⟨m', hm', e, w3, hw3, hwnz3, ?_, hAff3, ?_⟩
-          · simpa [e] using hx3
+          · exact hx3
           ·
             have hobj_le3' :
                 ∑ j, w3 j * a (e j) ≤ ∑ i, w2 i * a (e1 i) := by
-              simpa [e] using hobj_le3
+              exact hobj_le3
             have hobj_le2 : ∑ i, w2 i * a (e1 i) ≤ ∑ i, w1 i * a i := by
               exact le_of_eq hobj_eq2
             exact le_trans hobj_le3' (le_trans hobj_le2 hobj_le1)
@@ -338,7 +337,7 @@ lemma exists_shorter_convexCombination_obj_le {n k : Nat}
           exact e2.injective (e1.injective h) }
     have hobj_le2' :
         ∑ j, w2 j * a (e j) ≤ ∑ i, w1 i * a (e1 i) := by
-      simpa [e] using hobj_le2
+      exact hobj_le2
     have hobj_le1 : ∑ i, w1 i * a (e1 i) ≤ ∑ i, w i * a i := by
       exact le_of_eq hobj_eq1
     refine ⟨m, hm, e, w2, hw2, ?_, ?_⟩
