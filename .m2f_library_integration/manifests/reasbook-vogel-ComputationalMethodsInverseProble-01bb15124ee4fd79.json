@@ -1,0 +1,88 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "6a0e5c51dd618634efb667a9ad06c6f0bf43fe3608155ed68ed40d9e5de9cb0f",
+      "before_sha256": "f3015cb380a4b920eb05fbf78ac93248e2dcdcea074c8dcdd2d4a76eb02388ca",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Definition_3_3.lean"
+    },
+    {
+      "after_sha256": null,
+      "before_sha256": "c740beae165d4a18762b08dd22aa3aefe2ee74e22bfa817f95973c28c1949126",
+      "operation": "delete",
+      "path": "Incoming/ReasBook/vogel/Chap03/Definition_3_3_2.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyNorm_lowerBound",
+      "owner_file": "ReasLib/Analysis/Matrix/EnergyNorm.lean",
+      "source_name": "Matrix.energyNorm_lowerBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyNorm_upperBound",
+      "owner_file": "ReasLib/Analysis/Matrix/EnergyNorm.lean",
+      "source_name": "Matrix.energyNorm_upperBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyInner",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyInner"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyNorm",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyNorm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyInner_eq",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyInner_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyNorm_eq_sqrt_energyInner",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyNorm_eq_sqrt_energyInner"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toInnerProductSpace",
+      "owner_file": null,
+      "source_name": "Matrix.toInnerProductSpace"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toNormedAddCommGroup",
+      "owner_file": null,
+      "source_name": "Matrix.toNormedAddCommGroup"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "Incoming/ReasBook/vogel/Chap03/Definition_3_3_2.lean"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_3",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "6a0e5c51dd618634efb667a9ad06c6f0bf43fe3608155ed68ed40d9e5de9cb0f",
+  "source_digest_before": "f3015cb380a4b920eb05fbf78ac93248e2dcdcea074c8dcdd2d4a76eb02388ca",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Definition_3_3.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Definition_3_3.lean",
+      "ReasLib/Analysis/Matrix/EnergyNorm.lean",
+      "ReasLib/Analysis/Matrix/PosDef.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
