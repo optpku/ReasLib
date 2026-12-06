@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Probability.Notation
 public import ReasLib.Probability.LinearEstimation
+public import ReasLib.Probability.LinearModelEstimation
 
 /-!
 # Best linear unbiased estimators
@@ -39,19 +40,6 @@ section
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {n : Type v} [Fintype n]
 variable {m : Type w} [Fintype m] [DecidableEq m]
-
-/-- The BLUE objective `J(Xhat) = μ[fun ω ↦ ‖Xhat ω - x‖ ^ 2]`. -/
-@[expose]
-def blueObjective (μ : MeasureTheory.Measure Ω) (x : EuclideanSpace ℝ n)
-    (Xhat : Ω → EuclideanSpace ℝ n) : ℝ :=
-  μ[fun ω ↦ ‖Xhat ω - x‖ ^ 2]
-
-/-- The defining formula for `blueObjective`. -/
-theorem blueObjective_def (μ : MeasureTheory.Measure Ω) (x : EuclideanSpace ℝ n)
-    (Xhat : Ω → EuclideanSpace ℝ n) :
-    blueObjective μ x Xhat = μ[fun ω ↦ ‖Xhat ω - x‖ ^ 2] := by
-  -- Unfold the objective to expose the defining expectation formula.
-  simp [blueObjective]
 
 /-- The admissible class of linear unbiased estimators with finite second moment. -/
 @[expose]
