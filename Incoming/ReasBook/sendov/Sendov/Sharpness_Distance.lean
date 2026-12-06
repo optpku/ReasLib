@@ -5,7 +5,15 @@ Formalization tool: Quokka.
 -/
 module
 
-public import HigherDerivativeSendov_2026.ReasLib.Topology.MetricSpace.Excess
+public import ReasLib.Topology.MetricSpace.Excess
+
+/-!
+# Directed distance between sets
+
+This module records the directed excess in pseudometric spaces, its radius
+criterion for nonempty compact sets, its attainment on a nonempty compact
+source, and its value from a pair to a singleton.
+-/
 
 @[expose] public section
 
@@ -13,7 +21,8 @@ universe u
 
 variable {α : Type u} [PseudoMetricSpace α]
 
-/- Directed distance from a source set to a target set. -/
+/- sendov | Sendov.Sharpness_Distance | HigherDerivativeSendov_2026.Sendov.Sharpness_Distance
+Directed distance from a source set to a target set. -/
 #check (Metric.excess : Set α → Set α → ℝ)
 
 /- A directed-distance bound is a nearest-point bound on nonempty compact sets. -/
