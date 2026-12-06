@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c93b66d146e278f018d38dc27747d31de91ee68d94e38283958e7a790334abf8",
+      "before_sha256": "ef3ba2140df285b7cef5dfa042978b3adcd3527317f39183603c25f9e4ec8f5f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Exercise_5_19/CosineMatrix.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.normalizedCosine",
+      "owner_file": "ReasLib/Analysis/Fourier/CosineMatrix.lean",
+      "source_name": "cosineMatrix"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.normalizedCosine_apply",
+      "owner_file": "ReasLib/Analysis/Fourier/CosineMatrix.lean",
+      "source_name": "cosineMatrix_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_19.CosineMatrix",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c93b66d146e278f018d38dc27747d31de91ee68d94e38283958e7a790334abf8",
+  "source_digest_before": "ef3ba2140df285b7cef5dfa042978b3adcd3527317f39183603c25f9e4ec8f5f",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Exercise_5_19/CosineMatrix.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Exercise_5_19/CosineMatrix.lean",
+      "ReasLib/Analysis/Fourier/CosineMatrix.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
