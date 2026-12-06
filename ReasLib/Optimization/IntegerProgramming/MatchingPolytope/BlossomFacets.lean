@@ -640,7 +640,8 @@ private lemma halfOddCycleWitness_satisfiesOtherOddSetRows
             simp only [x, Finset.mul_sum]
       _ = (1 / 2 : ℝ) * Fintype.card ((p.toSubgraph.induce S).edgeSet) := by
             congr 1
-            simpa using SimpleGraph.Subgraph.sum_edgeIncidenceVector_induced p.toSubgraph S.toFinset
+            simpa only [Set.coe_toFinset] using
+              SimpleGraph.Subgraph.sum_edgeIncidenceVector_induced p.toSubgraph S.toFinset
       _ = (Fintype.card ((p.toSubgraph.induce T).edgeSet) : ℝ) / 2 := by
             rw [hInduceEq]
             ring
