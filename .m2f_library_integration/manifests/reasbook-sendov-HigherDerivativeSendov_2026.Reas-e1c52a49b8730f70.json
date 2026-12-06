@@ -1,0 +1,177 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "2101a5fa0f06190291a1235aae79d08a830c076a43c00cadba700120c6486331",
+      "before_sha256": "b4cf14e64b7622f75b52c99147bdf6a330cc0bc38a91134bd3c121966f36ed18",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Quartic.lean"
+    },
+    {
+      "after_sha256": "35f1e736d6b8d300762246279e83fd6ff3d277df1cdb114ed9bd1d74892593b3",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.rootSetNonemptyOfNatDegreePos",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.rootSetNonemptyOfNatDegreePos"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quarticFactorizationAtRoot",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.quarticFactorizationAtRoot"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.rootSetFourFactors",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.rootSetFourFactors"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineQuarticSecondDerivative",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.affineQuarticSecondDerivative"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quarticNearestDerivativeRootData",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.quarticNearestDerivativeRootData"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.normalizedEnclosingRadiusLe",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.normalizedEnclosingRadiusLe"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.rootExcess_le_two_div_sqrt_three",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.rootExcess_le_two_div_sqrt_three"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.cubicSymmetricFactorization",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.cubicSymmetricFactorization"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sharpCubicFactorization",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.sharpCubicFactorization"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sharpNormalizedQuarticFactorization",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.sharpNormalizedQuarticFactorization"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.translatedExtremalVariance",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.translatedExtremalVariance"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.translatedExtremalRootsCenterZero",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.translatedExtremalRootsCenterZero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineFourFactorsEval",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.affineFourFactorsEval"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineFourFactorsCongr",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.affineFourFactorsCongr"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.extremalQuadraticFactorization",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.extremalQuadraticFactorization"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sharpAffineRootIdentities",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.sharpAffineRootIdentities"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sharpAffineUnitNorm",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.sharpAffineUnitNorm"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sharpAffineQuarticUnitForm",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.sharpAffineQuarticUnitForm"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sharpQuarticUnitForm",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.sharpQuarticUnitForm"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.extremalQuarticSecondDerivative",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.extremalQuarticSecondDerivative"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.extremalQuadraticRootDistance",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.extremalQuadraticRootDistance"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.extremalQuarticRootExcessGe",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.extremalQuarticRootExcessGe"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.expDoublePhase",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.expDoublePhase"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.rootExcess_eq_two_div_sqrt_three_iff",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "source_name": "Polynomial.rootExcess_eq_two_div_sqrt_three_iff"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.Quartic",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "2101a5fa0f06190291a1235aae79d08a830c076a43c00cadba700120c6486331",
+  "source_digest_before": "b4cf14e64b7622f75b52c99147bdf6a330cc0bc38a91134bd3c121966f36ed18",
+  "source_target": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Quartic.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Quartic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
