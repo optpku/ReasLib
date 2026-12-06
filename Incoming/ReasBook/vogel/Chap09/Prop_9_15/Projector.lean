@@ -6,77 +6,40 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Exercise_2_19.EuclideanQuadrant
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap09.Definition_9_6.Projection
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap09.Prop_9_8.FeasibleSet
+public import ReasLib.Analysis.InnerProductSpace.OrthantProjection
 
-public section
+/-!
+# The orthant projector for (9.16)
 
-noncomputable section
+The feasible set in (9.16) is the coordinatewise nonnegative orthant in real
+Euclidean space. Its Euclidean projector maps every vector into this closed
+convex set and fixes every feasible vector.
+-/
 
-namespace NonnegativeOrthant
+/- vogel | Chap09.Prop_9_15 | ComputationalMethodsInverseProblems_Vogel_2002.Chap09.Prop_9_15.Projector
+The orthant projector for (9.16) is the Euclidean nearest-point projection onto
+the feasible set.
+-/
+#check (_root_.NonnegativeOrthant.projector :
+  (n : ℕ) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
 
-variable {n : ℕ}
+#check (_root_.NonnegativeOrthant.feasibleSet_nonempty :
+  ∀ (n : ℕ), (dual_problem_feasible_set n).Nonempty)
 
-/-- The nonnegative-orthant feasible set for `(9.16)` is nonempty. -/
-theorem feasibleSet_nonempty (n : ℕ) :
-    (feasibleSet n).Nonempty := by
-  refine ⟨0, ?_⟩
-  rw [mem_feasibleSet]
-  intro i
-  exact le_rfl
+#check (_root_.NonnegativeOrthant.closedConvex_feasibleSet :
+  ∀ (n : ℕ), Set.ClosedConvex (dual_problem_feasible_set n))
 
-/-- The nonnegative-orthant feasible set for `(9.16)` is closed and convex. -/
-theorem closedConvex_feasibleSet (n : ℕ) :
-    Set.ClosedConvex (feasibleSet n) := by
-  have hset : feasibleSet n = {x : EuclideanSpace ℝ (Fin n) | ∀ i, 0 ≤ x i} := by
-    ext x
-    rw [mem_feasibleSet]
-    rfl
-  rw [Set.closedConvex_iff]
-  rw [hset]
-  constructor
-  · exact EuclideanQuadrant.isClosed_nonnegativeOrthant n
-  · simpa using
-      (EuclideanQuadrant.convex :
-        Convex ℝ {x : EuclideanSpace ℝ (Fin n) | ∀ i, 0 ≤ x i})
+#check (_root_.NonnegativeOrthant.projector_mem_feasibleSet :
+  ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n)),
+    _root_.NonnegativeOrthant.projector n f ∈ dual_problem_feasible_set n)
 
-/-- The orthant projector for `(9.16)` is the Euclidean projection onto
-`feasibleSet n`. -/
-def projector (n : ℕ) :
-    EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) :=
-  EuclideanProjection.proj (feasibleSet n) (feasibleSet_nonempty n)
-    (closedConvex_feasibleSet n)
+#check (_root_.NonnegativeOrthant.projector_eq_proj :
+  ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n)),
+    _root_.NonnegativeOrthant.projector n f =
+      Set.closedConvexProjection (dual_problem_feasible_set n)
+        (_root_.NonnegativeOrthant.feasibleSet_nonempty n)
+        (_root_.NonnegativeOrthant.closedConvex_feasibleSet n) f)
 
-/-- The orthant projector maps every point into the feasible set of `(9.16)`. -/
-theorem projector_mem_feasibleSet
-    (n : ℕ) (f : EuclideanSpace ℝ (Fin n)) :
-    projector n f ∈ feasibleSet n := by
-  simpa [projector] using
-    EuclideanProjection.proj_mem
-      (feasibleSet n)
-      (feasibleSet_nonempty n)
-      (closedConvex_feasibleSet n)
-      f
-
-/-- The orthant projector is the reusable Euclidean projection onto `feasibleSet n`. -/
-theorem projector_eq_proj
-    (n : ℕ) (f : EuclideanSpace ℝ (Fin n)) :
-    projector n f =
-      EuclideanProjection.proj (feasibleSet n) (feasibleSet_nonempty n)
-        (closedConvex_feasibleSet n) f := by
-  rfl
-
-/-- A feasible point of `(9.16)` is fixed by the orthant projector. -/
-theorem projector_eq_self_of_mem
-    (n : ℕ) {f : EuclideanSpace ℝ (Fin n)}
-    (hf : f ∈ feasibleSet n) :
-    projector n f = f := by
-  simpa [projector] using
-    EuclideanProjection.proj_eq_self_of_mem
-      (feasibleSet n)
-      (feasibleSet_nonempty n)
-      (closedConvex_feasibleSet n)
-      hf
-
-end NonnegativeOrthant
+#check (_root_.NonnegativeOrthant.projector_eq_self_of_mem :
+  ∀ (n : ℕ) {f : EuclideanSpace ℝ (Fin n)},
+    f ∈ dual_problem_feasible_set n → _root_.NonnegativeOrthant.projector n f = f)
