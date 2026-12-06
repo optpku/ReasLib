@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -40,9 +40,11 @@ variable [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂]
 variable [CompleteSpace H₁] [CompleteSpace H₂]
 variable {K : H₁ →L[𝕜] H₂}
 
+namespace SingularSystem
+
 /-- The `u_j` coefficient of `K f` is the corresponding
 singular value times the `v_j` coefficient of `f`. -/
-private theorem inner_leftBasis_map_eq_singularValue_mul_inner_rightBasis
+theorem inner_leftBasis_map_eq
     (S : ContinuousLinearMap.SingularSystem K) (f : H₁) (j : S.Index) :
     inner 𝕜 (S.leftBasis j : H₂) (K f) =
       (S.singularValue j : 𝕜) * inner 𝕜 (S.rightBasis j : H₁) f := by
@@ -50,6 +52,8 @@ private theorem inner_leftBasis_map_eq_singularValue_mul_inner_rightBasis
   rw [← ContinuousLinearMap.adjoint_inner_left K f (S.leftBasis j : H₂),
     S.adjoint_map_left j, inner_smul_left]
   simp
+
+end SingularSystem
 
 /-- The `u_j` coefficient of a datum in
 `K.range ⊔ K.rangeᗮ` is the corresponding singular value times the `v_j` coefficient of its
@@ -87,7 +91,7 @@ private theorem inner_leftBasis_eq_singularValue_mul_inner_partialPseudoInverse
           rw [← hmap]
     _ = (S.singularValue j : 𝕜) *
           inner 𝕜 (S.rightBasis j : H₁) ((K.partialPseudoInverse g : K.kerᗮ) : H₁) := by
-          simpa using inner_leftBasis_map_eq_singularValue_mul_inner_rightBasis
+          simpa using SingularSystem.inner_leftBasis_map_eq
             S (((K.partialPseudoInverse g : K.kerᗮ) : H₁)) j
 
 namespace SingularSystem
@@ -108,7 +112,7 @@ theorem hasSum_map
   -- Rewrite the Hilbert-basis coefficients using the singular-system adjoint relation.
   refine HasSum.congr_fun hsum (fun j ↦ ?_)
   simp [hf, HilbertBasis.repr_apply_apply,
-    ContinuousLinearMap.inner_leftBasis_map_eq_singularValue_mul_inner_rightBasis]
+    inner_leftBasis_map_eq]
 
 /-- A singular system expands `K.partialPseudoInverse g` as the
 series `∑ j, (⟪u_j, g⟫ / s_j) • v_j` for `g ∈ K.range ⊔ K.rangeᗮ`. -/
@@ -132,6 +136,48 @@ theorem hasSum_partialPseudoInverse
   simpa [mul_comm] using
     ContinuousLinearMap.inner_leftBasis_eq_singularValue_mul_inner_partialPseudoInverse
       S g j
+
+/-- The right-basis coordinates of
+`K.kerOrthogonalEquivRange.symm g` are the singular-value-rescaled left-basis coefficients of
+`g`. -/
+theorem rangeInverse_repr
+    (S : SingularSystem K) (g : K.range) (j : S.Index) :
+    S.rightBasis.repr (K.kerOrthogonalEquivRange.symm g) j =
+      inner 𝕜 (S.leftBasis j : H₂) (g : H₂) / (S.singularValue j : 𝕜) := by
+  have hs_ne : (S.singularValue j : 𝕜) ≠ 0 := by
+    exact_mod_cast (ne_of_gt (S.singularValue_pos j))
+  have hmap :
+      K (((K.kerOrthogonalEquivRange.symm g : K.kerᗮ) : H₁)) = (g : H₂) := by
+    -- Applying `K` to the inverse image recovers the original range datum.
+    simpa only [K.kerOrthogonalRangeRestrict_apply] using
+      congrArg (fun y : K.range ↦ (y : H₂)) (K.kerOrthogonalEquivRange_symm_apply g)
+  have hcoeff :
+      inner 𝕜 (S.leftBasis j : H₂) (g : H₂) =
+        (S.singularValue j : 𝕜) *
+          inner 𝕜 (S.rightBasis j : H₁) ((K.kerOrthogonalEquivRange.symm g : K.kerᗮ) : H₁) := by
+    -- Rewrite the left-basis coefficient through the singular-system relation on the inverse image.
+    simpa [hmap] using
+      inner_leftBasis_map_eq
+        S (((K.kerOrthogonalEquivRange.symm g : K.kerᗮ) : H₁)) j
+  -- Solve for the right-basis coefficient by dividing through the positive singular value.
+  rw [HilbertBasis.repr_apply_apply]
+  apply (eq_div_iff hs_ne).2
+  simpa [mul_comm] using hcoeff.symm
+
+/-- The singular-system series for
+`(K.kerOrthogonalEquivRange.symm g : H₁)` converges in `H₁`. -/
+theorem hasSum_rangeInverse
+    (S : SingularSystem K) (g : K.range) :
+    HasSum
+      (fun j : S.Index ↦
+        ((inner 𝕜 (S.leftBasis j : H₂) (g : H₂) / (S.singularValue j : 𝕜)) •
+          (S.rightBasis j : H₁)))
+      (K.kerOrthogonalEquivRange.symm g : H₁) := by
+  rcases g with ⟨g, hg⟩
+  have hsum := S.hasSum_partialPseudoInverse (⟨g, Submodule.mem_sup_left hg⟩ :
+    (K.range ⊔ K.rangeᗮ : Submodule 𝕜 H₂))
+  rw [K.partialPseudoInverse_apply_of_mem_range hg] at hsum
+  simpa using hsum.mapL K.kerᗮ.subtypeL
 
 end SingularSystem
 
