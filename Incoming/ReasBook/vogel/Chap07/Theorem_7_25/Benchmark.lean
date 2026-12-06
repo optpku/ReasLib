@@ -6,33 +6,29 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Data.Real.Basic
+public import ReasLib.Analysis.InverseProblems.TSVD.Benchmark
 
-public section
+/-!
+# TSVD discrepancy-principle benchmark
 
-noncomputable section
+This source bridge records the coefficient and benchmark sequence in Vogel's
+equation (7.89), along with their defining formulas.
+-/
 
-namespace TsvdDiscrepancy
+#check (_root_.TsvdDiscrepancy.indexConstant : ℝ → ℝ → ℝ → ℝ → ℝ)
 
-/-- The explicit TSVD discrepancy-principle constant from `(7.89)`. -/
-def indexConstant (b c p q : ℝ) : ℝ :=
-  ((b * c) / (p + q - 1)) ^ (1 / (p + q))
+#check (_root_.TsvdDiscrepancy.indexConstant_def :
+  ∀ (b c p q : ℝ),
+    _root_.TsvdDiscrepancy.indexConstant b c p q =
+      ((b * c) / (p + q - 1)) ^ (1 / (p + q)))
 
-/-- The defining closed form for `indexConstant`. -/
-theorem indexConstant_def (b c p q : ℝ) :
-    indexConstant b c p q =
-      ((b * c) / (p + q - 1)) ^ (1 / (p + q)) := by
-  rfl
+#check (_root_.TsvdDiscrepancy.indexBenchmark : ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ)
 
-/-- The explicit TSVD discrepancy-principle benchmark sequence from `(7.89)`. -/
-def indexBenchmark (b c p q σ : ℝ) : ℕ → ℝ :=
-  fun n ↦ indexConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q))))
-
-/-- The defining pointwise formula for `indexBenchmark`. -/
-theorem indexBenchmark_def (b c p q σ : ℝ) (n : ℕ) :
-    indexBenchmark b c p q σ n =
-      indexConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q)))) := by
-  rfl
-
-end TsvdDiscrepancy
+/- vogel | Chap07.Theorem_7_25 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_25.Benchmark
+The defining pointwise formula for the discrepancy-principle benchmark in equation (7.89).
+-/
+#check (_root_.TsvdDiscrepancy.indexBenchmark_def :
+  ∀ (b c p q σ : ℝ) (n : ℕ),
+    _root_.TsvdDiscrepancy.indexBenchmark b c p q σ n =
+      _root_.TsvdDiscrepancy.indexConstant b c p q *
+        (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q)))))
