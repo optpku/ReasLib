@@ -12,9 +12,9 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 # Directed excess in pseudometric spaces
 
 The directed excess is the real supremum of the distances from points in the
-source set to the target set. This module gives a radius criterion for
-nonempty compact sets, outer attainment on a nonempty compact source, and
-the value from a pair to a singleton.
+source set to the target set. This module gives a pointwise bound, a radius
+criterion for nonempty compact sets, outer attainment on a nonempty compact
+source, and the value from a pair to a singleton.
 -/
 
 @[expose] public section
@@ -31,6 +31,18 @@ nonempty and compact. -/
 noncomputable def excess (E F : Set α) : ℝ :=
   sSup ((fun x ↦ infDist x F) '' E)
 
+/-- If every point of `E` has a witness in `F` within a nonnegative radius `r`,
+then the directed distance from `E` to `F` is at most `r`. This includes empty `E`. -/
+theorem excess_le_of_witness {E F : Set α} {r : ℝ} (hr : 0 ≤ r)
+    (h : ∀ x ∈ E, ∃ y ∈ F, dist x y ≤ r) : excess E F ≤ r := by
+  by_cases hE : E.Nonempty
+  · apply csSup_le (hE.image _)
+    rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨y, hy, hxy⟩ := h x hx
+    exact (infDist_le_dist_of_mem hy).trans hxy
+  · rw [Set.not_nonempty_iff_eq_empty.mp hE]
+    simpa [excess] using hr
+
 /-- For nonempty compact sets `E` and `F`, the directed distance from `E` to `F`
 is at most `r` exactly when every point of `E` has a point of `F` within distance `r`. -/
 theorem excess_le_iff (E F : Set α) (hE : IsCompact E) (hneE : E.Nonempty)
@@ -46,11 +58,9 @@ theorem excess_le_iff (E F : Set α) (hE : IsCompact E) (hneE : E.Nonempty)
     rw [← hdist]
     exact (le_csSup hbounded (Set.mem_image_of_mem _ hx)).trans h
   · intro h
-    -- Each witness bounds the infimum, hence also their supremum.
-    refine csSup_le (hneE.image (fun x ↦ infDist x F)) ?_
-    rintro _ ⟨x, hx, rfl⟩
-    obtain ⟨y, hy, hxy⟩ := h x hx
-    exact (infDist_le_dist_of_mem hy).trans hxy
+    obtain ⟨x, hx⟩ := hneE
+    obtain ⟨y, _, hxy⟩ := h x hx
+    exact excess_le_of_witness (dist_nonneg.trans hxy) h
 
 /-- The supremum defining directed distance is attained on a nonempty compact source. -/
 theorem excess_exists_max (E F : Set α) (hE : IsCompact E) (hneE : E.Nonempty) :

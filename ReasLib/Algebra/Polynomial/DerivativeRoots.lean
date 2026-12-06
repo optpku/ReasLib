@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Roots of iterated polynomial derivatives
 
+Iterated differentiation over an additively torsion-free semiring lowers the
+natural degree by the order of differentiation, truncated at zero.
 The last nonconstant derivative of a split polynomial over a field of characteristic zero
 has a single root at the mean of the original roots counted with multiplicity.
 -/
@@ -22,6 +24,16 @@ has a single root at the mean of the original roots counted with multiplicity.
 public section
 
 namespace Polynomial
+
+/-- Over an additively torsion-free semiring, the natural degree of the `k`-fold
+derivative is the original natural degree minus `k`, with subtraction truncated at zero. -/
+theorem natDegree_iterate_derivative_eq {R : Type*} [Semiring R] [IsAddTorsionFree R]
+    (p : R[X]) (k : ℕ) : (derivative^[k] p).natDegree = p.natDegree - k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', natDegree_derivative, ih]
+    omega
 
 /-- For a split polynomial of degree `s + 1` over a field of characteristic zero, the
 `s`-fold derivative has a single root, the mean of the roots counted with multiplicity. -/
