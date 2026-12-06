@@ -6,19 +6,19 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_28.Permutation
-public import Mathlib.Data.Complex.Basic
+public import ReasLib.LinearAlgebra.Matrix.VecPermutation
 
-public section
-namespace Matrix
+/-!
+# Column-to-row permutation matrix entries
 
-/-- Helper for Exercise 5.28: the entries of `Matrix.columnToRowPermMatrix`
-are the Kronecker-delta values determined by `Matrix.columnToRowPerm`. -/
-theorem columnToRowPermMatrix_apply
-    (n_x n_y : ℕ) (i j : Fin (n_y * n_x)) :
-    Matrix.columnToRowPermMatrix ℂ n_x n_y i j =
-      if j = Matrix.columnToRowPerm n_x n_y i then 1 else 0 := by
-  -- Unfold the permutation matrix once and read off its unique nonzero entry.
-  simp [Matrix.columnToRowPermMatrix, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, eq_comm]
+This module records the entry formula for the complex column-to-row permutation matrix.
+-/
 
-end Matrix
+/- vogel | Chap05.Exercise_5_28 | ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_28
+The entries of `Matrix.vecTransposePermMatrix` are the Kronecker-delta values
+determined by `Matrix.vecTransposePerm`.
+-/
+#check (_root_.Matrix.vecTransposePermMatrix_apply :
+  ∀ (n_x n_y : ℕ) (i j : Fin (n_y * n_x)),
+    Matrix.vecTransposePermMatrix ℂ n_x n_y i j =
+      if j = Matrix.vecTransposePerm n_x n_y i then 1 else 0)
