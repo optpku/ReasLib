@@ -14,7 +14,8 @@ public import ReasLib.Analysis.InverseProblems.ExpectedEstimationError
 
 At data size `n`, the admissible truncation indices form the closed natural
 interval from `0` to `n`. The estimation objective averages the squared
-reconstruction error for each data size and truncation index.
+reconstruction error for each data size and truncation index. Evaluating it
+along a family of truncation indices gives an error profile indexed by data size.
 -/
 
 public section
@@ -75,6 +76,28 @@ and `η n` under `μ`. -/
     (fTrue : H) (η : ℕ → Ω → F) (n m : ℕ) :
     expectedSqErrorObjective μ K R fTrue η n m =
       FilterRegularization.expectedSqEstimationError μ (R n m) (K n) fTrue (η n) := by
+  rfl
+
+/-- The TSVD expected squared estimation-error objective under `μ`,
+evaluated along the truncation-index family `m`. -/
+@[expose] def expectedSqErrorAlong
+    (μ : MeasureTheory.Measure Ω)
+    (K : ℕ → H →L[ℝ] F)
+    (R : ℕ → ℕ → F →L[ℝ] H)
+    (fTrue : H) (η : ℕ → Ω → F)
+    (m : ℕ → ℕ) : ℕ → ℝ :=
+  fun n ↦ expectedSqErrorObjective μ K R fTrue η n (m n)
+
+/-- At data size `n`, the error profile along `m` equals the objective
+evaluated at truncation index `m n`. -/
+@[simp] theorem expectedSqErrorAlong_apply
+    (μ : MeasureTheory.Measure Ω)
+    (K : ℕ → H →L[ℝ] F)
+    (R : ℕ → ℕ → F →L[ℝ] H)
+    (fTrue : H) (η : ℕ → Ω → F)
+    (m : ℕ → ℕ) (n : ℕ) :
+    expectedSqErrorAlong μ K R fTrue η m n =
+      expectedSqErrorObjective μ K R fTrue η n (m n) :=
   rfl
 
 end

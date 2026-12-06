@@ -1,0 +1,64 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "71415e370ea5f31b18bf615de889a28adb9f0d4b2cad5b66e0d5e929803e74ef",
+      "before_sha256": "e452106f4db55630e21a17774f37d9352f9dec603c7df3e45f9736dfa5b0bb88",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/ExpectedError.lean"
+    },
+    {
+      "after_sha256": "caaaf02691bfdcf07668787601229cca7ca70f43f8de3278c3d6be02a6ee3d6d",
+      "before_sha256": "2ce1488b2ce0ae1a88b741ff8c7f274858d92f9d6e41db52cd127a178b58b41a",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean"
+    },
+    {
+      "after_sha256": "d82fd52e9e3e26fe1d9338886333a20db86665adbca2c80d2f940cd8d3334fb3",
+      "before_sha256": "a9a1927ec3a82e6268493e6f06b3f33ace6a0e9fb1d1be1712f45775db838783",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.expectedSqErrorAlong",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorAlong"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.expectedSqErrorAlong_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorAlong_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalErrorBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean",
+      "source_name": "TsvdEstimation.optimalErrorBenchmark"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalErrorBenchmark_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean",
+      "source_name": "TsvdEstimation.optimalErrorBenchmark_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_16.ExpectedError",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "71415e370ea5f31b18bf615de889a28adb9f0d4b2cad5b66e0d5e929803e74ef",
+  "source_digest_before": "e452106f4db55630e21a17774f37d9352f9dec603c7df3e45f9736dfa5b0bb88",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/ExpectedError.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/ExpectedError.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
