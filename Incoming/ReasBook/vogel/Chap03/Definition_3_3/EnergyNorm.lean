@@ -8,90 +8,40 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Matrix.PosDef
+public import ReasLib.Analysis.Matrix.PosDef
 
-public section
+/-!
+# Matrix energy inner product and norm
 
-noncomputable section
-
-namespace Matrix
+A positive semidefinite matrix induces an energy pairing on real Euclidean
+vectors, and a positive definite matrix induces an energy norm. The scope
+`Matrix.Energy` provides the notation `⟪f₁, f₂⟫_[A, hA]` and `‖f‖_[A, hA]`.
+-/
 
 universe u
 
-section Inner
+/- The `A`-energy inner product on `EuclideanSpace ℝ n` comes from the canonical
+inner-product-space structure induced by the positive semidefinite matrix `A`. -/
+#check (_root_.Matrix.energyInner :
+  ∀ {n : Type u} [Fintype n] (A : Matrix n n ℝ),
+    A.PosSemidef → EuclideanSpace ℝ n → EuclideanSpace ℝ n → ℝ)
 
-variable {n : Type u} [Fintype n] [DecidableEq n]
+/- vogel | Chap03.Definition_3_3 | ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_3.EnergyNorm
+The `A`-energy norm on `EuclideanSpace ℝ n` comes from the canonical norm
+induced by the positive definite matrix `A`. -/
+#check (_root_.Matrix.energyNorm :
+  ∀ {n : Type u} [Fintype n] (A : Matrix n n ℝ), A.PosDef → EuclideanSpace ℝ n → ℝ)
 
-/-- The `A`-energy inner product on `EuclideanSpace ℝ n`, defined from the canonical
-inner-product-space structure induced by the positive-semidefinite matrix `A`. -/
-def energyInner (A : Matrix n n ℝ) (hA : A.PosSemidef)
-    (f₁ f₂ : EuclideanSpace ℝ n) : ℝ :=
-  (A.toInnerProductSpace hA).inner (fun i ↦ f₁ i) (fun i ↦ f₂ i)
+/- The induced pairing is the Euclidean inner product with `A` applied to the
+second vector. Self-adjointness gives the formula with `A` on the first vector. -/
+#check (_root_.Matrix.energyInner_eq :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n] (A : Matrix n n ℝ) (hA : A.PosSemidef)
+    (f₁ f₂ : EuclideanSpace ℝ n),
+    Matrix.energyInner A hA f₁ f₂ = inner ℝ (A.toEuclideanLin f₁) f₂)
 
-end Inner
-
-section Norm
-
-variable {n : Type u} [Fintype n]
-
-/-- The `A`-energy norm on `EuclideanSpace ℝ n`, defined from the canonical norm induced by
-the positive-definite matrix `A`. -/
-def energyNorm (A : Matrix n n ℝ) (hA : A.PosDef) (f : EuclideanSpace ℝ n) : ℝ :=
-  (A.toNormedAddCommGroup hA).norm (fun i ↦ f i)
-
-end Norm
-
-namespace Energy
-
-/-- Scoped notation for the `A`-energy inner product `⟪f₁, f₂⟫_[A, hA]`. -/
-scoped notation "⟪" f₁ ", " f₂ "⟫_[" A ", " hA "]" =>
-  Matrix.energyInner A hA f₁ f₂
-
-/-- Scoped notation for the `A`-energy norm `‖f‖_[A, hA]`. -/
-scoped notation:max "‖" f "‖_[" A ", " hA "]" =>
-  Matrix.energyNorm A hA f
-
-end Energy
-
-open scoped Matrix.Energy
-
-section InnerFacts
-
-variable {n : Type u} [Fintype n] [DecidableEq n]
-
-/-- The `A`-energy inner product agrees with `inner ℝ (A.toEuclideanLin f₁) f₂`.
--/
-theorem energyInner_eq (A : Matrix n n ℝ) (hA : A.PosSemidef)
-    (f₁ f₂ : EuclideanSpace ℝ n) :
-    ⟪f₁, f₂⟫_[A, hA] = inner ℝ (A.toEuclideanLin f₁) f₂ := by
-  have htoEuclidean :
-      (A.toEuclideanLin f₂).ofLp = A *ᵥ f₂.ofLp := by
-    simpa only [Matrix.toEuclideanLin, Matrix.toLin'_apply] using
-      (Matrix.ofLp_toLpLin (p := 2) (q := 2) A f₂)
-  have hsymm : A.toEuclideanLin.IsSymmetric :=
-    Matrix.isSymmetric_toEuclideanLin_iff.mpr hA.isHermitian
-  -- Identify the induced inner product with `⟪f₁, A f₂⟫` and use self-adjointness of `A`.
-  calc
-    ⟪f₁, f₂⟫_[A, hA] = inner ℝ f₁ (A.toEuclideanLin f₂) := by
-      rw [EuclideanSpace.inner_eq_star_dotProduct, htoEuclidean]
-      rfl
-    _ = inner ℝ (A.toEuclideanLin f₁) f₂ := by
-      symm
-      exact hsymm f₁ f₂
-
-end InnerFacts
-
-section NormFacts
-
-variable {n : Type u} [Fintype n]
-
-/-- The `A`-energy norm is the square root of the `A`-energy inner product of a
-vector with itself. -/
-theorem energyNorm_eq_sqrt_energyInner (A : Matrix n n ℝ) (hA : A.PosDef)
-    (f : EuclideanSpace ℝ n) :
-    ‖f‖_[A, hA] = Real.sqrt ⟪f, f⟫_[A, hA.posSemidef] := by
-  -- This is the defining relation for the norm induced by `A`.
-  rfl
-
-end NormFacts
-
-end Matrix
+/- By definition, the `A`-energy norm is the square root of the `A`-energy inner
+product of a vector with itself. -/
+#check (_root_.Matrix.energyNorm_eq_sqrt_energyInner :
+  ∀ {n : Type u} [Fintype n] (A : Matrix n n ℝ) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ n),
+    Matrix.energyNorm A hA f = Real.sqrt (Matrix.energyInner A hA.posSemidef f f))

@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0dbcaad523d795800573147bdffd948321d7df8166e5231619e25ceacbbfda72",
+      "before_sha256": "f14fa41524c9ecea9671f027c8dabe3b068f7935d057d16278f32b748f19d896",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Definition_3_3/EnergyNorm.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyInner",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyInner"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyNorm",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyNorm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyInner_eq",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyInner_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.energyNorm_eq_sqrt_energyInner",
+      "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "source_name": "Matrix.energyNorm_eq_sqrt_energyInner"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_3.EnergyNorm",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0dbcaad523d795800573147bdffd948321d7df8166e5231619e25ceacbbfda72",
+  "source_digest_before": "f14fa41524c9ecea9671f027c8dabe3b068f7935d057d16278f32b748f19d896",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Definition_3_3/EnergyNorm.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Definition_3_3/EnergyNorm.lean",
+      "ReasLib/Analysis/Matrix/PosDef.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
