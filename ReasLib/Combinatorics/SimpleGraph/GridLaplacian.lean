@@ -246,7 +246,7 @@ private theorem dirichletGridBoundaryDiagonal_apply_self (n_x n_y : ℕ) (ji : F
   simpa using dirichletGridBoundaryWeight_apply n_x n_y j i
 
 /-- The diagonal entry of the rectangular grid graph Laplacian at a vertex equals its degree. -/
-private theorem gridGraph_lapMatrix_apply_self (n_x n_y : ℕ) (ji : Fin n_y × Fin n_x) :
+theorem gridGraph_lapMatrix_apply_self (n_x n_y : ℕ) (ji : Fin n_y × Fin n_x) :
     (gridGraph n_x n_y).lapMatrix ℝ ji ji = (gridGraph n_x n_y).degree ji := by
   -- The diagonal adjacency entry vanishes by irreflexivity.
   simp [SimpleGraph.lapMatrix, SimpleGraph.degMatrix, SimpleGraph.adjMatrix_apply]
