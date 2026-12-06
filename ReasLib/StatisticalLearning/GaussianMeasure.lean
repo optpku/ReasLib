@@ -3,6 +3,7 @@ Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
+import ReasLib.MeasureTheory.Measure.Measurability
 import ReasLib.StatisticalLearning.MeasureInfrastructure
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Distributions.Gaussian.Fernique
@@ -116,7 +117,9 @@ lemma map_eval_stdGaussianPi (i : Fin n) :
 lemma mgf_eval_stdGaussianPi (i : Fin n) (t : ℝ) :
     mgf (fun w : Fin n → ℝ => w i) (stdGaussianPi n) t = exp (t^2 / 2) := by
   have h_map : (stdGaussianPi n).map (fun w => w i) = gaussianReal 0 1 := map_eval_stdGaussianPi i
-  rw [mgf_gaussianReal h_map t]
+  have hLaw : HasLaw (fun w : Fin n → ℝ ↦ w i) (gaussianReal 0 1) (stdGaussianPi n) :=
+    ⟨(measurable_pi_apply i).aemeasurable, h_map⟩
+  rw [mgf_gaussianReal hLaw t]
   simp only [zero_mul, NNReal.coe_one, one_mul, zero_add]
 
 /-- CGF of coordinate projection equals t²/2 -/

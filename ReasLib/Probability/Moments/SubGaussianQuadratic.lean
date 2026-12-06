@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Probability.Moments.SubGaussian
 
+import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.MeasureTheory.Integral.Prod

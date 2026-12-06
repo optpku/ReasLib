@@ -16,7 +16,7 @@ PLU, so the recursive theorem consumes an explicit no-pivot readiness predicate.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Properties
 open MatDecompFormal.Framework

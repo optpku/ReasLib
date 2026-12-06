@@ -122,13 +122,13 @@ lemma normalHermitian_imag_commute [Fintype ι]
 lemma normalHermitianPart_isSymmetric [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℂ) :
     (normalHermitianPart A).toEuclideanLin.IsSymmetric :=
-  Matrix.isHermitian_iff_isSymmetric.mp (normalHermitianPart_isHermitian A)
+  Matrix.isSymmetric_toEuclideanLin_iff.mpr (normalHermitianPart_isHermitian A)
 
 /-- The Euclidean linear map of the Hermitian imaginary part is symmetric. -/
 lemma normalImagHermitianPart_isSymmetric [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℂ) :
     (normalImagHermitianPart A).toEuclideanLin.IsSymmetric :=
-  Matrix.isHermitian_iff_isSymmetric.mp (normalImagHermitianPart_isHermitian A)
+  Matrix.isSymmetric_toEuclideanLin_iff.mpr (normalImagHermitianPart_isHermitian A)
 
 /-- The Euclidean linear maps of the two Hermitian parts of a normal matrix commute. -/
 lemma normalHermitian_imag_toEuclideanLin_commute [Fintype ι] [DecidableEq ι]

@@ -41,7 +41,9 @@ lemma mgf_innerSL_stdGaussian {E : Type*} [NormedAddCommGroup E] [InnerProductSp
   have hmap : (stdGaussian E).map L =
       gaussianReal ((stdGaussian E)[L]) Var[L; stdGaussian E].toNNReal :=
     IsGaussian.map_eq_gaussianReal L
-  have hmgf := mgf_gaussianReal hmap t
+  have hLaw : HasLaw L (gaussianReal ((stdGaussian E)[L]) Var[L; stdGaussian E].toNNReal)
+      (stdGaussian E) := ⟨L.continuous.measurable.aemeasurable, hmap⟩
+  have hmgf := mgf_gaussianReal hLaw t
   have hmean : (stdGaussian E)[L] = 0 := integral_strongDual_stdGaussian L
   have hvar : (Var[L; stdGaussian E].toNNReal : ℝ) = ‖v‖ ^ 2 := by
     rw [variance_dual_stdGaussian L]
@@ -180,7 +182,7 @@ lemma integral_exp_quadratic_stdGaussian_le {E : Type*} [NormedAddCommGroup E]
             (μ := fun _ => gaussianReal 0 1))
     _ ≤ ∏ i : Fin (Module.finrank ℝ E),
           exp (2 * exp 1 * ((θ * lam i) * 1 * exp 1)) := by
-          apply Finset.prod_le_prod
+          apply Finset.prod_le_prod₀
           · intro i _
             exact integral_nonneg_of_ae (ae_of_all _ fun x => exp_nonneg _)
           · intro i _

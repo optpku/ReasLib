@@ -12,6 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.LinearAlgebra.Matrix.Vec
 public import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -169,7 +170,7 @@ theorem leftRightDenominatorMatrix_twoSidedUnitary_diagonal_solve_mulVec_vec
     (U V : unitaryGroup n ℝ) {d e : n → ℝ}
     (hd : ∀ i, 0 < d i) (he : ∀ i, 0 < e i)
     {t : ℝ} (ht : 0 ≤ t) (Y : Matrix n n ℝ) :
-    let W : Matrix n n ℝ := fun i j => Y i j / (d i + t * e j)
+    let W : Matrix n n ℝ := Matrix.of fun i j => Y i j / (d i + t * e j)
     leftRightDenominatorMatrix
         (Unitary.conjStarAlgAut ℝ _ U (diagonal d))
         (Unitary.conjStarAlgAut ℝ _ V (diagonal e)) t *ᵥ
@@ -201,7 +202,7 @@ theorem leftRightDenominatorMatrix_posDef_spectral_solve_mulVec_vec
     let d := hA.isHermitian.eigenvalues
     let e := hB.isHermitian.eigenvalues
     let Y : Matrix n n ℝ := star (U : Matrix n n ℝ) * (A - B) * (V : Matrix n n ℝ)
-    let W : Matrix n n ℝ := fun i j => Y i j / (d i + t * e j)
+    let W : Matrix n n ℝ := Matrix.of fun i j => Y i j / (d i + t * e j)
     leftRightDenominatorMatrix A B t *ᵥ
       vec ((U : Matrix n n ℝ) * W * star (V : Matrix n n ℝ)) =
         vec (A - B) := by
@@ -243,7 +244,7 @@ theorem leftRightDenominatorMatrix_posDef_inv_mulVec_spectral_solve
     let d := hA.isHermitian.eigenvalues
     let e := hB.isHermitian.eigenvalues
     let Y : Matrix n n ℝ := star (U : Matrix n n ℝ) * (A - B) * (V : Matrix n n ℝ)
-    let W : Matrix n n ℝ := fun i j => Y i j / (d i + t * e j)
+    let W : Matrix n n ℝ := Matrix.of fun i j => Y i j / (d i + t * e j)
     (leftRightDenominatorMatrix A B t)⁻¹ *ᵥ vec (A - B) =
       vec ((U : Matrix n n ℝ) * W * star (V : Matrix n n ℝ)) := by
   intro U V d e Y W
@@ -358,7 +359,7 @@ theorem leftRightRelativeEntropyIntegrand_posDef_spectral
     leftRightRelativeEntropyIntegrand t A B =
       ∑ i, ∑ j, (Y i j) ^ 2 / (d i + t * e j) := by
   intro U V d e Y
-  let W : Matrix n n ℝ := fun i j => Y i j / (d i + t * e j)
+  let W : Matrix n n ℝ := Matrix.of fun i j => Y i j / (d i + t * e j)
   rw [leftRightRelativeEntropyIntegrand_eq_quadratic]
   rw [leftRightDenominatorMatrix_posDef_inv_mulVec_spectral_solve hA hB ht]
   change vec (A - B) ⬝ᵥ vec ((U : Matrix n n ℝ) * W * star (V : Matrix n n ℝ)) =

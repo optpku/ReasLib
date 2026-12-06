@@ -59,9 +59,12 @@ lemma tendsto_eLpNorm_mollify_sub
     (hg : Continuous g) (hg_supp : HasCompactSupport g) :
     Tendsto (fun ε => eLpNorm (mollify ε g - g) 2 μ) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
   obtain ⟨K, hK, hs, hm⟩ := exists_compact_tsupport_mollify_subset hg_supp
-  exact tendsto_eLpNorm_sub_of_tendstoUniformlyOn hK.measure_lt_top
+  refine tendsto_eLpNorm_sub_of_tendstoUniformlyOn (μ := μ) hK.measure_lt_top
     (mollify_tendsto_uniformly_on_compact hK hg)
-    (hm.mono fun _ h => support_sub_subset_of_tsupport_subset h hs)
+    (hm.mono fun _ h => support_sub_subset_of_tsupport_subset h hs) ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  exact (mollify_smooth hg.locallyIntegrable hε).continuous.aestronglyMeasurable.sub
+    hg.aestronglyMeasurable
 
 /-- The Fréchet derivatives of the product mollifications of a compactly supported `C¹`
 function converge in the extended L² seminorm defined by the operator norm, for any
@@ -78,9 +81,13 @@ lemma tendsto_eLpNorm_fderiv_mollify_sub
         fderiv ℝ (mollify ε g) := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
     exact (fderiv_mollify_eq_convolution hε hg hg_supp).symm
-  exact tendsto_eLpNorm_sub_of_tendstoUniformlyOn hK.measure_lt_top
+  refine tendsto_eLpNorm_sub_of_tendstoUniformlyOn (μ := μ) hK.measure_lt_top
     (hApprox.congr (hEq.mono fun _ h x _ => congrFun h x))
     (hm.mono fun _ h => support_sub_subset_of_tsupport_subset
-      ((tsupport_fderiv_subset ℝ).trans h) ((tsupport_fderiv_subset ℝ).trans hs))
+      ((tsupport_fderiv_subset ℝ).trans h) ((tsupport_fderiv_subset ℝ).trans hs)) ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  exact ((mollify_smooth hg.continuous.locallyIntegrable hε).continuous_fderiv
+    (by simp)).aestronglyMeasurable.sub
+    (hg.continuous_fderiv one_ne_zero).aestronglyMeasurable
 
 end GaussianSobolev

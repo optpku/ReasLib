@@ -18,7 +18,7 @@ square matrices of dimension zero.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Framework
 open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Properties

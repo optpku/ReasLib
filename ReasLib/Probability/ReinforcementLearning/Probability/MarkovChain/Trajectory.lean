@@ -116,8 +116,7 @@ noncomputable def traj_prob
     (M : HomMarkovChainSpec S) : ProbabilityMeasure (ℕ → S) := by
   let κ := traj (X := X S) (expand_kernel M) 0
   let f : S → (Iic 0 → S) := fun s _ => s
-  have hf : Measurable f := measurable_pi_iff.mpr fun _ => measurable_id
-  let init := M.init.map hf.aemeasurable
+  let init := M.init.map f
   refine ⟨init.1.bind κ, ⟨?_⟩⟩
   exact (Measure.comp_apply_univ (κ := κ)).trans init.prop.measure_univ
 

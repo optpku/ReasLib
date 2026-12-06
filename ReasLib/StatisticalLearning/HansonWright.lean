@@ -88,7 +88,7 @@ lemma randomVector_aemeasurable {μ : Measure Ω} {n : ℕ} {X : Fin n → Ω �
     (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     AEMeasurable (randomVector X) μ := by
   exact (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurable.comp_aemeasurable
-    (aemeasurable_pi_lambda _ hX_meas)
+    (AEMeasurable.of_eval hX_meas)
 
 /-- The centered random quadratic form `Xᵀ A X - E Xᵀ A X`. -/
 def centeredQuadraticForm {n : ℕ} (μ : Measure Ω) (A : Matrix (Fin n) (Fin n) ℝ)
@@ -146,7 +146,7 @@ lemma subtypeMask_apply {n : ℕ} (s : Finset (Fin n)) (x : s → ℝ) (i : Fin 
 lemma measurable_subtypeMask {n : ℕ} (s : Finset (Fin n)) :
     Measurable (subtypeMask (n := n) s) := by
   exact (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurable.comp
-    (measurable_pi_lambda _ fun i => by
+    (Measurable.of_eval fun i => by
       by_cases hi : i ∈ s
       · simpa [hi] using
           (measurable_pi_apply (⟨i, hi⟩ : s) : Measurable fun x : s → ℝ => x ⟨i, hi⟩)
@@ -170,7 +170,7 @@ lemma coordinateMask_aemeasurable {μ : Measure Ω} {n : ℕ} (s : Finset (Fin n
     AEMeasurable (fun ω => coordinateMask s (randomVector X ω)) μ := by
   rw [← subtypeMask_subtype_randomVector s X]
   exact (measurable_subtypeMask s).aemeasurable.comp_aemeasurable
-    (aemeasurable_pi_lambda _ fun i => hX_meas i)
+    (AEMeasurable.of_eval fun i => hX_meas i)
 
 /-- The vectors masked to complementary subsets are independent when the original coordinates are
 independent and almost-everywhere measurable. -/
@@ -1971,7 +1971,8 @@ lemma integral_exp_quadraticForm_cutMatrix_eq_prod {μ : Measure Ω}
   have hmap_same : μ.map ψ = (μ.map U).prod (μ.map V) := by
     simpa [ψ] using hUV_indep.map_prod_eq_prod_map_map hU_meas hV_meas
   have hmap_prod : (μ.map U).prod (μ.map V) = (μ.prod μ).map φ := by
-    simpa [φ] using Measure.map_prod_map_of_aemeasurable (μ := μ) (ν := μ) hU_meas hV_meas
+    change _ = (μ.prod μ).map (Prod.map U V)
+    exact Measure.map_prod_map_of_aemeasurable μ μ hU_meas hV_meas
   have hg_aesm : AEStronglyMeasurable g ((μ.map U).prod (μ.map V)) := by
     dsimp [g]
     fun_prop
@@ -2060,7 +2061,8 @@ lemma integrable_exp_quadraticForm_cutMatrix {μ : Measure Ω}
   have hmap_same : μ.map ψ = (μ.map U).prod (μ.map V) := by
     simpa [ψ] using hUV_indep.map_prod_eq_prod_map_map hU_meas hV_meas
   have hmap_prod : (μ.map U).prod (μ.map V) = (μ.prod μ).map φ := by
-    simpa [φ] using Measure.map_prod_map_of_aemeasurable (μ := μ) (ν := μ) hU_meas hV_meas
+    change _ = (μ.prod μ).map (Prod.map U V)
+    exact Measure.map_prod_map_of_aemeasurable μ μ hU_meas hV_meas
   have hg_aesm : AEStronglyMeasurable g ((μ.map U).prod (μ.map V)) := by
     dsimp [g]
     fun_prop

@@ -17,7 +17,7 @@ a product of matrices satisfying a prescribed property.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Abstractions
 open MatDecompFormal.Framework
 open MatDecompFormal.Components.Properties
