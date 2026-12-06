@@ -6,45 +6,37 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Definition_7_2
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import ReasLib.Analysis.InverseProblems.ExpectedGCV
 
-public section
+/-!
+# Expected generalized cross-validation for discrete Tikhonov reconstruction
+
+At discretization index `n` and parameter `α`, the expected GCV objective for
+`R n α` integrates the GCV score at the noisy datum
+`(K n).toEuclideanLin (fTrue n) + η n ω`, the forward image of the true signal
+plus noise. The application theorem gives this defining Bochner integral.
+-/
 
 universe u
 
-noncomputable section
-
-namespace TikhonovGcv
-
-/-- The concrete `n`-indexed expected GCV objective for a discrete Tikhonov
-reconstruction family `R n α`, evaluated at the noisy data
-`(K n).toEuclideanLin (fTrue n) + η n ω`. -/
-@[expose] def expectedObjective
-    {Ω : Type u} [MeasurableSpace Ω]
+/- vogel | Chap07.Theorem_7_29 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_29.ExpectedObjective -/
+#check (_root_.TikhonovGcv.expectedObjective :
+    ∀ {Ω : Type u} [MeasurableSpace Ω]
     (μ : MeasureTheory.Measure Ω)
     (K : ∀ n : ℕ, Matrix (Fin n.succ) (Fin n.succ) ℝ)
     (R : ∀ n : ℕ, ℝ → Matrix (Fin n.succ) (Fin n.succ) ℝ)
     (fTrue : ∀ n : ℕ, EuclideanSpace ℝ (Fin n.succ))
-    (η : ∀ n : ℕ, Ω → EuclideanSpace ℝ (Fin n.succ)) :
-    ℕ → ℝ → ℝ :=
-  fun n α ↦
-    ∫ ω, gcv (fun β ↦ influenceMatrix (K n) (R n β))
-      ((K n).toEuclideanLin (fTrue n) + η n ω) α ∂μ
+    (η : ∀ n : ℕ, Ω → EuclideanSpace ℝ (Fin n.succ)),
+    ℕ → ℝ → ℝ)
 
-/-- The defining formula for `TikhonovGcv.expectedObjective`. -/
-@[simp] theorem expectedObjective_apply
-    {Ω : Type u} [MeasurableSpace Ω]
+#check (_root_.TikhonovGcv.expectedObjective_apply :
+    ∀ {Ω : Type u} [MeasurableSpace Ω]
     (μ : MeasureTheory.Measure Ω)
     (K : ∀ n : ℕ, Matrix (Fin n.succ) (Fin n.succ) ℝ)
     (R : ∀ n : ℕ, ℝ → Matrix (Fin n.succ) (Fin n.succ) ℝ)
     (fTrue : ∀ n : ℕ, EuclideanSpace ℝ (Fin n.succ))
     (η : ∀ n : ℕ, Ω → EuclideanSpace ℝ (Fin n.succ))
-    (n : ℕ) (α : ℝ) :
-    expectedObjective μ K R fTrue η n α =
-      ∫ ω, gcv (fun β ↦ influenceMatrix (K n) (R n β))
-        ((K n).toEuclideanLin (fTrue n) + η n ω) α ∂μ := by
-  -- This is the defining equation of `expectedObjective`.
-  rfl
-
-end TikhonovGcv
+    (n : ℕ) (α : ℝ),
+    _root_.TikhonovGcv.expectedObjective μ K R fTrue η n α =
+      ∫ ω, _root_.gcv (fun β ↦ _root_.influenceMatrix (K n) (R n β))
+        ((K n).toEuclideanLin (fTrue n) + η n ω) α ∂μ)

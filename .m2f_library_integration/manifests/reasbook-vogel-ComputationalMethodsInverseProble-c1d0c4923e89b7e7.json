@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0b5191ceda3d92953eceb54ac626432a48fa8f23286bcfa20cdf86739018d227",
+      "before_sha256": "05a8f653725c34acf597addef41cb767afc60a3b594eb2b5f70142efc78b51c3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_29/ExpectedObjective.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovGcv.expectedObjective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedGCV.lean",
+      "source_name": "TikhonovGcv.expectedObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovGcv.expectedObjective_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedGCV.lean",
+      "source_name": "TikhonovGcv.expectedObjective_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_29.ExpectedObjective",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0b5191ceda3d92953eceb54ac626432a48fa8f23286bcfa20cdf86739018d227",
+  "source_digest_before": "05a8f653725c34acf597addef41cb767afc60a3b594eb2b5f70142efc78b51c3",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_29/ExpectedObjective.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_29/ExpectedObjective.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedGCV.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
