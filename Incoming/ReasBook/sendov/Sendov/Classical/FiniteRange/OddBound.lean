@@ -6,14 +6,13 @@ ReasBook module-path adaptation: Chengliang Tan.
 -/
 module
 
-public import HigherDerivativeSendov_2026.Sendov.Classical.Common.Rpow
-
-@[expose] public section
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Moments
+import ReasLib.Analysis.SpecialFunctions.HalfIntegerPowers
 
 /-!
 # The odd-degree bound
 
-For odd `n` the exponent `(n-4)/2` is the half-integer `k + 1/2` with `k = (n-5)/2`, and
+For odd `n ≥ 5` the exponent `(n-4)/2` is the half-integer `k + 1/2` with `k = (n-5)/2`, and
 `Sendov.Classical.R` involves a genuine square root.  Writing `Q ^ (k+1/2) = Q ^ k * √Q` and bounding
 `√Q` by a tangent line to the square root replaces it by polynomial moments:
 
@@ -38,41 +37,18 @@ namespace Sendov.Classical
 
 open MeasureTheory
 
-variable {n : ℕ} {α q w : ℝ}
+#check (_root_.Real.sqrt_le_tangent :
+  ∀ {q w : ℝ}, 0 ≤ q → 0 < w → Real.sqrt q ≤ q / (2 * w) + w / 2)
 
-/-- The tangent line to `√·` at `q = w²`: `√q ≤ q/(2w) + w/2`. -/
-lemma sqrt_le_tangent (hq : 0 ≤ q) (hw : 0 < w) : Real.sqrt q ≤ q / (2 * w) + w / 2 := by
-  have hrw : q / (2 * w) + w / 2 = (q + w ^ 2) / (2 * w) := by field_simp
-  rw [hrw, le_div_iff₀ (by positivity)]
-  nlinarith [sq_nonneg (Real.sqrt q - w), Real.sq_sqrt hq]
+#check (_root_.Real.rpow_add_half_le :
+  ∀ {q w : ℝ}, 0 ≤ q → ∀ k : ℕ, 0 < w →
+    q ^ ((k : ℝ) + 1 / 2) ≤ q ^ k * (q / (2 * w) + w / 2))
 
-/-- The half-integer power bound `q ^ (k + 1/2) ≤ q ^ k * (q/(2w) + w/2)`. -/
-lemma rpow_add_half_le (hq : 0 ≤ q) (k : ℕ) (hw : 0 < w) :
-    q ^ ((k : ℝ) + 1 / 2) ≤ q ^ k * (q / (2 * w) + w / 2) := by
-  rcases hq.lt_or_eq with h | h
-  · have he : q ^ ((k : ℝ) + 1 / 2) = q ^ k * Real.sqrt q := by
-      rw [Real.rpow_add h, Real.rpow_natCast, Real.sqrt_eq_rpow]
-    rw [he]
-    exact mul_le_mul_of_nonneg_left (sqrt_le_tangent hq hw) (pow_nonneg hq k)
-  · rw [← h, Real.zero_rpow (by positivity)]
-    refine mul_nonneg (pow_nonneg le_rfl k) ?_
-    rw [zero_div]
-    linarith
-
-/-- **The odd-degree bound.**  The square root is eliminated in favour of polynomial
-moments, at the cost of a free parameter `w > 0`. -/
-lemma integral_rpow_le (hfeas : c n α ^ 2 ≤ A n α) (k : ℕ)
-    (hk : ((n : ℝ) - 4) / 2 = (k : ℝ) + 1 / 2) (hw : 0 < w) :
+/- sendov | Sendov.Classical.FiniteRange | HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.OddBound -/
+#check (_root_.Sendov.Classical.integral_rpow_le :
+  ∀ {n : ℕ} {α w : ℝ}, c n α ^ 2 ≤ A n α → ∀ k : ℕ,
+    ((n : ℝ) - 4) / 2 = (k : ℝ) + 1 / 2 → 0 < w →
     (∫ t in (0 : ℝ)..1, t ^ 3 * Q n α t ^ (((n : ℝ) - 4) / 2))
-      ≤ ∫ t in (0 : ℝ)..1, t ^ 3 * (Q n α t ^ k * (Q n α t / (2 * w) + w / 2)) := by
-  have he : (0 : ℝ) ≤ ((n : ℝ) - 4) / 2 := by rw [hk]; positivity
-  refine intervalIntegral.integral_mono_on (by norm_num)
-    ((continuous_integrand n α he).intervalIntegrable _ _)
-    ((by simp only [Q]; fun_prop : Continuous fun t : ℝ =>
-      t ^ 3 * (Q n α t ^ k * (Q n α t / (2 * w) + w / 2))).intervalIntegrable _ _) ?_
-  intro t ht
-  refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg ht.1 3)
-  rw [hk]
-  exact rpow_add_half_le (Q_nonneg hfeas t) k hw
+      ≤ ∫ t in (0 : ℝ)..1, t ^ 3 * (Q n α t ^ k * (Q n α t / (2 * w) + w / 2)))
 
 end Sendov.Classical

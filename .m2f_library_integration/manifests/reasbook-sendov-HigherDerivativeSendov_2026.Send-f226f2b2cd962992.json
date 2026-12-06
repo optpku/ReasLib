@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c3cfea18522df6420b895de627f77f2e911bc80de04861a25665e56787538f7d",
+      "before_sha256": "6027a7cd51ce3ec6444617ba05b7dbd9273e52c277d46b30bb447743a9f63b8a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/OddBound.lean"
+    },
+    {
+      "after_sha256": "bf8f83389d988882205b5519da56b4fe42d8bd2004910bf7624fecb2ed3847f6",
+      "before_sha256": "2a26516ea2531bbdf3bfa882085c21c209f2574b83cf24bda3489667add2a3b8",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Moments.lean"
+    },
+    {
+      "after_sha256": "f7c278b259aae24a6ef0c60658f3c49819bf7a914e55b0ec80a440dfa59be1be",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/SpecialFunctions/HalfIntegerPowers.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Real.sqrt_le_tangent",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/HalfIntegerPowers.lean",
+      "source_name": "Sendov.Classical.sqrt_le_tangent"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.rpow_add_half_le",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/HalfIntegerPowers.lean",
+      "source_name": "Sendov.Classical.rpow_add_half_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.integral_rpow_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Moments.lean",
+      "source_name": "Sendov.Classical.integral_rpow_le"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.OddBound",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c3cfea18522df6420b895de627f77f2e911bc80de04861a25665e56787538f7d",
+  "source_digest_before": "6027a7cd51ce3ec6444617ba05b7dbd9273e52c277d46b30bb447743a9f63b8a",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/OddBound.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/OddBound.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Moments.lean",
+      "ReasLib/Analysis/SpecialFunctions/HalfIntegerPowers.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

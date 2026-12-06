@@ -10,15 +10,19 @@ module
 public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Defs
 public import ReasLib.MeasureTheory.Integral.Monomials
 import ReasLib.Algebra.Polynomial.QuadraticPowers
+import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Bounds
+import ReasLib.Analysis.SpecialFunctions.HalfIntegerPowers
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Polynomial moments of the classical Sendov quadratic
+# Moments of the classical Sendov quadratic
 
 Natural powers of the quadratic admit a double-sum expansion whose termwise integrals
 evaluate the moments weighted by `t ^ 3`. A five-term formula covers degrees three through seven.
+For half-integer exponents, a square-root tangent bound compares the integral with polynomial moments.
 -/
 
 @[expose] public section
@@ -92,5 +96,23 @@ lemma integral_poly7 (a₀ a₁ a₂ a₃ a₄ : ℝ) :
     integral_pow, integral_pow, integral_pow, integral_pow, integral_pow]
   norm_num
   ring
+
+/-- Under feasibility `c n α ^ 2 ≤ A n α`, if the exponent `((n : ℝ) - 4) / 2`
+is `k + 1/2` for a natural `k`, the `t ^ 3`-weighted moment of `Q n α t` on
+`[0, 1]` is bounded by the polynomial moment obtained by replacing `√(Q n α t)`
+with `Q n α t / (2 * w) + w / 2` for any positive scale `w`. -/
+lemma integral_rpow_le {n : ℕ} {α w : ℝ} (hfeas : c n α ^ 2 ≤ A n α) (k : ℕ)
+    (hk : ((n : ℝ) - 4) / 2 = (k : ℝ) + 1 / 2) (hw : 0 < w) :
+    (∫ t in (0 : ℝ)..1, t ^ 3 * Q n α t ^ (((n : ℝ) - 4) / 2))
+      ≤ ∫ t in (0 : ℝ)..1, t ^ 3 * (Q n α t ^ k * (Q n α t / (2 * w) + w / 2)) := by
+  have he : (0 : ℝ) ≤ ((n : ℝ) - 4) / 2 := by rw [hk]; positivity
+  refine intervalIntegral.integral_mono_on (by norm_num)
+    ((continuous_rpow_integrand n α he).intervalIntegrable _ _)
+    ((by simp only [Q]; fun_prop : Continuous fun t : ℝ =>
+      t ^ 3 * (Q n α t ^ k * (Q n α t / (2 * w) + w / 2))).intervalIntegrable _ _) ?_
+  intro t ht
+  refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg ht.1 3)
+  rw [hk]
+  exact Real.rpow_add_half_le (Q_nonneg hfeas t) k hw
 
 end Sendov.Classical
