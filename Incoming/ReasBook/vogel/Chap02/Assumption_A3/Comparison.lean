@@ -6,33 +6,30 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import ReasLib.Analysis.Normed.Operator.BoundedLinearMap
 
-public section
+/-!
+# Bundling bounded linear maps
+
+Bundling a bounded linear map preserves its value at each input. Unbundling
+a continuous linear map and bundling it again recovers the original operator.
+-/
 
 universe u v w
 
-variable {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w}
-variable [NontriviallyNormedField 𝕜]
-variable [SeminormedAddCommGroup H₁] [NormedSpace 𝕜 H₁]
-variable [SeminormedAddCommGroup H₂] [NormedSpace 𝕜 H₂]
+/- vogel | Chap02.Assumption_A3 | ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Assumption_A3.Comparison
+Evaluating the bundled operator associated to `hf` recovers the original map.
+-/
+#check (@_root_.IsBoundedLinearMap.toContinuousLinearMap_apply :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [NontriviallyNormedField 𝕜]
+    [SeminormedAddCommGroup H₁] [NormedSpace 𝕜 H₁]
+    [SeminormedAddCommGroup H₂] [NormedSpace 𝕜 H₂]
+    {f : H₁ → H₂} (hf : IsBoundedLinearMap 𝕜 f) (x : H₁),
+    IsBoundedLinearMap.toContinuousLinearMap f hf x = f x)
 
-namespace IsBoundedLinearMap
-
-/-- Evaluating the bundled operator associated to `hf` recovers the original map. -/
-@[simp] theorem toContinuousLinearMap_apply {f : H₁ → H₂} (hf : IsBoundedLinearMap 𝕜 f)
-    (x : H₁) :
-    IsBoundedLinearMap.toContinuousLinearMap f hf x = f x :=
-  rfl
-
-end IsBoundedLinearMap
-
-namespace ContinuousLinearMap
-
-/-- Bundling the unbundled bounded-linearity witness of `K` recovers `K`. -/
-@[simp] theorem toContinuousLinearMap_isBoundedLinearMap (K : H₁ →L[𝕜] H₂) :
-    IsBoundedLinearMap.toContinuousLinearMap K K.isBoundedLinearMap = K := by
-  ext x
-  rfl
-
-end ContinuousLinearMap
+/- Bundling the unbundled bounded-linearity witness of `K` recovers `K`. -/
+#check (@_root_.ContinuousLinearMap.toContinuousLinearMap_isBoundedLinearMap :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [NontriviallyNormedField 𝕜]
+    [SeminormedAddCommGroup H₁] [NormedSpace 𝕜 H₁]
+    [SeminormedAddCommGroup H₂] [NormedSpace 𝕜 H₂] (K : H₁ →L[𝕜] H₂),
+    IsBoundedLinearMap.toContinuousLinearMap K K.isBoundedLinearMap = K)
