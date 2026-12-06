@@ -1,0 +1,76 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "685533ad4c3f11e183f6f97050f4c56f6ff11ecf0691a2a12bdbc0e7a5dbbd39",
+      "before_sha256": "294dfd66a6ed0de9adbe33a9dae3ceb4b6a62f76c69f3842f4bb83813f3ac278",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Definition_7_2.lean"
+    },
+    {
+      "after_sha256": "9e681fbee3ee9b42cef1b50d6c9b0aa1b1314864ed182655595a0b68cbdc1cf1",
+      "before_sha256": "25600a7e763c781f677c86952dac79053b8b3ff3b543efe7777ea61723be1352",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/GCV.lean"
+    },
+    {
+      "after_sha256": "7fd3dc8385d0c97cd47d0a70ab85d5b00b55397160f8f40fb860c37117afa6cc",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "gcvValue",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean",
+      "source_name": "gcvValue"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "gcvValue_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean",
+      "source_name": "gcvValue_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "gcv",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean",
+      "source_name": "gcv"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "gcv_eq_gcvValue",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean",
+      "source_name": "gcv_eq_gcvValue"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "IsGCVParameter",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean",
+      "source_name": "IsGCVParameter"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "IsGCVParameter_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GCV/Basic.lean",
+      "source_name": "IsGCVParameter_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Definition_7_2",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "685533ad4c3f11e183f6f97050f4c56f6ff11ecf0691a2a12bdbc0e7a5dbbd39",
+  "source_digest_before": "294dfd66a6ed0de9adbe33a9dae3ceb4b6a62f76c69f3842f4bb83813f3ac278",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Definition_7_2.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Definition_7_2.lean",
+      "ReasLib/Analysis/InverseProblems/GCV.lean",
+      "ReasLib/Analysis/InverseProblems/GCV/Basic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
