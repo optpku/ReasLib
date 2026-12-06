@@ -8,7 +8,7 @@ ReasBook module-path adaptation: Chengliang Tan.
 module
 
 public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Bounds
-public import ReasLib.MeasureTheory.Integral.PolynomialMoment
+public import ReasLib.MeasureTheory.Integral.PackedPolynomialMoment
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -83,5 +83,27 @@ theorem integral_moment_of (n k : ℕ) (hn : 2 ≤ n) (α : ℝ) (hα : 0 ≤ α
   have hM : 0 < M n := M_pos hn
   have h3 : (0 : ℝ) < 3 + α := three_add_pos hα
   exact integral_moment_rec (n := n) (k := k) (by positivity) (fun t => DQ_eq n hn α t hα)
+
+/-- For `2 ≤ n` and `0 ≤ α`, a numerator with the same evaluation as the integer
+weighted row gives the Sendov moment after division by `L * (2 * M n * (3 + α)) ^ k`,
+where positive `L` clears every row denominator. -/
+theorem integral_moment_packed (n k : ℕ) (hn : 2 ≤ n) (α : ℝ) (hα : 0 ≤ α)
+    (L : ℤ) (hL : 0 < L) (Nmom : List ℤ)
+    (hdvd : ∀ j, j < 2 * k + 1 → ((0 : ℕ) + j + 4 : ℤ) ∣ L)
+    (hNmom : horner α Nmom = horner α (wsum L 0 (quadraticPower (gg0 n) (gg1 n) (gg2 n) k))) :
+    (∫ t in (0 : ℝ)..1, t ^ 3 * Q n α t ^ k)
+      = horner α Nmom / ((L : ℝ) * (2 * M n * (3 + α)) ^ k) := by
+  have hM : 0 < M n := M_pos hn
+  have h3 : (0 : ℝ) < 3 + α := three_add_pos hα
+  have hD : (0 : ℝ) < 2 * M n * (3 + α) := by positivity
+  have hLR : (0 : ℝ) < (L : ℝ) := by exact_mod_cast hL
+  have hdvd' : ∀ j, j < (quadraticPower (gg0 n) (gg1 n) (gg2 n) k).length →
+      ((0 : ℕ) + j + 4 : ℤ) ∣ L := by
+    intro j hj
+    rw [length_quadraticPower] at hj
+    exact hdvd j hj
+  have hw := horner_wsum L (quadraticPower (gg0 n) (gg1 n) (gg2 n) k) 0 α hdvd'
+  rw [integral_moment_of n k hn α hα, hNmom, hw]
+  field_simp
 
 end Sendov.Classical
