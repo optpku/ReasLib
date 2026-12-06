@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 import ReasLib.StatisticalLearning.GaussianSobolevDense.Defs
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import ReasLib.MeasureTheory.Function.LpSeminorm
 
@@ -96,11 +97,14 @@ lemma cutoff_gradient_extra_term (f : E n → ℝ) (hf : MemLp f 2 (stdGaussianE
     have hCR : 0 ≤ C / R := div_nonneg hC.le hR.le
     calc
       _ ≤ eLpNorm ((C / R) • (fun x ↦ ‖f x‖)) 2 (stdGaussianE n) := by
-        apply eLpNorm_mono_real
+        have hmeas : AEStronglyMeasurable
+            (fun x ↦ f x • fderiv ℝ (smoothCutoffR R) x) (stdGaussianE n) :=
+          hf.aestronglyMeasurable.smul (measurable_fderiv ℝ _).aestronglyMeasurable
+        apply eLpNorm_mono_real hmeas
         intro x
         rw [norm_smul, Pi.smul_apply, smul_eq_mul, mul_comm ‖f x‖]
         exact mul_le_mul_of_nonneg_right (hbound R hR x) (norm_nonneg _)
-      _ = _ := by rw [eLpNorm_const_smul, Real.enorm_eq_ofReal hCR, eLpNorm_norm]
+      _ = _ := by rw [eLpNorm_const_smul, Real.enorm_eq_ofReal hCR, eLpNorm_norm _ hf.aestronglyMeasurable]
 
 /-- At a point on the sphere of positive radius `R`, a differentiable product that vanishes
 on the entire closed ball has zero Fréchet derivative. The ball determines the within-derivative
@@ -188,7 +192,10 @@ theorem tendsto_cutoff_W12 (f : E n → ℝ) (hf : MemW12Gaussian n f (stdGaussi
       · -- Eventually LHS ≤ RHS (only need for R > 0)
         filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with R (hR_pos : 0 < R)
         -- Need: ||∇(f * χ_R - f)|| ≤ ||(1-χ_R)∇f|| + ||f∇χ_R||
-        rw [eLpNorm_norm (f := fun x => fderiv ℝ (f * smoothCutoffR R - f) x)]
+        have hgrad_meas : AEStronglyMeasurable
+            (fderiv ℝ (f * smoothCutoffR R - f)) (stdGaussianE n) :=
+          (measurable_fderiv ℝ _).aestronglyMeasurable
+        rw [eLpNorm_norm _ hgrad_meas]
         have hnorm_bound : ∀ x, ‖fderiv ℝ (f * smoothCutoffR R - f) x‖ ≤
             ‖f x • fderiv ℝ (smoothCutoffR R) x‖ + ‖(1 - smoothCutoffR R x) • fderiv ℝ f x‖ := by
           intro x
@@ -326,7 +333,7 @@ theorem tendsto_cutoff_W12 (f : E n → ℝ) (hf : MemW12Gaussian n f (stdGaussi
         -- Step 1: Use pointwise bound
         have hstep1 : eLpNorm (fun x => fderiv ℝ (f * smoothCutoffR R - f) x) 2 (stdGaussianE n)
             ≤ eLpNorm (fun x => ‖term2 x‖ + ‖term1 x‖) 2 (stdGaussianE n) := by
-          apply eLpNorm_mono_real; intro x; exact hnorm_bound x
+          exact eLpNorm_mono_real hgrad_meas hnorm_bound
         -- Apply the seminorm triangle inequality to the two norm functions.
         have hmeas1 : AEStronglyMeasurable term2 (stdGaussianE n) :=
           hf_L2.aestronglyMeasurable.smul hcont_fderiv.aestronglyMeasurable
@@ -336,8 +343,10 @@ theorem tendsto_cutoff_W12 (f : E n → ℝ) (hf : MemW12Gaussian n f (stdGaussi
         change eLpNorm ((fun x => ‖term2 x‖) + (fun x => ‖term1 x‖)) 2 (stdGaussianE n) ≤
           eLpNorm term1 2 (stdGaussianE n) + eLpNorm term2 2 (stdGaussianE n)
         rw [add_comm (eLpNorm term1 2 (stdGaussianE n)) (eLpNorm term2 2 (stdGaussianE n))]
-        simpa only [eLpNorm_norm] using
-          eLpNorm_add_le hmeas1.norm hmeas2.norm (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+        simpa only [eLpNorm_norm _ hmeas1, eLpNorm_norm _ hmeas2] using
+          eLpNorm_add_le (μ := stdGaussianE n)
+            (f := fun x ↦ ‖term2 x‖) (g := fun x ↦ ‖term1 x‖)
+            (by norm_num : (1 : ℝ≥0∞) ≤ 2)
 
     -- Then square the limit using ENNReal.Tendsto.pow
     have hsq := ENNReal.Tendsto.pow (n := 2) hgrad_tendsto

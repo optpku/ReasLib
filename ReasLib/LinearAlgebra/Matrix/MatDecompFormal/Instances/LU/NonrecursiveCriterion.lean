@@ -242,11 +242,12 @@ theorem reindex_luSchurSlice_fin_eq_headTailSchurComplement
         (luSchurSlice (Fin (n + 1)) A) =
       Matrix.headTailSchurComplement
         (Matrix.reindex (Fin.headTailEquiv n) (Fin.headTailEquiv n) A) := by
+  rw [Matrix.headTailSchurComplement, Matrix.invOf_eq_nonsing_inv]
   ext i j
   simp [luFinTailEquiv, luSchurSlice, pluSchurSlice, pluHeadTailPlain,
-    Matrix.headTailSchurComplement, pluPivotLowerFactor, pluHeadInv,
+    pluPivotLowerFactor, pluHeadInv,
     Matrix.toBlocks₂₂, Matrix.toBlocks₂₁, Matrix.toBlocks₁₂, Matrix.toBlocks₁₁,
-    Matrix.reindex_apply, Matrix.mul_apply, finSuccAboveOrderIso_apply]
+    Matrix.reindex_apply, Matrix.mul_apply, finSuccAboveOrderIso_apply, Ring.inverse_eq_inv]
 
 /--
 The leading-principal-minor criterion implies the recursive readiness consumed
@@ -388,7 +389,8 @@ decreasing_by
         (p := fun a : x.ι => a ≠ @headElem x.ι _ _ hι)
         (x := @headElem x.ι _ _ hι)
         (by simp))
-  simpa [SquareUniverse.ofMatrix, y] using hlt
+  change Fintype.card (@LUTailIdx x.ι _ _ hι) < Fintype.card x.ι
+  exact hlt
 
 /-- A matrix with nonzero head pivots throughout Schur descent is recursively LU pivot-ready. -/
 theorem luRecursivePivotReady_of_nonzeroLUSchurPivots

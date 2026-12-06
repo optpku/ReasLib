@@ -88,7 +88,7 @@ noncomputable def tridiagonalizationStepBasis
     OrthonormalBasis ι ℂ (EuclideanSpace ℂ ι) :=
   @InnerProductSpace.gramSchmidtOrthonormalBasis
     ℂ (EuclideanSpace ℂ ι) _ _ _ ι _ (tridiagonalizationInitialIntervals ι)
-    _ _ _ (by simp) (tridiagonalizationGramSchmidtInput A c)
+    _ _ (by simp) (tridiagonalizationGramSchmidtInput A c)
 
 /-- At the least index, the Gram-Schmidt basis vector equals the initial vector
 from the boundary column `c`. -/
@@ -103,10 +103,10 @@ lemma tridiagonalizationStepBasis_head
     simp [f, tridiagonalizationGramSchmidtInput]
   have hgs :
       @InnerProductSpace.gramSchmidt ℂ (EuclideanSpace ℂ ι) _ _ _ ι _
-        (tridiagonalizationInitialIntervals ι) _ f (headElem (α := ι)) =
+        (tridiagonalizationInitialIntervals ι) f (headElem (α := ι)) =
       tridiagonalizationFirstVec c :=
     (@InnerProductSpace.gramSchmidt_bot ℂ (EuclideanSpace ℂ ι) _ _ _ ι _
-      Fintype.toLocallyFiniteOrder (tridiagonalizationOrderBot ι) _ f).trans hf
+      Fintype.toLocallyFiniteOrder (tridiagonalizationOrderBot ι) f).trans hf
   have hfirst_ne : tridiagonalizationFirstVec c ≠ 0 := by
     intro hzero
     have hnorm := congrArg norm hzero
@@ -114,12 +114,12 @@ lemma tridiagonalizationStepBasis_head
     norm_num at hnorm
   have hnormed_ne :
       @InnerProductSpace.gramSchmidtNormed ℂ (EuclideanSpace ℂ ι) _ _ _ ι _
-        (tridiagonalizationInitialIntervals ι) _ f (headElem (α := ι)) ≠ 0 := by
+        (tridiagonalizationInitialIntervals ι) f (headElem (α := ι)) ≠ 0 := by
     simp [InnerProductSpace.gramSchmidtNormed, hgs, hfirst_ne,
       tridiagonalizationFirstVec_norm c]
   have happly := @InnerProductSpace.gramSchmidtOrthonormalBasis_apply
     ℂ (EuclideanSpace ℂ ι) _ _ _ ι _ (tridiagonalizationInitialIntervals ι)
-    _ _ _ (by simp) f (headElem (α := ι)) hnormed_ne
+    _ _ (by simp) f (headElem (α := ι)) hnormed_ne
   unfold tridiagonalizationStepBasis
   rw [happly, InnerProductSpace.gramSchmidtNormed, hgs]
   simp [tridiagonalizationFirstVec_norm c]
@@ -233,7 +233,7 @@ private lemma tridiagonalizationStepBasis_inner_A_firstVec_zero_of_tail_rank_pos
     simpa [tridiagonalizationStepBasis, f] using
       (@InnerProductSpace.gramSchmidtOrthonormalBasis_inv_triangular
         ℂ (EuclideanSpace ℂ ι) _ _ _ ι _ (tridiagonalizationInitialIntervals ι)
-        _ _ _ (by simp) f j (i : ι) hji)
+        _ _ (by simp) f j (i : ι) hji)
   simpa [hfj] using htri
 
 /-- For a positive-dimensional matrix-column pair, the conjugated matrix has

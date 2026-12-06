@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 import ReasLib.StatisticalLearning.RMT.Lieb
+import ReasLib.MeasureTheory.Measure.Measurability
 import ReasLib.MeasureTheory.Matrix
 import ReasLib.Analysis.SpecialFunctions.Exponential
 import ReasLib.Analysis.Matrix.PositiveIntegral
@@ -816,7 +817,7 @@ theorem matrixBernstein_lieb_recursion_of_independent {n N : ℕ}
   have hμsProb (i : Fin N) : IsProbabilityMeasure (μs i) :=
     Measure.isProbabilityMeasure_map (hX_ae i)
   have hφ : AEMeasurable φ μ :=
-    aemeasurable_pi_lambda _ hX_ae
+    AEMeasurable.of_eval hX_ae
   have hmap_eq : μ.map φ = Measure.pi μs := by
     unfold MatrixBernsteinIndependent at h_independent
     simpa [φ, μs, Mat] using

@@ -21,7 +21,7 @@ matrix by extending the factors in the head-tail block decomposition.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Framework
 open MatDecompFormal.Components
 open MatDecompFormal.Components.Properties

@@ -1037,8 +1037,7 @@ theorem l1BallImage_coveringNumber_le {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 < ε)
           Finset.mem_image.mpr ⟨f, Finset.mem_univ f, rfl⟩
         simp only [N, maureyNet, this]
       have hdist : dist v (maureyAvg x R k f) ≤ ε := by
-        rw [hv_eq, dist_comm]
-        exact hf
+        exact (dist_comm _ _).trans_le (hv_eq.symm ▸ hf)
       exact Set.mem_iUnion₂.mpr ⟨_, hmem, Metric.mem_closedBall.mpr hdist⟩
     exact (coveringNumber_le_card hnet).trans hcard
 

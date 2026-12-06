@@ -59,7 +59,7 @@ instance (pi : S → ProbabilityMeasure A) :
   IsMarkovKernel (MDPSpec.pi_kernel pi):= by
   constructor
   intro s
-  simp [MDPSpec.pi_kernel]
+  change IsProbabilityMeasure (pi s : Measure A)
   infer_instance
 
 noncomputable def MDPSpec.pi_kernel₁ (pi : S → ProbabilityMeasure A) :
@@ -89,7 +89,7 @@ noncomputable def MDPSpec.transition_kernel :
 instance : IsMarkovKernel mdp_spec.transition_kernel := by
   constructor
   intro sa
-  simp [MDPSpec.transition_kernel]
+  change IsProbabilityMeasure (mdp_spec.P sa : Measure S)
   infer_instance
 
 noncomputable def MDPSpec.induced_chain (pi : S → ProbabilityMeasure A) :
@@ -121,10 +121,10 @@ noncomputable def FiniteMDP.MRP : FiniteMRP (S := S × A) := {
 omit [Nonempty S] [Nonempty A] in
 lemma FiniteMDP.MRP.P_apply (y : S × A) (s : S) (a : A) :
   MDP.MRP.P y (s, a) = MDP.P y {s} * MDP.pi s {a} := by
-  simp [FiniteMRP.P, kernel_mat, MRP, MDPSpec.induced_chain,
-    Kernel.compProd_apply]
-  simp [MDPSpec.pi_kernel₁, MDPSpec.pi_kernel, MDPSpec.transition_kernel]
-  simp [Set.preimage, lintegral_fintype]
+  change ((MDP.transition_kernel ⊗ₖ MDPSpec.pi_kernel₁ MDP.pi) y {(s, a)}).toReal = _
+  rw [Kernel.compProd_apply (measurableSet_singleton _)]
+  change (∫⁻ x, (MDP.pi x : Measure A) (Prod.mk x ⁻¹' {(s, a)}) ∂(MDP.P y : Measure S)).toReal = _
+  simp only [Set.preimage, Set.mem_singleton_iff, Prod.mk.injEq, lintegral_fintype]
   have : ∀ x ∈ univ, ((MDP.pi x) : Measure A) {z | x = s ∧ z = a} *
     ((MDP.P y) : Measure S) {x} =
     if x = s then ((MDP.P y) {s} * (MDP.pi s) {a} : ℝ≥0∞) else (0 : ℝ≥0∞) := by

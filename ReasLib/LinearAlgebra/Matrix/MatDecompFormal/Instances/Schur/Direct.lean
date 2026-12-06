@@ -21,7 +21,7 @@ universe u
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Components
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Components.Properties
@@ -218,14 +218,8 @@ theorem schur_lift_from_ready
         Ablk =
           (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 Ablk.toBlocks₂₂ :
             Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K) := by
-      calc
-        Ablk =
-            (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ Ablk.toBlocks₂₁ Ablk.toBlocks₂₂ :
-              Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K) := by
-              exact (fromBlocks_toBlocks Ablk).symm
-        _ = (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 Ablk.toBlocks₂₂ :
-              Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K) := by
-              rw [hA21]
+      exact (fromBlocks_toBlocks Ablk).symm.trans
+        (congrArg (fun B ↦ fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ B Ablk.toBlocks₂₂) hA21)
     rw [hfrom, hA22, hPblk_inv]
     have htop : Ablk.toBlocks₁₂ * P' * P'⁻¹ = Ablk.toBlocks₁₂ :=
       P'.mul_nonsing_inv_cancel_right Ablk.toBlocks₁₂ hPdet
@@ -296,14 +290,8 @@ theorem unitarySchur_lift_from_ready
         Ablk =
           (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 Ablk.toBlocks₂₂ :
             Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ) := by
-      calc
-        Ablk =
-            (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ Ablk.toBlocks₂₁ Ablk.toBlocks₂₂ :
-              Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ) := by
-              exact (fromBlocks_toBlocks Ablk).symm
-        _ = (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 Ablk.toBlocks₂₂ :
-              Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ) := by
-              rw [hA21]
+      exact (fromBlocks_toBlocks Ablk).symm.trans
+        (congrArg (fun B ↦ fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ B Ablk.toBlocks₂₂) hA21)
     have htop : Ablk.toBlocks₁₂ * Q' * Q'ᴴ = Ablk.toBlocks₁₂ := by
       calc
         Ablk.toBlocks₁₂ * Q' * Q'ᴴ = Ablk.toBlocks₁₂ * (Q' * Q'ᴴ) := by
@@ -314,10 +302,9 @@ theorem unitarySchur_lift_from_ready
         Qblkᴴ =
           (fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 Q'ᴴ :
             Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ) := by
-      ext i j
-      rcases i with (_ | i)
-      · rcases j with (_ | j) <;> simp [Qblk, Matrix.conjTranspose_apply]
-      · rcases j with (_ | j) <;> simp [Qblk, Matrix.conjTranspose_apply]
+      change (fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 Q' :
+        Matrix (Unit ⊕ SchurTailIdx ι) (Unit ⊕ SchurTailIdx ι) ℂ)ᴴ = _
+      simp only [Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_one, Matrix.conjTranspose_zero]
     rw [hfrom, hA22, hQblk_conj]
     have hPlain : fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 (Q' * T' * Q'ᴴ) =
         fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 Q' *

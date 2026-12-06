@@ -211,22 +211,19 @@ theorem ae_tendsto_of_iterates_iid_samples
       apply this.trans
       apply Eventually.of_forall
       intro ω
-      simp [Finite.integral_fintype_kernel_iter, Finite.kernel_mat]
-      simp [-PMF.toMeasure_apply_fintype, FiniteMRP.aug_chain_iid]
-
-      have : ∀ y : S × S, MeasurableSet {y} := by simp
-      conv_lhs =>
-        congr; rfl; ext y
-        rw [PMF.toMeasure_apply_singleton]
-        congr; congr;
-        change (fun y => ENNReal.ofReal _) y; rfl; rfl
-        apply this
-      conv_lhs =>
-        congr; rfl; ext y; congr; simp
-        rw [ENNReal.toReal_ofReal]; rfl
-        apply mul_nonneg
-        apply hμ.nonneg
-        apply (hP.stochastic y.1).nonneg
+      have hk (y : S × S) :
+          Finite.kernel_mat mrp.aug_chain_iid (ω n) y = mrp.μ y.1 * mrp.P y.1 y.2 := by
+        change (mrp.aug_chain_iid.kernel (ω n) {y}).toReal = _
+        have hkernel : mrp.aug_chain_iid.kernel (ω n) {y} =
+            ENNReal.ofReal (mrp.μ y.1 * mrp.P y.1 y.2) := by
+          dsimp [FiniteMRP.aug_chain_iid, Function.comp_def]
+          rw [PMF.toMeasure_apply_singleton _ y (measurableSet_singleton y)]
+          rfl
+        rw [hkernel, ENNReal.toReal_ofReal (mul_nonneg (hμ.nonneg y.1)
+          ((hP.stochastic y.1).nonneg y.2))]
+      change (∫ y, H (wn (frestrictLe n ω), y) ∂(mrp.aug_chain_iid.kernel.iter (n.succ - n)) (ω n)) = _
+      rw [show n.succ - n = 1 by omega, Finite.integral_fintype_kernel_iter, pow_one]
+      simp_rw [hk]
       simp [H, smul_sub, smul_smul, ←sum_smul, ←sum_mul]
       rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
       simp
