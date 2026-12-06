@@ -108,9 +108,9 @@ private lemma aemeasurablePointMultiplierObservable
     (restart : SafeguardedRestart h oracle ℙ x₀ multiplier₀ params K hK X)
     (i : ℕ) : AEMeasurable (pointMultiplierObservable restart i) ℙ := by
   -- Assemble the two trajectories coordinatewise from the scheduled-run API.
-  exact (aemeasurable_pi_lambda _ fun k ↦
+  exact (aemeasurable_pi_iff.2 fun k ↦
     (restart.attempt i).aemeasurable_point k).prodMk
-      (aemeasurable_pi_lambda _ fun k ↦
+      (aemeasurable_pi_iff.2 fun k ↦
         (restart.attempt i).aemeasurable_multiplier k)
 
 /-- The uniform selector is independent of the point

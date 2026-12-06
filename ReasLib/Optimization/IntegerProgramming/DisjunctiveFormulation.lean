@@ -261,7 +261,7 @@ theorem flattenSelectorParts_unflattenSelectorParts
     flattenSelectorParts (unflattenSelectorParts y) = y := by
   -- The same coordinate equivalence reconstructs the original flattened auxiliary block.
   funext a
-  simp [unflattenSelectorParts, flattenSelectorParts]
+  exact congrArg y ((Fintype.equivFin (Fin k × Fin n)).apply_symm_apply a)
 
 /-- Decode one flattened auxiliary selector coordinate into its
 underlying `(polytope part, visible coordinate)` pair. -/
@@ -493,7 +493,7 @@ private theorem selectorConeRealBlock_eta
   · intro i
     simp
   · intro a
-    simp [flattenSelectorParts, unflattenSelectorParts]
+    rw [Fin.append_right, flattenSelectorParts_unflattenSelectorParts]
 
 /-- Each scaled polytope constraint
 `(A i).map (Rat.castHom ℝ) *ᵥ xParts i ≤ δ i • b i` can be rewritten as a selector-lift row with
@@ -771,6 +771,7 @@ private theorem selectorConeWitnessPolyhedron_isRationalMixedPolyhedron
   exact ⟨Fintype.card (SelectorConeLiftRow (n := n) (t := t) m), selectorConeWitnessIntMatrix m b r,
     selectorConeWitnessRealMatrix m A, selectorConeWitnessRhs m, rfl⟩
 
+set_option maxHeartbeats 800000 in
 /-- The canonical selector/cone witness projects to exactly the union of
 the rational matrix polytope pieces translated by the common integral cone. -/
 private theorem mem_selectorConeWitnessProjection_iff
@@ -791,11 +792,11 @@ private theorem mem_selectorConeWitnessProjection_iff
     selectorConeWitnessRowEquiv m
   let intMatrix :
       Matrix (Fin (Fintype.card (SelectorConeLiftRow (n := n) (t := t) m)))
-        (Fin (k + t)) ℚ := fun row j ↦
+        (Fin (k + t)) ℚ := Matrix.of fun row j ↦
           selectorConeLiftIntCoeff m b r (rowEquiv.symm row) j
   let realMatrix :
       Matrix (Fin (Fintype.card (SelectorConeLiftRow (n := n) (t := t) m)))
-        (Fin (n + selectorConeRealAuxDim k n)) ℚ := fun row a ↦
+        (Fin (n + selectorConeRealAuxDim k n)) ℚ := Matrix.of fun row a ↦
           selectorConeLiftRealCoeff m A (rowEquiv.symm row) a
   let rhs :
       Fin (Fintype.card (SelectorConeLiftRow (n := n) (t := t) m)) → ℚ := fun row ↦
@@ -831,7 +832,7 @@ private theorem mem_selectorConeWitnessProjection_iff
               (rowEquiv (SelectorConeLiftRow.component (n := n) (t := t) i s)) =
             ((A i).map (Rat.castHom ℝ) *ᵥ xParts i) s + (((-(b i s) : ℚ) : ℝ) * (δInt i : ℝ)) := by
       intro i s
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedComponentRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)) i s)
@@ -842,7 +843,7 @@ private theorem mem_selectorConeWitnessProjection_iff
               (rowEquiv (SelectorConeLiftRow.xEqLe (n := n) (t := t) l)) =
             x l - (∑ i : Fin k, xParts i l) - ∑ j : Fin t, (μInt j : ℝ) * (r j l : ℝ) := by
       intro l
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedXEqLeRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)) l)
@@ -853,7 +854,7 @@ private theorem mem_selectorConeWitnessProjection_iff
               (rowEquiv (SelectorConeLiftRow.xEqGe (n := n) (t := t) l)) =
             -x l + (∑ i : Fin k, xParts i l) + ∑ j : Fin t, (μInt j : ℝ) * (r j l : ℝ) := by
       intro l
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedXEqGeRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)) l)
@@ -862,7 +863,7 @@ private theorem mem_selectorConeWitnessProjection_iff
             ((realMatrix.map (Rat.castHom ℝ)) *ᵥ Fin.append x y))
             (rowEquiv (SelectorConeLiftRow.selectorSumLe (n := n) (t := t))) =
           ∑ i : Fin k, (δInt i : ℝ) := by
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedSelectorSumLeRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)))
@@ -871,7 +872,7 @@ private theorem mem_selectorConeWitnessProjection_iff
             ((realMatrix.map (Rat.castHom ℝ)) *ᵥ Fin.append x y))
             (rowEquiv (SelectorConeLiftRow.selectorSumGe (n := n) (t := t))) =
           -(∑ i : Fin k, (δInt i : ℝ)) := by
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedSelectorSumGeRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)))
@@ -882,7 +883,7 @@ private theorem mem_selectorConeWitnessProjection_iff
               (rowEquiv (SelectorConeLiftRow.deltaNonneg (n := n) (t := t) i)) =
             -((δInt i : ℝ)) := by
       intro i
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedDeltaNonnegRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)) i)
@@ -893,7 +894,7 @@ private theorem mem_selectorConeWitnessProjection_iff
               (rowEquiv (SelectorConeLiftRow.muNonneg (n := n) (t := t) j)) =
             -((μInt j : ℝ)) := by
       intro j
-      simpa [intMatrix, realMatrix, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
+      simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, Matrix.mulVec, dotProduct, hIntEta, hRealEta,
         add_comm, add_left_comm, add_assoc] using
         (selectorConePackedMuNonnegRow_eval (A := A) (b := b) (r := r) (x := x)
           (xParts := xParts) (δ := fun i ↦ (δInt i : ℝ)) (μ := fun j ↦ (μInt j : ℝ)) j)
@@ -1123,7 +1124,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 =
               ((A i).map (Rat.castHom ℝ) *ᵥ xParts i) s +
                 (((-(b i s) : ℚ) : ℝ) * (δNat i : ℝ)) := by
-                  simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                  simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                     add_comm, add_left_comm, add_assoc] using
                     (selectorConePackedComponentRow_eval (A := A) (b := b) (r := r) (x := x)
                       (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))
@@ -1152,7 +1153,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 (rowEquiv (SelectorConeLiftRow.xEqLe (n := n) (t := t) l)))
                 =
               x l - (∑ i : Fin k, xParts i l) - ∑ j : Fin t, (μNat j : ℝ) * (r j l : ℝ) := by
-                  simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                  simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                     add_comm, add_left_comm, add_assoc] using
                     (selectorConePackedXEqLeRow_eval (A := A) (b := b) (r := r) (x := x)
                       (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))
@@ -1181,7 +1182,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 (rowEquiv (SelectorConeLiftRow.xEqGe (n := n) (t := t) l)))
                 =
               -x l + (∑ i : Fin k, xParts i l) + ∑ j : Fin t, (μNat j : ℝ) * (r j l : ℝ) := by
-                  simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                  simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                     add_comm, add_left_comm, add_assoc] using
                     (selectorConePackedXEqGeRow_eval (A := A) (b := b) (r := r) (x := x)
                       (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))
@@ -1206,7 +1207,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 ((realMatrix.map (Rat.castHom ℝ)) *ᵥ Fin.append x (flattenSelectorParts xParts)))
                 (rowEquiv (SelectorConeLiftRow.selectorSumLe (n := n) (t := t))))
                 = ∑ i : Fin k, (δNat i : ℝ) := by
-                    simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                    simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                       add_comm, add_left_comm, add_assoc] using
                       (selectorConePackedSelectorSumLeRow_eval (A := A) (b := b) (r := r) (x := x)
                         (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))
@@ -1233,7 +1234,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 ((realMatrix.map (Rat.castHom ℝ)) *ᵥ Fin.append x (flattenSelectorParts xParts)))
                 (rowEquiv (SelectorConeLiftRow.selectorSumGe (n := n) (t := t))))
                 = -(∑ i : Fin k, (δNat i : ℝ)) := by
-                    simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                    simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                       add_comm, add_left_comm, add_assoc] using
                       (selectorConePackedSelectorSumGeRow_eval (A := A) (b := b) (r := r) (x := x)
                         (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))
@@ -1258,7 +1259,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 ((realMatrix.map (Rat.castHom ℝ)) *ᵥ Fin.append x (flattenSelectorParts xParts)))
                 (rowEquiv (SelectorConeLiftRow.deltaNonneg (n := n) (t := t) i)))
                 = -((δNat i : ℝ)) := by
-                    simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                    simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                       add_comm, add_left_comm, add_assoc] using
                       (selectorConePackedDeltaNonnegRow_eval (A := A) (b := b) (r := r) (x := x)
                         (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))
@@ -1283,7 +1284,7 @@ private theorem mem_selectorConeWitnessProjection_iff
                 ((realMatrix.map (Rat.castHom ℝ)) *ᵥ Fin.append x (flattenSelectorParts xParts)))
                 (rowEquiv (SelectorConeLiftRow.muNonneg (n := n) (t := t) j)))
                 = -((μNat j : ℝ)) := by
-                    simpa [intMatrix, realMatrix, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
+                    simpa [intMatrix, realMatrix, Matrix.map_apply, Matrix.of_apply, rowEquiv, z, zReal, hzRealEta, Matrix.mulVec, dotProduct,
                       add_comm, add_left_comm, add_assoc] using
                       (selectorConePackedMuNonnegRow_eval (A := A) (b := b) (r := r) (x := x)
                         (xParts := xParts) (δ := fun i ↦ (δNat i : ℝ))

@@ -217,7 +217,7 @@ private theorem escapeToSingletonProbability_eq_tailEvent_mass (a z : E) :
     exact escapeWitness_iff_tailHitBefore X a z ω
   rw [escapeToSetProbability_def, hEvent, realizationPathKernel_apply]
   exact (Measure.map_apply (μ := (P a : Measure Ω))
-    (measurable_pi_lambda _ hReal.measurable_process)
+    (measurable_pi_iff.2 hReal.measurable_process)
     (Stream'.measurable_tail (measurableSet_hitBeforePathEvent a z))).symm
 
 /-- The unshifted path event has real mass equal to the finite first-entrance probability
@@ -233,7 +233,7 @@ private theorem realizationPathKernel_real_hitBeforePathEvent_eq_F_A
     simpa [hitBeforePathEvent, firstEntranceAtStateEvent] using
       (hitsBoundaryAtTarget_iff_exists X haz 0 ω).symm
   rw [realizationPathKernel_apply, Measure.real_def,
-    Measure.map_apply (measurable_pi_lambda _ hReal.measurable_process)
+    Measure.map_apply (measurable_pi_iff.2 hReal.measurable_process)
       (measurableSet_hitBeforePathEvent a z), hEvent]
   rfl
 

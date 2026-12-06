@@ -738,7 +738,7 @@ lemma boundedMaximalLocallyFiniteFree_isPolyhedron
   choose f hf using hSeparates
   let e : Fin T.card ≃ ↑T := (Finset.equivFin T).symm
   let A : Matrix (Fin ((q + q) + T.card)) (Fin q) ℝ :=
-    fun i ↦ Fin.addCases (coordinateBoxMatrix q)
+    Matrix.of fun i ↦ Fin.addCases (fun k j ↦ coordinateBoxMatrix q k j)
       (fun k j ↦ f (e k) (Pi.single j 1)) i
   let b : Fin ((q + q) + T.card) → ℝ :=
     Fin.addCases (fun _ ↦ R) (fun k ↦ f (e k) (e k))
@@ -749,6 +749,7 @@ lemma boundedMaximalLocallyFiniteFree_isPolyhedron
     refine Fin.addCases ?_ ?_ row
     · intro i
       have hArow : A (Fin.castAdd T.card i) = coordinateBoxMatrix q i := by
+        funext j
         simp [A]
       have hbrow : b (Fin.castAdd T.card i) = R := by
         simp [b]
@@ -766,6 +767,7 @@ lemma boundedMaximalLocallyFiniteFree_isPolyhedron
         (show x ∈ closure (interior Q) by rwa [hClosureInterior])
       have hArow : A (Fin.natAdd (q + q) k) =
           fun j ↦ f (e k) (Pi.single j 1) := by
+        funext j
         simp [A]
       have hbrow : b (Fin.natAdd (q + q) k) = f (e k) (e k) := by
         simp [b]
@@ -775,6 +777,7 @@ lemma boundedMaximalLocallyFiniteFree_isPolyhedron
     -- The first block of rows of `P` is precisely the coordinate box.
     intro x hx row
     have hArow : A (Fin.castAdd T.card row) = coordinateBoxMatrix q row := by
+      funext j
       simp [A]
     have hbrow : b (Fin.castAdd T.card row) = R := by
       simp [b]
@@ -800,6 +803,7 @@ lemma boundedMaximalLocallyFiniteFree_isPolyhedron
       have hrow := hy (Fin.natAdd (q + q) k)
       have hArow : A (Fin.natAdd (q + q) k) =
           fun j ↦ f (e k) (Pi.single j 1) := by
+        funext j
         simp [A]
       have hbrow : b (Fin.natAdd (q + q) k) = f (e k) (e k) := by
         simp [b]

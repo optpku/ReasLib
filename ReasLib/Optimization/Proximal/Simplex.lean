@@ -581,12 +581,12 @@ lemma simplexL1Payoff_inf_sup_le_sup_inf_of_saddle (n : ℕ) (xbar gbar : Fin n 
 objective attains its minimum on the standard simplex for arbitrary `xbar` and `L`. -/
 lemma exists_simplexL1PrimalMinimizer (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
     (hn : 0 < n) :
-    ∃ xstar ∈ stdSimplex ℝ (Fin n),
+    ∃ xstar ∈ standardSimplex ℝ (Fin n),
       IsMinOn
         (fun x =>
           (∑ i, gbar i * (x i - xbar i)) +
             (1 / 2 : ℝ) * L * (∑ i, |x i - xbar i|) ^ (2 : ℕ))
-        (stdSimplex ℝ (Fin n)) xstar := by
+        (standardSimplex ℝ (Fin n)) xstar := by
   let f : (Fin n → ℝ) → ℝ := fun x =>
     (∑ i, gbar i * (x i - xbar i)) + (1 / 2 : ℝ) * L * (∑ i, |x i - xbar i|) ^ (2 : ℕ)
   have hlin : Continuous (fun x : Fin n → ℝ => ∑ i, gbar i * (x i - xbar i)) :=
@@ -601,13 +601,13 @@ lemma exists_simplexL1PrimalMinimizer (n : ℕ) (xbar gbar : Fin n → ℝ) (L :
 at a positive donor coordinate is bounded by the coefficient adjusted by the right
 slope at any receiver coordinate. -/
 private lemma simplexL1Primal_transfer_le (n : ℕ) (xbar gbar xstar : Fin n → ℝ)
-    (L : ℝ) (hL : 0 < L) (hxstar : xstar ∈ stdSimplex ℝ (Fin n))
+    (L : ℝ) (hL : 0 < L) (hxstar : xstar ∈ standardSimplex ℝ (Fin n))
     (hxmin :
       IsMinOn
         (fun x =>
           (∑ i, gbar i * (x i - xbar i)) +
             (1 / 2 : ℝ) * L * (∑ i, |x i - xbar i|) ^ (2 : ℕ))
-        (stdSimplex ℝ (Fin n)) xstar)
+        (standardSimplex ℝ (Fin n)) xstar)
     {i j : Fin n} (hpos : 0 < xstar i) :
     let h : Fin n → ℝ := fun k => xstar k - xbar k
     let a : ℝ := ∑ k, |h k|
@@ -699,7 +699,7 @@ private lemma simplexL1Primal_transfer_le (n : ℕ) (xbar gbar xstar : Fin n →
         exact le_trans htle ht0_le'
       let x' : Fin n → ℝ := fun k =>
         if k = i then xstar k - t else if k = j then xstar k + t else xstar k
-      have hx' : x' ∈ stdSimplex ℝ (Fin n) := by
+      have hx' : x' ∈ standardSimplex ℝ (Fin n) := by
         have hshift : x' = xstar + t • (Pi.single j 1 - Pi.single i 1) := by
           funext k
           by_cases hki : k = i
@@ -938,13 +938,13 @@ Its entries match the displacement signs away from zero and are bounded in absol
 by `L` times the ℓ¹ displacement. The shifted coefficients are constant on the positive
 support of the minimizer and bounded below by that constant everywhere. -/
 lemma exists_simplexL1DualCertificate (n : ℕ) (xbar gbar xstar : Fin n → ℝ)
-    (L : ℝ) (hL : 0 < L) (hxstar : xstar ∈ stdSimplex ℝ (Fin n))
+    (L : ℝ) (hL : 0 < L) (hxstar : xstar ∈ standardSimplex ℝ (Fin n))
     (hxmin :
       IsMinOn
         (fun x =>
           (∑ i, gbar i * (x i - xbar i)) +
             (1 / 2 : ℝ) * L * (∑ i, |x i - xbar i|) ^ (2 : ℕ))
-        (stdSimplex ℝ (Fin n)) xstar) :
+        (standardSimplex ℝ (Fin n)) xstar) :
     let h : Fin n → ℝ := fun i => xstar i - xbar i
     let a : ℝ := ∑ i, |h i|
     ∃ c : ℝ, ∃ sstar : Fin n → ℝ,
@@ -1088,10 +1088,10 @@ lemma exists_simplexL1DualCertificate (n : ℕ) (xbar gbar xstar : Fin n → ℝ
 /-- A simplex point minimizes the linear displacement pairing if its coefficients
 equal a global lower bound on its positive support. -/
 private lemma simplexL1Payoff_displaced_linear_le (n : ℕ) (xbar xstar r : Fin n → ℝ) {c : ℝ}
-    (hxstar : xstar ∈ stdSimplex ℝ (Fin n))
+    (hxstar : xstar ∈ standardSimplex ℝ (Fin n))
     (hconst : ∀ i, 0 < xstar i → r i = c)
     (hbound : ∀ i, c ≤ r i) :
-    ∀ x ∈ stdSimplex ℝ (Fin n),
+    ∀ x ∈ standardSimplex ℝ (Fin n),
       ∑ i, r i * (xstar i - xbar i) ≤ ∑ i, r i * (x i - xbar i) := by
   classical
   intro x hx
@@ -1121,8 +1121,8 @@ private lemma simplexL1Payoff_displaced_linear_le (n : ℕ) (xbar xstar r : Fin 
 has a saddle point with feasible primal coordinate and unrestricted dual coordinate. -/
 lemma exists_simplexL1Payoff_saddlePoint (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
     (hL : 0 < L) (hn : 0 < n) :
-    ∃ xstar ∈ stdSimplex ℝ (Fin n), ∃ sstar : Fin n → ℝ,
-      IsSaddlePointOn (stdSimplex ℝ (Fin n)) Set.univ (simplexL1Payoff L xbar gbar)
+    ∃ xstar ∈ standardSimplex ℝ (Fin n), ∃ sstar : Fin n → ℝ,
+      IsSaddlePointOn (standardSimplex ℝ (Fin n)) Set.univ (simplexL1Payoff L xbar gbar)
         xstar sstar := by
   obtain ⟨xstar, hxstar, hxmin⟩ := exists_simplexL1PrimalMinimizer n xbar gbar L hn
   obtain ⟨c, sstar, hmatch, hbound, hconst, hboundR⟩ :=
@@ -1145,10 +1145,10 @@ lemma simplexL1Payoff_inf_sup_eq_sup_inf (n : ℕ) (xbar gbar : Fin n → ℝ) (
     sInf
         ((fun x =>
             sSup ((simplexL1Payoff L xbar gbar x) '' (Set.univ : Set (Fin n → ℝ)))) ''
-          stdSimplex ℝ (Fin n)) =
+          standardSimplex ℝ (Fin n)) =
       sSup
         ((fun s =>
-            sInf ((fun x => simplexL1Payoff L xbar gbar x s) '' stdSimplex ℝ (Fin n))) ''
+            sInf ((fun x => simplexL1Payoff L xbar gbar x s) '' standardSimplex ℝ (Fin n))) ''
           (Set.univ : Set (Fin n → ℝ))) := by
   by_cases hn : 0 < n
   · refine le_antisymm ?_ (simplexL1Payoff_sup_inf_le_inf_sup n xbar gbar L hn hL)
@@ -1159,11 +1159,11 @@ lemma simplexL1Payoff_inf_sup_eq_sup_inf (n : ℕ) (xbar gbar : Fin n → ℝ) (
         fun x hx => hsaddle x hx sstar (Set.mem_univ sstar)⟩
   · have hzero : n = 0 := Nat.eq_zero_of_not_pos hn
     subst n
-    simp [stdSimplex_of_isEmpty_index, Set.image_univ, Set.range_const]
+    simp [standardSimplex_of_isEmpty_index, Set.image_univ, Set.range_const]
 
 /-- After the min-max exchange, the inner simplex minimization equals the minimum coefficient. -/
 lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hxbar : xbar ∈ stdSimplex ℝ (Fin n)) (hL : 0 < L) :
+    (hxbar : xbar ∈ standardSimplex ℝ (Fin n)) (hL : 0 < L) :
     simplexL1ProxValue n xbar gbar L =
       sSup
         ((fun s : Fin n → ℝ =>
@@ -1182,7 +1182,7 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
                 sInf
                   ((fun x : Fin n → ℝ =>
                         (∑ i, (gbar i + s i) * (x i - xbar i)) -
-                          (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' stdSimplex ℝ (Fin n))) ''
+                          (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' standardSimplex ℝ (Fin n))) ''
             (Set.univ : Set (Fin n → ℝ))) := by
     calc
       simplexL1ProxValue n xbar gbar L =
@@ -1192,7 +1192,7 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
                     ((fun s : Fin n → ℝ =>
                           (∑ i, (gbar i + s i) * (x i - xbar i)) -
                             (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) ''
-                      (Set.univ : Set (Fin n → ℝ)))) '' stdSimplex ℝ (Fin n)) := by
+                      (Set.univ : Set (Fin n → ℝ)))) '' standardSimplex ℝ (Fin n)) := by
         simpa only [simplexL1Payoff] using hminimax
       _ =
           sSup
@@ -1200,15 +1200,15 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
                   sInf
                     ((fun x : Fin n → ℝ =>
                           (∑ i, (gbar i + s i) * (x i - xbar i)) -
-                            (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' stdSimplex ℝ (Fin n))) ''
+                            (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' standardSimplex ℝ (Fin n))) ''
               (Set.univ : Set (Fin n → ℝ))) := by
-        simpa only [simplexL1Payoff] using hswap
+        exact hswap
   have hpoint :
       ∀ s : Fin n → ℝ,
         sInf
             ((fun x : Fin n → ℝ =>
                   (∑ i, (gbar i + s i) * (x i - xbar i)) -
-                    (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' stdSimplex ℝ (Fin n)) =
+                    (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' standardSimplex ℝ (Fin n)) =
           (-∑ i, (gbar i + s i) * xbar i) - (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ) +
             sInf ((fun i => gbar i + s i) '' (Set.univ : Set (Fin n))) := by
     intro s
@@ -1240,8 +1240,8 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
     have hset :
         ((fun x : Fin n → ℝ =>
               (∑ i, r i * (x i - xbar i)) - (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) ''
-            stdSimplex ℝ (Fin n)) =
-          ((fun x : Fin n → ℝ => c + ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) := by
+            standardSimplex ℝ (Fin n)) =
+          ((fun x : Fin n → ℝ => c + ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)) := by
       ext y
       constructor
       · rintro ⟨x, hx, rfl⟩
@@ -1251,28 +1251,28 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
         refine ⟨x, hx, ?_⟩
         exact (hrewrite x).symm
     have hbd :
-        BddBelow ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) := by
+        BddBelow ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)) := by
       refine ⟨sInf (r '' (Set.univ : Set (Fin n))), ?_⟩
       intro y hy
       rcases hy with ⟨x, hx, rfl⟩
       have hle := ReasLib.Analysis.Convex.sInf_range_le_weighted_sum r x hx
       simpa using hle
-    have hne : ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)).Nonempty := by
+    have hne : ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)).Nonempty := by
       refine ⟨∑ i, r i * xbar i, ?_⟩
       exact ⟨xbar, hxbar, rfl⟩
     have hshift :
-        sInf ((fun x : Fin n → ℝ => c + ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) =
-          c + sInf ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) := by
+        sInf ((fun x : Fin n → ℝ => c + ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)) =
+          c + sInf ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)) := by
       simpa only [Set.image_image, Function.comp_def, OrderIso.addLeft_apply] using
         ((OrderIso.addLeft c).map_csInf' hne hbd).symm
     calc
       sInf
           ((fun x : Fin n → ℝ =>
                 (∑ i, r i * (x i - xbar i)) - (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) ''
-            stdSimplex ℝ (Fin n))
-          = sInf ((fun x : Fin n → ℝ => c + ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) := by
+            standardSimplex ℝ (Fin n))
+          = sInf ((fun x : Fin n → ℝ => c + ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)) := by
               rw [hset]
-      _ = c + sInf ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' stdSimplex ℝ (Fin n)) := hshift
+      _ = c + sInf ((fun x : Fin n → ℝ => ∑ i, r i * x i) '' standardSimplex ℝ (Fin n)) := hshift
       _ = c + sInf ((fun i => r i) '' (Set.univ : Set (Fin n))) := by
             simpa using (ReasLib.Analysis.Convex.sInf_stdSimplex_weighted_sum r)
       _ =
@@ -1284,7 +1284,7 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
             sInf
               ((fun x : Fin n → ℝ =>
                     (∑ i, (gbar i + s i) * (x i - xbar i)) -
-                      (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' stdSimplex ℝ (Fin n))) ''
+                      (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' standardSimplex ℝ (Fin n))) ''
           (Set.univ : Set (Fin n → ℝ))) =
         ((fun s : Fin n → ℝ =>
               (-∑ i, (gbar i + s i) * xbar i) - (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ) +
@@ -1303,7 +1303,7 @@ lemma simplexL1ProxValue_eq_dualSup (n : ℕ) (xbar gbar : Fin n → ℝ) (L : �
                 sInf
                   ((fun x : Fin n → ℝ =>
                         (∑ i, (gbar i + s i) * (x i - xbar i)) -
-                          (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' stdSimplex ℝ (Fin n))) ''
+                          (1 / (2 * L)) * ‖s‖ ^ (2 : ℕ)) '' standardSimplex ℝ (Fin n))) ''
             (Set.univ : Set (Fin n → ℝ))) := hswap'
     _ =
         sSup
@@ -1371,7 +1371,7 @@ private lemma truncation_le_max_sub (lam τ g : ℝ) (hlam : lam ≤ τ) :
 
 /-- The dual objective bounds the `τ`-reduced expression. -/
 private lemma simplexL1Dual_truncation_le (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hn : 0 < n) (hxbar : xbar ∈ stdSimplex ℝ (Fin n))
+    (hn : 0 < n) (hxbar : xbar ∈ standardSimplex ℝ (Fin n))
     (hmin : sInf ((fun i => gbar i) '' (Set.univ : Set (Fin n))) = 0) (s : Fin n → ℝ) :
     (∑ i, s i * xbar i) + (1 / (2 * L)) * ‖s - gbar‖ ^ (2 : ℕ) -
         sInf ((fun i => s i) '' (Set.univ : Set (Fin n))) ≥
@@ -1459,7 +1459,7 @@ private lemma simplexL1Dual_truncation_le (n : ℕ) (xbar gbar : Fin n → ℝ) 
 
 /-- For each nonnegative threshold, coordinatewise truncation realizes the scalar objective. -/
 private lemma exists_simplexL1Dual_eq_truncation (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hn : 0 < n) (hxbar : xbar ∈ stdSimplex ℝ (Fin n))
+    (hn : 0 < n) (hxbar : xbar ∈ standardSimplex ℝ (Fin n))
     (hmin : sInf ((fun i => gbar i) '' (Set.univ : Set (Fin n))) = 0) :
     ∀ {τ : ℝ}, 0 ≤ τ →
       ∃ s : Fin n → ℝ,
@@ -1574,7 +1574,7 @@ private lemma exists_simplexL1Dual_eq_truncation (n : ℕ) (xbar gbar : Fin n �
 
 /-- The infimum of the normalized vector objective equals the scalar positive-part infimum. -/
 private lemma simplexL1Dual_inf_eq_scalarInf (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hxbar : xbar ∈ stdSimplex ℝ (Fin n))
+    (hxbar : xbar ∈ standardSimplex ℝ (Fin n))
     (hmin : sInf ((fun i => gbar i) '' (Set.univ : Set (Fin n))) = 0) (hL : 0 < L) :
     sInf
         ((fun s : Fin n → ℝ =>
@@ -1590,8 +1590,8 @@ private lemma simplexL1Dual_inf_eq_scalarInf (n : ℕ) (xbar gbar : Fin n → �
     by_contra hzero
     have hzero' : n = 0 := Nat.eq_zero_of_not_pos hzero
     subst hzero'
-    have hsimplex0 : (stdSimplex ℝ (Fin 0) : Set (Fin 0 → ℝ)) = ∅ := by
-      exact stdSimplex_of_isEmpty_index ℝ (Fin 0)
+    have hsimplex0 : (standardSimplex ℝ (Fin 0) : Set (Fin 0 → ℝ)) = ∅ := by
+      exact standardSimplex_of_isEmpty_index ℝ (Fin 0)
     have : False := by
       simp [hsimplex0] at hxbar
     exact this
@@ -1671,7 +1671,7 @@ private lemma simplexL1Dual_inf_eq_scalarInf (n : ℕ) (xbar gbar : Fin n → �
 
 /-- Negating the vector supremum yields the scalar positive-part infimum. -/
 private lemma simplexL1Dual_negSup_eq_scalarInf (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hxbar : xbar ∈ stdSimplex ℝ (Fin n))
+    (hxbar : xbar ∈ standardSimplex ℝ (Fin n))
     (hmin : sInf ((fun i => gbar i) '' (Set.univ : Set (Fin n))) = 0) (hL : 0 < L) :
     - sSup
           ((fun s : Fin n → ℝ =>
@@ -1760,7 +1760,7 @@ private lemma simplexL1Dual_negSup_eq_scalarInf (n : ℕ) (xbar gbar : Fin n →
 negative ℓ¹-quadratic proximal value is the infimum of the scalar positive-part objective over
 τ ≥ 0. -/
 theorem simplexL1ProxValue_neg_eq_scalarInf (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hxbar : xbar ∈ stdSimplex ℝ (Fin n))
+    (hxbar : xbar ∈ standardSimplex ℝ (Fin n))
     (hmin : sInf ((fun i => gbar i) '' (Set.univ : Set (Fin n))) = 0) (hL : 0 < L) :
     - simplexL1ProxValue n xbar gbar L =
       sInf
@@ -1792,7 +1792,7 @@ theorem simplexL1ProxValue_neg_eq_scalarInf (n : ℕ) (xbar gbar : Fin n → ℝ
 /-- For a feasible base point, positive scale and coefficients with infimum zero, the
 scalar positive-part objective on τ ≥ 0 attains the negative ℓ¹-quadratic proximal value. -/
 theorem simplexL1ProxValue_neg_isLeast (n : ℕ) (xbar gbar : Fin n → ℝ) (L : ℝ)
-    (hxbar : xbar ∈ stdSimplex ℝ (Fin n))
+    (hxbar : xbar ∈ standardSimplex ℝ (Fin n))
     (hmin : sInf ((fun i => gbar i) '' (Set.univ : Set (Fin n))) = 0) (hL : 0 < L) :
     IsLeast
       ((fun τ : ℝ =>

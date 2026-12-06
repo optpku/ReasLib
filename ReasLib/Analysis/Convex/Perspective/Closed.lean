@@ -193,8 +193,10 @@ theorem closedPerspectiveOfEReal_eq_closedPerspectiveEReal
   · rw [closedPerspectiveOfEReal_apply_of_neg _ hneg,
       closedPerspectiveEReal_apply_of_ne_zero _ _ hneg.ne,
       perspective_apply_of_nonpos _ hneg.le]
-  · rw [closedPerspectiveOfEReal_apply_zero, closedPerspectiveEReal_apply_zero,
-      recession_apply, recessionFunctionEReal]
+  · rw [closedPerspectiveOfEReal_apply_zero, closedPerspectiveEReal_apply_zero]
+    have hrecession := recession_apply f
+      (show (effective_domain (fun z ↦ (f z : EReal))).Nonempty from hdom) x
+    rw [hrecession, recessionFunctionEReal]
     congr 1
     ext r
     change (∃ y ∈ effective_domain (fun z ↦ (f z : EReal)),

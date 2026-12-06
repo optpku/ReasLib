@@ -149,7 +149,7 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
     have hfullFY :
         FenchelYoungEqualityAt (separableSum fFamily) x xStar :=
       ((euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
-        (separableSum fFamily) hfProper x xStar).1.out 0 3).1 hsub
+        (separableSum fFamily) hfProper x xStar).1.out 1 4).1 hsub
     have hsumFinite :=
       helperForTheorem_23_5_finiteAt_of_euclideanSubgradient
         (separableSum fFamily) hfProper x xStar hsub
@@ -291,7 +291,7 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
           (fun _ : Fin 1 ↦ x i) (fun _ : Fin 1 ↦ xStar i) :=
       ((euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
         (scalarCoordinateLift (fFamily i)) (hfFamily_proper i)
-        (fun _ : Fin 1 ↦ x i) (fun _ : Fin 1 ↦ xStar i)).1.out 3 0).1 hscalarFY
+        (fun _ : Fin 1 ↦ x i) (fun _ : Fin 1 ↦ xStar i)).1.out 4 1).1 hscalarFY
     simpa [scalarSubdifferentialGraph, IsEuclideanSubgradientAt] using hscalarSub
   · intro hcoord
     have hscalarFY : ∀ i : Fin n,
@@ -304,7 +304,7 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
         simpa [scalarSubdifferentialGraph, IsEuclideanSubgradientAt] using hcoord i
       exact ((euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
         (scalarCoordinateLift (fFamily i)) (hfFamily_proper i)
-        (fun _ : Fin 1 ↦ x i) (fun _ : Fin 1 ↦ xStar i)).1.out 0 3).1 hscalarSub
+        (fun _ : Fin 1 ↦ x i) (fun _ : Fin 1 ↦ xStar i)).1.out 1 4).1 hscalarSub
     have hfullFY :
         FenchelYoungEqualityAt (separableSum fFamily) x xStar := by
       change _ + fenchelConjugate (separableSum fFamily) xStar = _
@@ -325,6 +325,6 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
               exact ereal_coe_sum
                 (s := (Finset.univ : Finset (Fin n))) (φ := fun i ↦ x i * xStar i)
     exact ((euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
-      (separableSum fFamily) hfProper x xStar).1.out 3 0).1 hfullFY
+      (separableSum fFamily) hfProper x xStar).1.out 4 1).1 hfullFY
 
 end ERealConvex

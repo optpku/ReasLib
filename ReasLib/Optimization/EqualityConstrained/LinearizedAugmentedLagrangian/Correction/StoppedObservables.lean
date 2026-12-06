@@ -129,18 +129,6 @@ theorem stoppedAttemptFiniteObservable_mem_successRecord_iff
     exact (StoppedAttempt.mem_successEvent_iff_points_mem attempt omega).mp
       hsuccess k.succ.val hkOne hkK
 
-/-- The record-level finite success set is measurable whenever
-the localization set is measurable. -/
-theorem measurableSet_successRecord
-    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n)))
-    (hX : MeasurableSet X) :
-    MeasurableSet (successRecord (Ξ := Ξ) (n := n) (m := m) K X) := by
-  change MeasurableSet {z : stoppedAttemptFiniteObservableType Ξ n m K |
-    ∀ k : Fin K, z.2.1 k.succ ∈ X}
-  rw [Set.ofPred_forall]
-  exact MeasurableSet.iInter fun k ↦
-    hX.preimage ((measurable_pi_apply k.succ).comp measurable_snd.fst)
-
 namespace StoppedAttemptAnalysis
 
 /-- A sample's finite stopped-attempt observable lies in the success record

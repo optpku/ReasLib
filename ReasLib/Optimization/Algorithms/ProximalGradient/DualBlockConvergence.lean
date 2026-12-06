@@ -496,7 +496,7 @@ lemma randomized_dbpg_dual_value_integrable
     let φ : ((Fin k → Fin p) × Fin p) → ℝ := fun z ↦ ψ z.1 z.2
     have hhistory_meas : Measurable history := by
       -- The frozen history is measurable because each coordinate is one sampled block.
-      refine measurable_pi_lambda _ fun t ↦ ?_
+      refine measurable_pi_iff.2 fun t ↦ ?_
       simpa [history, randomized_block_history] using h_sampled_block_meas t
     have hjoint_meas : Measurable joint := by
       -- Pairing the frozen history with the current block preserves measurability.

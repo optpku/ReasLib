@@ -265,7 +265,8 @@ lemma minimalRepresentationOfCenteredFacetPresentation
             (0 : Matrix (Fin 0) (Fin p) ℝ)
             (0 : Fin 0 → ℝ) := by
             ext x
-            rw [mem_mixed_constraint_polyhedron]
+            change x ∈ primal_feasible_region normals rhs ↔
+              normals *ᵥ x ≤ rhs ∧ (0 : Matrix (Fin 0) (Fin p) ℝ) *ᵥ x = 0
             constructor
             · intro hx
               refine ⟨hx, ?_⟩
@@ -375,7 +376,7 @@ lemma centeredFacetIntrinsicInterior_strict
   have hfacet (k : Fin t) :
       is_facet (primal_feasible_region normals rhs)
         (active_constraint_face normals rhs ({k} : Set (Fin t))) := by
-    rw [active_constraint_face_singleton_eq]
+    rw [active_constraint_face_singleton_eq normals rhs k]
     have hk := hminimal.row_is_facet k
     rw [hBpoly] at hk
     simpa [rhs] using hk
@@ -710,8 +711,7 @@ private lemma MatrixPolyhedron.centeredFacetFace_eq_activeConstraintFace
     simp
   let c : ℝ := (b j.1 - A j.1 ⬝ᵥ xbar)⁻¹
   have hc_pos : 0 < c := by
-    dsimp [c]
-    positivity
+    exact inv_pos.mpr (by simpa [hrowdef, hrhsdef] using hgap_pos)
   have hc_gap : c * (b j.1 - A j.1 ⬝ᵥ xbar) = 1 := by
     exact inv_mul_cancel₀ (by exact hgap_ne)
   ext x

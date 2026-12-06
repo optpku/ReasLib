@@ -63,7 +63,7 @@ private theorem volume_nondifferentiable_packedRealKernel_on_ball
       MeasureTheory.volume MeasureTheory.volume
       (MeasureTheory.isAddHaarMeasure_volume_pi (Fin m))
       (MeasureTheory.isAddHaarMeasure_volume_pi (Fin n))
-      inferInstance inferInstance inferInstance inferInstance
+      inferInstance inferInstance inferInstance
   have hAErestrict :
       ∀ᵐ p ∂(MeasureTheory.volume.restrict S), DifferentiableWithinAt ℝ (Function.uncurry K) S p :=
     @LipschitzOnWith.ae_differentiableWithinAt

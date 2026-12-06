@@ -65,7 +65,7 @@ theorem coordinateSubgradients_geometry {n : ℕ} (f : (Fin n → ℝ) → EReal
     rw [subgradientInequalitySet_eq_subdifferential (interior_subset hint), ← Set.image_image j d,
       Set.image_preimage_eq _ d.surjective]
   rw [← himg] at hbdd
-  simpa [Set.image_image, Function.comp_def] using e.symm.lipschitz.isBounded_image hbdd
+  simpa [Set.image_image, Function.comp_def] using e.symm.lipschitzWith.isBounded_image hbdd
 
 /-- A kernel that avoids bottom has a reflected negative first slice finite above everywhere. -/
 theorem effectiveDomain_neg_reflect_eq_univ {m n : ℕ}

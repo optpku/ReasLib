@@ -358,7 +358,7 @@ private def coordinateRow
 -/
 private def coordinateBoundRows
     (j : Fin n) : Matrix (Fin 2) (Fin n) ℝ :=
-  fun i ↦ if i = 0 then -coordinateRow j else coordinateRow j
+  Matrix.of fun i ↦ if i = 0 then -coordinateRow j else coordinateRow j
 
 /-- The right-hand side `0, 1` for the auxiliary coordinate
 bounds. -/
@@ -370,7 +370,7 @@ presentation. -/
 private def coordinateBoundMatrix
     (A : Matrix (Fin m) (Fin n) ℝ)
     (j : Fin n) : Matrix (Fin (m + 2)) (Fin n) ℝ :=
-  Fin.append A (coordinateBoundRows j)
+  Matrix.of (Fin.append (fun i k ↦ A i k) (fun i k ↦ coordinateBoundRows j i k))
 
 /-- Append the right-hand side `0, 1` for the coordinate
 bounds. -/

@@ -559,7 +559,8 @@ lemma Benders.dualCone_isPolyhedralCone
     (G : Matrix (Fin m) (Fin p) ℝ) :
     is_polyhedral_cone (Benders.dualCone G) := by
   let M : Matrix (Fin (p + m)) (Fin m) ℝ :=
-    Fin.addCases (-Gᵀ) fun i : Fin m ↦ -Pi.single i (1 : ℝ)
+    Matrix.of fun row ↦
+      Fin.addCases (fun i j ↦ (-Gᵀ) i j) (fun i : Fin m ↦ -Pi.single i (1 : ℝ)) row
   refine (is_polyhedral_cone_iff).2 ?_
   refine ⟨p + m, M, ?_⟩
   ext u

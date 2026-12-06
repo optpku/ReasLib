@@ -1049,10 +1049,7 @@ private theorem cover_eq_castSuccImage
     (ht : t ≤ m) :
     OrderedKnapsackCover.prefix (n := m + 1) t =
       (OrderedKnapsackCover.prefix (n := m) t).map
-        ⟨fun i : Fin m ↦ i.castSucc, by
-          intro a b hab
-          exact Fin.castSucc_injective _ hab
-        ⟩ := by
+        Fin.castSuccEmb := by
   ext i
   rcases Fin.eq_castSucc_or_eq_last i with (⟨j, rfl⟩ | rfl)
   · simp [OrderedKnapsackCover.mem_prefix_iff]
@@ -1064,10 +1061,7 @@ private theorem cover_erase_eq_castSuccImage
     (ht : t ≤ m)
     {j : Fin m} :
     ((OrderedKnapsackCover.prefix (n := m) t).erase j).map
-        ⟨fun i : Fin m ↦ i.castSucc, by
-          intro a b hab
-          exact Fin.castSucc_injective _ hab
-        ⟩ =
+        Fin.castSuccEmb =
       (OrderedKnapsackCover.prefix (n := m + 1) t).erase j.castSucc := by
   ext i
   rcases Fin.eq_castSucc_or_eq_last i with (⟨k, rfl⟩ | rfl)

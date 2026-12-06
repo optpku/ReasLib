@@ -14,6 +14,7 @@ import ReasLib.Analysis.Convex.TopExtension
 import ReasLib.Analysis.Convex.DirectionalDerivative
 import ReasLib.Analysis.Order.PositiveOrthant
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.Fin.VecNotation

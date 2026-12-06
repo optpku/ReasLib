@@ -129,7 +129,7 @@ private theorem marginalSlopePreimage_geometry_at_zero
     rw [subgradientInequalitySet_eq_subdifferential hzero,
       ← Set.image_image j d, Set.image_preimage_eq _ d.surjective]
   rw [← hC] at hbdd
-  simpa [Set.image_image, Function.comp_def] using e.symm.lipschitz.isBounded_image hbdd
+  simpa [Set.image_image, Function.comp_def] using e.symm.lipschitzWith.isBounded_image hbdd
 
 /-- For a jointly convex bifunction with a finite marginal at zero and zero in the interior
 of its primal domain, the supporting multipliers form a nonempty closed bounded convex set. -/

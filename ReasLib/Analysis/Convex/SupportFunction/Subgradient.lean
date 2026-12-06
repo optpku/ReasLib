@@ -53,7 +53,7 @@ lemma indicatorSubgradient_iff_primalSupremumAttained
     (euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
       (f := extendedIndicator C) hIndicatorProper x xStar).1
   -- The first two entries are the supporting inequality and primal attainment.
-  simpa using hTFAE.out 0 1
+  simpa using hTFAE.out 1 2
 
 /-- Primal attainment for the indicator function says exactly that
 `x` lies in `C` and maximizes `z ↦ ⟪z, xStar⟫` over `C`. -/

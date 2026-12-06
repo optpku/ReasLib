@@ -619,7 +619,11 @@ theorem subtourElimination_hasPolynomialTimeSeparation
           refine answerOfRow (subtourConstraintDegreeUpperRow G entry.val) ?_
           dsimp only
           rw [subtourConstraintDegreeUpperRowEval]
-          simpa [subtourConstraintRhs, subtourConstraintDegreeUpperRow, x] using hhi
+          have hrhs : ((subtourConstraintRhs G (Fintype.equivFin (SubtourConstraintRow G)
+                (subtourConstraintDegreeUpperRow G entry.val))) : ℝ) = 2 := by
+            norm_num [subtourConstraintRhs, subtourConstraintDegreeUpperRow]
+          rw [hrhs]
+          exact hhi
     · let entry := Classical.indefiniteDescription _ (not_forall.mp hnonneg)
       refine answerOfRow (subtourConstraintNonnegRow G entry.val) ?_
       dsimp only

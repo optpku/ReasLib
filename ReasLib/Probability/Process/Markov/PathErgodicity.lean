@@ -16,6 +16,7 @@ import ReasLib.Probability.Process.Markov.Harmonic
 import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
 import Mathlib.MeasureTheory.Measure.SeparableMeasure
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -195,7 +196,7 @@ private lemma zeroCoordinateSingletonCorrelation_eq_invariantMass_mul_stepMass
                   stationaryLaw P π
                     ((fun ω : Ω ↦ fun k : ℕ ↦ X k ω) ⁻¹'
                       (Ax ∩ (Stream'.tail^[n]) ⁻¹' Ax)) := by
-              exact Measure.map_apply (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process)
+              exact Measure.map_apply (measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process)
                 (hAx_meas.inter ((Stream'.measurable_tail (α := E)).iterate n hAx_meas))
             simpa [stationaryProcessPathLaw_def (p := p) P X π, hAx_preimage] using! hmap
     _ =
@@ -895,10 +896,14 @@ theorem stationaryShift_ergodic
   refine { toMeasurePreserving := hPres, toPreErgodic := ?_ }
   refine ⟨?_⟩
   intro A hA hshiftA
+  obtain ⟨A', hA', hAA', hshiftA'⟩ :=
+    hPres.quasiMeasurePreserving.exists_preimage_eq_of_preimage_ae hA hshiftA
+  have hmass : Q.real A' = Q.real A := congrArg ENNReal.toReal (measure_congr hAA')
+  have hsq' : Q.real A' = Q.real A' * Q.real A' :=
+    shiftInvariantEvent_real_eq_sq_of_irreducible_positiveRecurrent
+      (P := P) (X := X) (p := p) hirr hπ hA' hshiftA'
   have hsq : Q.real A = Q.real A * Q.real A := by
-    simpa [Q] using
-      shiftInvariantEvent_real_eq_sq_of_irreducible_positiveRecurrent
-        (P := P) (X := X) (p := p) hirr hπ hA hshiftA
+    simpa only [hmass] using hsq'
   have hA_nonneg : 0 ≤ Q.real A := by
     exact MeasureTheory.measureReal_nonneg
   have hA_le_one : Q.real A ≤ 1 := by
@@ -915,7 +920,7 @@ theorem stationaryShift_ergodic
   · have hA1_measure : Q A = 1 := by
       exact (ENNReal.toReal_eq_one_iff (Q A)).mp (by simpa [Measure.real] using hA1)
     have hA_compl : Q Aᶜ = 0 := by
-      rw [measure_compl hA (measure_ne_top Q A), IsProbabilityMeasure.measure_univ, hA1_measure,
+      rw [measure_compl₀ hA (measure_ne_top Q A), IsProbabilityMeasure.measure_univ, hA1_measure,
         tsub_self]
     exact Filter.eventuallyConst_set'.2 <| Or.inr <| ae_eq_univ.2 hA_compl
 
@@ -1278,9 +1283,13 @@ theorem stationaryShift_stronglyMixing_iff_aperiodic
       -- Proof comment: the correlation lemma with `n = 0` identifies the singleton event mass.
       have hzeroCorr :
           Q Ax = π {x} * ((discreteMatrixKernel p ^ 0) x) ({x} : Set E) := by
-        simpa [Q, Ax] using
-          zeroCoordinateSingletonCorrelation_eq_invariantMass_mul_stepMass
+        have hc := zeroCoordinateSingletonCorrelation_eq_invariantMass_mul_stepMass
           (P := P) (X := X) (p := p) (π := π) x 0
+        change Q (Ax ∩ (Stream'.tail^[0]) ⁻¹' Ax) = _ at hc
+        have hSet : (Stream'.tail^[0]) ⁻¹' Ax = Ax := rfl
+        have hInter : Ax ∩ (Stream'.tail^[0]) ⁻¹' Ax = Ax :=
+          (congrArg (fun T ↦ Ax ∩ T) hSet).trans (Set.inter_self Ax)
+        exact (congrArg (fun T ↦ Q T) hInter).symm.trans hc
       have hpowZero :
           ((discreteMatrixKernel p ^ 0) x) ({x} : Set E) = 1 := by
         change (Kernel.id x) ({x} : Set E) = 1

@@ -154,7 +154,7 @@ point and direction generators. -/
 theorem IsPolyhedralConvexSet.isFinitelyGenerated
     {n : ℕ} {C : Set (Fin n → ℝ)} (hC : IsPolyhedralConvexSet n C) :
     IsFinitelyGeneratedConvexSet n C :=
-  ((polyhedral_closed_finiteFaces_finitelyGenerated_equiv hC.convex).out 0 2).1 hC
+  ((polyhedral_closed_finiteFaces_finitelyGenerated_equiv hC.convex).out 1 3).1 hC
 
 /-- A polyhedron has finitely many extreme points and finitely many extreme rays up to positive rescaling. -/
 theorem finite_extremePoints_and_direction_representatives
@@ -187,7 +187,7 @@ lemma IsPolyhedralConvexSet.closure_convexConeHull
         IsFinitelyGeneratedConvexSet d S].TFAE :=
     polyhedral_closed_finiteFaces_finitelyGenerated_equiv (n := d) (C := S) hS_conv
   have hS_fg : IsFinitelyGeneratedConvexSet d S :=
-    (hTFAE.out 0 2).1 hS_polyhedral
+    (hTFAE.out 1 3).1 hS_polyhedral
   rcases hS_fg with ⟨S₀, S₁, hS₀fin, hS₁fin, hSeq⟩
   have hMixed_nonempty : (mixedConvexHull (n := d) S₀ S₁).Nonempty := by
     rcases hS_nonempty with ⟨x, hx⟩

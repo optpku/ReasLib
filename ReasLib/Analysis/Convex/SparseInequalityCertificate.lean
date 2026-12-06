@@ -557,7 +557,7 @@ private theorem bounded_iff_recession_eq_zero
   constructor
   · intro hSbdd
     have hS'bounded : Bornology.IsBounded S' := by
-      simpa [S'] using (e.symm.lipschitz.isBounded_image hSbdd)
+      simpa [S'] using (e.symm.lipschitzWith.isBounded_image hSbdd)
     have hRecS' : Set.rayRecessionCone ℝ S' = ({0} : Set (EuclideanSpace ℝ (Fin n))) :=
       (_root_.bounded_iff_recessionCone_eq_singleton_zero (C := S') hS'ne hS'closed hS'conv).1 hS'bounded
     calc
@@ -592,7 +592,7 @@ private theorem bounded_iff_recession_eq_zero
         _ = ({0} : Set (EuclideanSpace ℝ (Fin n))) := hZeroImageSymm
     have hS'bounded : Bornology.IsBounded S' :=
       (_root_.bounded_iff_recessionCone_eq_singleton_zero (C := S') hS'ne hS'closed hS'conv).2 hRecS'
-    have hSboundedImage : Bornology.IsBounded (e '' S') := e.lipschitz.isBounded_image hS'bounded
+    have hSboundedImage : Bornology.IsBounded (e '' S') := e.lipschitzWith.isBounded_image hS'bounded
     simpa [hImageS] using hSboundedImage
 
 /-- The recession cone of a finite nonempty intersection is the
@@ -667,7 +667,7 @@ private theorem exists_finset_trivial_recession
   have hcompact : IsCompact sphereOne := by
     simpa [sphereOne] using (isCompact_sphere (0 : Fin n → ℝ) (1 : ℝ))
   rcases hcompact.elim_finite_subfamily_closed
-      (t := fun i : I => Set.rayRecessionCone ℝ (C i)) hClosedRec hSphereInterEmpty with ⟨u, huEmpty⟩
+      (t := fun i : I => Set.rayRecessionCone ℝ (C i)) hClosedRec (Set.disjoint_iff_inter_eq_empty.mpr hSphereInterEmpty) with ⟨u, huEmpty⟩
   refine ⟨u, ?_⟩
   apply Set.Subset.antisymm
   · intro d hd
@@ -694,9 +694,7 @@ private theorem exists_finset_trivial_recession
       have hNormedMemInter :
           (‖d‖⁻¹ : ℝ) • d ∈ sphereOne ∩ (⋂ i ∈ u, Set.rayRecessionCone ℝ (C i)) :=
         ⟨hNormedOnSphere, hNormedMemFinite⟩
-      have hFalse : False := by
-        simpa [huEmpty] using hNormedMemInter
-      exact False.elim hFalse
+      exact (Set.disjoint_left.mp huEmpty hNormedMemInter.1 hNormedMemInter.2).elim
   · intro d hd
     have hd0 : d = 0 := by
       simpa [Set.mem_singleton_iff] using hd
@@ -761,7 +759,7 @@ private theorem exists_finset_no_common_recession
       (isCompact_sphere (0 : Fin n → ℝ) (1 : ℝ)).inter_right
         (recessionCone_isClosed_of_closed (C := C) hCclosed)
   rcases hKcompact.elim_finite_subfamily_closed
-      (t := D) hDclosed hKInterEmpty with ⟨u, huEmpty⟩
+      (t := D) hDclosed (Set.disjoint_iff_inter_eq_empty.mpr hKInterEmpty) with ⟨u, huEmpty⟩
   refine ⟨u, ?_⟩
   intro hbad
   rcases hbad with ⟨d, hd_ne, hdC, hdmono⟩
@@ -798,10 +796,7 @@ private theorem exists_finset_no_common_recession
         (‖d‖⁻¹ : ℝ) • d ∈ Set.rayRecessionCone ℝ {x : Fin n → ℝ | f i x ≤ (α : EReal)} :=
       Set.smul_mem_rayRecessionCone hdiSub hInvPos.le
     simpa [D, hEq] using hdNormedSub
-  have : False := by
-    simpa [K, huEmpty] using (show (‖d‖⁻¹ : ℝ) • d ∈ K ∩ (⋂ i ∈ u, D i) from
-      ⟨hdNormedK, hdNormedD⟩)
-  exact this
+  exact Set.disjoint_left.mp huEmpty hdNormedK hdNormedD
 
 /-- If the global primal system is infeasible, some finite
 subsystem is already infeasible. This isolates the infinite-to-finite reduction from the
@@ -966,7 +961,7 @@ private theorem exists_finset_infeasible
     · intro hx
       simp at hx
   rcases hKcompact.elim_finite_subfamily_closed
-      (t := Ci) hCi_closed hEmptyWithGlobal with ⟨u, huEmpty⟩
+      (t := Ci) hCi_closed (Set.disjoint_iff_inter_eq_empty.mpr hEmptyWithGlobal) with ⟨u, huEmpty⟩
   have hUnionEmpty : ¬ (⋂ i ∈ t0 ∪ u, Ci i).Nonempty := by
     intro hne
     rcases hne with ⟨x, hx⟩
@@ -978,10 +973,7 @@ private theorem exists_finset_infeasible
       refine Set.mem_iInter₂.mpr ?_
       intro i hi
       exact Set.mem_iInter₂.mp hx i (by exact Finset.mem_union_right t0 hi)
-    have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-      have hxPair : x ∈ K ∩ ⋂ i ∈ u, Ci i := ⟨hxLeft, hxRight⟩
-      simpa [K, huEmpty] using hxPair
-    simpa using hxEmpty
+    exact Set.disjoint_left.mp huEmpty hxLeft hxRight
   have hUnionRec :
       (⋂ i ∈ t0 ∪ u, Set.rayRecessionCone ℝ (Ci i)) = ({0} : Set (Fin n → ℝ)) := by
     apply Set.Subset.antisymm

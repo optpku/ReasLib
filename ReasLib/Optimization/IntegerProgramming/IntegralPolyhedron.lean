@@ -923,11 +923,11 @@ private lemma rationalMinimalFace_eq_validRationalSystem
   have hchosen : ∀ i, C.row (chosen i) = g i := by
     intro i
     exact Classical.choose_spec (hg_mem_chosen i)
-  let B : Matrix (Fin k) (Fin n) ℚ := fun i ↦ C (chosen i)
+  let B : Matrix (Fin k) (Fin n) ℚ := Matrix.of fun i j ↦ C (chosen i) j
   let d : Fin k → ℚ := fun i ↦ b (chosen i).1
   have hBrow : B.row = g := by
     funext i
-    simpa [B, Matrix.row] using hchosen i
+    exact hchosen i
   have hBrank : B.rank = k := by
     have hBlinear : LinearIndependent ℚ B.row := by
       rw [hBrow]
@@ -952,14 +952,14 @@ private lemma rationalMinimalFace_eq_validRationalSystem
         exact hxF
       funext i
       have hi := congrFun hxSlice (chosen i)
-      simpa [B, d, C, rows, Matrix.mulVec] using hi
+      simpa [B, d, C, rows, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply] using hi
     · intro hx
       have hxSelected : ∀ i,
           (fun j ↦ (g i j : ℝ)) ⬝ᵥ x = (d i : ℝ) := by
         intro i
         have hi := congrFun hx i
         rw [← hchosen i]
-        simpa [B, Matrix.row, Matrix.mulVec] using hi
+        simpa [B, Matrix.row, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply] using hi
       have hx₀Selected : ∀ i,
           (fun j ↦ (g i j : ℝ)) ⬝ᵥ x₀ = (d i : ℝ) := by
         intro i
@@ -1005,7 +1005,7 @@ private lemma rationalMinimalFace_eq_validRationalSystem
   · intro x hxP
     rw [hP_eq] at hxP
     intro i
-    simpa [B, d, C, Matrix.mulVec] using hxP (chosen i).1
+    simpa [B, d, C, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply] using hxP (chosen i).1
 
 /-- Append the right-hand side to a
 rational matrix row so one denominator clears both simultaneously. -/

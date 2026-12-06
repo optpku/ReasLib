@@ -817,7 +817,10 @@ private lemma recession_properties {n : Nat} {f : (Fin n → ℝ) → EReal}
   have heq : (fun y => (ERealFunction.recession F hconv.nonempty y : EReal)) =
       recessionFunctionEReal f := by
     funext y
-    rw [ERealFunction.recession_apply, recessionFunctionEReal]
+    have hrecession := ERealFunction.recession_apply F
+      (show (effective_domain (fun z ↦ (F z : EReal))).Nonempty from hconv.nonempty) y
+    refine hrecession.trans ?_
+    rw [recessionFunctionEReal]
     congr 1
     ext r
     constructor

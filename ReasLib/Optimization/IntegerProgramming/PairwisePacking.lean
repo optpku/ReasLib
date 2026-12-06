@@ -67,9 +67,9 @@ lemma is_polyhedron_polyhedron
     (n : ℕ) :
     is_polyhedron (PairwisePacking.polyhedron n) := by
   let nonnegMatrix : Matrix (Fin n) (Fin n) ℝ :=
-    fun i ↦ -Pi.single i (1 : ℝ)
+    Matrix.of fun i ↦ -Pi.single i (1 : ℝ)
   let pairMatrix : Matrix (Fin (n * n)) (Fin n) ℝ :=
-    fun p ↦
+    Matrix.of fun p ↦
       if p.divNat < p.modNat then
         fun k ↦ (if k = p.divNat then (1 : ℝ) else 0) + if k = p.modNat then (1 : ℝ) else 0
       else
@@ -78,7 +78,8 @@ lemma is_polyhedron_polyhedron
     fun p ↦ if p.divNat < p.modNat then 1 else 0
   -- Present the pairwise system by stacking the nonnegativity rows with all ordered pair rows.
   refine (is_polyhedron_iff).2
-    ⟨n + n * n, Fin.append nonnegMatrix pairMatrix, Fin.append 0 pairRhs, ?_⟩
+    ⟨n + n * n, Matrix.of (Fin.append (fun i j ↦ nonnegMatrix i j) (fun i j ↦ pairMatrix i j)),
+      Fin.append 0 pairRhs, ?_⟩
   ext x
   have hsingle_row (i : Fin n) :
       ∑ k, ((Pi.single i (1 : ℝ) : Fin n → ℝ) k) * x k = x i := by
@@ -133,7 +134,7 @@ lemma is_polyhedron_polyhedron
       have hij' : (finProdFinEquiv (i, j)).divNat < (finProdFinEquiv (i, j)).modNat := by
         simpa [hdiv, hmod] using hij
       have hrow := hx (Fin.natAdd n (finProdFinEquiv (i, j)))
-      simp only [Matrix.mulVec, dotProduct, Fin.append_right, pairMatrix, pairRhs,
+      simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Fin.append_right, pairMatrix, pairRhs,
         if_pos hij', hpair_row] at hrow
       simpa only [hdiv, hmod] using hrow
 

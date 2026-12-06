@@ -207,7 +207,9 @@ lemma differenceStepMatrix_reachesZero
         Kernel.translate ((μn n).map (fun x : LatticePoint d ↦ -x)) w
             ({-z} : Set (LatticePoint d)) *
           μn n ({w} : Set (LatticePoint d)) := by
-    exact ENNReal.le_tsum (0 : LatticePoint d)
+    exact ENNReal.le_tsum (f := fun w : LatticePoint d ↦
+      Kernel.translate ((μn n).map (fun x : LatticePoint d ↦ -x)) w
+        ({-z} : Set (LatticePoint d)) * μn n ({w} : Set (LatticePoint d))) 0
   refine ⟨n, hn_pos, ?_⟩
   -- Proof comment: the positive `w = 0` summand survives in the convolution formula for the
   -- `{-z}` origin mass of the difference walk.

@@ -423,8 +423,7 @@ private lemma activePrefixLength_spec
     rw [exitTime_def]
     exact MeasureTheory.le_hittingAfter (u := run.point) (s := Xᶜ) (n := 1) omega
   have hdefaultLower : 1 ≤ (exitTime run X omega).untopD K := by
-    rw [WithTop.le_untopD_iff (fun _ ↦ hK)]
-    exact hexitLower
+    exact (WithTop.le_untopD_iff (fun _ ↦ hK)).2 hexitLower
   refine ⟨(Nat.le_min).2 ⟨hK, hdefaultLower⟩, min_le_left _ _, ?_⟩
   intro k hk
   have hdefault :

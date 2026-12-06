@@ -115,7 +115,8 @@ theorem combCoefficient_dot
         then (1 : ℝ) else 0) = if e ∈ inducedEdges S then 1 else 0 := by
     have hmem : e ∈ inducedEdges S ↔
         e.1 ∈ ((⊤ : (completeGraph (Fin n)).Subgraph).induce (S : Set (Fin n))).edgeSet := by
-      simp [inducedEdges]
+      rw [inducedEdges, Finset.mem_filter]
+      simp only [Finset.mem_univ, true_and, completeGraphEdge_coe]
     by_cases he : e ∈ inducedEdges S
     · simp [he, hmem.mp he]
     · have hnot := mt hmem.mpr he
