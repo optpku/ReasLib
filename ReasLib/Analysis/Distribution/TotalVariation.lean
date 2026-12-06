@@ -11,6 +11,7 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.Order.LiminfLimsup
 public import ReasLib.Algebra.Order.Ring.Abs
 public import ReasLib.Analysis.Distribution.DivergencePairing
+public import ReasLib.Analysis.Distribution.TotalVariation.Basic
 
 /-!
 # Distributional total variation on `L¹`
@@ -34,29 +35,6 @@ noncomputable section
 namespace VariationalRegularization
 
 variable {d : ℕ}
-
-/-- The distributional total variation of `f ∈ L¹(Ω)` is the extended-real
-supremum of the signed integral divergence pairing
-`∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω` over ambient `C¹`
-vector fields `v` with compact support contained in `Ω` and `‖v x‖ ≤ 1`
-for every `x ∈ Ω`. -/
-@[expose]
-def totalVariation
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) : EReal :=
-  sSup (Set.range fun v : AdmissibleTestField Ω ↦
-    (admissibleDivergencePairing f v : EReal))
-
-/-- The total variation of `f ∈ L¹(Ω)` equals the extended-real supremum
-of its admissible divergence pairings. -/
-theorem totalVariation_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
-    totalVariation f =
-      sSup (Set.range fun v : AdmissibleTestField Ω ↦
-        (admissibleDivergencePairing f v : EReal)) := by
-  -- Unfold the definition to expose the defining supremum.
-  simp [totalVariation]
 
 /-- On `L¹(Ω)`, total variation is the pointwise extended-real supremum of the continuous
 linear functionals given by signed divergence pairings with admissible test fields. -/
@@ -95,44 +73,6 @@ theorem lpTotalVariation_le_liminf_of_tendstoL1
       Filter.liminf Φ (nhds g) ≤ Filter.liminf (fun n ↦ Φ (u n)) Filter.atTop :=
     hu.liminf_le_liminf_comp
   simpa [Φ] using le_trans hsc hcomp
-
-/-- Every admissible divergence pairing is bounded above by `totalVariation`. -/
-theorem admissibleDivergencePairing_le_totalVariation
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (v : AdmissibleTestField Ω) :
-    (admissibleDivergencePairing f v : EReal) ≤ totalVariation f := by
-  rw [totalVariation_def]
-  exact le_sSup ⟨v, rfl⟩
-
-/-- An `EReal` upper bound for every admissible divergence pairing bounds
-`totalVariation`. -/
-theorem totalVariation_le_of_forall_admissibleDivergencePairing_le
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    {a : EReal}
-    (ha : ∀ v : AdmissibleTestField Ω, (admissibleDivergencePairing f v : EReal) ≤ a) :
-    totalVariation f ≤ a := by
-  rw [totalVariation_def]
-  refine sSup_le ?_
-  rintro _ ⟨v, rfl⟩
-  exact ha v
-
-/-- A total-variation value is identified once every admissible divergence pairing is bounded
-above by `a` and one admissible test field attains `a`. -/
-theorem totalVariation_eq_of_pairing_upper_bound_and_attained
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    {a : EReal}
-    (hupper :
-      ∀ v : AdmissibleTestField Ω, (admissibleDivergencePairing f v : EReal) ≤ a)
-    (v : AdmissibleTestField Ω)
-    (hsharp : (admissibleDivergencePairing f v : EReal) = a) :
-    totalVariation f = a := by
-  apply le_antisymm
-  · exact totalVariation_le_of_forall_admissibleDivergencePairing_le f hupper
-  · rw [← hsharp]
-    exact admissibleDivergencePairing_le_totalVariation f v
 
 /-- The distributional total variation of `f` is the absolute difference of `f0` and `f1`
 if every admissible divergence pairing is `(f0 - f1) * midpointValue v`, each
