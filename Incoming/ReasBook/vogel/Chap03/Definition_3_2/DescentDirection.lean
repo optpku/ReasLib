@@ -6,118 +6,71 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Prop_2_34
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_2.Profile
-public import Mathlib.Analysis.Calculus.DerivativeTest
+public import ReasLib.Optimization.LineSearch.DescentDirection
 
-public section
+/-!
+# Local descent directions
 
-noncomputable section
-
-open scoped Topology
-open Filter SignType
-
-namespace LineSearch
+A direction gives strict local descent if every sufficiently small positive step
+lowers the objective. A negative initial slope of the line-search profile
+suffices, and the gradient gives this slope in a real Hilbert space.
+-/
 
 universe u
 
+section
+
 variable {X : Type u} [AddCommMonoid X] [Module ℝ X]
 
-/-- A search direction `p_v` is a descent direction for `J` at `f_v` when there
-exists `δ > 0` such that
-`J (f_v + τ • p_v) < J f_v` for every `τ` with `0 < τ < δ`. -/
-def IsDescentDirection (J : X → ℝ) (f_v p_v : X) : Prop :=
-  ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → profile J f_v p_v τ < profile J f_v p_v 0
+/- vogel | Chap03.Definition_3_2 | ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_2.DescentDirection
+A search direction `p_v` is a descent direction for `J` at `f_v` when there
+exists `δ > 0` such that every real `τ` with `0 < τ < δ` satisfies
+`LineSearch.profile J f_v p_v τ < LineSearch.profile J f_v p_v 0`, or equivalently
+`J (f_v + τ • p_v) < J f_v`.
+-/
+#check (_root_.LineSearch.IsLocalDescentDirection : (X → ℝ) → X → X → Prop)
 
-/-- The descent-direction predicate is equivalent to the textbook inequality
+/- The descent-direction predicate is equivalent to the textbook inequality
 `J (f_v + τ • p_v) < J f_v` for all sufficiently small positive `τ`. -/
-theorem isDescentDirection_iff {J : X → ℝ} {f_v p_v : X} :
-    IsDescentDirection J f_v p_v ↔
-      ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → J (f_v + τ • p_v) < J f_v := by
-  -- Unfold the profile only at the textbook inequality surface.
-  constructor
-  · rintro ⟨δ, hδ, hdesc⟩
-    refine ⟨δ, hδ, ?_⟩
-    intro τ hτ hτδ
-    simpa [profile_apply] using hdesc hτ hτδ
-  · rintro ⟨δ, hδ, hdesc⟩
-    refine ⟨δ, hδ, ?_⟩
-    intro τ hτ hτδ
-    simpa [profile_apply] using hdesc hτ hτδ
+#check (_root_.LineSearch.isLocalDescentDirection_iff :
+  ∀ {J : X → ℝ} {f_v p_v : X}, LineSearch.IsLocalDescentDirection J f_v p_v ↔
+    ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → J (f_v + τ • p_v) < J f_v)
+
+end
+
+/- A negative scalar derivative at `0` implies `φ τ < φ 0` for every
+sufficiently small positive `τ`. -/
+#check (_root_.HasDerivAt.exists_right_lt_of_neg :
+  ∀ {φ : ℝ → ℝ} {φ' : ℝ}, HasDerivAt φ φ' 0 → φ' < 0 →
+    ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → φ τ < φ 0)
+
+section
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- Helper for Definition 3.2: a negative scalar derivative at `0` forces strict
-decrease on a sufficiently small right neighborhood of `0`. -/
-lemma strictDecreaseNearZero_of_hasDerivAt_neg {φ : ℝ → ℝ} {φ' : ℝ}
-    (hφ : HasDerivAt φ φ' 0) (hneg : φ' < 0) :
-    ∃ δ > 0, ∀ ⦃τ : ℝ⦄, 0 < τ → τ < δ → φ τ < φ 0 := by
-  -- Normalize to a function vanishing at `0`, so the derivative-sign theorem applies directly.
-  let ψ : ℝ → ℝ := fun τ ↦ φ τ - φ 0
-  have hψ : HasDerivAt ψ φ' 0 := by
-    simpa [ψ] using hφ.sub_const (φ 0)
-  have hsign : ∀ᶠ x in 𝓝 0, sign (ψ x) = sign (0 - x) := by
-    exact eventually_nhdsWithin_sign_eq_of_deriv_neg (by simpa [hψ.deriv] using hneg) (by simp [ψ])
-  -- Extract an explicit interval around `0` from the neighborhood statement.
-  rcases mem_nhds_iff_exists_Ioo_subset.mp hsign with ⟨l, u, hzero, hIoo⟩
-  let δ : ℝ := min (-l) u
-  have hδ : 0 < δ := by
-    refine lt_min ?_ hzero.2
-    linarith [hzero.1]
-  refine ⟨δ, hδ, ?_⟩
-  intro τ hτ hτδ
-  have hmem : τ ∈ Set.Ioo l u := by
-    refine ⟨lt_trans hzero.1 hτ, lt_of_lt_of_le hτδ (min_le_right _ _)⟩
-  have hsignτ : sign (ψ τ) = sign (0 - τ) := hIoo hmem
-  have hψneg : ψ τ < 0 := by
-    apply (sign_eq_neg_one_iff).mp
-    rw [hsignτ]
-    exact sign_neg (by linarith)
-  have hsub : φ τ - φ 0 < 0 := by
-    simpa [ψ] using hψneg
-  linarith
+/- If `g` is a gradient of `J` at `f_v`, the line-search profile in direction
+`p_v` has derivative `inner ℝ g p_v` at `0`. -/
+#check (_root_.LineSearch.hasDerivAt_profile_zero_of_gradient :
+  ∀ {J : H → ℝ} {f_v g p_v : H}, HasGradientAt J g f_v →
+    HasDerivAt (LineSearch.profile J f_v p_v) (inner ℝ g p_v) 0)
 
-/-- Helper for Definition 3.2: a gradient witness differentiates the line-search
-profile at `0` with derivative `inner ℝ g p_v`. -/
-lemma hasDerivAt_profile_zero_of_hasGradientAt {J : H → ℝ} {f_v g p_v : H}
-    (hJ : HasGradientAt J g f_v) :
-    HasDerivAt (profile J f_v p_v) (inner ℝ g p_v) 0 := by
-  -- Repackage the Chapter 2 line-derivative statement as the scalar profile derivative.
-  have hprofile : profile J f_v p_v = fun τ : ℝ ↦ J (f_v + τ • p_v) := by
-    funext τ
-    exact profile_apply J f_v p_v τ
-  rw [hprofile]
-  exact hJ.hasLineDerivAt p_v
+/- If `g` is a gradient of `J` at `f_v` and its inner product with `p_v` is
+negative, then `p_v` is a descent direction for `J` at `f_v`. -/
+#check (_root_.LineSearch.isLocalDescentDirection_of_hasGradientAt_neg :
+  ∀ {J : H → ℝ} {f_v g p_v : H}, HasGradientAt J g f_v → inner ℝ g p_v < 0 →
+    LineSearch.IsLocalDescentDirection J f_v p_v)
 
-/-- A negative inner product with an explicit gradient witness produces a
-descent direction. -/
-theorem isDescentDirection_of_hasGradientAt_neg {J : H → ℝ} {f_v g p_v : H}
-    (hJ : HasGradientAt J g f_v) (hneg : inner ℝ g p_v < 0) :
-    IsDescentDirection J f_v p_v := by
-  -- Reduce the descent-direction claim to strict decrease of the scalar profile.
-  obtain ⟨δ, hδ, hdesc⟩ :=
-    strictDecreaseNearZero_of_hasDerivAt_neg
-      (hφ := hasDerivAt_profile_zero_of_hasGradientAt (p_v := p_v) hJ) hneg
-  exact ⟨δ, hδ, fun _ hτ hτδ ↦ hdesc hτ hτδ⟩
-
-/-- If `J` is differentiable at `f_v` and
+/- If `J` is differentiable at `f_v` and
 `inner ℝ (gradient J f_v) p_v < 0`, then `p_v` is a descent direction for `J`
 at `f_v`. -/
-theorem isDescentDirection_of_inner_gradient_neg {J : H → ℝ} {f_v p_v : H}
-    (hJ : DifferentiableAt ℝ J f_v) (hneg : inner ℝ (gradient J f_v) p_v < 0) :
-    IsDescentDirection J f_v p_v := by
-  -- Specialize the explicit-gradient theorem to the canonical gradient.
-  exact isDescentDirection_of_hasGradientAt_neg hJ.hasGradientAt hneg
+#check (_root_.LineSearch.isLocalDescentDirection_of_inner_gradient_neg :
+  ∀ {J : H → ℝ} {f_v p_v : H}, DifferentiableAt ℝ J f_v →
+    inner ℝ (gradient J f_v) p_v < 0 → LineSearch.IsLocalDescentDirection J f_v p_v)
 
-/-- The steepest-descent direction `-gradient J f_v` is a descent direction
-whenever `gradient J f_v ≠ 0`. -/
-theorem negGradient_isDescentDirection {J : H → ℝ} {f_v : H}
-    (hJ : DifferentiableAt ℝ J f_v) (hgrad : gradient J f_v ≠ 0) :
-    IsDescentDirection J f_v (-gradient J f_v) := by
-  -- Compute the directional derivative sign of the negative-gradient direction.
-  have hself : 0 < inner ℝ (gradient J f_v) (gradient J f_v) := real_inner_self_pos.2 hgrad
-  have hneg : inner ℝ (gradient J f_v) (-gradient J f_v) < 0 := by
-    simpa [inner_neg_right] using neg_lt_zero.mpr hself
-  exact isDescentDirection_of_inner_gradient_neg hJ hneg
+/- If `J` is differentiable at `f_v` and `gradient J f_v ≠ 0`, the steepest-descent
+direction `-gradient J f_v` is a descent direction for `J` at `f_v`. -/
+#check (_root_.LineSearch.negGradient_isLocalDescentDirection :
+  ∀ {J : H → ℝ} {f_v : H}, DifferentiableAt ℝ J f_v → gradient J f_v ≠ 0 →
+    LineSearch.IsLocalDescentDirection J f_v (-gradient J f_v))
 
-end LineSearch
+end
