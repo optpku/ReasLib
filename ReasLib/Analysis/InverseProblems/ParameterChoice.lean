@@ -65,6 +65,19 @@ theorem iff {α δ : ℕ → ℝ} :
 
 end VanishingRegime
 
+/-- A regularization parameter sequence `α` is exactly optimal relative to a
+benchmark sequence `αopt` if they are eventually equal as `n → ∞`. -/
+@[expose] def IsExactOptimal (α αopt : ℕ → ℝ) : Prop :=
+  α =ᶠ[Filter.atTop] αopt
+
+/-- A parameter sequence is exactly optimal relative to its benchmark if and
+only if the sequences agree at every index at or above some natural threshold. -/
+theorem IsExactOptimal_iff (α αopt : ℕ → ℝ) :
+    IsExactOptimal α αopt ↔ ∃ n₀, ∀ n ≥ n₀, α n = αopt n := by
+  change (∀ᶠ n in Filter.atTop, α n = αopt n) ↔
+    ∃ n₀, ∀ n ≥ n₀, α n = αopt n
+  exact Filter.eventually_atTop
+
 /-- A regularization parameter selection method with
 parameter sequence `α` is asymptotically optimal relative to a benchmark
 sequence `αopt` when `α` and `αopt` are asymptotically equivalent as
