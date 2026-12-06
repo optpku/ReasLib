@@ -6,7 +6,7 @@ Authors: ReasBook Team
 
 module
 
-public import ReasLib.Analysis.Distribution.AdmissibleTestField
+public import ReasLib.Analysis.Distribution.AdmissibleDivergence.Basic
 public import ReasLib.MeasureTheory.Measure.EuclideanDomain
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
@@ -34,20 +34,6 @@ namespace VariationalRegularization
 open scoped BigOperators
 
 variable {d : ℕ}
-
-/-- The coordinate divergence of an admissible test field on `Ω`. -/
-@[expose]
-def admissibleDivergence
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
-  ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i
-
-/-- The defining coordinate formula for `admissibleDivergence`. -/
-theorem admissibleDivergence_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) :
-    admissibleDivergence v x =
-      ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i := rfl
 
 /-- Negating an admissible field negates its divergence. -/
 @[simp] lemma admissibleDivergence_negate

@@ -6,46 +6,39 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_9.TestFields
+public import ReasLib.Analysis.Distribution.DivergencePairing.Basic
 
-public section
+/-!
+# Divergence and its integral pairing
 
-noncomputable section
+Coordinate divergence sums the diagonal derivatives of an admissible test
+field. Its pairing with an `L¹` function integrates their product over the
+open Euclidean domain.
+-/
 
 namespace VariationalRegularization
 
 open scoped BigOperators
 
-variable {d : ℕ}
+/- vogel | Chap08.Definition_8_9 | ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_9.Pairing -/
+#check (@_root_.VariationalRegularization.admissibleDivergence :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))},
+    AdmissibleTestField Ω → EuclideanSpace ℝ (Fin d) → ℝ)
 
-/-- The coordinate divergence of an admissible test field on `Ω`. -/
-@[expose]
-def admissibleDivergence
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
-  ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i
-
-/-- The defining coordinate formula for `admissibleDivergence`. -/
-theorem admissibleDivergence_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) :
+#check (@_root_.VariationalRegularization.admissibleDivergence_def :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)),
     admissibleDivergence v x =
-      ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i := rfl
+      ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i)
 
-/-- The divergence pairing `∫_Ω f · div v` against an admissible test field. -/
-@[expose]
-def admissibleDivergencePairing
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (v : AdmissibleTestField Ω) : ℝ :=
-  ∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω
+#check (@_root_.VariationalRegularization.admissibleDivergencePairing :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))},
+    MeasureTheory.Lp ℝ 1 (domainMeasure Ω) → AdmissibleTestField Ω → ℝ)
 
-/-- The defining integral formula for `admissibleDivergencePairing`. -/
-theorem admissibleDivergencePairing_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (v : AdmissibleTestField Ω) :
+#check (@_root_.VariationalRegularization.admissibleDivergencePairing_def :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) (v : AdmissibleTestField Ω),
     admissibleDivergencePairing f v =
-      ∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω := rfl
+      ∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω)
 
 end VariationalRegularization

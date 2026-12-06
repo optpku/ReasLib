@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
 public import ReasLib.Analysis.Distribution.AdmissibleDivergence
+public import ReasLib.Analysis.Distribution.DivergencePairing.Basic
 
 /-!
 # Divergence pairings on open Euclidean domains
@@ -35,22 +36,6 @@ noncomputable section
 namespace VariationalRegularization
 
 variable {d : ℕ}
-
-/-- The divergence pairing `∫_Ω f · div v` against an admissible test field. -/
-@[expose]
-def admissibleDivergencePairing
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (v : AdmissibleTestField Ω) : ℝ :=
-  ∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω
-
-/-- The defining integral formula for `admissibleDivergencePairing`. -/
-theorem admissibleDivergencePairing_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (v : AdmissibleTestField Ω) :
-    admissibleDivergencePairing f v =
-      ∫ x, f x * admissibleDivergence v x ∂domainMeasure Ω := rfl
 
 /-- The product of an `L¹(Ω)` representative and the divergence of an admissible test field
 is integrable on `Ω`. -/
