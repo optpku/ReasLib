@@ -6,14 +6,19 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Assumption_A2
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_11.Iterates
+public import ReasLib.Optimization.Algorithms.Newton.LocalConvergence
+public import ReasLib.Optimization.Algorithms.Newton.Step
+public import ReasLib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Topology.EMetricSpace.Lipschitz
 
-public section
+/-!
+# Local Newton convergence hypotheses
 
-noncomputable section
+This module records the local model and the strict starting radius in Vogel's Theorem 3.11.
+The convergence estimates separately require genuine derivatives in the convergence ball.
+-/
 
-namespace Newton
+open scoped Gradient InnerProduct
 
 universe u
 
@@ -21,38 +26,30 @@ section Model
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- The standing local hypotheses in Theorem 3.11: `fStar` is a stationary point of `J`,
-`hessian J fStar` is self-adjoint strongly positive, `hessian J` is `K`-Lipschitz, and `μ`
-is an explicit lower bound for the quadratic form of `hessian J fStar`. -/
-@[mk_iff hasQuadraticConvergenceModel_iff]
-structure HasQuadraticConvergenceModel (J : H → ℝ) (fStar : H) (K : NNReal) (μ : ℝ) : Prop where
-  /-- The reference point `fStar` is stationary for `J`. -/
-  gradient_eq_zero : gradient J fStar = 0
-  /-- The Hessian at `fStar` is self-adjoint and strongly positive. -/
-  hessian_selfAdjointStronglyPositive :
-    ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar)
-  /-- The Hessian varies with Lipschitz constant `K`. -/
-  hessian_lipschitz : LipschitzWith K (hessian J)
-  /-- The explicit spectral lower bound `μ` is positive. -/
-  mu_pos : 0 < μ
-  /-- The quadratic form of `hessian J fStar` is bounded below by `μ`. -/
-  inner_lowerBound (h : H) : μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h
+/- vogel | Chap03.Theorem_3_11 | ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_11.Convergence
+The standing local hypotheses require stationarity of `fStar`, self-adjoint strong positivity of
+`hessian J fStar`, a global Lipschitz constant `K` for the Hessian, and a specified positive
+lower bound `μ` for the quadratic form of `hessian J fStar`.
+-/
+#check (_root_.Newton.HasQuadraticConvergenceModel : (H → ℝ) → H → NNReal → ℝ → Prop)
 
-namespace HasQuadraticConvergenceModel
+#check (_root_.Newton.hasQuadraticConvergenceModel_iff :
+  ∀ (J : H → ℝ) (fStar : H) (K : NNReal) (μ : ℝ),
+    _root_.Newton.HasQuadraticConvergenceModel J fStar K μ ↔
+      gradient J fStar = 0 ∧
+        ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar) ∧
+        LipschitzWith K (hessian J) ∧
+        0 < μ ∧
+        (∀ h : H, μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h))
 
-set_option linter.defProp false in
-/-- Build `HasQuadraticConvergenceModel J fStar K μ` from its source-facing clauses. -/
-def ofComponents {J : H → ℝ} {fStar : H} {K : NNReal} {μ : ℝ}
-    (hgrad : gradient J fStar = 0)
-    (hHess :
-      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
-    (hLip : LipschitzWith K (hessian J))
-    (hμ : 0 < μ)
-    (hLower : ∀ h : H, μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h) :
-    Newton.HasQuadraticConvergenceModel J fStar K μ :=
-  ⟨hgrad, hHess, hLip, hμ, hLower⟩
-
-end HasQuadraticConvergenceModel
+#check (_root_.Newton.HasQuadraticConvergenceModel.ofComponents :
+  ∀ {J : H → ℝ} {fStar : H} {K : NNReal} {μ : ℝ},
+    gradient J fStar = 0 →
+      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar) →
+      LipschitzWith K (hessian J) →
+      0 < μ →
+      (∀ h : H, μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h) →
+      _root_.Newton.HasQuadraticConvergenceModel J fStar K μ)
 
 end Model
 
@@ -60,16 +57,12 @@ section Radius
 
 variable {H : Type u} [NormedAddCommGroup H]
 
-/-- The initial Newton iterate lies in the convergence ball from Theorem 3.11. -/
-def StartsInConvergenceBall (f : ℕ → H) (fStar : H) (K : NNReal) (μ : ℝ) : Prop :=
-  ‖f 0 - fStar‖ < 1 / (2 * convergenceConstant K μ)
+/- The initial Newton iterate lies strictly inside the convergence ball of Theorem 3.11. -/
+#check (_root_.Newton.StartsInConvergenceBall : (ℕ → H) → H → NNReal → ℝ → Prop)
 
-/-- Specification theorem for `StartsInConvergenceBall`. -/
-theorem startsInConvergenceBall_iff (f : ℕ → H) (fStar : H) (K : NNReal) (μ : ℝ) :
-    StartsInConvergenceBall f fStar K μ ↔
-      ‖f 0 - fStar‖ < 1 / (2 * convergenceConstant K μ) :=
-  Iff.rfl
+#check (_root_.Newton.startsInConvergenceBall_iff :
+  ∀ (f : ℕ → H) (fStar : H) (K : NNReal) (μ : ℝ),
+    _root_.Newton.StartsInConvergenceBall f fStar K μ ↔
+      ‖f 0 - fStar‖ < 1 / (2 * _root_.Newton.convergenceConstant K μ))
 
 end Radius
-
-end Newton

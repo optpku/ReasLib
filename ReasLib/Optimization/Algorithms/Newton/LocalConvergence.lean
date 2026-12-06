@@ -8,6 +8,7 @@ Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jia
 module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
+public import ReasLib.Analysis.InnerProductSpace.Positive
 public import ReasLib.Optimization.Algorithms.Newton.System
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Tactic.Abel
@@ -54,6 +55,79 @@ and an explicit lower spectral bound `μ`. -/
 `K` by the lower spectral bound `μ`. -/
 theorem convergenceConstant_eq (K : NNReal) (μ : ℝ) :
     convergenceConstant K μ = (K : ℝ) / μ := rfl
+
+section Model
+
+variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+
+/-- The local Newton model for `J` at `fStar` consists of stationarity, a self-adjoint
+strongly positive Hessian at `fStar`, a global Hessian Lipschitz bound `K`, and a
+specified positive lower bound `μ` for the Hessian quadratic form at `fStar`. -/
+structure HasQuadraticConvergenceModel (J : H → ℝ) (fStar : H) (K : NNReal) (μ : ℝ) : Prop where
+  /-- The reference point `fStar` is stationary for `J`. -/
+  gradient_eq_zero : gradient J fStar = 0
+  /-- The Hessian at `fStar` is self-adjoint and strongly positive. -/
+  hessian_selfAdjointStronglyPositive :
+    ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar)
+  /-- The Hessian is `K`-Lipschitz on the whole space. -/
+  hessian_lipschitz : LipschitzWith K (hessian J)
+  /-- The explicit spectral lower bound `μ` is positive. -/
+  mu_pos : 0 < μ
+  /-- The Hessian quadratic form at `fStar` dominates `μ` times the squared norm. -/
+  inner_lowerBound (h : H) : μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h
+
+/-- The local Newton model holds exactly when the stationarity, Hessian positivity,
+global Lipschitz, and specified positive quadratic-form bound conditions all hold. -/
+theorem hasQuadraticConvergenceModel_iff (J : H → ℝ) (fStar : H) (K : NNReal) (μ : ℝ) :
+    HasQuadraticConvergenceModel J fStar K μ ↔
+      gradient J fStar = 0 ∧
+        ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar) ∧
+        LipschitzWith K (hessian J) ∧
+        0 < μ ∧
+        (∀ h : H, μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h) := by
+  constructor
+  · intro h
+    exact ⟨h.gradient_eq_zero, h.hessian_selfAdjointStronglyPositive, h.hessian_lipschitz,
+      h.mu_pos, h.inner_lowerBound⟩
+  · rintro ⟨hgrad, hHess, hLip, hμ, hLower⟩
+    exact ⟨hgrad, hHess, hLip, hμ, hLower⟩
+
+namespace HasQuadraticConvergenceModel
+
+set_option linter.defProp false in
+/-- Construct the local Newton model from stationarity at `fStar`, self-adjoint strong
+positivity there, the global Hessian Lipschitz bound `K`, and the positive
+quadratic-form lower bound `μ` at `fStar`. -/
+def ofComponents {J : H → ℝ} {fStar : H} {K : NNReal} {μ : ℝ}
+    (hgrad : gradient J fStar = 0)
+    (hHess : ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
+    (hLip : LipschitzWith K (hessian J))
+    (hμ : 0 < μ)
+    (hLower : ∀ h : H, μ * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h) :
+    Newton.HasQuadraticConvergenceModel J fStar K μ :=
+  ⟨hgrad, hHess, hLip, hμ, hLower⟩
+
+end HasQuadraticConvergenceModel
+
+end Model
+
+section Radius
+
+variable {H : Type u} [NormedAddCommGroup H]
+
+/-- The zeroth iterate `f 0` lies at distance strictly less than
+`1 / (2 * convergenceConstant K μ)` from `fStar`. -/
+@[expose] def StartsInConvergenceBall (f : ℕ → H) (fStar : H) (K : NNReal) (μ : ℝ) : Prop :=
+  ‖f 0 - fStar‖ < 1 / (2 * convergenceConstant K μ)
+
+/-- The starting condition is equivalent to the strict Newton radius inequality
+for the displacement `f 0 - fStar`. -/
+theorem startsInConvergenceBall_iff (f : ℕ → H) (fStar : H) (K : NNReal) (μ : ℝ) :
+    StartsInConvergenceBall f fStar K μ ↔
+      ‖f 0 - fStar‖ < 1 / (2 * convergenceConstant K μ) :=
+  Iff.rfl
+
+end Radius
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
