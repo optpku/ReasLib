@@ -1,0 +1,82 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "9b820ccd240df352c929cea06151e77a41c69e374fb1ba037dd4d8b1f6e36e76",
+      "before_sha256": "3c48582b9dc8b0a93a29f5b928cf3b53c81db97ac52657516af6f5eff13d8c45",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/ApproximationBridge.lean"
+    },
+    {
+      "after_sha256": "5c7d19f05c52d88638b2cdd664e316ab200d5980b2b92016e9c012249d45bd84",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "SmoothCutoff.exists_compact_contDiff_one_on",
+      "owner_file": "ReasLib/Analysis/Calculus/SmoothCutoff.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportCutoffOnCompactSubset"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "VariationalRegularization.BV.cutoffTail_eLpNorm_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.cutoffTail_eLpNorm_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "VariationalRegularization.BV.smoothApprox_triangle_eLpNorm_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.smoothApprox_triangle_eLpNorm_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "VariationalRegularization.BV.cutoffRestoreSmoothL1Approx",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.cutoffRestoreSmoothL1Approx"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.exists_smooth_compactSupport_l1_approx",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportL1Approx_of_bv"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.exists_smooth_compactSupport_approx",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportApprox_of_bv"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.exists_smooth_compactSupport_approx_twoBudgets",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportApprox_of_bv_twoBudgetsDeriv"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.exists_smooth_compactSupport_approx_tv",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportApprox_of_bv_totalVariationToReal_le"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.ApproximationBridge",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "9b820ccd240df352c929cea06151e77a41c69e374fb1ba037dd4d8b1f6e36e76",
+  "source_digest_before": "3c48582b9dc8b0a93a29f5b928cf3b53c81db97ac52657516af6f5eff13d8c45",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/ApproximationBridge.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/ApproximationBridge.lean",
+      "ReasLib/Analysis/Calculus/SmoothCutoff.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
