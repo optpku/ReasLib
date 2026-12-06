@@ -1,0 +1,111 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "8443cbc691b68040354980c6012d9a456b71afe59577beb037e7b60bf5c7b06a",
+      "before_sha256": "ea739118dcf003caa48f67c0eb5d366982f8a9ade12af0d5595a7733510be385",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap09/Definition_9_6/Projection.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.closedConvexProjection",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.closedConvexProjection_apply",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.proj_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.closedConvexProjection_mem",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.proj_mem"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.isMinOn_closedConvexProjection",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.isMinOn_proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.closedConvexProjection_spec",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.proj_spec"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.norm_sub_closedConvexProjection_eq_iInf",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.norm_eq_iInf_proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.ClosedConvex.inner_le_zero_of_isMinOn",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.innerLeZeroOfIsMinOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.inner_sub_closedConvexProjection_le_zero",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.inner_le_zero_proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "EuclideanProjection.eq_proj_of_mem_of_isMinOn",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.eq_proj_of_mem_of_isMinOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.existsUnique_isMinOn_norm_sub",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.existsUnique_proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.norm_closedConvexProjection_sub_le",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.projDistLe"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "EuclideanProjection.continuous_proj",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.continuous_proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Set.closedConvexProjection_eq_self_of_mem",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+      "source_name": "EuclideanProjection.proj_eq_self_of_mem"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "EuclideanProjection scoped notation P_{C | hC_nonempty, hC}"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap09.Definition_9_6.Projection",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "8443cbc691b68040354980c6012d9a456b71afe59577beb037e7b60bf5c7b06a",
+  "source_digest_before": "ea739118dcf003caa48f67c0eb5d366982f8a9ade12af0d5595a7733510be385",
+  "source_target": "Incoming/ReasBook/vogel/Chap09/Definition_9_6/Projection.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap09/Definition_9_6/Projection.lean",
+      "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
