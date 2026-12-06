@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -498,5 +498,178 @@ theorem invDFT2D_apply_exp (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
   -- Each summand is exactly the normalized inverse kernel with positive phase.
   simpa [mul_assoc, mul_left_comm, mul_comm] using
     invDFT2DKernel_mul_eq_exp n_x n_y i i' j j' (g i' j')
+
+/-- The unnormalized two-dimensional DFT scales the normalized transform by
+the product of the square roots of the two dimensions. -/
+@[expose] def unnormalizedDFT2D (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y] :
+    Matrix (Fin n_x) (Fin n_y) ℂ → Matrix (Fin n_x) (Fin n_y) ℂ :=
+  fun f ↦
+    ((Real.sqrt n_x : ℂ) * Real.sqrt n_y) •
+      Matrix.dft2D n_x n_y f
+
+/-- The unnormalized two-dimensional DFT is the scaled two-sided action
+of the normalized Fourier matrices. -/
+theorem unnormalizedDFT2D_def (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (f : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    Matrix.unnormalizedDFT2D n_x n_y f =
+      ((Real.sqrt n_x : ℂ) * Real.sqrt n_y) •
+        (Matrix.normalizedFourier n_x * f * (Matrix.normalizedFourier n_y)ᵀ) := by
+  rw [Matrix.unnormalizedDFT2D, Matrix.dft2D_def]
+
+/-- Each entry of the unnormalized two-dimensional DFT is a double sum
+with the negative-phase exponential kernel. -/
+theorem unnormalizedDFT2D_apply_exp (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (f : Matrix (Fin n_x) (Fin n_y) ℂ) (i : Fin n_x) (j : Fin n_y) :
+    Matrix.unnormalizedDFT2D n_x n_y f i j =
+      ∑ i' : Fin n_x, ∑ j' : Fin n_y,
+        f i' j' *
+          Complex.exp
+            (-Complex.I * 2 * Real.pi *
+              ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) +
+                (((j : ℕ) * (j' : ℕ) : ℂ) / n_y))) := by
+  simpa [Matrix.unnormalizedDFT2D] using Matrix.dft2D_apply_exp n_x n_y f i j
+
+/-- The inverse two-dimensional DFT scales the normalized inverse
+transform by the reciprocal product of the square roots of the dimensions. -/
+@[expose] def inverseDFT2D (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y] :
+    Matrix (Fin n_x) (Fin n_y) ℂ → Matrix (Fin n_x) (Fin n_y) ℂ :=
+  fun g ↦
+    (((Real.sqrt n_x : ℂ) * Real.sqrt n_y)⁻¹) •
+      Matrix.invDFT2D n_x n_y g
+
+/-- The inverse two-dimensional DFT is the scaled two-sided action of the
+adjoint Fourier matrices, with the right factor transposed. -/
+theorem inverseDFT2D_def (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (g : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    Matrix.inverseDFT2D n_x n_y g =
+      (((Real.sqrt n_x : ℂ) * Real.sqrt n_y)⁻¹) •
+        ((Matrix.normalizedFourier n_x)ᴴ * g * ((Matrix.normalizedFourier n_y)ᴴ)ᵀ) := by
+  rw [Matrix.inverseDFT2D, Matrix.invDFT2D_def]
+
+/-- Each entry of the inverse two-dimensional DFT is a double sum
+with the positive-phase exponential kernel and reciprocal area factor. -/
+theorem inverseDFT2D_apply_exp (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (g : Matrix (Fin n_x) (Fin n_y) ℂ) (i : Fin n_x) (j : Fin n_y) :
+    Matrix.inverseDFT2D n_x n_y g i j =
+      (n_x * n_y : ℂ)⁻¹ *
+        ∑ i' : Fin n_x, ∑ j' : Fin n_y,
+          g i' j' *
+            Complex.exp
+              (Complex.I * 2 * Real.pi *
+                ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) +
+                  (((j : ℕ) * (j' : ℕ) : ℂ) / n_y))) := by
+  simpa [Matrix.inverseDFT2D] using Matrix.invDFT2D_apply_exp n_x n_y g i j
+
+/-- Column-stacking the unnormalized two-dimensional DFT gives the action of
+the scaled Kronecker product of the column and row Fourier matrices. -/
+theorem vec_unnormalizedDFT2D (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (f : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y f) =
+      (((Real.sqrt n_x : ℂ) * Real.sqrt n_y) •
+        ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x))) *ᵥ Matrix.vec f := by
+  rw [unnormalizedDFT2D, Matrix.vec_smul, vec_dft2D, smul_mulVec]
+
+/-- Column-stacking the inverse two-dimensional DFT gives the action of the
+scaled Kronecker product of the adjoint column and row Fourier matrices. -/
+theorem vec_inverseDFT2D (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (g : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    Matrix.vec (Matrix.inverseDFT2D n_x n_y g) =
+      ((((Real.sqrt n_x : ℂ) * Real.sqrt n_y)⁻¹) •
+        (((Matrix.normalizedFourier n_y)ᴴ) ⊗ₖ ((Matrix.normalizedFourier n_x)ᴴ))) *ᵥ Matrix.vec g := by
+  rw [inverseDFT2D_def, Matrix.vec_smul, ← Matrix.kronecker_mulVec_vec, smul_mulVec]
+
+/-- The negative-phase two-dimensional Fourier kernel factors into powers
+of the two cyclic Fourier spectra. -/
+private theorem exp_eq_prod_cyclicFourierSpectra
+    (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (i i' : Fin n_x) (j j' : Fin n_y) :
+    Complex.exp
+      (-Complex.I * 2 * Real.pi *
+        ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) + (((j : ℕ) * (j' : ℕ) : ℂ) / n_y))) =
+      Matrix.cyclicFourierSpectrum n_y j ^ (j' : ℕ) *
+        Matrix.cyclicFourierSpectrum n_x i ^ (i' : ℕ) := by
+  have hnx : (n_x : ℂ) ≠ 0 := by
+    exact_mod_cast (Nat.pos_of_neZero n_x).ne'
+  have hny : (n_y : ℂ) ≠ 0 := by
+    exact_mod_cast (Nat.pos_of_neZero n_y).ne'
+  have hx :
+      Matrix.cyclicFourierSpectrum n_x i ^ (i' : ℕ) =
+        Complex.exp (((i : ℕ) * (i' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_x)) := by
+    rw [Matrix.cyclicFourierSpectrum_apply, ← pow_mul, Matrix.cyclicFourierRoot_eq_exp, ← Complex.exp_nat_mul]
+    congr 1
+    field_simp [hnx]
+    norm_num [Nat.cast_mul]
+  have hy :
+      Matrix.cyclicFourierSpectrum n_y j ^ (j' : ℕ) =
+        Complex.exp (((j : ℕ) * (j' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_y)) := by
+    rw [Matrix.cyclicFourierSpectrum_apply, ← pow_mul, Matrix.cyclicFourierRoot_eq_exp, ← Complex.exp_nat_mul]
+    congr 1
+    field_simp [hny]
+    norm_num [Nat.cast_mul]
+  have hphase :
+      (((j : ℕ) * (j' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_y)) +
+          (((i : ℕ) * (i' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_x)) =
+        -Complex.I * 2 * Real.pi *
+          ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) + (((j : ℕ) * (j' : ℕ) : ℂ) / n_y)) := by
+    field_simp [hnx, hny]
+    ring
+  calc
+    Complex.exp
+        (-Complex.I * 2 * Real.pi *
+          ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) + (((j : ℕ) * (j' : ℕ) : ℂ) / n_y)))
+      = Complex.exp
+          ((((j : ℕ) * (j' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_y)) +
+            (((i : ℕ) * (i' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_x))) := by
+              congr 1
+              exact hphase.symm
+    _ =
+        Complex.exp (((j : ℕ) * (j' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_y)) *
+          Complex.exp (((i : ℕ) * (i' : ℕ) : ℂ) * (-Complex.I * 2 * Real.pi / n_x)) := by
+            rw [Complex.exp_add]
+    _ = Matrix.cyclicFourierSpectrum n_y j ^ (j' : ℕ) *
+          Matrix.cyclicFourierSpectrum n_x i ^ (i' : ℕ) := by
+            rw [← hy, ← hx]
+
+/-- A column-stacked unnormalized two-dimensional DFT coefficient is the
+sum against the product of the cyclic Fourier spectra for the two axes. -/
+theorem vec_unnormalizedDFT2D_apply_sum
+    (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y] (t : Matrix (Fin n_x) (Fin n_y) ℂ)
+    (q : Fin n_y × Fin n_x) :
+    Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t) q =
+      ∑ p : Fin n_y × Fin n_x,
+        t p.2 p.1 *
+          (Matrix.cyclicFourierSpectrum n_y q.1 ^ (p.1 : ℕ) *
+            Matrix.cyclicFourierSpectrum n_x q.2 ^ (p.2 : ℕ)) := by
+  rcases q with ⟨j, i⟩
+  calc
+    Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t) (j, i)
+      = ∑ i' : Fin n_x, ∑ j' : Fin n_y,
+          t i' j' *
+            Complex.exp
+              (-Complex.I * 2 * Real.pi *
+                ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) +
+                  (((j : ℕ) * (j' : ℕ) : ℂ) / n_y))) := by
+                    simpa [Matrix.vec] using Matrix.unnormalizedDFT2D_apply_exp n_x n_y t i j
+    _ = ∑ j' : Fin n_y, ∑ i' : Fin n_x,
+          t i' j' *
+            Complex.exp
+              (-Complex.I * 2 * Real.pi *
+                ((((i : ℕ) * (i' : ℕ) : ℂ) / n_x) +
+                  (((j : ℕ) * (j' : ℕ) : ℂ) / n_y))) := by
+                    rw [Finset.sum_comm]
+    _ = ∑ p : Fin n_y × Fin n_x,
+          t p.2 p.1 *
+            Complex.exp
+              (-Complex.I * 2 * Real.pi *
+                ((((i : ℕ) * (p.2 : ℕ) : ℂ) / n_x) +
+                  (((j : ℕ) * (p.1 : ℕ) : ℂ) / n_y))) := by
+                    rw [← Fintype.sum_prod_type']
+    _ = ∑ p : Fin n_y × Fin n_x,
+          t p.2 p.1 *
+            (Matrix.cyclicFourierSpectrum n_y j ^ (p.1 : ℕ) *
+              Matrix.cyclicFourierSpectrum n_x i ^ (p.2 : ℕ)) := by
+                refine Finset.sum_congr rfl fun p _ ↦ ?_
+                rcases p with ⟨j', i'⟩
+                rw [exp_eq_prod_cyclicFourierSpectra]
 
 end Matrix

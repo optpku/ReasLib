@@ -22,6 +22,8 @@ vectorization in both directions.
 
 public section
 
+open scoped Matrix
+
 universe u
 
 namespace Matrix
@@ -42,5 +44,15 @@ theorem vec_of_swap {n_x n_y : ℕ} (v : Fin n_y × Fin n_x → α) :
   funext ij
   cases ij
   rfl
+
+/-- Column-stacking the Hadamard product of two finite matrices gives diagonal
+multiplication by the column-stacked left factor. -/
+theorem vec_hadamard_eq_diagonal_mulVec {m n : Type*}
+    [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [NonUnitalNonAssocSemiring α]
+    (A B : Matrix m n α) :
+    Matrix.vec (Matrix.hadamard A B) = Matrix.diagonal (Matrix.vec A) *ᵥ Matrix.vec B := by
+  rw [Matrix.vec_hadamard]
+  funext i
+  exact (Matrix.mulVec_diagonal (Matrix.vec A) (Matrix.vec B) i).symm
 
 end Matrix
