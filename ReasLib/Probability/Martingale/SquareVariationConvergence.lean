@@ -6,6 +6,7 @@ Authors: Xuanzhi Ren
 
 module
 
+public import Mathlib.Probability.Process.LimitProcess
 public import ReasLib.Probability.Martingale.StoppedSquareVariation
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
@@ -66,7 +67,12 @@ private lemma localizedSecondMomentBound
   let τKn : Ω → ℕ := truncateStoppingTimeToNat τK n
   have hτKn : IsStoppingTime ℱ (fun ω ↦ (τKn ω : ℕ∞)) := by
     -- Proof comment: the bounded truncation is exactly `min τK n` viewed as an `ℕ∞`-valued stop.
-    simpa [τKn, coe_truncateStoppingTimeToNat_eq_min, min_comm] using! hτK.min_const n
+    dsimp only [τKn]
+    rw [coe_truncateStoppingTimeToNat_eq_min]
+    have hOrder : (fun ω ↦ min (n : ℕ∞) (τK ω)) =
+        fun ω ↦ min (τK ω) (n : ℕ∞) := funext fun _ ↦ min_comm _ _
+    rw [hOrder]
+    exact hτK.min_const n
   have hτKn_le : ∀ ω, (τKn ω : ℕ∞) ≤ n := by
     intro ω
     have hcast := congrFun (coe_truncateStoppingTimeToNat_eq_min (τ := τK) n) ω
@@ -108,13 +114,13 @@ private lemma localizedSecondMomentBound
     memLp_stoppedProcess hτK hX2 n
   have hStopped_sq_int :
       Integrable (fun ω ↦ (stoppedProcess X τK n ω) ^ 2) μ :=
-    (memLp_two_iff_integrable_sq hStopped_memLp.1).1 hStopped_memLp
+    (memLp_two_iff_integrable_sq hStopped_memLp.aestronglyMeasurable).1 hStopped_memLp
   have hCentered_memLp :
       MemLp (fun ω ↦ stoppedProcess X τK n ω - X 0 ω) 2 μ :=
     hStopped_memLp.sub (hX2 0)
   have hCentered_sq_int :
       Integrable (fun ω ↦ (stoppedProcess X τK n ω - X 0 ω) ^ 2) μ :=
-    (memLp_two_iff_integrable_sq hCentered_memLp.1).1 hCentered_memLp
+    (memLp_two_iff_integrable_sq hCentered_memLp.aestronglyMeasurable).1 hCentered_memLp
   have hMajorized :
       ∀ᵐ ω ∂μ,
         (stoppedProcess X τK n ω) ^ 2 ≤
@@ -175,10 +181,10 @@ private lemma localizedAeTendstoExists
   have hp : 1 < (2 : ℝ) := by
     norm_num
   have hLpBound : ∃ R : NNReal, ∀ n, eLpNorm (stoppedProcess X τK n) 2 μ ≤ R := by
-    refine ⟨⟨Real.sqrt (max C 0), Real.sqrt_nonneg _⟩, fun n ↦ ?_⟩
-    rw [← ENNReal.ofReal_coe_nnreal]
-    exact eLpNorm_two_le_of_integral_sq_le μ (memLp_stoppedProcess hτK hX2 n)
-      (le_trans (hC n) (le_max_left C 0))
+    refine ⟨(Real.sqrt (max C 0)).toNNReal, fun n ↦ ?_⟩
+    simpa only [ENNReal.ofReal] using
+      (eLpNorm_two_le_of_integral_sq_le μ (memLp_stoppedProcess hτK hX2 n)
+        (le_trans (hC n) (le_max_left C 0)))
   have hLpBound' :
       ∃ R : NNReal, ∀ n, eLpNorm (stoppedProcess X τK n) (ENNReal.ofReal (2 : ℝ)) μ ≤ R := by
     simpa using hLpBound
@@ -260,8 +266,7 @@ public theorem ae_tendsto_limitProcess_of_bddAbove_squareVariation
         ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X n ω) atTop (𝓝 (g ω)) by
     -- Proof comment: once a terminal-filtration measurable limit is available, the owner API
     -- identifies it with `ℱ.limitProcess X μ`.
-    rw [Filtration.limitProcess, dif_pos this]
-    exact (Classical.choose_spec this).2
+    exact (show ℱ.HasLimitProcess X μ from this).ae_tendsto_limitProcess
   set g' : Ω → ℝ := fun ω ↦
     if h : ∃ c, Tendsto (fun n ↦ X n ω) atTop (𝓝 c) then h.choose else 0
   have hle : (⨆ n, ℱ n) ≤ ‹MeasurableSpace Ω› := iSup_le ℱ.le
@@ -450,7 +455,15 @@ private lemma centeredStoppedSquareVariation_expectation_le [SigmaFiniteFiltrati
         ∫ ω, M n ω ∂μ = ∫ ω, M 0 ω ∂μ := by
               simpa [M] using (martingale_expectation_eq hM (Nat.zero_le n)).symm
         _ = 0 := by
-              simp [M, Z, Y, τK, stoppedProcess, centeredProcess_zero]
+              have hZzero : Z 0 = 0 := by
+                have hmin : (fun ω ↦ min ((0 : ℕ) : ℕ∞) (τK ω)) =
+                    fun _ ↦ ((0 : ℕ) : ℕ∞) := funext fun _ ↦ min_eq_left bot_le
+                calc
+                  Z 0 = stoppedValue Y (fun ω ↦ min ((0 : ℕ) : ℕ∞) (τK ω)) := rfl
+                  _ = stoppedValue Y (fun _ ↦ ((0 : ℕ) : ℕ∞)) :=
+                    congrArg (stoppedValue Y) hmin
+                  _ = 0 := centeredProcess_zero X
+              simp [M, hZzero]
     have hSub :
         (∫ ω, M n ω ∂μ) = μ[fun ω ↦ (Z n ω) ^ 2] - μ[⟨Z⟩[ℱ, μ] n] := by
       exact integral_sub (hZsq n) hBracketInt

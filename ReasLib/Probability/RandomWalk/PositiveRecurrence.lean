@@ -50,10 +50,10 @@ private theorem invariantDistribution_apply_singleton_add_eq
     (x a : G) :
     (π : Measure G) {x + a} = (π : Measure G) {x} := by
   have hf : Measurable (fun g : G ↦ a + g) := Measurable.of_discrete
-  let πa := π.map hf.aemeasurable
+  let πa := π.map (fun g : G ↦ a + g)
   have hπa : Kernel.Invariant (Kernel.translate (ν : Measure G)) (πa : Measure G) := by
     rw [show (πa : Measure G) = (π : Measure G).map (fun g ↦ a + g) from
-      ProbabilityMeasure.toMeasure_map π hf.aemeasurable]
+      ProbabilityMeasure.toMeasure_map π]
     exact hπ.map_add_translate a
   have hEq : πa = π :=
     eq_of_isInvariantDistribution_of_irreducible (Kernel.translate (ν : Measure G)) hπa hπ

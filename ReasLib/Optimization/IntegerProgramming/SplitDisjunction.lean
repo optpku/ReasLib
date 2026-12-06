@@ -518,7 +518,7 @@ theorem convexHull_split_polyhedra_eq_split_x_projection
 private def splitLeftMatrix
     (A : Matrix (Fin m) (Fin n) ℝ)
     (c : Fin n → ℝ) : Matrix (Fin (m + 1)) (Fin n) ℝ :=
-  Fin.snoc A c
+  Matrix.of (Fin.snoc (fun i j ↦ A i j) c)
 
 /-- The left split right-hand side appends the bound `d₁` to `b`. -/
 private def splitLeftRhs
@@ -530,7 +530,7 @@ private def splitLeftRhs
 private def splitRightMatrix
     (A : Matrix (Fin m) (Fin n) ℝ)
     (c : Fin n → ℝ) : Matrix (Fin (m + 1)) (Fin n) ℝ :=
-  Fin.snoc A (-c)
+  Matrix.of (Fin.snoc (fun i j ↦ A i j) (-c))
 
 /-- The right split right-hand side appends the bound `-d₂` to `b`. -/
 private def splitRightRhs
@@ -612,8 +612,7 @@ lemma split_branch_lower_eq_primal_feasible_region
     (π0 : ℤ) :
     split_branch_lower (primal_feasible_region A b) π π0 =
       primal_feasible_region (Fin.snoc A (fun j ↦ (π j : ℝ))) (Fin.snoc b (π0 : ℝ)) := by
-  simpa only [split_branch_lower, split_dot, split_polyhedron_left, splitLeftMatrix, splitLeftRhs]
-    using split_polyhedron_left_eq_polyhedron_le_set A b (fun j ↦ (π j : ℝ)) (π0 : ℝ)
+  exact split_polyhedron_left_eq_polyhedron_le_set A b (fun j ↦ (π j : ℝ)) (π0 : ℝ)
 
 /-- The upper integer split branch appends the row `-π x ≤ -(π₀ + 1)` to the base system. -/
 lemma split_branch_upper_eq_primal_feasible_region
@@ -625,9 +624,7 @@ lemma split_branch_upper_eq_primal_feasible_region
       primal_feasible_region
         (Fin.snoc A (fun j ↦ -((π j : ℝ))))
         (Fin.snoc b (-((π0 : ℝ) + 1))) := by
-  simpa only [split_branch_upper, split_dot, split_polyhedron_right, splitRightMatrix,
-    splitRightRhs, Pi.neg_def] using
-    split_polyhedron_right_eq_polyhedron_le_set A b (fun j ↦ (π j : ℝ)) ((π0 : ℝ) + 1)
+  exact split_polyhedron_right_eq_polyhedron_le_set A b (fun j ↦ (π j : ℝ)) ((π0 : ℝ) + 1)
 
 /-- Each of the two split blocks has `m + 1` constraint rows. -/
 private def splitBalasRowCount

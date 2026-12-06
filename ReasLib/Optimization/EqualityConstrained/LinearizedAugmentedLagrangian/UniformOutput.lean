@@ -14,6 +14,8 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.StochasticKKT
 public import ReasLib.Probability.PMF.Uniform
 
+import ReasLib.Probability.Distributions.Uniform.Finset
+
 /-!
 # Uniform output of a stochastic LALM run
 
@@ -25,8 +27,6 @@ fixed-index residual mean squares. The conditional version expresses the
 residual mean square using the integral restricted to survival through `K`
 and the inverse survival probability.
 -/
-
-import ReasLib.Probability.Distributions.Uniform.Finset
 
 public section
 

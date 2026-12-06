@@ -650,7 +650,7 @@ theorem isRationalPolyhedron_pureInteger
         (primal_feasible_region (A.map (Int.castRingHom ℝ)) (fun i ↦ (b i : ℝ)))) := by
   classical
   obtain ⟨t, cuts, hcuts_source, hcuts_cover⟩ := existsFiniteNormalizedCutPairs A b
-  let Arat : Matrix (Fin (m + t)) (Fin n) ℚ := fun r j ↦
+  let Arat : Matrix (Fin (m + t)) (Fin n) ℚ := Matrix.of fun r j ↦
     match finSumFinEquiv.symm r with
     | Sum.inl i => (A i j : ℚ)
     | Sum.inr k => ((cuts k).1 j : ℚ)
@@ -670,7 +670,7 @@ theorem isRationalPolyhedron_pureInteger
     intro r
     rcases hsum : finSumFinEquiv.symm r with i | k
     · -- The first block reproduces the original system `A x ≤ b`.
-      simpa [Arat, brat, hsum, Matrix.mulVec, dotProduct] using hx.1 i
+      simpa [Arat, brat, hsum, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hx.1 i
     · -- The second block records the finitely many normalized Chvátal cuts.
       rcases hcuts_source k with ⟨u, hu_nonneg, _hu_lt_one, hcoeff, hrhs⟩
       have hu_int :
@@ -690,7 +690,7 @@ theorem isRationalPolyhedron_pureInteger
           _ ≤ ((⌊u ⬝ᵥ fun i ↦ (b i : ℝ)⌋ : ℤ) : ℝ) := hcut
           _ = ((cuts k).2 : ℝ) := by
                 exact_mod_cast hrhs
-      simpa [Arat, brat, hsum, Matrix.mulVec, dotProduct] using hcutRow
+      simpa [Arat, brat, hsum, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hcutRow
   · intro hx
     rw [pureInteger_eq_matrix
       (A.map (Int.castRingHom ℝ)) (fun i ↦ (b i : ℝ))]
@@ -701,13 +701,13 @@ theorem isRationalPolyhedron_pureInteger
       rw [mem_primal_feasible_region_iff]
       intro i
       have hi := hxRows (Fin.castAdd t i)
-      simpa [Arat, brat, Matrix.mulVec, dotProduct, finSumFinEquiv_symm_apply_castAdd] using hi
+      simpa [Arat, brat, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, finSumFinEquiv_symm_apply_castAdd] using hi
     have hxCuts :
         ∀ k : Fin t,
           (fun j ↦ ((cuts k).1 j : ℝ)) ⬝ᵥ x ≤ ((cuts k).2 : ℝ) := by
       intro k
       have hk := hxRows (Fin.natAdd m k)
-      simpa [Arat, brat, Matrix.mulVec, dotProduct, finSumFinEquiv_symm_apply_natAdd] using hk
+      simpa [Arat, brat, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, finSumFinEquiv_symm_apply_natAdd] using hk
     refine ⟨hxPoly, ?_⟩
     intro u hu_nonneg hu_int
     let uFrac : Fin m → ℝ := fun i ↦ Int.fract (u i)
@@ -910,7 +910,7 @@ theorem restrictedChvatalIntersection.mem_rat_iff
 reduces to the unique multiplier coordinate `u 0`. -/
 private lemma vecMul_oneByOneOne_apply
     (u : Fin 1 → ℝ) :
-    (u ᵥ* ![![(1 : ℝ)]]) 0 = u 0 := by
+    (u ᵥ* !![(1 : ℝ)]) 0 = u 0 := by
   -- Normalize the unique summand in the `1 × 1` row product.
   simp [Matrix.vecMul, dotProduct]
 
@@ -918,12 +918,12 @@ private lemma vecMul_oneByOneOne_apply
 must vanish, because its unique coordinate is an integer in the interval `[0, 1)`. -/
 private lemma restrictedMultiplier_oneByOne_eq_zero
     (u : Fin 1 → ℝ)
-    (hu : IsRestrictedChvatalMultiplier ![![(1 : ℝ)]] Finset.univ u) :
+    (hu : IsRestrictedChvatalMultiplier !![(1 : ℝ)] Finset.univ u) :
     u 0 = 0 := by
   have hzero_mem : (0 : Fin 1) ∈ (Finset.univ : Finset (Fin 1)) := by
     simp
   rcases
-      (isRestrictedChvatalMultiplier_expanded_iff ![![(1 : ℝ)]] Finset.univ u).1 hu with
+      (isRestrictedChvatalMultiplier_expanded_iff !![(1 : ℝ)] Finset.univ u).1 hu with
     ⟨hu_nonneg, hu_lt_one, hu_int, _⟩
   rcases hu_int 0 hzero_mem with ⟨z, hz⟩
   have hu0_eq_z : u 0 = (z : ℝ) := by
@@ -941,7 +941,7 @@ private lemma restrictedMultiplier_oneByOne_eq_zero
   have hz_zero : z = 0 := by
     omega
   calc
-    u 0 = (u ᵥ* ![![(1 : ℝ)]]) 0 := by
+    u 0 = (u ᵥ* !![(1 : ℝ)]) 0 := by
       symm
       exact vecMul_oneByOneOne_apply u
     _ = (z : ℝ) := hz
@@ -953,7 +953,7 @@ intersection for the one-row system `x ≤ 1 / 2`, because every restricted mult
 private lemma half_mem_restrictedChvatalIntersection :
     (fun _ : Fin 1 ↦ ((1 : ℚ) / 2 : ℝ)) ∈
       restrictedChvatalIntersection
-        ![![(1 : ℝ)]]
+        !![(1 : ℝ)]
         (fun _ : Fin 1 ↦ ((1 : ℚ) / 2 : ℝ))
         Finset.univ := by
   rw [restrictedChvatalIntersection.mem_iff]
@@ -973,13 +973,13 @@ the witness `x = 1 / 2` is not in the full Chvátal closure of the same one-row 
 private lemma half_not_mem_chvatalClosure :
     (fun _ : Fin 1 ↦ ((1 : ℚ) / 2 : ℝ)) ∉
       chvatalClosure
-        ![![(1 : ℝ)]]
+        !![(1 : ℝ)]
         (fun _ : Fin 1 ↦ ((1 : ℚ) / 2 : ℝ))
         Finset.univ := by
   intro hx
   rw [chvatalClosure.mem_iff] at hx
   -- The constant multiplier `u = 1` is admissible for the unrestricted closure.
-  have hu_one : IsChvatalMultiplier ![![(1 : ℝ)]] Finset.univ (fun _ : Fin 1 ↦ (1 : ℝ)) := by
+  have hu_one : IsChvatalMultiplier !![(1 : ℝ)] Finset.univ (fun _ : Fin 1 ↦ (1 : ℝ)) := by
     rw [isChvatalMultiplier_iff]
     constructor
     · intro i
@@ -1009,15 +1009,15 @@ theorem chvatalClosure.exists_ne_restrictedIntersection :
         chvatalClosure (A.map (Rat.castHom ℝ)) (fun i ↦ (b i : ℝ)) I ≠
           restrictedChvatalIntersection (A.map (Rat.castHom ℝ)) (fun i ↦ (b i : ℝ)) I := by
   -- Use the one-dimensional rational system `x ≤ 1 / 2` as the counterexample.
-  let A : Matrix (Fin 1) (Fin 1) ℚ := ![![(1 : ℚ)]]
+  let A : Matrix (Fin 1) (Fin 1) ℚ := !![(1 : ℚ)]
   let b : Fin 1 → ℚ := fun _ ↦ (1 : ℚ) / 2
   have hA :
-      A.map (Rat.castHom ℝ) = ![![(1 : ℝ)]] := by
+      A.map (Rat.castHom ℝ) = !![(1 : ℝ)] := by
     -- The chosen rational matrix becomes the real `1 × 1` matrix `[1]` after coercion.
     ext i j
     fin_cases i
     fin_cases j
-    simp [A]
+    simp [A, Matrix.map_apply]
   have hb :
       (fun i ↦ (b i : ℝ)) = (fun _ : Fin 1 ↦ ((1 : ℚ) / 2 : ℝ)) := by
     -- The right-hand side is the constant vector with unique entry `1 / 2`.

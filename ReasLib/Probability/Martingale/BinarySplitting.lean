@@ -257,8 +257,7 @@ private lemma splitSignHistory_measurable
     {D : ℕ → Ω → splitSignValue} (hD_meas : ∀ n, Measurable (D n)) (n : ℕ) :
     Measurable (splitSignHistory (Ω := Ω) D n) := by
   -- finite-coordinate measurability reduces to coordinatewise measurability.
-  simpa [splitSignHistory] using
-    measurable_pi_lambda (splitSignHistory (Ω := Ω) D n) fun i ↦ hD_meas i.1
+  exact measurable_pi_iff.2 fun i ↦ hD_meas i.1
 
 /-- Append the latest sign to the shorter innovation history. -/
 @[simp] private lemma splitSignHistory_succ
@@ -451,7 +450,7 @@ private lemma prefixHistory_snoc_measurable
         Fin (n + 1) → splitSignValue) := by
   -- the existing coordinates come from `H`; the new last coordinate is a
   -- piecewise constant sign on the measurable comparison event.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine measurable_pi_iff.2 fun i ↦ ?_
   obtain ⟨j, rfl⟩ | rfl := Fin.eq_castSucc_or_eq_last i
   · simp only [Fin.snoc_castSucc]
     exact (measurable_pi_apply j).comp hH
@@ -1273,22 +1272,18 @@ private theorem binarySplitting_stageMemLp_two
     binarySplitting_condExp_l2Bound_two
       (μ := μ) (X := Xm) hXm_sq (Y := Y) hY_binary hY_condExp_nat
   intro n
-  -- the stage bound gives the finite `eLpNorm`, while binary truncations already
-  -- provide the required measurability.
-  exact ⟨
-    (ProbabilityTheory.binaryModelTruncations_stronglyMeasurable hY_binary n).aestronglyMeasurable,
-    lt_of_le_of_lt (hC n) ENNReal.coe_lt_top
-  ⟩
+  exact lt_of_le_of_lt (hC n) ENNReal.coe_lt_top
 
 /-- Multiplying by a split sign does not change the `L²` norm. -/
 private theorem signedError_eLpNorm_eq_diff_two
     {Xm : Ω → ℝ} {Y : ℕ → Ω → ℝ} {D : ℕ → Ω → splitSignValue}
-    (n : ℕ) :
+    (n : ℕ) (hSign : AEStronglyMeasurable (fun ω ↦ (D n ω : ℝ)) μ)
+    (hDiff : AEStronglyMeasurable (fun ω ↦ Xm ω - Y (n + 1) ω) μ) :
     eLpNorm (fun ω ↦ (D n ω : ℝ) * (Xm ω - Y (n + 1) ω)) 2 μ =
       eLpNorm (fun ω ↦ Xm ω - Y (n + 1) ω) 2 μ := by
   -- every split sign has absolute value `1`, so the signed and unsigned errors
   -- agree pointwise in norm.
-  refine eLpNorm_congr_norm_ae ?_
+  refine eLpNorm_congr_norm_ae (hSign.mul hDiff) hDiff ?_
   exact Filter.Eventually.of_forall fun ω ↦ by
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_coe_splitSignValue, one_mul]
 
@@ -1305,7 +1300,7 @@ private theorem eLpNorm_sub_le_toNNReal_add
   -- `eLpNorm f` term once into the NNReal witness spelling expected downstream.
   calc
     eLpNorm (fun ω ↦ f ω - g ω) 2 μ ≤ eLpNorm f 2 μ + eLpNorm g 2 μ := by
-      exact eLpNorm_sub_le hf.aestronglyMeasurable hg.aestronglyMeasurable (by norm_num)
+      exact eLpNorm_sub_le (f := f) (g := g) (by norm_num)
     _ ≤ eLpNorm f 2 μ + C := by
       exact add_le_add_right hC (eLpNorm f 2 μ)
     _ = ((Cf + C : NNReal) : ENNReal) := by
@@ -1339,7 +1334,11 @@ private theorem signedError_l2Bound_two
       (μ := μ) (Xm := Xm) hXm_sq (Y := Y) hY_binary hY_condExp
   refine ⟨(eLpNorm Xm 2 μ).toNNReal + CY, ?_⟩
   intro n
-  rw [signedError_eLpNorm_eq_diff_two (μ := μ) (Xm := Xm) (Y := Y) (D := D) n]
+  have hSign : AEStronglyMeasurable (fun ω ↦ (D n ω : ℝ)) μ :=
+    ((recoverSign_stronglyMeasurable_natSucc hY_binary hRecover n).mono
+      (ℱY.le (n + 1))).aestronglyMeasurable
+  have hDiff := hXm_sq.aestronglyMeasurable.sub (hY_memLp (n + 1)).aestronglyMeasurable
+  rw [signedError_eLpNorm_eq_diff_two n hSign hDiff]
   -- after removing the unit sign, the error is just the difference between the
   -- target and the next conditional-expectation stage, so the bridge lemma applies directly.
   exact eLpNorm_sub_le_toNNReal_add
@@ -1372,7 +1371,7 @@ private theorem uniformIntegrable_of_aestronglyMeasurable_l2Bounded
   have hZ_memLp : ∀ n, MemLp (Z n) 2 μ := by
     intro n
     -- the uniform `L²` bound packages each stage in `L²`.
-    exact ⟨hZ_aeStronglyMeasurable n, lt_of_le_of_lt (hC n) ENNReal.coe_lt_top⟩
+    exact lt_of_le_of_lt (hC n) ENNReal.coe_lt_top
   exact uniformIntegrable_of_bounded_memLp_family_of_one_lt (p := 2) μ (by norm_num)
     (by simpa only [ENNReal.ofReal_ofNat] using hZ_memLp)
     (by simpa only [ENNReal.ofReal_ofNat] using (show ∃ C : NNReal, ∀ n,
@@ -1486,12 +1485,12 @@ private theorem splitSign_limitProcess_ae_eq_target
       Tendsto (fun n ↦ ∫ ω, Z n ω ∂μ) atTop
         (𝓝 (∫ ω, |Xm ω - L ω| ∂μ)) := by
     have hZ_int : ∀ᶠ n in atTop, Integrable (Z n) μ := by
-      obtain ⟨CZ, hCZ⟩ := hZ_UI.2.2
+      obtain ⟨CZ, hCZ⟩ := hZ_UI.2
       exact Filter.Eventually.of_forall fun n ↦
         memLp_one_iff_integrable.mp
-          ⟨hZ_UI.aestronglyMeasurable n, lt_of_le_of_lt (hCZ n) ENNReal.coe_lt_top⟩
+          (lt_of_le_of_lt (hCZ n) ENNReal.coe_lt_top)
     exact tendsto_integral_of_L1'
-      (fun ω ↦ |Xm ω - L ω|) hAbs_int.aestronglyMeasurable hZ_int hZ_tendsto_L1
+      (fun ω ↦ |Xm ω - L ω|) hZ_int hZ_tendsto_L1
   have hIntegral_zero : ∫ ω, |Xm ω - L ω| ∂μ = 0 := by
     have hZeroSeq : Tendsto (fun n ↦ ∫ ω, Z n ω ∂μ) atTop (𝓝 0) := by
       refine Tendsto.congr' ?_ tendsto_const_nhds

@@ -50,9 +50,13 @@ inductive Vertex
   | rightUpperRight
   | zero
   | rightLower
-  deriving DecidableEq, Fintype, Nonempty
+  deriving DecidableEq, Nonempty
 
 open Vertex
+
+instance instFintypeVertex : Fintype Vertex :=
+  ⟨{Vertex.one, leftUpper, sharedUpper, start, lowerMiddle,
+      leftLower, rightUpperLeft, rightUpperRight, zero, rightLower}, fun v ↦ by cases v <;> simp⟩
 
 /-- The finite honeycomb state space carries the discrete measurable structure. -/
 instance instMeasurableSpaceVertex : MeasurableSpace Vertex := ⊤
@@ -106,7 +110,7 @@ private lemma sum_vertex {α : Type*} [AddCommMonoid α] (f : Vertex → α) :
         f leftLower + f rightUpperLeft + f rightUpperRight + f zero + f rightLower := by
   rw [show (Finset.univ : Finset Vertex) =
       { Vertex.one, leftUpper, sharedUpper, start, lowerMiddle, leftLower,
-        rightUpperLeft, rightUpperRight, zero, rightLower } by decide]
+        rightUpperLeft, rightUpperRight, zero, rightLower } from rfl]
   simp [add_assoc]
 
 /-- The simple random-walk transition matrix on the honeycomb graph. -/

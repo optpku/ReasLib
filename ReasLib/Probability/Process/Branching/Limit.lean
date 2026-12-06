@@ -838,7 +838,7 @@ private lemma branchingNormalizedProcess_ae_tendsto_limitProcess
     exact le_of_eq <| by
       calc
         eLpNorm (W n) 1 μ = ENNReal.ofReal (∫ ω, ‖W n ω‖ ∂μ) := by
-          rw [eLpNorm_one_eq_lintegral_enorm]
+          rw [eLpNorm_one_eq_lintegral_enorm (hW_mart.integrable n).aestronglyMeasurable]
           exact (ofReal_integral_norm_eq_lintegral_enorm (hW_mart.integrable n)).symm
         _ = ENNReal.ofReal (∫ ω, W n ω ∂μ) := by
           refine congrArg ENNReal.ofReal ?_
@@ -1392,7 +1392,6 @@ theorem IsGaltonWatsonProcess.normalized_limit_expectation_eq_one
     simpa only [ENNReal.ofReal_ofNat] using hC n
   have hW_memLp : ∀ n, MemLp (W n) (ENNReal.ofReal (2 : ℝ)) μ := by
     intro n
-    refine ⟨((hW_mart.stronglyMeasurable n).mono (ℱZ.le n)).aestronglyMeasurable, ?_⟩
     exact lt_of_le_of_lt (hC' n) ENNReal.coe_lt_top
   have hUI_W : UniformIntegrable W 1 μ :=
     uniformIntegrable_of_bounded_memLp_family_of_one_lt μ (p := (2 : ℝ))

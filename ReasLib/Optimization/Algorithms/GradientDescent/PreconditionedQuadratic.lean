@@ -184,7 +184,8 @@ theorem energy_eq_centeredObjective
   have hRecover :
       Matrix.toEuclideanLin (CFC.sqrt Hk) y = x - xStar := by
     -- Apply `sqrt(Hk)` back to the transported state and cancel the inverse.
-    simpa [y, Matrix.toEuclideanLin_apply, Matrix.mulVec_mulVec,
+    simpa [y, Matrix.toEuclideanLin, Matrix.toLpLin_apply,
+      WithLp.ofLp_toLp, WithLp.ofLp_sub, Matrix.mulVec_mulVec,
       Matrix.mul_nonsing_inv _ hSdet, Matrix.one_mulVec]
   have hCore :
       dotProduct (x - xStar) (Matrix.toEuclideanLin G (x - xStar)) =
@@ -242,7 +243,8 @@ theorem transport_step
         Matrix.toEuclideanLin (CFC.sqrt Hk) gk := by
     -- Compute the centered quadratic gradient at the transported state.
     rw [gradient_quadraticObjective ((CFC.sqrt Hk) * G * CFC.sqrt Hk) 0 0 hTsymm]
-    simp [Matrix.toEuclideanLin_apply, hgk_eq, Matrix.mulVec_mulVec,
+    simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply,
+      WithLp.ofLp_toLp, WithLp.ofLp_sub, hgk_eq, Matrix.mulVec_mulVec,
       Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hSdet, Matrix.one_mulVec]
   have hMul :
       Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ (Matrix.toEuclideanLin Hk gk) =
@@ -253,7 +255,8 @@ theorem transport_step
     calc
       Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ (Matrix.toEuclideanLin Hk gk)
         = Matrix.toEuclideanLin (((CFC.sqrt Hk)⁻¹) * Hk) gk := by
-            simp [Matrix.toEuclideanLin_apply, Matrix.mulVec_mulVec]
+            simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply,
+              WithLp.ofLp_toLp, WithLp.ofLp_sub, Matrix.mulVec_mulVec]
       _ = Matrix.toEuclideanLin (CFC.sqrt Hk) gk := by
             have hMatrix : (CFC.sqrt Hk)⁻¹ * Hk = CFC.sqrt Hk := by
               calc
@@ -384,7 +387,8 @@ theorem gap_step_le
       intro hZero
       have hRecover := congrArg (Matrix.toEuclideanLin S) hZero
       apply hxk_ne
-      simpa [yk, Matrix.toEuclideanLin_apply, Matrix.mulVec_mulVec,
+      simpa [yk, Matrix.toEuclideanLin, Matrix.toLpLin_apply,
+        WithLp.ofLp_toLp, WithLp.ofLp_sub, Matrix.mulVec_mulVec,
         Matrix.mul_nonsing_inv _ hSdet, Matrix.one_mulVec] using hRecover
     have hStepT :
         yk1 = GradientDescent.update (quadraticObjective T 0 0) αk yk := by

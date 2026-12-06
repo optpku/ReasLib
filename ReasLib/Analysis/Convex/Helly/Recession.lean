@@ -59,7 +59,7 @@ private theorem nonempty_iInter_of_finite_intersections_of_zero_recession
     have hy0 := hzero y (Set.mem_iInter.mp hR)
     simp [hy0] at hy
   obtain ⟨s, hs⟩ := (isCompact_sphere (0 : Fin n → ℝ) 1).elim_finite_subfamily_closed
-    R (fun i => recessionCone_isClosed_of_closed (hc i)) hdisj
+    R (fun i => recessionCone_isClosed_of_closed (hc i)) (Set.disjoint_iff_inter_eq_empty.mpr hdisj)
   let K := ⋂ i ∈ s, D i
   have hKclosed : IsClosed K := isClosed_iInter fun i => isClosed_iInter fun _ => hc i
   have hKconv : Convex ℝ K := convex_iInter fun i => convex_iInter fun _ => hv i
@@ -81,8 +81,7 @@ private theorem nonempty_iInter_of_finite_intersections_of_zero_recession
       refine ⟨?_, Set.mem_iInter.mpr fun i => Set.mem_iInter.mpr fun hi => ?_⟩
       · simp [norm_smul, hnorm.ne']
       · exact Set.smul_mem_rayRecessionCone (hy' i hi) (inv_nonneg.mpr hnorm.le)
-    rw [hs] at hz
-    exact hz
+    exact Set.disjoint_left.mp hs hz.1 hz.2
   obtain ⟨x, hx⟩ := (Metric.isCompact_of_isClosed_isBounded hKclosed hKbdd).inter_iInter_nonempty
     D hc (fun u => by
       obtain ⟨x, hx⟩ := hfin (s ∪ u)

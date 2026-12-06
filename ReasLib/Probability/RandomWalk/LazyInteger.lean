@@ -222,7 +222,7 @@ nearest-neighbor increments. -/
 @[expose] def differenceStepPMF : PMF ℤ :=
   let μ : Measure (ℤ × ℤ) := stepPMF.toMeasure.prod stepPMF.toMeasure
   let sub : ℤ × ℤ → ℤ := fun s ↦ s.1 - s.2
-  (μ.map sub).toPMF (h := Measure.isProbabilityMeasure_map (by fun_prop))
+  (μ.map sub).toPMF
 
 /-- The free difference walk attached to the lazy nearest-neighbor step
 law is the translation kernel driven by `differenceStepPMF`. -/

@@ -399,8 +399,10 @@ private lemma exists_common_stopping_sequence
     have hMart := ContinuousOptionalStopping.martingale_stoppedProcess_of_martingale_of_boundedStoppingTime
       (hα.2.2.2 n).1 (continuous_stoppedProcess_of_continuous hM.continuous)
       (hγStop n) ⟨(n : NNReal), hγBound n⟩
-    rw [stoppedProcess_stoppedProcess'] at hMart
-    exact hMart
+    have hStopEq :
+        stoppedProcess (stoppedProcess M (α n)) (γ n) = stoppedProcess M (ρ n) :=
+      stoppedProcess_stoppedProcess'
+    exact hStopEq ▸ hMart
   · intro n
     have hSample := integral_stoppedValue_eq_initial_of_bounded_stop (hα.2.2.2 n).1
       (continuous_stoppedProcess_of_continuous hM.continuous) (hρStop n) ⟨(n : NNReal), hρBound n⟩
@@ -585,6 +587,7 @@ theorem stoppedProcess_martingale_and_l2_bounded_of_squareVariation
   refine ⟨hStoppedMart, C, fun t ↦ ?_⟩
   exact MeasureTheory.Lp.eLpNorm_le_of_ae_tendsto
     (Filter.Eventually.of_forall fun n ↦ hBound n t)
-    (fun n ↦ hApproxSlice_meas n t) (hApproxSlice_tendsto t)
+    (fun n ↦ hApproxSlice_meas n t) (hStoppedSlice_integrable t).aestronglyMeasurable
+    (hApproxSlice_tendsto t)
 
 end ProbabilityTheory

@@ -413,18 +413,18 @@ private lemma liftedVertexRayMatrixEntriesAreRational
       cases i using Fin.lastCases with
       | last =>
           refine ⟨1, ?_⟩
-          simp [lifted_vertex_ray_matrix, hcol]
+          simp [lifted_vertex_ray_matrix, Matrix.fromCols, hcol]
       | cast i' =>
           refine ⟨vertices a i', ?_⟩
-          simp [lifted_vertex_ray_matrix, hcol]
+          simp [lifted_vertex_ray_matrix, Matrix.fromCols, hcol]
   | inr b =>
       cases i using Fin.lastCases with
       | last =>
           refine ⟨0, ?_⟩
-          simp [lifted_vertex_ray_matrix, hcol]
+          simp [lifted_vertex_ray_matrix, Matrix.fromCols, hcol]
       | cast i' =>
           refine ⟨rays b i', ?_⟩
-          simp [lifted_vertex_ray_matrix, hcol]
+          simp [lifted_vertex_ray_matrix, Matrix.fromCols, hcol]
 
 /-- Membership in the vertex-ray Minkowski sum is equivalent to
 membership in the lifted rational matrix cone after transporting the lifted matrix through its
@@ -579,7 +579,7 @@ theorem EncodingSize.exists_bounded_hrep
   -- Recover a rational lifted matrix, then obtain homogeneous rational inequalities for its cone.
   rcases matrix_eq_rat_cast_of_entrywise_rational hLreal_rat with ⟨Rlift, hRlift⟩
   rcases exists_rational_matrix_polyhedral_cone_of_rational_matrix_cone Rlift with ⟨m, M, hM⟩
-  let A : Matrix (Fin m) (Fin n) ℚ := fun i j ↦ M i j.castSucc
+  let A : Matrix (Fin m) (Fin n) ℚ := Matrix.of fun i j ↦ M i j.castSucc
   let b : Fin m → ℚ := fun i ↦ -M i (Fin.last n)
   obtain ⟨π, hA_bound, hb_bound⟩ := existsConstantEncodingBoundPolynomial A b (L := L)
   refine ⟨π, m, A, b, ?_, hA_bound, hb_bound⟩
@@ -614,7 +614,7 @@ theorem EncodingSize.exists_bounded_hrep
     unfold rational_matrix_polyhedron
     apply congrArg₂ primal_feasible_region
     · ext i j
-      simp [A, Matrix.map_apply]
+      simp [A, Matrix.map_apply, Matrix.of_apply]
     · funext i
       simp [b, Matrix.map_apply]
   exact hlifted.trans (hpolyhedral.trans hslice)

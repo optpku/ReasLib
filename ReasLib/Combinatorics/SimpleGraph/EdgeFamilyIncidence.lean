@@ -151,7 +151,7 @@ theorem det_edgeFamilyIncidenceSubmatrix_eq_two_or_neg_two (G : SimpleGraph V) [
           (by simpa [H] using hconn) (by simpa [H] using hnotTree)
         _ = Set.univ := hspanning.verts_eq_univ
     let ρ : V ≃ ↥H.support :=
-      (Equiv.Set.univ V).symm.trans (Equiv.setCongr hsupport.symm)
+      (Equiv.Set.univ V).symm.trans (Set.equivOfEq hsupport.symm)
     let σ : V ≃ K.edgeSet := (ρ.trans e).trans (edgeFamilySubgraph_edgeEquiv G F)
     have hmatrix :
         ((((edgeFamilyIncidenceSubmatrix G ℤ F).submatrix id e).submatrix ρ ρ)) =

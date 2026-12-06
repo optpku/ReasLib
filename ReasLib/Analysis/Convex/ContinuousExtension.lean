@@ -345,7 +345,7 @@ theorem ConvexOn.nonnegativeOrthant_extension_of_monotoneOn {n : ℕ}
         funext x
         simp [e, EuclideanSpace.equiv, PiLp.coe_continuousLinearEquiv]
       rw [hEq]
-      exact e.lipschitz.isBounded_image hsbdd
+      exact e.lipschitzWith.isBounded_image hsbdd
     have : BddAbove (f '' ((fun x : EuclideanSpace Real (Fin n) => (x : Fin n → Real)) '' s)) :=
       hbdd _ hspos hsbdd'
     simpa [fE, Set.image_image] using this

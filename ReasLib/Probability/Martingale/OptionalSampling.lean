@@ -169,12 +169,12 @@ public theorem Martingale.integrable_stoppedValue_of_ui
   let ρtrunc : ℕ → Ω → ℕ∞ := fun n ω ↦ min ((ρ ω : ℕ∞)) n
   let Z : ℕ → Ω → ℝ := fun n ω ↦ |X n ω|
   have hZ : Submartingale Z ℱ μ := hX.submartingale_abs
-  obtain ⟨R, hR⟩ := hX_UI.2.2
+  obtain ⟨R, hR⟩ := hX_UI.2
   have hX_l1_bound : ∀ n, ∫ ω, |X n ω| ∂μ ≤ R := by
     intro n
     -- Convert the uniform `L¹` bound from uniform integrability into a real integral bound.
     have hRn := hR n
-    rw [eLpNorm_one_eq_lintegral_enorm,
+    rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).aestronglyMeasurable,
       ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)] at hRn
     exact_mod_cast hRn
   have htrunc_int : ∀ n, Integrable (stoppedValue Z (ρtrunc n)) μ := by
@@ -299,6 +299,7 @@ private theorem setIntegral_truncatedStops_eq
     change MeasurableSet[hσn.measurableSpace] (s ∩ {ω | (σ ω : ℕ∞) ≤ n})
     exact (hσ.measurableSet_inter_le_const_iff s n).1 ht_hσ
   have ht_meas : MeasurableSet t := hσn.measurableSpace_le _ ht_hσn
+  letI : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
   have hτn_int : Integrable (stoppedValue X τn) μ := by
     exact integrable_stoppedValue ℕ hτn hX.integrable fun ω ↦ min_le_right _ _
   have hbounded :
@@ -578,6 +579,7 @@ public theorem Martingale.condExp_stoppedValue_eq_of_ui
         Measurable[hσ.measurableSpace] (stoppedValue X (fun ω ↦ (σ ω : ℕ∞))) :=
       measurable_stoppedValue hX.stronglyAdapted.progMeasurable_of_discrete hσ
     exact hmeas.stronglyMeasurable.aestronglyMeasurable
+  letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
   -- Identify the conditional expectation by uniqueness on finite-measure test sets.
   refine ⟨hτ_int, ?_⟩
   exact
@@ -637,6 +639,7 @@ public theorem Supermartingale.condExp_stoppedValue_le_of_ui
     refine hg_int.mono' hAσ_meas ?_
     filter_upwards [hAσ_dom] with ω hω
     exact hω
+  letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
   have hA_stop :
       μ[stoppedValue A (fun ω ↦ (τ ω : ℕ∞)) | hσ.measurableSpace] ≤ᵐ[μ] stoppedValue A (fun ω ↦ (σ ω : ℕ∞)) := by
     have hmono :
@@ -688,7 +691,6 @@ public theorem Martingale.stoppedValue_of_ui_finite {τ : ℕ → Ω → ℕ} {X
   refine ⟨hX.stronglyAdapted.stoppedValue_of_monotone hτ
     (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω)), ?_⟩
   intro m n hmn
-  rw [Filtration.ofStoppingTimes_apply]
   exact (hX.condExp_stoppedValue_eq_of_ui hUI (hτ m) (hτ n) (hmono hmn)).2
 
 /-- Sampling a uniformly integrable real-valued supermartingale on a sigma-finite filtration
@@ -703,7 +705,6 @@ public theorem Supermartingale.stoppedValue_of_ui_finite {τ : ℕ → Ω → �
   refine ⟨hX.stronglyAdapted.stoppedValue_of_monotone hτ
     (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω)), ?_, ?_⟩
   · intro m n hmn
-    rw [Filtration.ofStoppingTimes_apply]
     exact (hX.condExp_stoppedValue_le_of_ui hUI (hτ m) (hτ n) (hmono hmn)).2
   · intro n
     exact (hX.condExp_stoppedValue_le_of_ui hUI (hτ n) (hτ n) le_rfl).1

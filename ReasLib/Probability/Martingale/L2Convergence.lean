@@ -6,6 +6,7 @@ Authors: Xuanzhi Ren
 
 module
 
+public import Mathlib.Probability.Process.LimitProcess
 public import ReasLib.MeasureTheory.Function.LpConvergence
 public import ReasLib.Probability.Martingale.SquareVariation
 import Mathlib.Tactic.TFAE
@@ -65,9 +66,9 @@ private lemma eLpNorm_two_bounded_of_secondMoment_bounded
     (hbounded : ∃ C : ℝ, ∀ n, μ[fun ω ↦ X n ω ^ 2] ≤ C) :
     ∃ R : NNReal, ∀ n, eLpNorm (X n) 2 μ ≤ R := by
   obtain ⟨C, hC⟩ := hbounded
-  refine ⟨⟨Real.sqrt (max C 0), Real.sqrt_nonneg _⟩, fun n ↦ ?_⟩
-  rw [ENNReal.coe_nnreal_eq]
-  exact eLpNorm_two_le_of_integral_sq_le μ (hX2 n) ((hC n).trans (le_max_left C 0))
+  refine ⟨(Real.sqrt (max C 0)).toNNReal, fun n ↦ ?_⟩
+  simpa only [ENNReal.ofReal] using
+    (eLpNorm_two_le_of_integral_sq_le μ (hX2 n) ((hC n).trans (le_max_left C 0)))
 
 /-- The second moments of a real sequence converging in `L²` are uniformly bounded. -/
 private lemma secondMoment_bounded_of_tendstoInLp_two

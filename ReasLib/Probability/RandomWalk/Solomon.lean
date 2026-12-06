@@ -266,7 +266,7 @@ private theorem realizationPathKernel_transition
   rw [Measure.map_map]
   · simpa using! hReal.transition_eq x n
   · exact measurable_pi_apply n
-  · refine measurable_pi_lambda _ fun m ↦ ?_
+  · refine measurable_pi_iff.2 fun m ↦ ?_
     exact hReal.measurable_process m
 
 /-- The local path-law kernel turns the realization into a
@@ -580,7 +580,7 @@ private theorem realizationPathKernel_real_firstHitPathEvent_eq_F_A
   let path : Ω → ℕ → E := fun ω n ↦ X n ω
   have hpath_meas : Measurable path := by
     -- Proof comment: the full realized path map is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine measurable_pi_iff.2 fun n ↦ ?_
     let hReal :
         IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X := inferInstance
     exact hReal.measurable_process n
@@ -2393,7 +2393,7 @@ private theorem realizationPathKernel_leftWall_real_eq_zero_from_startOne
   let μ : Measure Ω := (P 1 : Measure Ω)
   let path : Ω → ℕ → ℤ := fun ω n ↦ X n ω
   have hpath_meas : Measurable path := by
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine measurable_pi_iff.2 fun n ↦ ?_
     let hReal :
         IsMarkovProcessRealization
           (fun n : ℕ ↦ discreteMatrixKernel (randomEnvironmentTransitionMatrix W) ^ n) P X :=
@@ -2432,7 +2432,7 @@ private theorem realizationPathKernel_rightWall_real_eq_zero_from_startNegOne
   let μ : Measure Ω := (P (-1) : Measure Ω)
   let path : Ω → ℕ → ℤ := fun ω n ↦ X n ω
   have hpath_meas : Measurable path := by
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine measurable_pi_iff.2 fun n ↦ ?_
     let hReal :
         IsMarkovProcessRealization
           (fun n : ℕ ↦ discreteMatrixKernel (randomEnvironmentTransitionMatrix W) ^ n) P X :=

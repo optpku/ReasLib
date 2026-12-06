@@ -203,7 +203,8 @@ private lemma absorbingState_entry_eq_zero_offDiagonal
     have htail_eq' : 1 + ∑' z : E, ite (z = x) 0 (p x z) = 1 + 0 := by
       simpa using htail_eq
     exact WithTop.add_left_cancel (show (1 : ℝ≥0∞) ≠ ⊤ by simp) htail_eq'
-  have hterm_le : ite (y = x) 0 (p x y) ≤ ∑' z : E, ite (z = x) 0 (p x z) := ENNReal.le_tsum y
+  have hterm_le : ite (y = x) 0 (p x y) ≤ ∑' z : E, ite (z = x) 0 (p x z) :=
+    ENNReal.le_tsum (f := fun z : E ↦ ite (z = x) 0 (p x z)) y
   have hterm_zero : ite (y = x) 0 (p x y) = 0 :=
     le_antisymm (by simpa [htail_zero] using hterm_le) bot_le
   simpa [hy] using hterm_zero

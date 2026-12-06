@@ -45,10 +45,10 @@ from `Bᵀ`, its negative, and the negative coordinate vectors in that order. -/
     {r m : ℕ}
     (B : Matrix (Fin r) (Fin m) ℚ) :
     Matrix (Fin (m + (m + r))) (Fin r) ℚ :=
-  fun i ↦
+  Matrix.of fun i ↦
     Fin.addCases
-      B.transpose
-      (Fin.addCases (-B.transpose) fun j : Fin r ↦ -Pi.single j (1 : ℚ))
+      (fun j ↦ B.transpose j)
+      (Fin.addCases (fun j ↦ (-B.transpose) j) fun j : Fin r ↦ -Pi.single j (1 : ℚ))
       i
 
 /-- Casting the rational row `-Pi.single i 1` gives the corresponding real row. -/
@@ -91,7 +91,7 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
             ((((Matrix.projectionConePresentationMatrix B).map (Rat.castHom ℝ)) *ᵥ u)
                 (Fin.castAdd (m + r) j)) =
               ((((B.transpose).map (Rat.castHom ℝ)) *ᵥ u) j) := by
-          simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Fin.addCases_left]
+          simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_left]
         rw [hj]
         have hzero : ((((B.transpose).map (Rat.castHom ℝ)) *ᵥ u) j) = 0 := by
           simpa [Matrix.transpose_map, Matrix.mulVec_transpose] using congrFun huB j
@@ -104,7 +104,7 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
                 ((((Matrix.projectionConePresentationMatrix B).map (Rat.castHom ℝ)) *ᵥ u)
                     (Fin.natAdd m (Fin.castAdd r j))) =
                   (((-((B.transpose).map (Rat.castHom ℝ))) *ᵥ u) j) := by
-              simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Fin.addCases_right,
+              simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right,
                 Fin.addCases_left]
             rw [hj]
             have hzero : (((-((B.transpose).map (Rat.castHom ℝ))) *ᵥ u) j) = 0 := by
@@ -122,7 +122,7 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
                     (Fin.natAdd m (Fin.natAdd m i)))
                     =
                       (fun j ↦ ((-(Pi.single i (1 : ℚ) : Fin r → ℚ)) j : ℝ)) ⬝ᵥ u := by
-                        simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Fin.addCases_right]
+                        simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right]
                 _ = (fun j ↦ -((Pi.single i (1 : ℝ) : Fin r → ℝ) j)) ⬝ᵥ u := by
                       rw [projectionConeCastNonnegRow i]
                 _ = -u i := projectionConeNonnegRow_dot u i
@@ -144,7 +144,7 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
               (Fin.natAdd m (Fin.natAdd m i)))
               =
                 (fun j ↦ ((-(Pi.single i (1 : ℚ) : Fin r → ℚ)) j : ℝ)) ⬝ᵥ u := by
-                  simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Fin.addCases_right]
+                  simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right]
           _ = (fun j ↦ -((Pi.single i (1 : ℝ) : Fin r → ℝ) j)) ⬝ᵥ u := by
                 rw [projectionConeCastNonnegRow i]
           _ = -u i := projectionConeNonnegRow_dot u i
@@ -161,13 +161,13 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
         hu (Fin.natAdd m (Fin.castAdd r j))
       have hj₁ : ((u ᵥ* (B.map (Rat.castHom ℝ))) j) ≤ 0 := by
         have hcol : ((((B.transpose).map (Rat.castHom ℝ)) *ᵥ u) j) ≤ 0 := by
-          simpa [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Fin.addCases_left] using
+          simpa [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_left] using
             hj_nonpos
         simpa [Matrix.transpose_map, Matrix.mulVec_transpose] using hcol
       have hj₂ : 0 ≤ ((u ᵥ* (B.map (Rat.castHom ℝ))) j) := by
         have hnegcol :
             (((-((B.transpose).map (Rat.castHom ℝ))) *ᵥ u) j) ≤ 0 := by
-          simpa [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Fin.addCases_right,
+          simpa [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right,
             Fin.addCases_left] using hj_neg_nonpos
         have hnegcol' : -((((B.transpose).map (Rat.castHom ℝ)) *ᵥ u) j) ≤ 0 := by
           simpa [Matrix.neg_mulVec] using hnegcol

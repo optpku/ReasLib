@@ -41,7 +41,10 @@ private theorem coe_recession_eq_recessionFunctionEReal {n : Nat}
     (fun y => (ERealFunction.recession f hdom y : EReal)) =
       recessionFunctionEReal (fun x => (f x : EReal)) := by
   funext y
-  rw [ERealFunction.recession_apply, recessionFunctionEReal]
+  have h := ERealFunction.recession_apply f
+    (show (effective_domain (fun x ↦ (f x : EReal))).Nonempty from hdom) y
+  refine h.trans ?_
+  rw [recessionFunctionEReal]
   congr 1
   ext r
   constructor

@@ -2069,7 +2069,7 @@ real characteristic function by evaluating at `realToEuclidean1`. -/
 private lemma charFun_map_euclidean1ToReal_local
     (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin 1))) (t : ℝ) :
     charFun
-      (μ.map measurable_euclidean1ToReal_local.aemeasurable : Measure ℝ) t =
+      (μ.map euclidean1ToReal).toMeasure t =
       charFun (μ : Measure (EuclideanSpace ℝ (Fin 1))) (realToEuclidean1 t) := by
   -- Proof comment: rewrite the pushforward characteristic function via `integral_map`, then
   -- identify the one-dimensional inner product with scalar multiplication by `t`.
@@ -2183,7 +2183,7 @@ private lemma exists_auxFiniteMeasure_with_normalizedLimit_of_tendsto_charFun_lo
     exact partiallyContinuousAtZero_comp_euclidean1ToReal_local hcont
   rcases exists_probabilityMeasure_of_tendsto_charFun (d := 1) Ps hcharE1 hφ0 with
     ⟨ρE1, hρE1char, hPsTendsto⟩
-  let ρ : ProbabilityMeasure ℝ := ρE1.map measurable_euclidean1ToReal_local.aemeasurable
+  let ρ : ProbabilityMeasure ℝ := ρE1.map euclidean1ToReal
   have hρchar :
       ∀ t : ℝ, charFun (ρ : Measure ℝ) t = (((m⁻¹ : NNReal) : ℂ)) * Φ t := by
     intro t

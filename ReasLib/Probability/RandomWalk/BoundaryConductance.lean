@@ -368,7 +368,7 @@ private theorem realizationPathKernel_transition
   rw [Measure.map_map]
   · simpa using! hReal.transition_eq x n
   · exact measurable_pi_apply n
-  · exact measurable_pi_lambda _ fun m ↦ hReal.measurable_process m
+  · exact measurable_pi_iff.2 fun m ↦ hReal.measurable_process m
 
 /-- Under `P x`, the time-`0` law of the realization is concentrated at
 the start state `x`. -/
@@ -662,7 +662,7 @@ private theorem collapsedBoundaryHitEvent_measurable
   let path : Ω → ℕ → E := fun ω n ↦ X n ω
   have hpath_meas : Measurable path := by
     -- Proof comment: the full realized path is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine measurable_pi_iff.2 fun n ↦ ?_
     exact
       (inferInstance : IsMarkovProcessRealization
         (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process n
@@ -812,7 +812,7 @@ private theorem collapsedBoundaryVoltageAmbient_eq_pathIntegral
   let pathMap : Ω → ℕ → E := fun ω n ↦ X n ω
   have hPathMeas : Measurable pathMap := by
     -- Proof comment: the full realized trajectory is measurable coordinatewise.
-    refine measurable_pi_lambda _ fun n ↦ ?_
+    refine measurable_pi_iff.2 fun n ↦ ?_
     exact
       (inferInstance : IsMarkovProcessRealization
         (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process n

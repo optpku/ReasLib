@@ -236,7 +236,7 @@ private theorem bddAbovePosPartOfELpNormOneBounded
   have hnormInt : Integrable (fun ω ↦ ‖X t ω‖) μ := (hX.integrable t).norm
   have hnormBound : ∫ ω, ‖X t ω‖ ∂μ ≤ R := by
     have hRt : eLpNorm (X t) 1 μ ≤ R := hR t
-    rw [eLpNorm_one_eq_lintegral_enorm,
+    rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable t).aestronglyMeasurable,
       ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable t)] at hRt
     exact (ENNReal.ofReal_le_coe).1 hRt
   exact (integral_mono_ae hposInt hnormInt hpos_le_norm).trans hnormBound
@@ -550,15 +550,16 @@ private theorem aeLtTop_dyadicRowUpcrossingsSup
   have hR' : ∀ t : NNReal, ∫⁻ ω, ‖X t ω - (a : ℝ)‖₊ ∂μ ≤ C := by
     -- Proof comment: the ambient `L¹` bound also controls the shifted norms that appear in Doob's
     -- upcrossing inequality.
-    simp_rw [eLpNorm_one_eq_lintegral_enorm] at hR
     intro t
+    have ht := hR t
+    rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable t).aestronglyMeasurable] at ht
     refine (lintegral_mono ?_ :
       ∫⁻ ω, ‖X t ω - (a : ℝ)‖₊ ∂μ ≤ ∫⁻ ω, ‖X t ω‖₊ + ‖(a : ℝ)‖₊ ∂μ).trans ?_
     · intro ω
       simp_rw [sub_eq_add_neg, ← nnnorm_neg (a : ℝ), ← ENNReal.coe_add, ENNReal.coe_le_coe]
       exact nnnorm_add_le _ _
     · simp_rw [lintegral_add_right _ measurable_const, lintegral_const]
-      exact add_le_add (hR t) le_rfl
+      exact add_le_add ht le_rfl
   have hrow : ∀ n, Submartingale (dyadicRowProcess X n) (dyadicRowFiltration ℱ n) μ := by
     intro n
     -- Proof comment: each dyadic row is still a discrete submartingale under deterministic
@@ -1604,11 +1605,11 @@ private theorem natSkeletonLimitProcess_stronglyMeasurable :
   refine
     (MeasureTheory.Filtration.stronglyMeasurable_limitProcess
       (Ω := Ω)
-      (m := ‹MeasurableSpace Ω›)
+      (mΩ := ‹MeasurableSpace Ω›)
       (ι := ℕ)
-      (ℱ := natSkeletonFiltration ℱ)
-      (f := natSkeletonProcess X)
-      (μ := μ)).mono ?_
+      (𝓕 := natSkeletonFiltration ℱ)
+      (X := natSkeletonProcess X)
+      (P := μ)).mono ?_
   refine sSup_le ?_
   rintro _ ⟨n, rfl⟩
   exact le_sSup ⟨(n : NNReal), rfl⟩
@@ -1622,17 +1623,8 @@ private theorem limitProcessAeEqOfAeTendstoNNReal
       ∀ᵐ ω ∂μ, Tendsto (fun t : NNReal ↦ X t ω) atTop (𝓝 (Z ω))) :
     (ℱ.limitProcess X μ) =ᵐ[μ] Z := by
   classical
-  let hlimit :
-      ∃ g : Ω → ℝ,
-        StronglyMeasurable[⨆ t, ℱ t] g ∧
-          ∀ᵐ ω ∂μ, Tendsto (fun t : NNReal ↦ X t ω) atTop (𝓝 (g ω)) :=
-    ⟨Z, hZsm, hZlimit⟩
-  rw [Filtration.limitProcess, dif_pos hlimit]
-  have hchosen :
-      ∀ᵐ ω ∂μ,
-        Tendsto (fun t : NNReal ↦ X t ω) atTop
-          (𝓝 (Classical.choose hlimit ω)) :=
-    (Classical.choose_spec hlimit).2
+  have hlimit : ℱ.HasLimitProcess X μ := ⟨Z, hZsm, hZlimit⟩
+  have hchosen := hlimit.ae_tendsto_limitProcess
   -- Proof comment: the chosen owner limit and the comparison limit are both pointwise limits of
   -- the same path, so they coincide almost surely by uniqueness in Hausdorff spaces.
   filter_upwards [hchosen, hZlimit] with ω hωChosen hωZ
@@ -1742,7 +1734,7 @@ theorem Martingale.integrable_ae_tendsto_of_rightContinuous_of_ui
     (hX : Martingale X ℱ μ) (hUI : UniformIntegrable X 1 μ) :
     Integrable (ℱ.limitProcess X μ) μ ∧
       ∀ᵐ ω ∂μ, Tendsto (fun t ↦ X t ω) atTop (𝓝 (ℱ.limitProcess X μ ω)) := by
-  obtain ⟨R, hR⟩ := hUI.2.2
+  obtain ⟨R, hR⟩ := hUI.2
   have hpos :
       BddAbove (range fun t ↦ μ[fun ω ↦ (X t ω)⁺]) :=
     bddAbovePosPartOfELpNormOneBounded (X := X) (ℱ := ℱ) (μ := μ) hX.submartingale ⟨R, hR⟩
@@ -1865,7 +1857,7 @@ theorem Martingale.memLp_ae_tendsto_of_rightContinuous_of_lp_bdd
   have hmemXInf : MemLp (ℱ.limitProcess X μ) (ENNReal.ofReal p) μ := by
     have hXinfAEMeas : AEStronglyMeasurable (ℱ.limitProcess X μ) μ :=
       (MeasureTheory.Filtration.stronglyMeasurable_limit_process'
-        (Ω := Ω) (m := ‹MeasurableSpace Ω›) (ι := NNReal) (ℱ := ℱ) (f := X) (μ := μ)
+        (Ω := Ω) (mΩ := ‹MeasurableSpace Ω›) (ι := NNReal) (𝓕 := ℱ) (X := X) (P := μ)
       ).aestronglyMeasurable
     have hEqNorm :
         ∀ᵐ ω ∂μ,

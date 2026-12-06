@@ -482,8 +482,7 @@ theorem Function.LipschitzRelativeTo.liminf_div_smul_lt_top {E : Type*}
   have hle :
       Filter.liminf (fun t : ℝ => ((g (t • y) / t : ℝ) : EReal)) Filter.atTop ≤
         (C : EReal) := by
-    simpa only [Filter.liminf_const] using
-      (Filter.liminf_le_liminf (v := fun _ : ℝ => (C : EReal)) h_event)
+    exact Filter.liminf_le_of_frequently_le' h_event.frequently
   exact hle.trans_lt (EReal.coe_lt_top C)
 
 /-- If a real-valued function is bounded above pointwise by a globally Lipschitz function,

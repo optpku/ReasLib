@@ -32,7 +32,7 @@ finite, by classifying points according to which inequalities are tight.
 open scoped BigOperators Pointwise
 open Topology
 
-local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => setOf (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
+local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => Set.ofPred (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
 
 /-- the empty set is polyhedral convex. -/
 private lemma polyhedral_empty

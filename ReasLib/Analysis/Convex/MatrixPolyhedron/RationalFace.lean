@@ -61,7 +61,8 @@ public theorem is_rational_polyhedron.face_set_of_nonempty
     refine Fin.addCases ?_ ?_ i
     · intro i'
       have hrow : AauxQ (Fin.castAdd m i') = A i' := by
-        simp [AauxQ]
+        exact Fin.append_left (fun k j ↦ A k j)
+          (fun k j ↦ if k ∈ I then -A k j else 0) i'
       rw [activeConstraintFaceMatrix_castAdd]
       change AReal i' j = ↑(AauxQ (Fin.castAdd m i') j)
       rw [hrow]

@@ -448,7 +448,7 @@ private lemma levelSets_horizontal_slice_preimage_closure_ri {n : Nat} {f : (Fin
         · intro hx
           have hx' :
               (gM x : EuclideanSpace Real (Fin (n + 1))) ∈ closure ((M : Set _) ∩ C) := by
-            simpa [Set.mem_preimage] using hx
+            exact Set.mem_preimage.mp (Set.mem_preimage.mp hx)
           have hxg : (gM x : EuclideanSpace Real (Fin (n + 1))) = g x := by
             dsimp [g]
             exact hgM x
@@ -465,7 +465,7 @@ private lemma levelSets_horizontal_slice_preimage_closure_ri {n : Nat} {f : (Fin
           have : (gM x : EuclideanSpace Real (Fin (n + 1))) ∈ closure ((M : Set _) ∩ C) := by
             rw [hxg]
             exact hx'
-          simpa [Set.mem_preimage] using this
+          exact Set.mem_preimage.mpr (Set.mem_preimage.mpr this)
       _ = g ⁻¹' ((M : Set _) ∩ closure C) := by
         simp [hri_cl.2]
   have hri_sub :

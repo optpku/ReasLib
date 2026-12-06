@@ -57,7 +57,7 @@ private lemma liminf_along_segment_ge_closure {n : Nat} {f : (Fin n → Real) �
     Filter.isBoundedUnder_of ⟨⊥, fun _ => bot_le⟩
   have hbound_map : (Filter.map path (𝓝[<] (1 : ℝ))).IsCoboundedUnder (· ≥ ·) f :=
     Filter.isCoboundedUnder_ge_of_le _ (x := ⊤) (fun _ => le_top)
-  have hliminf_map := Filter.liminf_le_liminf_of_le hpath (hf := hbound) (hg := hbound_map)
+  have hliminf_map := Filter.liminf_le_liminf_of_le hpath (hf := hbound_map) (hg := hbound)
   rw [← Filter.liminf_comp] at hliminf_map
   exact hliminf_y.le.trans hliminf_map
 
@@ -440,7 +440,7 @@ public theorem closedProperConvexFunction_eq_limit_along_segment {n : Nat}
     Filter.isBoundedUnder_of ⟨⊥, fun _ => bot_le⟩
   have hbound_map : (Filter.map path (𝓝[<] (1 : ℝ))).IsCoboundedUnder (· ≥ ·) f :=
     Filter.isCoboundedUnder_ge_of_le _ (x := ⊤) (fun _ => le_top)
-  have hliminf_map := Filter.liminf_le_liminf_of_le hpath (hf := hbound) (hg := hbound_map)
+  have hliminf_map := Filter.liminf_le_liminf_of_le hpath (hf := hbound_map) (hg := hbound)
   rw [← Filter.liminf_comp] at hliminf_map
   have hliminf : f y ≤
       Filter.liminf (fun t : ℝ => f ((1 - t) • x + t • y)) (𝓝[<] (1 : ℝ)) :=

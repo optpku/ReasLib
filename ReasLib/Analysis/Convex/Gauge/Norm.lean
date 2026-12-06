@@ -194,7 +194,7 @@ theorem IsNormGauge.isBounded_unitBall {n : ℕ} {k : (Fin n → ℝ) → EReal}
     (bounded_iff_recessionCone_eq_singleton_zero
       (n := n) (C := C') hCne' hCclosed' hCconv').2 hRec'
   have hCbdd : Bornology.IsBounded (e '' C') := by
-    simpa using (e.lipschitz.isBounded_image hCbdd')
+    simpa using (e.lipschitzWith.isBounded_image hCbdd')
   have hCeq : e '' C' = C := by
     simpa [C'] using (Equiv.image_preimage (e := e.toEquiv) C)
   simpa [hCeq] using hCbdd

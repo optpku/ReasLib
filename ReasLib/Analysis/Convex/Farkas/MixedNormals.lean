@@ -193,7 +193,7 @@ private lemma augmented_system_empty_implies_nonnegative_combination
     have hrowCoord :
         inner ℝ (EuclideanSpace.basisFun (Fin (Module.finrank ℝ V)) ℝ k) (Matrix.euclideanRow A r) =
           A r k := by
-      simpa [Matrix.toEuclideanLin_apply] using
+      simpa [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp] using
         (Matrix.inner_euclideanRow_eq_apply A
           (EuclideanSpace.basisFun (Fin (Module.finrank ℝ V)) ℝ k) r)
     calc

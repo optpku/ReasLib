@@ -355,8 +355,8 @@ theorem resetWalkNullRecurrentExample_isNullRecurrentMarkovChain :
         rfl
       have hne : resetWalkMassSeries resetWalkNullRecurrentExampleSequence ≠ ∞ :=
         ne_of_lt hmass_lt_top
-      rw [resetWalkMassSeries_eq_tsum, hEq, ENNReal.tsum_coe_ne_top_iff_summable] at hne
-      exact hne
+      refine ENNReal.tsum_coe_ne_top_iff_summable.mp ?_
+      simpa only [resetWalkMassSeries_eq_tsum, hEq] using hne
     have hsummable :
         Summable (resetWalkPrefixProduct resetWalkNullRecurrentExampleSequence) :=
       NNReal.summable_coe.2 hsummableNN
@@ -479,7 +479,7 @@ lemma resetWalkDyadicSpike_blockProduct_le_oneThird
     exact (resetWalkDyadicSpikeSequence.property k).2
   have htail_prod_le :
       ∏ k ∈ Finset.Ico (2 ^ m + 1) (2 ^ (m + 1)), resetWalkDyadicSpikeSequence k ≤ 1 := by
-    exact Finset.prod_le_one htail_nonneg htail_le_one
+    exact Finset.prod_le_one₀ htail_nonneg htail_le_one
   -- Proof comment: split off the unique spike at the left endpoint and bound the rest of the
   -- block by `1`.
   calc

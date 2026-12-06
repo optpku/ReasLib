@@ -91,11 +91,9 @@ lemma image_coneK_eq_insert_zero_hull {n : Nat}
         insert (0 : Fin (n + 1) → Real)
           (e '' (ConvexCone.hull Real (adjoinVertical (n := n) Sstar) :
             Set ((Fin n → Real) × Real))) := by
-    simpa [coneK] using!
-      (Set.image_insert_eq (f := e) (a := (0 : (Fin n → Real) × Real))
-        (s :=
-          (ConvexCone.hull Real (adjoinVertical (n := n) Sstar) :
-            Set ((Fin n → Real) × Real))))
+    change e '' (insert (0 : (Fin n → Real) × Real)
+      (ConvexCone.hull Real (adjoinVertical (n := n) Sstar) : Set _)) = _
+    rw [Set.image_insert_eq, map_zero]
   have hcone :
       e '' (ConvexCone.hull Real (adjoinVertical (n := n) Sstar) :
         Set ((Fin n → Real) × Real)) =
@@ -155,7 +153,7 @@ lemma isClosed_coneK_of_closed_bounded_full_dim {n : Nat}
       simpa [himage] using hpre
     simpa [T] using hclosed'
   have hT_bdd : Bornology.IsBounded T := by
-    simpa [T] using (eCL.lipschitz.isBounded_image hD_bdd)
+    simpa [T] using (eCL.lipschitzWith.isBounded_image hD_bdd)
   have hT_ne : T.Nonempty := by
     rcases hSstar_ne with ⟨p, hp⟩
     refine ⟨eCL p, ?_⟩

@@ -56,7 +56,7 @@ def HasKernelColoredLaplaceTransform
     (hXkappa : IsRandomMeasure P Xkappa) : Prop :=
   ∀ f : CompactlySupportedContinuousMap F NNReal,
     (∫ nu, Real.exp (-∫ y, (f y : ℝ) ∂nu)
-      ∂(P.map hXkappa.1.aemeasurable : Measure (Measure F))) =
+      ∂(P.map Xkappa).toMeasure) =
       Real.exp (∫ x, ∫ y, (Real.exp (-(f y : ℝ)) - 1) ∂kappa x ∂mu)
 
 /-- The kernel-colored Laplace predicate is equivalent to the iterated exponential formula
@@ -68,7 +68,7 @@ theorem hasKernelColoredLaplaceTransform_iff
     HasKernelColoredLaplaceTransform P mu kappa Xkappa hXkappa ↔
       ∀ f : CompactlySupportedContinuousMap F NNReal,
         (∫ nu, Real.exp (-∫ y, (f y : ℝ) ∂nu)
-          ∂(P.map hXkappa.1.aemeasurable : Measure (Measure F))) =
+          ∂(P.map Xkappa).toMeasure) =
           Real.exp (∫ x, ∫ y, (Real.exp (-(f y : ℝ)) - 1) ∂kappa x ∂mu) := by
   -- Proof comment: this theorem only unfolds the defining predicate.
   rfl
@@ -471,7 +471,7 @@ theorem kernelColoredRandomMeasure_law_of_witness
     ∃ hXkappaRandom : IsRandomMeasure P (kernelColoredRandomMeasure Xi),
       ∀ (P' : ProbabilityMeasure Omega') (Y : Omega' → Measure F)
         (hY : IsPoissonPointProcess (kappa ∘ₘ mu) P' Y),
-          P.map hXkappaRandom.1.aemeasurable =
+          P.map (kernelColoredRandomMeasure Xi) =
             poissonPointProcessLaw (kappa ∘ₘ mu) P' Y hY := by
   have hSigma : SigmaFinite mu :=
     @sigmaFinite_of_locallyFinite E _ mu _ _ hX.2.2.1
@@ -509,7 +509,7 @@ theorem kernelColoredRandomMeasure_law_eq_poisson
     ∃ hXkappaRandom : IsRandomMeasure P Xkappa,
       ∀ (P' : ProbabilityMeasure Omega') (Y : Omega' → Measure F)
         (hY : IsPoissonPointProcess (kappa ∘ₘ mu) P' Y),
-          P.map hXkappaRandom.1.aemeasurable =
+          P.map Xkappa =
             poissonPointProcessLaw (kappa ∘ₘ mu) P' Y hY := by
   rcases hXkappa with ⟨Xi, hXi, hXiFst, hEq⟩
   rw [hEq]
@@ -517,7 +517,7 @@ theorem kernelColoredRandomMeasure_law_eq_poisson
       ∃ hXkappaRandom : IsRandomMeasure P (kernelColoredRandomMeasure Xi),
         ∀ (P' : ProbabilityMeasure Omega') (Y : Omega' → Measure F)
           (hY : IsPoissonPointProcess (kappa ∘ₘ mu) P' Y),
-            P.map hXkappaRandom.1.aemeasurable =
+            P.map (kernelColoredRandomMeasure Xi) =
               poissonPointProcessLaw (kappa ∘ₘ mu) P' Y hY :=
       kernelColoredRandomMeasure_law_of_witness
         P mu kappa X hX Xi hXi hXiFst hMuKappaFinite

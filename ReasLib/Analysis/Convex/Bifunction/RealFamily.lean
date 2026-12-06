@@ -6,6 +6,7 @@ Authors: ReasBook Team
 module
 
 public import ReasLib.Analysis.Convex.Bifunction.RelativeFamily
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Tactic
 
 /-!
@@ -80,9 +81,9 @@ theorem equiLipschitzOn_pi_of_pointwiseBounded
     ⟨C₀, D₀, Set.Subset.rfl, Set.Subset.rfl,
       fun _ hp => subset_convexHull ℝ _ (subset_closure hp), hBounded₀⟩
     S₀ hS₀ (e.symm.toHomeomorph.isClosedMap _ hSclosed)
-    (e.symm.lipschitz.isBounded_image hSbounded)).2
+    (e.symm.lipschitzWith.isBounded_image hSbounded)).2
   refine ⟨L * ‖e.symm.toContinuousLinearMap‖₊, fun i => ?_⟩
-  have hComp := (hL i).comp (e.symm.lipschitz.lipschitzOnWith (s := S))
+  have hComp := (hL i).comp (e.symm.lipschitzWith.lipschitzOnWith (s := S))
     (show Set.MapsTo e.symm S S₀ from fun p hp => ⟨p, hp, rfl⟩)
   have hEq : Function.uncurry (K₀ i) ∘ e.symm = Function.uncurry (K i) := by
     funext p

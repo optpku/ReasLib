@@ -299,23 +299,23 @@ theorem euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
     helperForTheorem_23_5_fourWayTFAE (convexFunctionClosure f) hClosureProper x xStar
   -- Each extra clause is transported back to the original Fenchel-Young equality.
   tfae_have 1 ↔ 4 := by
-    simpa using hFour.out 0 3
+    simpa using hFour.out 1 4
   tfae_have 2 ↔ 4 := by
-    simpa using hFour.out 1 3
+    simpa using hFour.out 2 4
   tfae_have 3 ↔ 4 := by
-    simpa using hFour.out 2 3
+    simpa using hFour.out 3 4
   tfae_have 5 ↔ 4 := by
-    exact (hFourConjugate.out 0 3).trans
+    exact (hFourConjugate.out 1 4).trans
       (conjugate_equality_iff f hfConv x xStar hclx)
   tfae_have 6 ↔ 4 := by
     exact
       (ERealConvex.primalAttainment_conjugate_iff
         f x xStar).symm.trans <|
-      (hFourConjugate.out 1 3).trans
+      (hFourConjugate.out 2 4).trans
         (conjugate_equality_iff
           f hfConv x xStar hclx)
   tfae_have 7 ↔ 4 := by
-    exact (hFourClosure.out 0 3).trans
+    exact (hFourClosure.out 1 4).trans
       (closure_equality_iff f x xStar hclx)
   tfae_finish
 
@@ -353,7 +353,7 @@ private lemma conjugate_subgradient_iff
       (closure_eq_at_of_closed f hclosed hproper x)
   -- In that list, condition 5 is the conjugate subgradient statement and condition 1 is the
   -- original subgradient statement.
-  simpa using hTFAE.out 4 0
+  simpa using hTFAE.out 5 1
 
 /-- The subgradient relation of a closed proper convex function is inverted by conjugation. -/
 theorem euclidean_subgradient_fenchelConjugate_iff
@@ -376,7 +376,7 @@ lemma helperForCorollary_23_5_2_closure_eq_at_point_of_euclideanSubgradient
   have hfyEq :
       FenchelYoungEqualityAt f x xStar :=
     ((euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
-      f hproper x xStar).1.out 0 3).1 hsubE
+      f hproper x xStar).1.out 1 4).1 hsubE
   have hfyEq' :
       f x + ERealConvex.fenchelConjugate f xStar = ((dotProduct x xStar : ℝ) : EReal) := by
     simpa [FenchelYoungEqualityAt] using hfyEq
@@ -431,7 +431,7 @@ lemma helperForCorollary_23_5_2_euclideanSubgradient_closure_iff_original
     (euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
       f hproper x xStar).2 hclx
   -- Item `7` is the closure-subgradient condition, while item `1` is the original one.
-  simpa using hTFAE.out 6 0
+  simpa using hTFAE.out 7 1
 
 /-- Pointwise equivalence of Euclidean subgradient predicates gives
 equality of the corresponding dual-valued subdifferentials. -/

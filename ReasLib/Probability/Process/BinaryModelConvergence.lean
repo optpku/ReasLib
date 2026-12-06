@@ -58,8 +58,7 @@ theorem binaryMartingale_limitProcess_two
       (one_lt_two : (1 : ℝ) < 2) hbound
   have hMemX : ∀ n, MemLp (X n) (ENNReal.ofReal 2) (law : Measure Ω) := by
     obtain ⟨C, hC⟩ := hbound
-    exact fun n ↦ ⟨(hX_mart.integrable n).aestronglyMeasurable,
-      (hC n).trans_lt ENNReal.coe_lt_top⟩
+    exact fun n ↦ (hC n).trans_lt ENNReal.coe_lt_top
   have hUI : UniformIntegrable X 1 (law : Measure Ω) :=
     uniformIntegrable_of_bounded_memLp_family_of_one_lt (law : Measure Ω)
       (one_lt_two : (1 : ℝ) < 2) hMemX hbound

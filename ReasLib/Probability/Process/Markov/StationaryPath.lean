@@ -97,8 +97,7 @@ private lemma trajectoryPreimage_iterateTail_eq_futurePathPreimage
     [IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X]
     (π : ProbabilityMeasure E) : ProbabilityMeasure (ℕ → E) :=
   ⟨Measure.map (fun ω : Ω ↦ fun n : ℕ ↦ X n ω) (stationaryLaw P π),
-    Measure.isProbabilityMeasure_map
-      (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process).aemeasurable⟩
+    inferInstance⟩
 
 /-- The canonical path-space law is, by definition, the pushforward of `stationaryLaw P π` along
 the trajectory map of the process. -/
@@ -118,7 +117,7 @@ lemma stationaryProcessPathLaw_apply
   simpa [stationaryProcessPathLaw_def (p := p) P X π] using!
     (Measure.map_apply (μ := stationaryLaw P π)
       (f := fun ω : Ω ↦ fun n : ℕ ↦ X n ω)
-      (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process) hA)
+      (measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process) hA)
 
 /-- Shifted path events under the stationary path law can be rewritten
 directly as shifted-trajectory events under `stationaryLaw P π`. -/
@@ -149,8 +148,7 @@ instance realizationPathKernel_isMarkovKernel (P : E → ProbabilityMeasure Ω) 
   refine ⟨fun x ↦ ?_⟩
   change IsProbabilityMeasure
     (Measure.map (fun ω : Ω ↦ fun n : ℕ ↦ X n ω) (P x : Measure Ω))
-  exact Measure.isProbabilityMeasure_map
-    (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process).aemeasurable
+  infer_instance
 
 /-- The path-law kernel row at `x` is the pushforward of `P x` along
 the trajectory map. -/
@@ -177,7 +175,7 @@ lemma realizationPathKernel_transition
   rw [Measure.map_map]
   · simpa using! hReal.transition_eq x n
   · exact measurable_pi_apply n
-  · exact measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process
+  · exact measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process
 
 /-- The process (X) is time-homogeneous Markov with the realized path-law kernel. -/
 lemma realizationPathKernel_isTimeHomogeneousMarkovProcess :
@@ -260,7 +258,7 @@ lemma stationaryProcessPathLaw_eq_comp_realizationPathKernel
                 (P := P) (X := X) (p := p) π hB
     _ = ∑' x : E, (((π : Measure E) ({x} : Set E)) • (P x : Measure Ω))
           ((fun ω : Ω ↦ fun n : ℕ ↦ X n ω) ⁻¹' B) := by
-            rw [stationaryLaw_eq_sum, Measure.sum_apply _ ((measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process) hB)]
+            rw [stationaryLaw_eq_sum, Measure.sum_apply _ ((measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process) hB)]
     _ = ∑' x : E, (((π : Measure E) ({x} : Set E)) • κpath x) B := by
           refine tsum_congr fun x ↦ ?_
           rw [Measure.smul_apply, Measure.smul_apply]
@@ -268,7 +266,7 @@ lemma stationaryProcessPathLaw_eq_comp_realizationPathKernel
           simpa [κpath] using!
             (Measure.map_apply (μ := (P x : Measure Ω))
               (f := fun ω : Ω ↦ fun n : ℕ ↦ X n ω)
-              (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process) hB).symm
+              (measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process) hB).symm
     _ = (κpath ∘ₘ (π : Measure E)) B := by
           rw [Measure.comp_eq_sum_of_countable, Measure.sum_apply _ hB]
 
@@ -446,7 +444,7 @@ private lemma futurePathEvent_real_eq_kernelAverage
   have hfuture_meas : MeasurableSet futureEvent := by
     -- Proof comment: the shifted future event is the preimage of `B` along the measurable
     -- shifted-path map.
-    exact (measurable_pi_lambda _ fun k ↦ hReal.measurable_process (n + k)) hB
+    exact (measurable_pi_iff.2 fun k ↦ hReal.measurable_process (n + k)) hB
   have hIndicatorInt :
       Integrable (Set.indicator futureEvent (fun _ ↦ (1 : ℝ))) μ := by
     -- Proof comment: an indicator of a measurable event is integrable under the probability law
@@ -504,7 +502,7 @@ lemma realizationPathKernel_iterateTail_real_eq_kernelAverage
                 (MeasureTheory.map_measureReal_apply
                   (μ := (P x : Measure Ω))
                   (f := fun ω : Ω ↦ fun k : ℕ ↦ X k ω)
-                  (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process)
+                  (measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process)
                   ((Stream'.measurable_tail (α := E)).iterate n hB))
     _ = (P x : Measure Ω).real ((fun ω : Ω ↦ fun k : ℕ ↦ X (n + k) ω) ⁻¹' B) := by
           congr 1
@@ -694,7 +692,7 @@ lemma stationaryProcessPathLaw_map_coordinate_eq_invariant
             (fun ω : Ω ↦ fun k : ℕ ↦ X k ω)) (stationaryLaw P π) := by
               rw [stationaryProcessPathLaw_def (p := p) P X π]
               exact Measure.map_map (measurable_pi_apply n)
-                (measurable_pi_lambda _ (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process)
+                (measurable_pi_iff.2 (inferInstance : IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process)
     _ = Measure.map (X n) (stationaryLaw P π) := by
           rfl
     _ = (π : Measure E) := stationaryLaw_map_process_eq_invariant (P := P) (X := X) (p := p) hπ n

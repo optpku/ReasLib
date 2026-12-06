@@ -76,8 +76,8 @@ lemma fderiv_entropySum (n : ℕ) (z : Fin n → ℝ) (hz_pos : ∀ i, 0 < z i) 
 /-- For the potential log n + ∑ i, x i * log (x i) on the simplex, the Bregman divergence
 from a strictly positive base point equals the KL divergence, including when some target
 coordinates vanish. -/
-lemma bregmanDivergence_entropy_eq_kl (n : ℕ) (z : stdSimplex ℝ (Fin n))
-    (x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) (hz_pos : ∀ i, 0 < z.1 i) :
+lemma bregmanDivergence_entropy_eq_kl (n : ℕ) (z : standardSimplex ℝ (Fin n))
+    (x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) (hz_pos : ∀ i, 0 < z.1 i) :
     let d : (Fin n → ℝ) → ℝ :=
       fun y => Real.log (n : ℝ) + ∑ i, y i * Real.log (y i)
     bregmanDivergence d z x = ∑ i, x i * Real.log (x i / z.1 i) := by
@@ -359,7 +359,7 @@ private lemma negativeEntropyBregman_eq_entropyGradientForm
 strictly positive base point is the Kullback–Leibler divergence. The target may have zero
 coordinates. -/
 lemma negativeEntropyBregman_eq_kl_of_memSimplex
-    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' stdSimplex ℝ (Fin n)) (hy : y ∈ toLp 2 '' stdSimplex ℝ (Fin n)) (hy_pos : ∀ i, 0 < y i) :
+    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' standardSimplex ℝ (Fin n)) (hy : y ∈ toLp 2 '' standardSimplex ℝ (Fin n)) (hy_pos : ∀ i, 0 < y i) :
     B[negative_entropy_function n] x y = ∑ i, x i * Real.log (x i / y i) := by
   have hx_simplex := memDelta_iff_ofLp_mem_stdSimplex.mp hx
   have hy_simplex := memDelta_iff_ofLp_mem_stdSimplex.mp hy
@@ -389,9 +389,9 @@ private def entropySupportFunctional (y : Fin n → ℝ) : Module.Dual ℝ (With
 /-- The effective domain of `z ↦ negative_entropy_on_stdSimplex n z.ofLp`
 in the ℓ₁ coordinate model is exactly the preimage of the standard simplex under coordinate extraction. -/
 private lemma memEffectiveDomainNegativeEntropyIff {z : WithLp 1 (Fin n → ℝ)} :
-    z ∈ effective_domain (fun w : WithLp 1 (Fin n → ℝ) ↦ negative_entropy_on_stdSimplex n w.ofLp) ↔ z ∈ ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' stdSimplex ℝ (Fin n)) := by
-  change negative_entropy_on_stdSimplex n z.ofLp < ⊤ ↔ z.ofLp ∈ stdSimplex ℝ (Fin n)
-  by_cases hz : z.ofLp ∈ stdSimplex ℝ (Fin n) <;>
+    z ∈ effective_domain (fun w : WithLp 1 (Fin n → ℝ) ↦ negative_entropy_on_stdSimplex n w.ofLp) ↔ z ∈ ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' standardSimplex ℝ (Fin n)) := by
+  change negative_entropy_on_stdSimplex n z.ofLp < ⊤ ↔ z.ofLp ∈ standardSimplex ℝ (Fin n)
+  by_cases hz : z.ofLp ∈ standardSimplex ℝ (Fin n) <;>
     simp [negative_entropy_on_stdSimplex, hz]
 
 /-- The entropy support functional pairs its logarithmic coordinates with the input vector. -/
@@ -432,17 +432,17 @@ private lemma entropyScalar_support
 /-- At a strictly positive simplex point, the coordinate entropy tangent
 defines a subgradient on the `ℓ₁` simplex model. -/
 private lemma entropySupportFunctional_mem_subdifferential
-    {y : WithLp 1 (Fin n → ℝ)} (hy : y ∈ ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' stdSimplex ℝ (Fin n))) (hy_pos : ∀ i, 0 < y.ofLp i) :
+    {y : WithLp 1 (Fin n → ℝ)} (hy : y ∈ ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' standardSimplex ℝ (Fin n))) (hy_pos : ∀ i, 0 < y.ofLp i) :
     entropySupportFunctional (n := n) y.ofLp ∈
       subdifferential (fun z : WithLp 1 (Fin n → ℝ) ↦ negative_entropy_on_stdSimplex n z.ofLp) y := by
-  have hy_simplex : y.ofLp ∈ stdSimplex ℝ (Fin n) := by
+  have hy_simplex : y.ofLp ∈ standardSimplex ℝ (Fin n) := by
     simpa [Set.mem_preimage] using hy
   rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
   constructor
   · -- The simplex branch is exactly the effective domain of the entropy extension.
     exact (memEffectiveDomainNegativeEntropyIff (n := n)).2 hy
   · intro z hz
-    have hz_simplex : z.ofLp ∈ stdSimplex ℝ (Fin n) := by
+    have hz_simplex : z.ofLp ∈ standardSimplex ℝ (Fin n) := by
       simpa [Set.mem_preimage] using
         (memEffectiveDomainNegativeEntropyIff (n := n) (z := z)).1 hz
     have hcoord :
@@ -479,7 +479,7 @@ private lemma entropySupportFunctional_mem_subdifferential
 /-- The simplex negative entropy satisfies the `ℓ₁` lower-support inequality
 with the strong-convexity quadratic correction at a positive base point. -/
 private lemma negativeEntropyLowerSupport_l1_onSimplex
-    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' stdSimplex ℝ (Fin n)) (hy : y ∈ toLp 2 '' stdSimplex ℝ (Fin n)) (hy_pos : ∀ i, 0 < y i) :
+    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' standardSimplex ℝ (Fin n)) (hy : y ∈ toLp 2 '' standardSimplex ℝ (Fin n)) (hy_pos : ∀ i, 0 < y i) :
     (negative_entropy_on_stdSimplex n x.ofLp).toReal ≥
       (negative_entropy_on_stdSimplex n y.ofLp).toReal +
         ∑ i, (Real.log (y i) + 1) * (x i - y i) +
@@ -487,11 +487,11 @@ private lemma negativeEntropyLowerSupport_l1_onSimplex
   let f : (WithLp 1 (Fin n → ℝ)) → EReal := fun z ↦ negative_entropy_on_stdSimplex n z.ofLp
   let x₁ : (WithLp 1 (Fin n → ℝ)) := toLp 1 x.ofLp
   let y₁ : (WithLp 1 (Fin n → ℝ)) := toLp 1 y.ofLp
-  have hx_simplex : x.ofLp ∈ stdSimplex ℝ (Fin n) :=
+  have hx_simplex : x.ofLp ∈ standardSimplex ℝ (Fin n) :=
     (memDelta_iff_ofLp_mem_stdSimplex (n := n)).mp hx
-  have hy_simplex : y.ofLp ∈ stdSimplex ℝ (Fin n) :=
+  have hy_simplex : y.ofLp ∈ standardSimplex ℝ (Fin n) :=
     (memDelta_iff_ofLp_mem_stdSimplex (n := n)).mp hy
-  have hdomain : effective_domain f = ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' stdSimplex ℝ (Fin n)) := by
+  have hdomain : effective_domain f = ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' standardSimplex ℝ (Fin n)) := by
     ext z
     simpa [f] using (memEffectiveDomainNegativeEntropyIff (n := n) (z := z))
   have hx₁ : x₁ ∈ effective_domain f := by
@@ -501,7 +501,7 @@ private lemma negativeEntropyLowerSupport_l1_onSimplex
   have hy₁ : y₁ ∈ effective_domain f := by
     simpa [f, y₁] using (memEffectiveDomainNegativeEntropyIff (n := n) (z := y₁)).2
       (by simpa [Set.mem_preimage, y₁] using hy_simplex)
-  have hy₁_simplex : y₁ ∈ ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' stdSimplex ℝ (Fin n)) := by
+  have hy₁_simplex : y₁ ∈ ((WithLp.ofLp : WithLp 1 (Fin n → ℝ) → Fin n → ℝ) ⁻¹' standardSimplex ℝ (Fin n)) := by
     simpa [Set.mem_preimage, y₁] using hy_simplex
   have hy₁_pos : ∀ i, 0 < y₁.ofLp i := by
     intro i
@@ -512,7 +512,7 @@ private lemma negativeEntropyLowerSupport_l1_onSimplex
         (entropySupportFunctional_mem_subdifferential (n := n) hy₁_simplex hy₁_pos)
   have hne_bot : ∀ z : (WithLp 1 (Fin n → ℝ)), f z ≠ ⊥ := by
     intro z
-    by_cases hz : z.ofLp ∈ stdSimplex ℝ (Fin n)
+    by_cases hz : z.ofLp ∈ standardSimplex ℝ (Fin n)
     · simp [f, negative_entropy_on_stdSimplex, hz]
     · simp [f, negative_entropy_on_stdSimplex, hz]
   have hstrong :
@@ -573,7 +573,7 @@ end ReasLib
 /-- For two Euclidean simplex points with a strictly positive base point, negative-entropy
 Bregman distance is at least half the squared ℓ₁ displacement. -/
 lemma negativeEntropyBregman_ge_halfL1Sq_of_memSimplex
-    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' stdSimplex ℝ (Fin n)) (hy : y ∈ toLp 2 '' stdSimplex ℝ (Fin n)) (hy_pos : ∀ i, 0 < y i) :
+    {x y : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' standardSimplex ℝ (Fin n)) (hy : y ∈ toLp 2 '' standardSimplex ℝ (Fin n)) (hy_pos : ∀ i, 0 < y i) :
     (1 / 2 : ℝ) * ‖toLp 1 (fun i ↦ x i - y i)‖ ^ (2 : ℕ) ≤ B[negative_entropy_function n] x y := by
   have hx_simplex := memDelta_iff_ofLp_mem_stdSimplex.mp hx
   have hy_simplex := memDelta_iff_ofLp_mem_stdSimplex.mp hy
@@ -588,10 +588,10 @@ lemma negativeEntropyBregman_ge_halfL1Sq_of_memSimplex
 /-- On the simplex, the negative-entropy Bregman distance to the uniform point `x⁰ = (1 / n)e`
 is bounded by `log n`. The dimension `n` is positive. -/
 theorem negative_entropy_bregman_le_log_of_mem_simplex
-    (hn : 0 < n) {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' stdSimplex ℝ (Fin n)) :
+    (hn : 0 < n) {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' standardSimplex ℝ (Fin n)) :
     B[negative_entropy_function n] x (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n)) ≤ Real.log (n : ℝ) := by
   rcases hx with ⟨x', hx', rfl⟩
-  have huniform_mem : (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n)) ∈ toLp 2 '' stdSimplex ℝ (Fin n) :=
+  have huniform_mem : (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n)) ∈ toLp 2 '' standardSimplex ℝ (Fin n) :=
     (uniform_simplex_point hn).property
   have huniform_pos : ∀ i, 0 < (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n)) i := by
     intro i

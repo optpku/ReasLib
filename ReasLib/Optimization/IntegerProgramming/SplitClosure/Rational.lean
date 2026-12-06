@@ -751,7 +751,7 @@ private lemma rationalNormalizedMixedCutCoefficient_den_le
 dot product with `b` is represented as a one-row rational linear map. -/
 private noncomputable def rationalDotProductLinearMap
     (b : Fin m → ℚ) : (Fin m → ℚ) →ₗ[ℚ] Fin 1 → ℚ :=
-  Matrix.mulVecLin ((fun (_ : Fin 1) (i : Fin m) ↦ b i) : Matrix (Fin 1) (Fin m) ℚ)
+  Matrix.mulVecLin (Matrix.of (fun (_ : Fin 1) (i : Fin m) ↦ b i))
 
 /-- Applying the
 dot-product map to an integral vector is the expected dot product. -/
@@ -766,7 +766,8 @@ private lemma rationalDotProductLinearMap_apply
   unfold Matrix.mulVec dotProduct
   apply Finset.sum_congr rfl
   intro i _
-  ring
+  change b i * (z i : ℚ) = (z i : ℚ) * b i
+  exact mul_comm _ _
 
 /-- A multiplier on
 the `D`-lattice has a dot product with rational `b` on one fixed denominator. -/
@@ -1041,9 +1042,9 @@ private theorem independentSupportCutSystemIsRational
   -- Apply Dickson minimality to the fixed rational coefficient lattice.
   obtain ⟨t, v, c, hv, hc, hdom⟩ :=
     existsFiniteRationalMinimalMixedCutCoefficients A_I A_C b
-  let D_I : Matrix (Fin (m + t)) (Fin nI) ℚ := fun r j ↦
+  let D_I : Matrix (Fin (m + t)) (Fin nI) ℚ := Matrix.of fun r j ↦
     Fin.addCases (fun i ↦ A_I i j) (fun k ↦ (c k ᵥ* A_I) j) r
-  let D_C : Matrix (Fin (m + t)) (Fin nC) ℚ := fun r j ↦
+  let D_C : Matrix (Fin (m + t)) (Fin nC) ℚ := Matrix.of fun r j ↦
     Fin.addCases (fun i ↦ A_C i j) (fun k ↦ (c k ᵥ* A_C) j) r
   let d : Fin (m + t) → ℚ :=
     Fin.addCases b (fun k ↦ c k ⬝ᵥ b - 1)
@@ -1071,7 +1072,7 @@ private theorem independentSupportCutSystemIsRational
       -- The leading rows are exactly the original feasible system.
       have hi := (mem_real_mixed_polyhedron_iff.mp hxyPoly) i
       simpa only [D_I, D_C, d, Pi.add_apply, Matrix.mulVec, dotProduct,
-        Matrix.map_apply, Fin.addCases_left] using hi
+        Matrix.map_apply, Matrix.of_apply, Fin.addCases_left] using hi
     · intro k
       -- A selected minimal cut becomes its standard rational row inequality.
       have hcut := hxyCuts (v k) (hv k).1 (hv k).2
@@ -1082,14 +1083,14 @@ private theorem independentSupportCutSystemIsRational
         exact hc k i
       rw [← hcoeff] at hcut
       have hrow := (rationalMixedCutRow_iff A_I A_C b (c k) xy).2 hcut
-      simpa [D_I, D_C, d, Matrix.mulVec, dotProduct] using hrow
+      simpa [D_I, D_C, d, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hrow
   · intro hrows
     have hxyPoly : xy ∈ real_mixed_polyhedron (A_I.map (Rat.castHom ℝ))
         (A_C.map (Rat.castHom ℝ)) (fun i ↦ (b i : ℝ)) := by
       rw [mem_real_mixed_polyhedron_iff]
       intro i
       have hi := hrows (Fin.castAdd t i)
-      simpa [D_I, D_C, d, Matrix.mulVec, dotProduct] using hi
+      simpa [D_I, D_C, d, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hi
     refine ⟨hxyPoly, ?_⟩
     intro u hu huIndep
     obtain ⟨k, hck⟩ := hdom u hu huIndep
@@ -1098,7 +1099,7 @@ private theorem independentSupportCutSystemIsRational
         (fun j ↦ ((c k ᵥ* A_I) j : ℝ)) ⬝ᵥ xy.1 +
             (fun j ↦ ((c k ᵥ* A_C) j : ℝ)) ⬝ᵥ xy.2 ≤
           ((c k ⬝ᵥ b - 1 : ℚ) : ℝ) := by
-      simpa [D_I, D_C, d, Matrix.mulVec, dotProduct] using hkRow
+      simpa [D_I, D_C, d, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hkRow
     have hkSlack : 1 ≤ (fun i ↦ (c k i : ℝ)) ⬝ᵥ
         ((fun i ↦ (b i : ℝ)) -
           ((A_I.map (Rat.castHom ℝ)) *ᵥ xy.1 +
