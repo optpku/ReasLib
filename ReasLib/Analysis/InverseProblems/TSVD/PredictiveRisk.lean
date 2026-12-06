@@ -91,15 +91,25 @@ variable (η : ℕ → Ω → F)
 variable (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
 variable (h_tsvd : IsTsvdReconstructionFamily K S h_length Rtsvd)
 
+private lemma predictiveRisk_signalCoefficient_sq (n : ℕ) (j : (S n).Index) :
+    (inner ℝ ((S n).leftBasis j : F) (K n fTrue)) ^ 2 =
+      (S n).singularValue j ^ 2 * (inner ℝ ((S n).rightBasis j : H) fTrue) ^ 2 := by
+  rw [← ContinuousLinearMap.adjoint_inner_left, (S n).adjoint_map_left,
+    real_inner_smul_left]
+  simp only [RCLike.ofReal_real_eq_id, id_eq, mul_pow]
+
 include h_tsvd in
-/-- Adding one TSVD mode replaces its squared signal coefficient in the
-predictive error by its squared noise coefficient. -/
-private lemma predictiveRiskStep_pointwise_of_reconstruction
+/-- For a TSVD reconstruction and an arbitrary perturbation, increasing the
+cutoff from `m - 1` to `m` replaces the squared right-mode signal coefficient
+weighted by the squared singular value with the squared left-mode noise
+coefficient. Only the newly added mode contributes to the change. -/
+theorem predictiveRiskStep_pointwise
     {n m : ℕ} (hm : 0 < m) (noise : F) :
     ‖K n (FilterRegularization.estimationError (Rtsvd n m) (K n) fTrue noise)‖ ^ 2 -
       ‖K n (FilterRegularization.estimationError (Rtsvd n (m - 1)) (K n) fTrue noise)‖ ^ 2 =
-    (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) (m - 1)) : F) noise) ^ 2 -
-      (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) (m - 1)) : F) (K n fTrue)) ^ 2 := by
+    -((S n).singularValue ((S n).natIndex (h_length n) (m - 1)) ^ 2 *
+        (inner ℝ ((S n).rightBasis ((S n).natIndex (h_length n) (m - 1)) : H) fTrue) ^ 2) +
+      (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) (m - 1)) : F) noise) ^ 2 := by
   let j := (S n).natIndex (h_length n) (m - 1)
   let u : H := ((S n).rightBasis j : H)
   let v : F := ((S n).leftBasis j : F)
@@ -139,11 +149,14 @@ private lemma predictiveRiskStep_pointwise_of_reconstruction
       rw [inner_add_right]
       field_simp [hs]
     rw [hscalar]
-  change ‖K n (FilterRegularization.estimationError (Rtsvd n m) (K n) fTrue noise)‖ ^ 2 -
-    ‖e‖ ^ 2 = ξ ^ 2 - a ^ 2
   have hinner' : inner ℝ e v = -a := by rw [real_inner_comm]; exact hinner
   have hvnorm : ‖v‖ = 1 := by
     simpa [v] using (S n).leftBasis.orthonormal.norm_eq_one j
+  change ‖K n (FilterRegularization.estimationError (Rtsvd n m) (K n) fTrue noise)‖ ^ 2 -
+    ‖e‖ ^ 2 = -(s ^ 2 * (inner ℝ u fTrue) ^ 2) + ξ ^ 2
+  have hsignal : a ^ 2 = s ^ 2 * (inner ℝ u fTrue) ^ 2 :=
+    predictiveRisk_signalCoefficient_sq K S fTrue n j
+  rw [← hsignal]
   rw [hcurr, norm_add_sq_real, inner_smul_right, hinner',
     norm_smul, hvnorm, mul_one, Real.norm_eq_abs, sq_abs]
   ring
@@ -179,11 +192,66 @@ theorem predictiveRisk_backwardStep_eq_modeSecondMoment
         ‖K n (FilterRegularization.estimationError (Rtsvd n (m - 1)) (K n) fTrue (η n ω))‖ ^ 2) =
       fun ω ↦ (inner ℝ v (η n ω)) ^ 2 - (inner ℝ v (K n fTrue)) ^ 2 := by
     funext ω
-    exact predictiveRiskStep_pointwise_of_reconstruction K S h_length fTrue Rtsvd h_tsvd hm (η n ω)
+    rw [predictiveRiskStep_pointwise K S h_length fTrue Rtsvd h_tsvd hm (η n ω)]
+    change -((S n).singularValue j ^ 2 * (inner ℝ ((S n).rightBasis j : H) fTrue) ^ 2) +
+      (inner ℝ v (η n ω)) ^ 2 = (inner ℝ v (η n ω)) ^ 2 - (inner ℝ v (K n fTrue)) ^ 2
+    rw [show (inner ℝ v (K n fTrue)) ^ 2 =
+      (S n).singularValue j ^ 2 * (inner ℝ ((S n).rightBasis j : H) fTrue) ^ 2 from
+      predictiveRisk_signalCoefficient_sq K S fTrue n j]
+    ring
   rw [expectedPredictiveRiskObjective_apply, expectedPredictiveRiskObjective_apply,
     integral_div, integral_div, ← sub_div, ← integral_sub (hi m) (hi (m - 1)), hpw,
     integral_sub hnoise (integrable_const _)]
   simp only [v, j, h_variance, integral_const, probReal_univ, one_smul]
+
+include h_tsvd in
+private lemma predictiveRisk_backwardStep_eq_of_decay
+    {n m : ℕ} (hm : 0 < m) (h_noise_memLp : MemLp (η n) 2 μ)
+    (h_singularDecay : (S n).HasAlgebraicSingularValueSquareDecay (h_length n) c p)
+    (h_fourierDecay : (S n).HasAlgebraicFourierCoefficientSquareDecay (h_length n) fTrue b q)
+    {τ : ℝ}
+    (h_variance : ∫ ω,
+      (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) (m - 1)) : F) (η n ω)) ^ 2 ∂μ = τ) :
+    expectedPredictiveRiskObjective μ K Rtsvd fTrue η n m -
+      expectedPredictiveRiskObjective μ K Rtsvd fTrue η n (m - 1) =
+    (τ - b * c * (m : ℝ) ^ (-(p + q))) / (n : ℝ) := by
+  let j := (S n).natIndex (h_length n) (m - 1)
+  let v : F := ((S n).leftBasis j : F)
+  have hsignal : (inner ℝ v (K n fTrue)) ^ 2 = b * c * (m : ℝ) ^ (-(p + q)) := by
+    have hs : (S n).singularValue j ^ 2 = c * (m : ℝ) ^ (-p) := by
+      simpa [j] using h_singularDecay ⟨m, hm⟩
+    have hf : (inner ℝ ((S n).rightBasis j : H) fTrue) ^ 2 = b * (m : ℝ) ^ (-q) := by
+      simpa [j] using h_fourierDecay ⟨m, hm⟩
+    change (inner ℝ ((S n).leftBasis j : F) (K n fTrue)) ^ 2 = _
+    rw [predictiveRisk_signalCoefficient_sq K S fTrue n j]
+    rw [hs, hf, show -(p + q) = -p + -q by ring,
+      Real.rpow_add (by positivity : (0 : ℝ) < m)]
+    ring
+  rw [predictiveRisk_backwardStep_eq_modeSecondMoment
+    μ K S h_length fTrue η Rtsvd h_tsvd hm h_noise_memLp h_variance]
+  change (τ - (inner ℝ v (K n fTrue)) ^ 2) / (n : ℝ) = _
+  rw [hsignal]
+
+include h_tsvd in
+/-- With exact algebraic square decay of the singular values and Fourier
+coefficients and square-integrable noise at positive data size `n`, adding
+mode `m - 1` changes the expected predictive risk by
+`σ ^ 2 / n ^ 2 - (b * c / n) * m ^ (-(p + q))` when that mode's noise second
+moment is `σ ^ 2 / n`. -/
+theorem predictiveRisk_backwardStep_eq_of_modeVariance
+    {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (h_noise_memLp : MemLp (η n) 2 μ)
+    (h_singularDecay : (S n).HasAlgebraicSingularValueSquareDecay (h_length n) c p)
+    (h_fourierDecay : (S n).HasAlgebraicFourierCoefficientSquareDecay (h_length n) fTrue b q)
+    (h_variance : ∫ ω,
+      (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) (m - 1)) : F) (η n ω)) ^ 2 ∂μ =
+        σ ^ 2 / (n : ℝ)) :
+    expectedPredictiveRiskObjective μ K Rtsvd fTrue η n m -
+      expectedPredictiveRiskObjective μ K Rtsvd fTrue η n (m - 1) =
+    σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) * (m : ℝ) ^ (-(p + q)) := by
+  rw [predictiveRisk_backwardStep_eq_of_decay μ K S h_length fTrue b c p q η Rtsvd h_tsvd
+    hm h_noise_memLp h_singularDecay h_fourierDecay h_variance]
+  have hn_ne : (n : ℝ) ≠ 0 := by positivity
+  field_simp [hn_ne]
 
 variable (h_noise_memLp : ∀ n, MemLp (η n) 2 μ)
 variable (h_singularDecay :
@@ -202,25 +270,9 @@ theorem expectedPredictiveRiskObjective_backwardStep_eq_of_modeSecondMoment
       (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) (m - 1)) : F) (η n ω)) ^ 2 ∂μ = τ) :
     expectedPredictiveRiskObjective μ K Rtsvd fTrue η n m -
       expectedPredictiveRiskObjective μ K Rtsvd fTrue η n (m - 1) =
-    (τ - b * c * (m : ℝ) ^ (-(p + q))) / (n : ℝ) := by
-  let j := (S n).natIndex (h_length n) (m - 1)
-  let v : F := ((S n).leftBasis j : F)
-  have hsignal : (inner ℝ v (K n fTrue)) ^ 2 = b * c * (m : ℝ) ^ (-(p + q)) := by
-    have hs : (S n).singularValue j ^ 2 = c * (m : ℝ) ^ (-p) := by
-      simpa [j] using h_singularDecay n ⟨m, hm⟩
-    have hf : (inner ℝ ((S n).rightBasis j : H) fTrue) ^ 2 = b * (m : ℝ) ^ (-q) := by
-      simpa [j] using h_fourierDecay n ⟨m, hm⟩
-    change (inner ℝ ((S n).leftBasis j : F) (K n fTrue)) ^ 2 = _
-    rw [← ContinuousLinearMap.adjoint_inner_left, (S n).adjoint_map_left,
-      real_inner_smul_left]
-    simp only [RCLike.ofReal_real_eq_id, id_eq, mul_pow]
-    rw [hs, hf, show -(p + q) = -p + -q by ring,
-      Real.rpow_add (by positivity : (0 : ℝ) < m)]
-    ring
-  rw [predictiveRisk_backwardStep_eq_modeSecondMoment
-    μ K S h_length fTrue η Rtsvd h_tsvd hm (h_noise_memLp n) h_variance]
-  change (τ - (inner ℝ v (K n fTrue)) ^ 2) / (n : ℝ) = _
-  rw [hsignal]
+    (τ - b * c * (m : ℝ) ^ (-(p + q))) / (n : ℝ) :=
+  predictiveRisk_backwardStep_eq_of_decay μ K S h_length fTrue b c p q η Rtsvd h_tsvd
+    hm (h_noise_memLp n) (h_singularDecay n) (h_fourierDecay n) h_variance
 
 variable (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q) (h_σ : 0 < σ)
 /- The normalized noise second moment is prescribed only in the `n`

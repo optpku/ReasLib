@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "ccc05f0c58ee295a2ef33c9cd9e86d7c7391ea95d96c9de91f085c133bd21fc5",
+      "before_sha256": "5734587564289fd0675d2517ceb1840d62dc6081be48b43b5295ff92d623b70a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_18/PredictiveRiskStep.lean"
+    },
+    {
+      "after_sha256": "a8a1824ac75d15d2958a57b6f3dc1d9d3f91afd445868591566984dbf75940af",
+      "before_sha256": "a38756a8c6448327b8f48160fd3e35dd520f92348e0364b008f73f23ccf94838",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRiskStep_pointwise",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskStep_pointwise"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRisk_backwardStep_eq_of_modeVariance",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_backwardStep_eq"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_18.PredictiveRiskStep",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "ccc05f0c58ee295a2ef33c9cd9e86d7c7391ea95d96c9de91f085c133bd21fc5",
+  "source_digest_before": "5734587564289fd0675d2517ceb1840d62dc6081be48b43b5295ff92d623b70a",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_18/PredictiveRiskStep.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_18/PredictiveRiskStep.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
