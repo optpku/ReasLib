@@ -11,6 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.SingularValues
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Matrix.Spectrum
 import ReasLib.Analysis.InnerProductSpace.SingularValues
+import ReasLib.Analysis.Matrix.SpectrumExtrema
 
 /-!
 # Singular-value condition numbers of real matrices
@@ -105,5 +106,24 @@ theorem posDefConditionNumber_eq_spectralExtrema [Nonempty n] (A : Matrix n n �
     (hA : A.PosDef) :
     A.posDefConditionNumber hA = sSup (spectrum ℝ A) / sInf (spectrum ℝ A) := by
   exact A.conditionNumber_eq_spectralExtrema_of_posDef hA.isUnit.ne_zero hA
+
+/-- For a positive-definite matrix on a nonempty index type, the contraction
+factor `(κ - 1) / (κ + 1)` formed from its condition number `κ` lies in `[0, 1)`. -/
+theorem posDefConditionRatio_nonneg_lt_one
+    (A : Matrix n n ℝ) [Nonempty n] (hA : A.PosDef) :
+    0 ≤ (A.posDefConditionNumber hA - 1) / (A.posDefConditionNumber hA + 1) ∧
+      (A.posDefConditionNumber hA - 1) / (A.posDefConditionNumber hA + 1) < 1 := by
+  have hmin : 0 < sInf (spectrum ℝ A) := by
+    simpa only [Matrix.lambdaMin_eq_sInf_spectrum] using Matrix.lambdaMin_pos_of_posDef A hA
+  have horder : sInf (spectrum ℝ A) ≤ sSup (spectrum ℝ A) :=
+    csInf_le_csSup (Matrix.realSpectrum_nonempty A hA.isHermitian)
+      A.finite_real_spectrum.bddBelow A.finite_real_spectrum.bddAbove
+  have hκ : 1 ≤ A.posDefConditionNumber hA := by
+    rw [A.posDefConditionNumber_eq_spectralExtrema hA]
+    exact (one_le_div hmin).2 horder
+  have hden : 0 < A.posDefConditionNumber hA + 1 :=
+    add_pos (zero_lt_one.trans_le hκ) zero_lt_one
+  exact ⟨div_nonneg (sub_nonneg.mpr hκ) hden.le,
+    (div_lt_one hden).2 (sub_lt_self _ zero_lt_one |>.trans (lt_add_of_pos_right _ zero_lt_one))⟩
 
 end Matrix

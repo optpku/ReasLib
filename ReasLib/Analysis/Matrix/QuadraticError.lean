@@ -10,6 +10,8 @@ public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.CenteredQuadratic
 public import ReasLib.Analysis.Matrix.PosDef
 import ReasLib.Analysis.Calculus.Gradient.CriticalPoint
+import ReasLib.Analysis.Matrix.EnergyNorm
+import ReasLib.Analysis.Matrix.EuclideanAction
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -148,6 +150,68 @@ theorem gap_eq_half_inverse_gradient_form
     energy G xStar xk = quadraticObjective G 0 0 (xk - xStar) := by
       simp [energy, quadraticObjective_apply]
     _ = _ := CenteredQuadratic.objective_eq_half_inverse_gradient_form G hGpos (xk - xStar)
+
+/-- The gradient of a positive-definite affine quadratic is the action of its
+matrix on the displacement from the minimizer. -/
+theorem gradient_eq_action_displacement
+    (c : ℝ) (b : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ ι) :
+    gradient (quadraticObjective A b c) f = A.toEuclideanLin (displacement A b f) := by
+  have hsymm := Matrix.isHermitian_iff_isSymm.mp hA.isHermitian
+  have hcrit : A.toEuclideanLin (A.quadraticMinimizer b) = -b :=
+    eq_neg_of_add_eq_zero_right (A.quadraticMinimizer_stationary b hA)
+  rw [gradient_quadraticObjective A b c hsymm, displacement_eq_sub, map_sub, hcrit, sub_neg_eq_add]
+
+/-- A positive-definite affine quadratic exceeds its minimum by half the square
+of the energy norm of the displacement from the minimizer. -/
+theorem objective_eq_min_add_half_energyNorm_sq
+    (c : ℝ) (b : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ ι) :
+    quadraticObjective A b c f =
+      quadraticObjective A b c (A.quadraticMinimizer b) +
+        (1 / 2 : ℝ) * (energyNorm A b hA f) ^ 2 := by
+  have hsymm := Matrix.isHermitian_iff_isSymm.mp hA.isHermitian
+  have hshift : A.quadraticMinimizer b + displacement A b f = f := by
+    rw [displacement_eq_sub]
+    abel
+  have htranslate := A.quadraticObjective_add_of_stationary b c
+    (s := displacement A b f) hsymm (A.quadraticMinimizer_stationary b hA)
+  rw [hshift] at htranslate
+  rw [energyNorm_eq, Matrix.energyNorm_eq_sqrt_energyInner, Matrix.energyInner_eq,
+    Real.sq_sqrt (A.inner_toEuclideanLin_nonneg_of_posSemidef hA.posSemidef _)]
+  exact htranslate
+
+/-- The Euclidean displacement from the minimizer is bounded by its energy norm
+times the reciprocal square root of the least spectral value of the positive-definite matrix. -/
+theorem norm_displacement_le_inv_sqrt_mul_energyNorm
+    (b : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ) [Nonempty ι] (hA : A.PosDef)
+    (f : EuclideanSpace ℝ ι) :
+    ‖displacement A b f‖ ≤
+      (Real.sqrt (sInf (spectrum ℝ A)))⁻¹ * energyNorm A b hA f := by
+  have hmin : 0 < sInf (spectrum ℝ A) := by
+    simpa only [Matrix.lambdaMin_eq_sInf_spectrum] using Matrix.lambdaMin_pos_of_posDef A hA
+  rw [energyNorm_eq]
+  exact (le_inv_mul_iff₀ (Real.sqrt_pos.mpr hmin)).2
+    (Matrix.energyNorm_lowerBound A hA (displacement A b f))
+
+/-- Applying the inverse matrix to the image of the minimizer displacement
+recovers that displacement. Its inner product with the image is the squared energy error. -/
+theorem inverse_image_inner_eq_energyNorm_sq
+    (b : EuclideanSpace ℝ ι) (A : Matrix ι ι ℝ) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ ι) :
+    inner ℝ
+      ((A⁻¹).toEuclideanLin (A.toEuclideanLin (displacement A b f)))
+      (A.toEuclideanLin (displacement A b f)) =
+      (energyNorm A b hA f) ^ 2 := by
+  let e := displacement A b f
+  have hdet : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hA.isUnit
+  have hinv : (A⁻¹).toEuclideanLin (A.toEuclideanLin e) = e := by
+    rw [Matrix.toEuclideanLin_mul_apply, Matrix.nonsing_inv_mul A hdet,
+      Matrix.toEuclideanLin, Matrix.toLpLin_one, LinearMap.id_apply]
+  change inner ℝ ((A⁻¹).toEuclideanLin (A.toEuclideanLin e)) (A.toEuclideanLin e) = _
+  rw [hinv, real_inner_comm (A.toEuclideanLin e) e, energyNorm_eq,
+    Matrix.energyNorm_eq_sqrt_energyInner,
+    Matrix.energyInner_eq, Real.sq_sqrt (A.inner_toEuclideanLin_nonneg_of_posSemidef hA.posSemidef _)]
 
 end
 
