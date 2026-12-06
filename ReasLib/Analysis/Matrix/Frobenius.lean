@@ -104,22 +104,6 @@ public theorem trace_transpose_mul_eq_sum_sq_entries (A : Matrix (Fin m) (Fin n)
 
 namespace Matrix
 
-/-- The Frobenius inner product of two finite real matrices is the sum of their entrywise
-products. -/
-public theorem frobenius_inner_eq_sum_mul
-    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) :
-    inner ℝ A B = ∑ i, ∑ j, A i j * B i j := by
-  change inner ℝ (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 fun j ↦ A i j)
-      (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 fun j ↦ B i j) =
-    ∑ i, ∑ j, A i j * B i j
-  rw [PiLp.inner_apply]
-  have hrow (i : m) :
-      inner ℝ (WithLp.toLp 2 fun j ↦ A i j) (WithLp.toLp 2 fun j ↦ B i j) =
-        ∑ j, A i j * B i j := by
-    simpa [dotProduct, mul_comm] using
-      EuclideanSpace.inner_toLp_toLp (fun j ↦ A i j) (fun j ↦ B i j)
-  simp [hrow]
-
 /-- The Frobenius norm of a finite real matrix is the square root of the sum of the
 squares of its entries. -/
 public theorem frobenius_norm_eq_sqrt_sum_sq

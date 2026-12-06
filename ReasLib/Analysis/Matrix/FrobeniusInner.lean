@@ -13,9 +13,10 @@ public import Mathlib.Analysis.Matrix.Normed
 
 The rowwise transport to the nested finite-product ℓ² model equips finite
 rectangular real matrices with an inner product compatible with the Frobenius norm.
+The pairing is the sum of the products of corresponding entries.
 -/
 
-open scoped Matrix.Norms.Frobenius
+open scoped BigOperators Matrix Matrix.Norms.Frobenius
 
 noncomputable section
 
@@ -68,5 +69,21 @@ attribute [scoped instance] Matrix.frobeniusInner
 attribute [scoped instance] Matrix.frobeniusInnerProductSpace
 
 end Norms.Frobenius
+
+/-- The Frobenius inner product of two finite real matrices is the sum of their entrywise
+products. -/
+public theorem frobenius_inner_eq_sum_mul
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) :
+    inner ℝ A B = ∑ i, ∑ j, A i j * B i j := by
+  change inner ℝ (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 fun j ↦ A i j)
+      (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 fun j ↦ B i j) =
+    ∑ i, ∑ j, A i j * B i j
+  rw [PiLp.inner_apply]
+  have hrow (i : m) :
+      inner ℝ (WithLp.toLp 2 fun j ↦ A i j) (WithLp.toLp 2 fun j ↦ B i j) =
+        ∑ j, A i j * B i j := by
+    simpa [dotProduct, mul_comm] using
+      EuclideanSpace.inner_toLp_toLp (fun j ↦ A i j) (fun j ↦ B i j)
+  simp [hrow]
 
 end Matrix
