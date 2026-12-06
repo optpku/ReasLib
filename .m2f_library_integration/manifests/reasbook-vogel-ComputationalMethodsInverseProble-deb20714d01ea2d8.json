@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "b5876057b036fb1141b14079559330be0ea36cb18203c5ed5c0efc8d1d3bbc9c",
+      "before_sha256": "67b0058d8afe757f8109438905e278349ddbf5fe6e5008b3186afff428fd6d57",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Definition_2_24.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "weakLowerSemicontinuous",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/WeakSemicontinuity.lean",
+      "source_name": "weakLowerSemicontinuous"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "weakLowerSemicontinuous_iff",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/WeakSemicontinuity.lean",
+      "source_name": "weakLowerSemicontinuous_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LowerSemicontinuousAt.leLiminfEReal_of_tendsto",
+      "owner_file": "ReasLib/Topology/Semicontinuity/EReal.lean",
+      "source_name": "LowerSemicontinuousAt.leLiminfEReal_of_tendsto"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LowerSemicontinuous.weakLowerSemicontinuous",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/WeakSemicontinuity.lean",
+      "source_name": "LowerSemicontinuous.weakLowerSemicontinuous"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "weakLowerSemicontinuous_of_lowerSemicontinuousWeakSpace",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/WeakSemicontinuity.lean",
+      "source_name": "weakLowerSemicontinuous_of_lowerSemicontinuousWeakSpace"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_24",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "b5876057b036fb1141b14079559330be0ea36cb18203c5ed5c0efc8d1d3bbc9c",
+  "source_digest_before": "67b0058d8afe757f8109438905e278349ddbf5fe6e5008b3186afff428fd6d57",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Definition_2_24.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Definition_2_24.lean",
+      "ReasLib/Analysis/InnerProductSpace/WeakSemicontinuity.lean",
+      "ReasLib/Topology/Semicontinuity/EReal.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

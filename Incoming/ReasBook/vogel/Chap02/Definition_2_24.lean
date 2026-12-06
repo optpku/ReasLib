@@ -6,73 +6,49 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_22.WeakSeqTendsto
-public import Mathlib.Data.EReal.Basic
-public import Mathlib.Topology.Semicontinuity.Basic
+public import ReasLib.Analysis.InnerProductSpace.WeakSemicontinuity
+public import ReasLib.Topology.Semicontinuity.EReal
 
-public section
+/-!
+# Sequential weak lower semicontinuity
 
-universe u
+This module records the sequential criterion for real-valued functionals on real inner product
+spaces and the implication from lower semicontinuity in the weak topology.
+-/
 
-variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+universe u v
 
-/-- Definition 2.24. A functional `J : H → ℝ` is weakly lower semicontinuous if
+/- vogel | Chap02.Definition_2_24 | ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_24
+A functional `J : H → ℝ` is weakly lower semicontinuous if
 `J fStar ≤ Filter.liminf (fun n ↦ (J (f n) : EReal)) Filter.atTop` whenever `f` converges
-weakly to `fStar`; the source liminf is the ordinary sequence liminf, so it is taken in
-`EReal` to allow the value `+∞`. -/
-def weakLowerSemicontinuous (J : H → ℝ) : Prop :=
-  ∀ {f : ℕ → H} {fStar : H}, weakSeqTendsto f fStar →
-    J fStar ≤ Filter.liminf (fun n ↦ (J (f n) : EReal)) Filter.atTop
-
-/-- A functional `J : H → ℝ` is weakly lower semicontinuous if
-`J fStar ≤ Filter.liminf (fun n ↦ (J (f n) : EReal)) Filter.atTop` whenever `f` converges weakly
-to `fStar`; the source liminf is the ordinary sequence liminf, so it is taken in `EReal` to allow
-the value `+∞`. -/
-theorem weakLowerSemicontinuous_iff {J : H → ℝ} :
+weakly to `fStar`. This is the ordinary sequence liminf, taken in `EReal` to allow `+∞`.
+-/
+#check (@_root_.weakLowerSemicontinuous_iff :
+  ∀ {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {J : H → ℝ},
     weakLowerSemicontinuous J ↔
       ∀ {f : ℕ → H} {fStar : H}, weakSeqTendsto f fStar →
-        J fStar ≤ Filter.liminf (fun n ↦ (J (f n) : EReal)) Filter.atTop :=
-  Iff.rfl
+        (J fStar : EReal) ≤ Filter.liminf (fun n ↦ (J (f n) : EReal)) Filter.atTop)
 
-/-- Helper for Definition 2.24: lower semicontinuity at `x` gives an `EReal` liminf lower bound
-along every convergent filter. -/
-theorem LowerSemicontinuousAt.leLiminfEReal_of_tendsto {α ι : Type*} [TopologicalSpace α]
-    {f : α → ℝ} {x : α} {u : ι → α} {F : Filter ι} (hf : LowerSemicontinuousAt f x)
-    (hu : Filter.Tendsto u F (nhds x)) :
-    (f x : EReal) ≤ Filter.liminf (fun i ↦ (f (u i) : EReal)) F := by
-  -- Reduce the liminf comparison to eventual lower bounds below `f x`.
-  rw [Filter.le_liminf_iff']
-  intro y hy
-  -- Choose a real threshold strictly between `y` and `f x`.
-  obtain ⟨z, hyz, hzfx⟩ := EReal.lt_iff_exists_real_btwn.1 hy
-  have hzfx' : z < f x := EReal.coe_lt_coe_iff.1 hzfx
-  have hzEventually : ∀ᶠ x' in nhds x, z < f x' := (lowerSemicontinuousAt_iff.1 hf) z hzfx'
-  -- Push the eventual lower bound forward along the convergent map `u`.
-  filter_upwards [hu hzEventually] with i hi
-  exact le_of_lt (hyz.trans (EReal.coe_lt_coe_iff.2 hi))
+#check (@_root_.weakLowerSemicontinuous :
+  ∀ {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H], (H → ℝ) → Prop)
 
-/-- A lower semicontinuous functional on `WeakSpace ℝ H` is weakly lower semicontinuous after
-pulling back along `toWeakSpace ℝ H : H ≃ₗ[ℝ] WeakSpace ℝ H`. -/
-theorem LowerSemicontinuous.weakLowerSemicontinuous {J : WeakSpace ℝ H → ℝ}
-    (hJ : LowerSemicontinuous J) :
-    weakLowerSemicontinuous (fun f : H ↦ J (toWeakSpace ℝ H f)) := by
-  intro f fStar hf
-  -- Reinterpret weak sequential convergence as ordinary convergence in `WeakSpace`.
-  rw [weakSeqTendsto_iff] at hf
-  -- Apply the generic liminf bridge at the weak-space limit point.
-  simpa using
-    (LowerSemicontinuousAt.leLiminfEReal_of_tendsto
-      (f := J) (x := toWeakSpace ℝ H fStar) (u := fun n ↦ toWeakSpace ℝ H (f n))
-      (F := Filter.atTop) (hJ (toWeakSpace ℝ H fStar)) hf)
+/- Lower semicontinuity at a point gives an extended-real liminf bound along any filter
+and map converging to that point. -/
+#check (@_root_.LowerSemicontinuousAt.leLiminfEReal_of_tendsto :
+  ∀ {α : Type u} {ι : Type v} [TopologicalSpace α]
+    {f : α → ℝ} {x : α} {u : ι → α} {F : Filter ι},
+    LowerSemicontinuousAt f x → Filter.Tendsto u F (nhds x) →
+      (f x : EReal) ≤ Filter.liminf (fun i ↦ (f (u i) : EReal)) F)
 
-/-- Lower semicontinuity of `J` on `WeakSpace ℝ H` implies weak lower semicontinuity in the sense
-of Definition 2.24. -/
-theorem weakLowerSemicontinuous_of_lowerSemicontinuousWeakSpace {J : H → ℝ}
-    (hJ : LowerSemicontinuous
-      (fun x : WeakSpace ℝ H ↦ J ((toWeakSpace ℝ H).symm x))) :
-    weakLowerSemicontinuous J := by
-  intro f fStar hf
-  -- Apply the weak-space theorem to the pulled-back functional and simplify the equivalence.
-  simpa using
-    (LowerSemicontinuous.weakLowerSemicontinuous
-      (H := H) (J := fun x : WeakSpace ℝ H ↦ J ((toWeakSpace ℝ H).symm x)) hJ hf)
+/- A lower semicontinuous functional on the weak space is sequentially weakly lower
+semicontinuous when pulled back along `toWeakSpace`. -/
+#check (@_root_.LowerSemicontinuous.weakLowerSemicontinuous :
+  ∀ {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {J : WeakSpace ℝ H → ℝ},
+    LowerSemicontinuous J → weakLowerSemicontinuous (fun f : H ↦ J (toWeakSpace ℝ H f)))
+
+/- A functional on the original space is sequentially weakly lower semicontinuous if its
+transport to the weak space along the inverse equivalence is lower semicontinuous. -/
+#check (@_root_.weakLowerSemicontinuous_of_lowerSemicontinuousWeakSpace :
+  ∀ {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {J : H → ℝ},
+    LowerSemicontinuous (fun x : WeakSpace ℝ H ↦ J ((toWeakSpace ℝ H).symm x)) →
+      weakLowerSemicontinuous J)
