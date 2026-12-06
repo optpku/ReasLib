@@ -6,11 +6,15 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_15
+public import ReasLib.Analysis.InverseProblems.SingularValueDecay
 
-public section
+/-!
+# One-based singular values and algebraic square decay
 
-noncomputable section
+The singular-value sequence of an infinite singular system starts at index
+`1`. Its exact algebraic square-decay law prescribes the squared value at each
+positive index.
+-/
 
 namespace ContinuousLinearMap.SingularSystem
 
@@ -21,51 +25,40 @@ variable [NormedAddCommGroup H₁] [InnerProductSpace ℝ H₁] [CompleteSpace H
 variable [NormedAddCommGroup H₂] [InnerProductSpace ℝ H₂] [CompleteSpace H₂]
 variable {K : H₁ →L[ℝ] H₂}
 
-/-- The source-faithful positive-index bridge for the Chapter 7 singular-value
-sequence: `i = 1` is sent to the first internal singular mode. -/
-@[expose]
-def positiveIndex (S : SingularSystem K) (h_length : S.length = ⊤) :
-    ℕ+ → S.Index :=
-  fun i ↦ S.natIndex h_length i.natPred
-
-@[simp] theorem positiveIndex_apply
-    (S : SingularSystem K) (h_length : S.length = ⊤) (i : ℕ+) :
-    S.positiveIndex h_length i = S.natIndex h_length i.natPred := rfl
-
-@[simp] theorem positiveIndex_one
-    (S : SingularSystem K) (h_length : S.length = ⊤) :
-    S.positiveIndex h_length 1 = S.natIndex h_length 0 := by
-  rw [positiveIndex_apply]
-  norm_num [PNat.natPred]
-
-@[simp] theorem positiveIndex_succPNat
-    (S : SingularSystem K) (h_length : S.length = ⊤) (n : ℕ) :
-    S.positiveIndex h_length n.succPNat = S.natIndex h_length n := by
-  simp [positiveIndex]
-
-/-- When the singular data of `K` are indexed by all positive integers, the
-singular values form the Chapter 7 sequence `i ↦ s_i` used in `(7.49)` and
-Remark 7.9, with `i = 1` corresponding to the first singular mode. -/
-@[expose]
-def singularValueSequence (S : SingularSystem K) (h_length : S.length = ⊤) :
-    ℕ+ → ℝ :=
-  fun i ↦ S.singularValue (S.positiveIndex h_length i)
-
-@[simp] theorem singularValueSequence_apply
-    (S : SingularSystem K) (h_length : S.length = ⊤) (i : ℕ+) :
-    S.singularValueSequence h_length i = S.singularValue (S.natIndex h_length i.natPred) := by
-  simp [singularValueSequence]
-
-/-- The singular values of `S` satisfy the Chapter 7 algebraic square-decay law
-`(7.49)`. -/
-abbrev HasAlgebraicSingularValueSquareDecay
-    (S : SingularSystem K) (h_length : S.length = ⊤) (c p : ℝ) : Prop :=
-  ∀ i : ℕ+, S.singularValueSequence h_length i ^ 2 = c * (i : ℝ) ^ (-p)
-
-@[simp] theorem hasAlgebraicSingularValueSquareDecay_iff
-    (S : SingularSystem K) (h_length : S.length = ⊤) (c p : ℝ) :
+/- vogel | Chap07.Remark_7_9 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_9.Scaling
+Equation (7.49) is the exact algebraic square-decay condition
+`sᵢ² = c * (i : ℝ) ^ (-p)` at every positive integer `i`. The sequence
+`i ↦ sᵢ` starts with the first singular mode at `i = 1`, and each
+positive index selects the internal natural index `i.natPred`.
+-/
+#check (_root_.ContinuousLinearMap.SingularSystem.hasAlgebraicSingularValueSquareDecay_iff :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤) (c p : ℝ),
     S.HasAlgebraicSingularValueSquareDecay h_length c p ↔
-      ∀ i : ℕ+, S.singularValueSequence h_length i ^ 2 = c * (i : ℝ) ^ (-p) :=
-  Iff.rfl
+      ∀ i : ℕ+, S.singularValueSequence h_length i ^ 2 = c * (i : ℝ) ^ (-p))
+
+#check (_root_.ContinuousLinearMap.SingularSystem.positiveIndex :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤), ℕ+ → S.Index)
+
+#check (_root_.ContinuousLinearMap.SingularSystem.positiveIndex_apply :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤) (i : ℕ+),
+    S.positiveIndex h_length i = S.natIndex h_length i.natPred)
+
+#check (_root_.ContinuousLinearMap.SingularSystem.positiveIndex_one :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤),
+    S.positiveIndex h_length 1 = S.natIndex h_length 0)
+
+#check (_root_.ContinuousLinearMap.SingularSystem.positiveIndex_succPNat :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤) (n : ℕ),
+    S.positiveIndex h_length n.succPNat = S.natIndex h_length n)
+
+#check (_root_.ContinuousLinearMap.SingularSystem.singularValueSequence :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤), ℕ+ → ℝ)
+
+#check (_root_.ContinuousLinearMap.SingularSystem.singularValueSequence_apply :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤) (i : ℕ+),
+    S.singularValueSequence h_length i = S.singularValue (S.natIndex h_length i.natPred))
+
+#check (_root_.ContinuousLinearMap.SingularSystem.HasAlgebraicSingularValueSquareDecay :
+  ∀ (S : SingularSystem K) (h_length : S.length = ⊤) (c p : ℝ), Prop)
 
 end ContinuousLinearMap.SingularSystem

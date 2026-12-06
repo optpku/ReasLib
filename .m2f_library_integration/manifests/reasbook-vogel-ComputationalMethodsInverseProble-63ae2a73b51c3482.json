@@ -1,0 +1,76 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "b54e9e2f4f681c1f369dfe65fb3a48cda2c66a3c12cdd6b9ca5d34bf0f34effc",
+      "before_sha256": "15016a8060e4889744ba2c9faeb8c2a2fbea29efb44e67705e2e343c80c3db3f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_9/Scaling.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.positiveIndex",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.positiveIndex"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.positiveIndex_apply",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.positiveIndex_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.positiveIndex_one",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.positiveIndex_one"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.positiveIndex_succPNat",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.positiveIndex_succPNat"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.singularValueSequence",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.singularValueSequence"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.singularValueSequence_apply",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.singularValueSequence_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.HasAlgebraicSingularValueSquareDecay",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SingularValueDecay.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.HasAlgebraicSingularValueSquareDecay"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.hasAlgebraicSingularValueSquareDecay_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SingularValueDecay.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.hasAlgebraicSingularValueSquareDecay_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_9.Scaling",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "b54e9e2f4f681c1f369dfe65fb3a48cda2c66a3c12cdd6b9ca5d34bf0f34effc",
+  "source_digest_before": "15016a8060e4889744ba2c9faeb8c2a2fbea29efb44e67705e2e343c80c3db3f",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_9/Scaling.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_9/Scaling.lean",
+      "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "ReasLib/Analysis/InverseProblems/SingularValueDecay.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
