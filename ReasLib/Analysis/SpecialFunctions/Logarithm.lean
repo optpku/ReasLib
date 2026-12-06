@@ -1,8 +1,9 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Authors: Terence Tao, ReasBook, ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -155,6 +156,12 @@ lemma log_add_one_le_log_add_div (a v : ℝ) (ha : 0 < a) (hv : 0 < v) :
   -- Apply the standard tangent-line upper bound for `log` to the ratio `a / v`.
   have hlog : Real.log (a / v) ≤ a / v - 1 := Real.log_le_sub_one_of_pos hratio
   rw [Real.log_div ha.ne' hv.ne'] at hlog
+  linarith
+
+/-- `log t ≤ t / e`, the tangent bound at `t = e`. -/
+lemma log_le_div_exp_one {t : ℝ} (ht : 0 < t) : Real.log t ≤ t / exp 1 := by
+  have h := Real.log_le_sub_one_of_pos (x := t / exp 1) (by positivity)
+  rw [Real.log_div ht.ne' (Real.exp_pos 1).ne', Real.log_exp] at h
   linarith
 
 /-- If `F` is twice continuously differentiable at `α` and `F α > 0`, the second derivative
