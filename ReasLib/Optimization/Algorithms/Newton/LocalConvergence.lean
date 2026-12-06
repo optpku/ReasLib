@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long,
+  Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -43,6 +44,16 @@ open scoped Gradient InnerProduct
 open NewtonSystem (AdmissiblePoint)
 
 namespace Newton
+
+/-- The Newton convergence constant associated to a Hessian Lipschitz constant `K`
+and an explicit lower spectral bound `μ`. -/
+@[expose] def convergenceConstant (K : NNReal) (μ : ℝ) : ℝ :=
+  (K : ℝ) / μ
+
+/-- The Newton convergence constant is the real quotient of the Hessian Lipschitz constant
+`K` by the lower spectral bound `μ`. -/
+theorem convergenceConstant_eq (K : NNReal) (μ : ℝ) :
+    convergenceConstant K μ = (K : ℝ) / μ := rfl
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

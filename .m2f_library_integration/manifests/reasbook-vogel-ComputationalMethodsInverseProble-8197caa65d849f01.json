@@ -1,0 +1,64 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d1027ad14ba4dc4de2559644408babc65e45a65606cb6767cd1cbef1f3d5aedc",
+      "before_sha256": "c28245d567a703dfc6ba87eb4402331dd1971cdd91ba7ebd0ce35aeeb48145cf",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Theorem_3_11/Iterates.lean"
+    },
+    {
+      "after_sha256": "879d1161983548c04df9ac4f5ff8c745e2d240bdba54584e970a1c5d615ea934",
+      "before_sha256": "3e724c1fce96fb097cfc3103a355fb0b4f7d8b5b0a99115ae3b10b987864ba13",
+      "operation": "edit",
+      "path": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean"
+    },
+    {
+      "after_sha256": "dc7a5b9bbe0909d3bb392484fa5d7de5304998611b218eac8c6cfae01e9ed0f8",
+      "before_sha256": "409c407eb1c23f6268d95d40c8afe06947d506e06f2f2c0b0ea43e59a83fa61f",
+      "operation": "edit",
+      "path": "ReasLib/Optimization/Algorithms/Newton/Step.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Newton.IsIterateSequence",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/Step.lean",
+      "source_name": "Newton.IsIterateSequence"
+    },
+    {
+      "action": "promote",
+      "final_name": "Newton.convergenceConstant",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "source_name": "Newton.convergenceConstant"
+    },
+    {
+      "action": "promote",
+      "final_name": "Newton.isIterateSequence_iff",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/Step.lean",
+      "source_name": "Newton.isIterateSequence_iff"
+    },
+    {
+      "action": "promote",
+      "final_name": "Newton.convergenceConstant_eq",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "source_name": "Newton.convergenceConstant_eq"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_11.Iterates",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d1027ad14ba4dc4de2559644408babc65e45a65606cb6767cd1cbef1f3d5aedc",
+  "source_digest_before": "c28245d567a703dfc6ba87eb4402331dd1971cdd91ba7ebd0ce35aeeb48145cf",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Theorem_3_11/Iterates.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Theorem_3_11/Iterates.lean",
+      "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "ReasLib/Optimization/Algorithms/Newton/Step.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

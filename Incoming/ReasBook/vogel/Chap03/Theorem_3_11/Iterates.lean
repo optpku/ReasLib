@@ -6,35 +6,32 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_3_1.Step
+public import ReasLib.Optimization.Algorithms.Newton.Step
+public import ReasLib.Optimization.Algorithms.Newton.LocalConvergence
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 
-public section
+/-!
+# Newton iterate sequences and convergence constant
 
-noncomputable section
+This module records the pointwise Newton step condition for an iterate sequence and the
+scalar convergence constant determined by a Hessian Lipschitz constant and a spectral bound.
+-/
 
-namespace Newton
-
+section
 universe u
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- `IsIterateSequence J f` means that each increment `f (v + 1) - f v` is a Newton
-step for `J` at `f v`. -/
-@[expose] def IsIterateSequence (J : H → ℝ) (f : ℕ → H) : Prop :=
-  ∀ v : ℕ, IsStep J (f v) (f (v + 1) - f v)
+/- vogel | Chap03.Theorem_3_11 | ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_11.Iterates -/
+#check (_root_.Newton.IsIterateSequence : (H → ℝ) → (ℕ → H) → Prop)
 
-/-- The Newton convergence constant associated to a Hessian Lipschitz constant `K`
-and an explicit lower spectral bound `μ`. -/
-@[expose] def convergenceConstant (K : NNReal) (μ : ℝ) : ℝ :=
-  (K : ℝ) / μ
+#check (_root_.Newton.isIterateSequence_iff : ∀ (J : H → ℝ) (f : ℕ → H),
+  _root_.Newton.IsIterateSequence J f ↔
+    ∀ v : ℕ, _root_.Newton.IsStep J (f v) (f (v + 1) - f v))
 
-/-- Specification lemma for `Newton.IsIterateSequence`. -/
-theorem isIterateSequence_iff (J : H → ℝ) (f : ℕ → H) :
-    IsIterateSequence J f ↔ ∀ v : ℕ, IsStep J (f v) (f (v + 1) - f v) := Iff.rfl
+end
 
-/-- Unfolding lemma for `Newton.convergenceConstant`. -/
-theorem convergenceConstant_eq (K : NNReal) (μ : ℝ) :
-    convergenceConstant K μ = (K : ℝ) / μ := rfl
+#check (_root_.Newton.convergenceConstant : NNReal → ℝ → ℝ)
 
-end Newton
+#check (_root_.Newton.convergenceConstant_eq : ∀ (K : NNReal) (μ : ℝ),
+  _root_.Newton.convergenceConstant K μ = (K : ℝ) / μ)
