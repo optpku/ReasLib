@@ -187,7 +187,7 @@ lemma abs_innerProductProcess_le (n : ℕ) (v : EmpiricalSpace n) (w : Fin n →
       rw [innerProductProcess, abs_mul, abs_of_nonneg hn]
     _ ≤ (n : ℝ)⁻¹ * (‖w'‖ * ‖v'‖) := mul_le_mul_of_nonneg_left hcs hn
     _ = empiricalNorm n w * empiricalNorm n v := by
-      simp only [empiricalNorm_eq_scaled_euclideanNorm]
+      rw [empiricalNorm_eq_scaled_euclideanNorm n w, empiricalNorm_eq_scaled_euclideanNorm n v]
       change _ = (Real.sqrt ((n : ℝ)⁻¹) * ‖w'‖) * (Real.sqrt ((n : ℝ)⁻¹) * ‖v'‖)
       rw [mul_mul_mul_comm, Real.mul_self_sqrt hn]
 
@@ -220,9 +220,6 @@ lemma innerProductProcess_isSubGaussianProcess (n : ℕ) (hn : 0 < n) :
     let σ := subGaussianParam n
     IsSubGaussianProcess μ Z σ := by
   intro μ Z σ v₁ v₂ t
-  have hdist : dist v₁ v₂ =
-      dist (empiricalMetricImage n id v₁) (empiricalMetricImage n id v₂) := rfl
-  rw [hdist, dist_empiricalMetricImage]
   exact empiricalProcess_isSubGaussian n hn (id : Fin n → Fin n) v₁ v₂ t
 
 /-- For fixed weights, the normalized pairing is continuous in its empirical index. -/

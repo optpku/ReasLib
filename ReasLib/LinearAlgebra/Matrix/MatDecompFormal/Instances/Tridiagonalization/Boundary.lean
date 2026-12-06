@@ -596,7 +596,7 @@ noncomputable def tridiagonalizationBoundaryProofDataOfStepOracle
             (x_sub : HessenbergBoundaryUniverse.{u} ℂ) := by
       simp [y_sub, tridiagonalizationBoundaryStepObject,
         tridiagonalizationBoundarySimilarityObject, hessenbergBoundarySimilarityObject,
-        hessenbergBoundaryμ]
+        hessenbergBoundaryμ] <;> exact Nat.le_refl _
     exact
       ⟨y_sub, hslice, rfl,
         lt_of_lt_of_le (hessenbergBoundarySliceProgress y_sub) hmono⟩

@@ -67,20 +67,17 @@ lemma memW12Gaussian_iff_sobolevNormSq_lt_top {f : E n → ℝ}
       GaussianSobolevNormSq n f γ < ⊤ ∧
       AEStronglyMeasurable f γ ∧
       AEStronglyMeasurable (fun x ↦ fderiv ℝ f x) γ := by
-  simp only [MemW12Gaussian, GaussianSobolevNormSq, MemLp]
-  -- Use: eLpNorm (‖g ·‖) p μ = eLpNorm g p μ
-  have heq : eLpNorm (fun x ↦ ‖fderiv ℝ f x‖) 2 γ = eLpNorm (fun x ↦ fderiv ℝ f x) 2 γ :=
-    MeasureTheory.eLpNorm_norm (fun x ↦ fderiv ℝ f x)
-  rw [heq]
   constructor
-  · rintro ⟨⟨hf_meas, hf_norm⟩, hdf_meas, hdf_norm⟩
-    refine ⟨?_, hf_meas, hdf_meas⟩
-    exact ENNReal.add_lt_top.mpr ⟨ENNReal.pow_lt_top hf_norm, ENNReal.pow_lt_top hdf_norm⟩
+  · rintro ⟨hf, hdf⟩
+    refine ⟨?_, hf.aestronglyMeasurable, hdf.aestronglyMeasurable⟩
+    rw [GaussianSobolevNormSq, eLpNorm_norm _ hdf.aestronglyMeasurable]
+    exact ENNReal.add_lt_top.mpr ⟨ENNReal.pow_lt_top hf.eLpNorm_lt_top,
+      ENNReal.pow_lt_top hdf.eLpNorm_lt_top⟩
   · rintro ⟨hsum, hf_meas, hdf_meas⟩
+    rw [GaussianSobolevNormSq, eLpNorm_norm _ hdf_meas] at hsum
     have ⟨h1, h2⟩ := ENNReal.add_lt_top.mp hsum
-    refine ⟨⟨hf_meas, ?_⟩, hdf_meas, ?_⟩
-    · exact (ENNReal.pow_lt_top_iff.mp h1).resolve_right (by decide)
-    · exact (ENNReal.pow_lt_top_iff.mp h2).resolve_right (by decide)
+    exact ⟨(ENNReal.pow_lt_top_iff.mp h1).resolve_right (by decide),
+      (ENNReal.pow_lt_top_iff.mp h2).resolve_right (by decide)⟩
 
 /-! ### Algebra of the squared Sobolev seminorm -/
 
@@ -129,7 +126,7 @@ private lemma eLpNorm_add_sq_le' (f g : E n → ℝ) (μ : Measure (E n))
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
     eLpNorm (f + g) 2 μ ^ 2 ≤ 2 * eLpNorm f 2 μ ^ 2 + 2 * eLpNorm g 2 μ ^ 2 := by
   have h2 : (1 : ℝ≥0∞) ≤ 2 := by norm_num
-  have htri := eLpNorm_add_le hf hg h2
+  have htri := eLpNorm_add_le (μ := μ) (f := f) (g := g) h2
   calc eLpNorm (f + g) 2 μ ^ 2
       ≤ (eLpNorm f 2 μ + eLpNorm g 2 μ)^2 := ENNReal.pow_le_pow_left htri
     _ ≤ 2 * eLpNorm f 2 μ ^ 2 + 2 * eLpNorm g 2 μ ^ 2 := ennreal_sq_add_le _ _
@@ -164,13 +161,16 @@ lemma gaussianSobolevNormSq_add_le_of_diff (f g : E n → ℝ) (γ : Measure (E 
   -- Use monotonicity: ||grad(f+g)||_Lp ≤ ||grad f + grad g||_Lp
   have hmono : eLpNorm (fun x => ‖fderiv ℝ (f + g) x‖) 2 γ ≤
       eLpNorm (fun x => ‖fderiv ℝ f x‖ + ‖fderiv ℝ g x‖) 2 γ := by
-    apply eLpNorm_mono_real
+    have hgrad_meas : AEStronglyMeasurable (fun x ↦ ‖fderiv ℝ (f + g) x‖) γ := by
+      simpa only [hgrad_eq, Pi.add_apply] using (hf_cont.add hg_cont).aestronglyMeasurable.norm
+    apply eLpNorm_mono_real hgrad_meas
     intro x
     simp only [Real.norm_eq_abs, abs_norm]
     exact hgrad_bound x
   -- Triangle inequality for gradient L² norms
   have h2 : (1 : ℝ≥0∞) ≤ 2 := by norm_num
-  have hgrad_tri := eLpNorm_add_le hf_norm_aesm hg_norm_aesm h2
+  have hgrad_tri := eLpNorm_add_le (μ := γ)
+    (f := fun x ↦ ‖fderiv ℝ f x‖) (g := fun x ↦ ‖fderiv ℝ g x‖) h2
   -- Combine bounds for gradient term
   have hgrad : eLpNorm (fun x => ‖fderiv ℝ (f + g) x‖) 2 γ ^ 2 ≤
       2 * eLpNorm (fun x => ‖fderiv ℝ f x‖) 2 γ ^ 2 +

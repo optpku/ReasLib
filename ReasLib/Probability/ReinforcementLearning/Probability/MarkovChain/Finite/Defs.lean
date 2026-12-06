@@ -104,7 +104,7 @@ theorem instStochasticVecInit_vec (M : HomMarkovChainSpec S) : StochasticVec (in
   inferInstance
 
 /-- The transition matrix of a finite Markov chain is row stochastic. -/
-theorem instRowStochasticKernel_mat (M : HomMarkovChainSpec S) : RowStochastic (kernel_mat M) :=
+instance instRowStochasticKernel_mat (M : HomMarkovChainSpec S) : RowStochastic (kernel_mat M) :=
   StochasticMatrix.instRowStochasticOfProbabilityRows
     (fun s ↦ ⟨M.kernel s, M.markov_kernel.isProbabilityMeasure s⟩)
 

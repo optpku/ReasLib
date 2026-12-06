@@ -18,7 +18,7 @@ evidence and assembles a Schur-complement LU block factorization.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Framework
 open MatDecompFormal.Abstractions
 open MatDecompFormal.Components
@@ -164,13 +164,13 @@ theorem luHeadTailSchurLift
     constructor
     · dsimp [IsLowerTriangular, IsUpperTriangular, BlockTriangular, Lblk] at hLower ⊢
       intro i j hij
-      rcases i with (_ | i)
-      · rcases j with (_ | j)
-        · simpa using hij
+      rcases i with (⟨⟩ | i)
+      · rcases j with (⟨⟩ | j)
+        · exact (lt_irrefl () (Sum.Lex.inl_lt_inl_iff.mp hij)).elim
         · exfalso
           exact Sum.Lex.not_inr_lt_inl hij
-      · rcases j with (_ | j)
-        · simp
+      · rcases j with (⟨⟩ | j)
+        · rfl
         · exact hLower (Sum.Lex.inr_lt_inr_iff.mp hij)
     · funext x
       rcases x with (⟨⟩ | x)
@@ -180,13 +180,13 @@ theorem luHeadTailSchurLift
   have hUblk : IsUpperTriangular Ublk := by
     dsimp [IsUpperTriangular, BlockTriangular, Ublk] at hU' ⊢
     intro i j hij
-    rcases i with (_ | i)
-    · rcases j with (_ | j)
-      · simpa using hij
+    rcases i with (⟨⟩ | i)
+    · rcases j with (⟨⟩ | j)
+      · exact (lt_irrefl () (Sum.Lex.inl_lt_inl_iff.mp hij)).elim
       · exfalso
         exact Sum.Lex.not_inr_lt_inl hij
-    · rcases j with (_ | j)
-      · simp
+    · rcases j with (⟨⟩ | j)
+      · rfl
       · exact hU' (Sum.Lex.inr_lt_inr_iff.mp hij)
   let L : Matrix ι ι R := Matrix.reindex e.symm e.symm Lblk
   let U : Matrix ι ι R := Matrix.reindex e.symm e.symm Ublk

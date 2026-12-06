@@ -20,7 +20,7 @@ Reduction to the trailing principal submatrix strictly decreases the index cardi
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open InnerProductSpace
 open MatDecompFormal.Framework
 open MatDecompFormal.Components.Reductions

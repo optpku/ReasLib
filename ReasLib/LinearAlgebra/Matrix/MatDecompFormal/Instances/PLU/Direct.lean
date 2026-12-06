@@ -20,7 +20,7 @@ the head column vanishes, or of the Schur complement when the head pivot is nonz
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Framework
 open MatDecompFormal.Components
 open MatDecompFormal.Components.Properties
@@ -421,7 +421,7 @@ theorem pluHeadTailSubmatrixLift [DivisionRing R] :
         dsimp [pluHeadTailSubmatrixStrategyCore, pluHeadTailReduction,
           pluPivotSchurReduction, pluZeroColumnReduction,
           MatDecompFormal.Abstractions.ReductionMethod.try_else]
-        rw [dif_pos hPivot]
+        exact dif_pos hPivot
       exact @nontrivial_pivotReady_pluHeadTailSchurLift _ _ _ fι dι oι nι
         (not_subsingleton_iff_nontrivial.mp h_sub) A hPivot (hslice ▸ hP)
     · have hZero : PLUZeroColumnReady ι A := hA.resolve_left hPivot
@@ -433,8 +433,7 @@ theorem pluHeadTailSubmatrixLift [DivisionRing R] :
         dsimp [pluHeadTailSubmatrixStrategyCore, pluHeadTailReduction,
           pluPivotSchurReduction, pluZeroColumnReduction,
           MatDecompFormal.Abstractions.ReductionMethod.try_else]
-        rw [dif_neg hPivot]
-        rfl
+        exact dif_neg hPivot
       exact zeroColumn_pluHeadTailSubmatrixLift A hZero (hslice ▸ hP)
 
 end MatDecompFormal.Instances

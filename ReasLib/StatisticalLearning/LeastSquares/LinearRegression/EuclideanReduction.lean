@@ -154,11 +154,11 @@ theorem empiricalToEuclidean_image_eq (hn : 0 < n)
     constructor
     · -- empiricalToEuclidean (fun i => ⟨θ, x i⟩) = designMatrixMul x θ
       ext i
-      simp only [empiricalToEuclidean_apply, designMatrixMul_apply]
+      simp [empiricalToEuclidean, designMatrixMul_apply]
     · -- ‖designMatrixMul x θ‖ ≤ δ * √n
       have heq : empiricalToEuclidean n (fun i => @inner ℝ _ _ θ (x i)) = designMatrixMul x θ := by
         ext i
-        simp only [empiricalToEuclidean_apply, designMatrixMul_apply]
+        simp [empiricalToEuclidean, designMatrixMul_apply]
       rw [heq]
       exact hθ_norm
   · -- Backward: v ∈ euclideanLocalizedBall → v ∈ image
@@ -168,7 +168,7 @@ theorem empiricalToEuclidean_image_eq (hn : 0 < n)
     · rw [linearLocalizedBallImage_eq hn x δ]
       exact ⟨θ, hball, rfl⟩
     · ext i
-      simp only [empiricalToEuclidean_apply, designMatrixMul_apply]
+      simp [empiricalToEuclidean, designMatrixMul_apply]
 
 /-- For a positive sample size, the empirical image of the linear localized ball is totally
 bounded at every real radius, by comparison with a compact Euclidean closed ball. -/

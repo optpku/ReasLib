@@ -21,7 +21,7 @@ universe u
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Components.Properties
 open MatDecompFormal.Framework
 

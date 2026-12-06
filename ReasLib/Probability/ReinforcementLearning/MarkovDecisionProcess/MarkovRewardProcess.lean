@@ -310,20 +310,18 @@ lemma FiniteMRP.aug_chain_markov_kmat_pow {n : ℕ} (hn : 1 ≤ n) :
   have hbase : ∀ y z, (kernel_mat MRP.aug_chain_markov ^ 1) y z
     = (MRP.P ^ (1 - 1)) y.2 z.1 * MRP.P z.1 z.2 := by
     intro y z
-    simp [-PMF.toMeasure_apply_fintype, kernel_mat, aug_chain_markov]
-    apply Eq.trans
-    apply congrArg
-    apply PMF.toMeasure_apply_singleton
-    simp
-    conv_lhs =>
-      congr;
-      change (fun z => ENNReal.ofReal _) z
-    rw [ENNReal.toReal_ofReal]
-    simp [Matrix.one_apply]
-    by_cases h : y.2 = z.1
-    simp [h]
-    apply (hP.stochastic z.1).nonneg
-    simp [h]
+    rw [pow_one, pow_zero]
+    change (MRP.aug_chain_markov.kernel y {z}).toReal = _
+    have hkernel : MRP.aug_chain_markov.kernel y {z} =
+        ENNReal.ofReal (if y.2 = z.1 then MRP.P z.1 z.2 else 0) := by
+      dsimp [FiniteMRP.aug_chain_markov, Function.comp_def]
+      rw [PMF.toMeasure_apply_singleton _ z (measurableSet_singleton z)]
+      rfl
+    rw [hkernel, ENNReal.toReal_ofReal]
+    · by_cases h : y.2 = z.1 <;> simp [Matrix.one_apply, h]
+    · split_ifs
+      · exact (hP.stochastic z.1).nonneg z.2
+      · exact le_rfl
   refine Nat.le_induction hbase ?succ n hn
   case succ =>
     intro n hn ih y z

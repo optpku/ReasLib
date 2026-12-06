@@ -1085,7 +1085,8 @@ theorem rationalCanonicalSelectedVectorFinBasis_head_head
     rfl
   rw [hb]
   rw [LinearMap.toMatrix_apply]
-  rw [Algebra.leftMulMatrix_eq_repr_mul]
+  refine Eq.trans ?_ (Algebra.leftMulMatrix_eq_repr_mul headBasis
+    (AdjoinRoot.powerBasis' selected.annihilator_monic).gen i j).symm
   simp only [Module.Basis.map_apply]
   change
     (prodBasis.repr
@@ -1282,7 +1283,8 @@ theorem rationalCanonicalSelectedSplitBlockEquation_of_certificate
   rw [← Matrix.fromBlocks_toBlocks M]
   rw [certificate.toBlocks₁₂_zero, certificate.toBlocks₂₁_zero]
   ext i j <;> cases i <;> cases j <;>
-    simp [rationalCanonicalBlockDiagLex, Matrix.reindex_apply]
+    simp [rationalCanonicalBlockDiagLex, sumToLexEquiv, Matrix.reindex_apply,
+      Matrix.submatrix_apply, Function.comp_def] <;> rfl
 
 /--
 The selected head block is the matrix of multiplication by the adjoined root
@@ -1628,8 +1630,8 @@ noncomputable def rationalCanonicalCyclicBlockStepDataOfSelectedCertificate
   cyclic_blockSize := selected.annihilator.natDegree
   cyclic_blockSize_pos := selected.annihilator_natDegree_pos
   cyclic_blockSize_eq_natDegree := rfl
-  block_card_eq := by
-    simp
+  block_card_eq :=
+    (Fintype.card_ulift (Fin selected.annihilator.natDegree)).trans (Fintype.card_fin _)
   head_companion :=
     singleCompanionBlockForm_reindex Equiv.ulift.symm certificate.head_companion
   splitIndex :=
@@ -1730,8 +1732,7 @@ noncomputable def rationalCanonicalSelectedCompanionBlock
     { headBlock := SquareUniverse.ofMatrixWith inferInstance inferInstance inferInstance head
       head_companion := by
         change SingleCompanionBlockForm head selected.annihilator
-        simpa [head, headFin] using
-          singleCompanionBlockForm_adjoinRoot_leftMulMatrix_powerBasis_ulift
+        exact singleCompanionBlockForm_adjoinRoot_leftMulMatrix_powerBasis_ulift
             (p := selected.annihilator)
             selected.annihilator_monic
             selected.annihilator_natDegree_pos

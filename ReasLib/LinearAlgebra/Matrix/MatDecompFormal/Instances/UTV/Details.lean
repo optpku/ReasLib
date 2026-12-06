@@ -234,7 +234,7 @@ theorem utv_blockDiag_unit
     (σ : ℝ) {A : Matrix m n ℂ} (hA : HasUTV A) :
     HasUTV
       (Matrix.reindex (sumToLexEquiv Unit m) (sumToLexEquiv Unit n)
-        (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 A :
+        (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 A :
           Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ)) := by
   rcases hA with ⟨U, V, T, hU, hV, hT, hEq⟩
   let Ublk : Matrix (Unit ⊕ₗ m) (Unit ⊕ₗ m) ℂ :=
@@ -247,7 +247,7 @@ theorem utv_blockDiag_unit
         Matrix (Unit ⊕ n) (Unit ⊕ n) ℂ)
   let Tblk : Matrix (Unit ⊕ₗ m) (Unit ⊕ₗ n) ℂ :=
     Matrix.reindex (sumToLexEquiv Unit m) (sumToLexEquiv Unit n)
-      (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 T :
+      (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 T :
         Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ)
   refine ⟨Ublk, Vblk, Tblk, ?_, ?_, ?_, ?_⟩
   · exact isUnitaryMatrix_reindex (sumToLexEquiv Unit m)
@@ -258,19 +258,19 @@ theorem utv_blockDiag_unit
       (fun _ _ : Unit => (σ : ℂ)) T hT
   · calc
       Matrix.reindex (sumToLexEquiv Unit m) (sumToLexEquiv Unit n)
-          (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 A :
+          (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 A :
             Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ)
           = Matrix.reindex (sumToLexEquiv Unit m) (sumToLexEquiv Unit n)
-              (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 (U * T * Vᴴ) :
+              (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 (U * T * Vᴴ) :
                 Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) := by
         rw [hEq]
       _ = Ublk * Tblk * Vblkᴴ := by
         have hraw :
-            (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 (U * T * Vᴴ) :
+            (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 (U * T * Vᴴ) :
               Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) =
                 (fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 U :
                   Matrix (Unit ⊕ m) (Unit ⊕ m) ℂ) *
-                  (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 T :
+                  (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 T :
                     Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) *
                   (fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 V :
                     Matrix (Unit ⊕ n) (Unit ⊕ n) ℂ)ᴴ := by
@@ -303,7 +303,7 @@ theorem utv_of_blockReady_reindex
   have hA :
       A =
         Matrix.reindex (sumToLexEquiv Unit m) (sumToLexEquiv Unit n)
-          (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 A.toBlocks₂₂ :
+          (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 A.toBlocks₂₂ :
             Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) := by
     exact (Matrix.ext_iff_blocks).2 ⟨h₁₁, h₁₂, h₂₁, rfl⟩
   rw [hA]
