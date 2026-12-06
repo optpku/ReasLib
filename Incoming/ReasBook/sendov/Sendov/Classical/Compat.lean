@@ -11,4 +11,14 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
 
-@[expose] public section
+/-!
+# Mathlib imports for classical Sendov
+
+This module re-exports the Mathlib dependencies used in the classical Sendov development.
+-/
+
+universe u
+
+/- sendov | Sendov.Classical.Compat | HigherDerivativeSendov_2026.Sendov.Classical.Compat -/
+#check (_root_.Polynomial.derivative : ∀ {R : Type u} [Semiring R],
+  LinearMap (RingHom.id R) (Polynomial R) (Polynomial R))
