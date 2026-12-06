@@ -179,4 +179,25 @@ lemma discreteTikhonov_sub_one_sq_mul_decay_powerLaw
         (1 + τ * (k : ℝ) ^ p) ^ 2 := by ring
     _ = _ := by rw [hpow, hscale]
 
+/-- On the algebraic singular-value mode, the
+complement of the discrete Tikhonov filter is the rational profile that drives
+the GCV denominator trace. -/
+lemma oneSubDiscreteTikhonov_eq_modeProfile
+    {n : ℕ} {α c p : ℝ} (h_c : 0 < c) (h_alpha : 0 < α) (k : ℕ+) :
+    1 - SpectralFilter.discreteTikhonov n α (c * (k : ℝ) ^ (-p)) =
+      ((((n : ℝ) * α) / c) * (k : ℝ) ^ p) /
+        (1 + (((n : ℝ) * α) / c) * (k : ℝ) ^ p) := by
+  set A : ℝ := (((n : ℝ) * α) / c) * (k : ℝ) ^ p
+  have hden_ne : 1 + A ≠ 0 := by
+    -- Positivity of `α`, `c`, and the mode index keeps the rational profile
+    -- denominator away from zero.
+    dsimp [A]
+    positivity
+  -- Rewrite the filter itself to the exact mode profile before simplifying
+  -- its complement.
+  rw [discreteTikhonov_powerLaw h_c k]
+  change 1 - 1 / (1 + A) = A / (1 + A)
+  field_simp [hden_ne]
+  ring
+
 end Tikhonov
