@@ -6,9 +6,8 @@ ReasBook module-path adaptation: Chengliang Tan.
 -/
 module
 
-public import HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Setup
-
-@[expose] public section
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.PolarIntegral
+public import ReasLib.Analysis.SpecialFunctions.QuadraticIntegrals
 
 /-!
 # From the raw polar inequality to its `α`, `β(1)` form
@@ -44,50 +43,24 @@ namespace Sendov.Classical
 
 open MeasureTheory
 
-variable {n : ℕ} {a x t α : ℝ}
+/- (at) -/
+#check (@_root_.Sendov.Classical.Ppolar_le_lin :
+  ∀ {t : ℝ} (a x : ℝ), 0 ≤ t → t ≤ 1 →
+    Ppolar a x t ≤ 1 + (1 - a ^ 2) * (-1 + (2 - Real.normalizedQuadratic (a * x) (a ^ 2) 1) * t))
 
-/-- The pointwise bound `(at)`.  An identity apart from `t² ≤ t`. -/
-lemma Ppolar_le_lin (a x : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    Ppolar a x t ≤ 1 + (1 - a ^ 2) * (-1 + (2 - QQ (a * x) (a ^ 2) 1) * t) := by
-  have hid : 1 + (1 - a ^ 2) * (-1 + (2 - QQ (a * x) (a ^ 2) 1) * t) - Ppolar a x t
-      = (1 - a ^ 2) ^ 2 * (t - t ^ 2) := by
-    simp only [Ppolar, QQ]; ring
-  nlinarith [mul_nonneg (sq_nonneg (1 - a ^ 2)) (mul_nonneg ht0 (sub_nonneg.2 ht1))]
+#check (@_root_.Sendov.Classical.Ppolar_rpow_le :
+  ∀ {n : ℕ} {a x t α : ℝ}, 2 ≤ n → x ^ 2 ≤ 1 →
+    α = M n * (1 - a ^ 2) / 2 → 0 ≤ t → t ≤ 1 →
+    Ppolar a x t ^ (((n : ℝ) - 1) / 2) ≤
+      Real.exp (α * (-1 + (2 - Real.normalizedQuadratic (a * x) (a ^ 2) 1) * t)))
 
-/-- The pointwise bound after raising to the power `(n-1)/2`. -/
-lemma Ppolar_rpow_le (hn : 2 ≤ n) (hx : x ^ 2 ≤ 1) (hα : α = M n * (1 - a ^ 2) / 2)
-    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    Ppolar a x t ^ (((n : ℝ) - 1) / 2)
-      ≤ Real.exp (α * (-1 + (2 - QQ (a * x) (a ^ 2) 1) * t)) := by
-  have hM : (0 : ℝ) < M n := M_pos hn
-  have he : (0 : ℝ) ≤ ((n : ℝ) - 1) / 2 := by simp only [M] at hM; linarith
-  set y : ℝ := (1 - a ^ 2) * (-1 + (2 - QQ (a * x) (a ^ 2) 1) * t) with hy
-  have h1 : Ppolar a x t ≤ Real.exp y := by
-    refine le_trans (Ppolar_le_lin a x ht0 ht1) ?_
-    have := Real.add_one_le_exp y
-    linarith
-  have h2 : Ppolar a x t ^ (((n : ℝ) - 1) / 2) ≤ Real.exp y ^ (((n : ℝ) - 1) / 2) :=
-    Real.rpow_le_rpow (Ppolar_nonneg hx a t) h1 he
-  refine h2.trans_eq ?_
-  rw [← Real.exp_mul]
-  congr 1
-  simp only [M] at hα
-  rw [hy, hα]
-  ring
-
-/-- **`(1Q) ⟹ (lt)`.** -/
-theorem polar_exp (hn : 2 ≤ n) (hx : x ^ 2 ≤ 1) (hα : α = M n * (1 - a ^ 2) / 2)
-    (hpolar : 1 ≤ ∫ t in (0 : ℝ)..1, Ppolar a x t ^ (((n : ℝ) - 1) / 2)) :
-    1 ≤ ∫ t in (0 : ℝ)..1, Real.exp (α * (-1 + (2 - QQ (a * x) (a ^ 2) 1) * t)) := by
-  have hM : (0 : ℝ) < M n := M_pos hn
-  have he : (0 : ℝ) ≤ ((n : ℝ) - 1) / 2 := by simp only [M] at hM; linarith
-  have hc1 : Continuous fun t : ℝ => Ppolar a x t ^ (((n : ℝ) - 1) / 2) :=
-    (continuous_rpow_const he).comp (continuous_Ppolar a x)
-  have hc2 : Continuous fun t : ℝ =>
-      Real.exp (α * (-1 + (2 - QQ (a * x) (a ^ 2) 1) * t)) := by fun_prop
-  refine hpolar.trans (intervalIntegral.integral_mono_on (by norm_num)
-    (hc1.intervalIntegrable _ _) (hc2.intervalIntegrable _ _) ?_)
-  intro u hu
-  exact Ppolar_rpow_le hn hx hα hu.1 hu.2
+/- sendov | Sendov.Classical.Reduction | HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Polar
+   (1Q) ⟹ (lt) -/
+#check (@_root_.Sendov.Classical.polar_exp :
+  ∀ {n : ℕ} {a x α : ℝ}, 2 ≤ n → x ^ 2 ≤ 1 →
+    α = M n * (1 - a ^ 2) / 2 →
+    (1 ≤ ∫ t in (0 : ℝ)..1, Ppolar a x t ^ (((n : ℝ) - 1) / 2)) →
+    1 ≤ ∫ t in (0 : ℝ)..1,
+      Real.exp (α * (-1 + (2 - Real.normalizedQuadratic (a * x) (a ^ 2) 1) * t)))
 
 end Sendov.Classical
