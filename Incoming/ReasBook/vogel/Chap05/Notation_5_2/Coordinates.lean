@@ -6,19 +6,20 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Data.Complex.Basic
-public import Mathlib.Data.Matrix.Basic
+public import ReasLib.Analysis.Complex.Coordinates
 
-public section
+open scoped Complex.FiniteDimensional
 
-namespace Complex.FiniteDimensional
+section
 
-/-- Scoped notation for the textbook finite complex coordinate space `ℂ^n`. -/
-scoped notation "ℂ^[" n "]" => EuclideanSpace ℂ (Fin n)
+variable (n n_x n_y : ℕ)
 
-/-- Scoped notation for complex-valued `n_x × n_y` arrays with finite
+/- vogel | Chap05.Notation_5_2 | ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Notation_5_2.Coordinates
+Scoped notation for the textbook finite complex coordinate space `ℂ^n`. -/
+#check (rfl : ℂ^[n] = EuclideanSpace ℂ (Fin n))
+
+/- Scoped notation for complex-valued `n_x × n_y` arrays with finite
 coordinate sets. -/
-scoped notation "ℂ^[" n_x ", " n_y "]" => Matrix (Fin n_x) (Fin n_y) ℂ
+#check (rfl : ℂ^[n_x, n_y] = Matrix (Fin n_x) (Fin n_y) ℂ)
 
-end Complex.FiniteDimensional
+end
