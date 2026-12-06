@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "6f89362f9003a190957b19bd40a4295029cc5f477180367d0b7b24a8aa111713",
+      "before_sha256": "64cd7bdbf7a3c3b580172877b22b1debb80bab8fc887d438589bd06aee9dc9b6",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Main.lean"
+    },
+    {
+      "after_sha256": "2e34748375f51b17767b499e21a4b11265b0cb270e5ff17f31e24b2403ca049a",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/StatBound.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.stat_lt_one",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/StatBound.lean",
+      "source_name": "Sendov.Classical.stat_lt_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.stat_contradiction",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/StatBound.lean",
+      "source_name": "Sendov.Classical.stat_contradiction"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Main",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "6f89362f9003a190957b19bd40a4295029cc5f477180367d0b7b24a8aa111713",
+  "source_digest_before": "64cd7bdbf7a3c3b580172877b22b1debb80bab8fc887d438589bd06aee9dc9b6",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Main.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Main.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/StatBound.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

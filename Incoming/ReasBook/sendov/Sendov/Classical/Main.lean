@@ -6,10 +6,7 @@ ReasBook module-path adaptation: Chengliang Tan.
 -/
 module
 
-public import HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Cover
-public import HigherDerivativeSendov_2026.Sendov.Classical.LargeDegree.Endgame
-
-@[expose] public section
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.StatBound
 
 /-!
 # The numerical claim, for every degree
@@ -35,24 +32,13 @@ analytic side would start with margin `0.122` instead of `0.048`.
 * `Sendov.Classical.stat_contradiction`: equation `stat` of the blog post is therefore unsatisfiable.
 -/
 
-namespace Sendov.Classical
+/- sendov | Sendov.Classical.Main | HigherDerivativeSendov_2026.Sendov.Classical.Main -/
+#check (_root_.Sendov.Classical.stat_lt_one :
+  ∀ {α : ℝ} {n : ℕ}, 5 ≤ n → 0 ≤ α → α ≤ 17 →
+    Sendov.Classical.c n α ^ 2 ≤ Sendov.Classical.A n α → Sendov.Classical.R n α < 1)
 
-variable {α : ℝ}
-
-/-- **The numerical claim.**  The right-hand side of equation `stat` of the blog post is
-strictly less than `1` for every degree `n ≥ 5` and every `0 ≤ α ≤ 17` satisfying the
-feasibility constraint `c ^ 2 ≤ A`. -/
-theorem stat_lt_one {n : ℕ} (hn : 5 ≤ n) (hα : 0 ≤ α) (hα' : α ≤ 17)
-    (hfeas : c n α ^ 2 ≤ A n α) : R n α < 1 := by
-  rcases Nat.lt_or_ge n 101 with h | h
-  · exact finite_range_le_100 hn (by omega) hα hα' hfeas
-  · exact large_degree h hα hα' hfeas
-
-/-- **Equation `stat` is unsatisfiable.**  This is the form in which the blog post uses the
-claim: the polynomial argument there produces `1 ≤ R n α` under exactly these hypotheses, so
-the assumed counterexample to Sendov.Classical's conjecture cannot exist. -/
-theorem stat_contradiction {n : ℕ} (hn : 5 ≤ n) (hα : 0 ≤ α) (hα' : α ≤ 17)
-    (hfeas : c n α ^ 2 ≤ A n α) (hstat : 1 ≤ R n α) : False :=
-  absurd hstat (not_le.2 (stat_lt_one hn hα hα' hfeas))
-
-end Sendov.Classical
+/- The polynomial argument in the blog post produces `1 ≤ R n α` under these hypotheses,
+so the assumed counterexample to the classical Sendov conjecture cannot exist. -/
+#check (_root_.Sendov.Classical.stat_contradiction :
+  ∀ {α : ℝ} {n : ℕ}, 5 ≤ n → 0 ≤ α → α ≤ 17 →
+    Sendov.Classical.c n α ^ 2 ≤ Sendov.Classical.A n α → 1 ≤ Sendov.Classical.R n α → False)
