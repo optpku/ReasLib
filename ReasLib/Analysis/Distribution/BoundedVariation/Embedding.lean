@@ -7,6 +7,7 @@ Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 module
 
 public import ReasLib.Analysis.Distribution.BoundedVariation.Sobolev
+public import ReasLib.MeasureTheory.Function.Lp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
@@ -85,6 +86,25 @@ def toLp
         (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) := by
   apply MeasureTheory.AEEqFun.ext
   simpa [toLp] using MeasureTheory.MemLp.coeFn_toLp (toLp_memLp hd hΩ hp u)
+
+/-- At an exponent up to the critical exponent, lifting the canonical L¹ image
+of an Lᵖ point of bounded variation to BV and embedding back into Lᵖ recovers the point. -/
+theorem toLp_ofLp_inclusion
+    {p : ENNReal} [Fact (1 ≤ p)]
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p ≤ criticalExponent d)
+    (f : MeasureTheory.Lp ℝ p (domainMeasure Ω))
+    (hf : IsBV (Ω := Ω) (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+      (show (1 : ENNReal) ≤ p from Fact.out) f)) :
+    toLp hd hΩ hp (BV.ofLp (Ω := Ω) (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+      (show (1 : ENNReal) ≤ p from Fact.out) f) hf) = f := by
+  apply Subtype.ext
+  rw [toLp_toAEEqFun, BV.ofLp_toL1]
+  exact MeasureTheory.Lp.coe_inclusionContinuousLinear (domainMeasure Ω) (p' := 1)
+    (show (1 : ENNReal) ≤ p from Fact.out) f
 
 /-- The BV-to-Lᵖ embedding for exponents strictly below the critical exponent. -/
 def toSubcriticalLp

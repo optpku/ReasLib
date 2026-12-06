@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Analysis.InverseProblems.VariationalObjective
 public import ReasLib.Analysis.Distribution.TotalVariation.Poincare
+public import ReasLib.Analysis.Distribution.TotalVariation.BoundedSets
 import ReasLib.Analysis.Distribution.TotalVariation.Algebra
 import ReasLib.Analysis.Normed.Operator.BoundedLinearMap
 import Mathlib.Data.EReal.Inv
@@ -215,5 +216,58 @@ theorem eventually_norm_l1_le_of_tvSublevel
   have hnorm := MeasureTheory.Lp.norm_inclusionLinear_le (domainMeasure Ω) (p' := 1)
     (show (1 : ENNReal) ≤ p from Fact.out) (u n)
   exact hnorm.trans (mul_le_mul_of_nonneg_left (hM (u n) hn) hL)
+
+/-- An eventual L¹ norm bound and eventual membership in a TV least-squares
+sublevel with threshold below top and positive weight make a tail BV-bounded. -/
+lemma exists_isBVBounded_tail_of_tvSublevel
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ]
+      MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (α : ℝ)
+    (hα : 0 < α)
+    (B : EReal)
+    (hB : B < ⊤)
+    (u : ℕ → MeasureTheory.Lp ℝ p (domainMeasure Ω))
+    (hL1 : ∃ M : ℝ, ∀ᶠ n in Filter.atTop, ‖(MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+      (show (1 : ENNReal) ≤ p from Fact.out)) (u n)‖ ≤ M)
+    (huB :
+      ∀ᶠ n in Filter.atTop,
+        tvRegularizedLeastSquaresPullback
+          (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+            (show (1 : ENNReal) ≤ p from Fact.out)) K g α (u n) ≤ B) :
+    ∃ N : ℕ,
+      IsBVBounded
+        {w : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) |
+          ∃ n : ℕ, N ≤ n ∧ w = (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+            (show (1 : ENNReal) ≤ p from Fact.out)) (u n)} := by
+  rcases hL1 with ⟨M, hM⟩
+  rcases Filter.eventually_atTop.1 hM with ⟨N₁, hN₁⟩
+  rcases Filter.eventually_atTop.1 huB with ⟨N₂, hN₂⟩
+  refine ⟨max N₁ N₂, ?_⟩
+  -- Unfold the BV-boundedness witness directly and combine the tail `L¹` and TV bounds.
+  refine ⟨M + (B / (α : EReal)).toReal, ?_⟩
+  intro w hw
+  rcases hw with ⟨n, hn, rfl⟩
+  have hn₁ : N₁ ≤ n := le_trans (le_max_left N₁ N₂) hn
+  have hn₂ : N₂ ≤ n := le_trans (le_max_right N₁ N₂) hn
+  have hnorm : ‖(MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+    (show (1 : ENNReal) ≤ p from Fact.out)) (u n)‖ ≤ M :=
+    hN₁ n hn₁
+  have htv :
+      totalVariation ((MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+        (show (1 : ENNReal) ≤ p from Fact.out)) (u n)) ≤ (B / (α : EReal)).toReal :=
+    tv_le_of_tvSublevel_lt_top
+      (Ω := Ω) (p := p) K g α hα B hB (hN₂ n hn₂)
+  -- Combine the tail `L¹` and total-variation bounds into the BV-boundedness inequality.
+  calc
+    ((‖(MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+      (show (1 : ENNReal) ≤ p from Fact.out)) (u n)‖ : ℝ) : EReal) + totalVariation ((MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1) (show (1 : ENNReal) ≤ p from Fact.out)) (u n))
+        ≤ (M : EReal) + (((B / (α : EReal)).toReal : ℝ) : EReal) := by
+          exact add_le_add (by exact_mod_cast hnorm) htv
+    _ = ((M + (B / (α : EReal)).toReal : ℝ) : EReal) := by
+          rw [EReal.coe_add]
 
 end VariationalRegularization

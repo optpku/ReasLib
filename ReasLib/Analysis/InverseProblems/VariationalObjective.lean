@@ -87,6 +87,62 @@ theorem tvRegularizedLeastSquaresPullback_apply
       ((‖K f - g‖ ^ 2 / 2 : ℝ) : EReal) +
         (α : EReal) * totalVariation (toL1 f) := rfl
 
+/-- For nonnegative weight α, an upper bound of TV plus e on J at the pullback point
+bounds the penalized least-squares objective by the TV objective plus α times e. -/
+lemma regularizedPullback_le_tvPullback_add_of_penalty_le
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
+    (toL1 : MeasureTheory.Lp ℝ p (domainMeasure Ω) → MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ]
+      MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (α : ℝ)
+    (hα0 : 0 ≤ α)
+    (J : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) → EReal)
+    (e : ℝ)
+    (f : MeasureTheory.Lp ℝ p (domainMeasure Ω))
+    (hJ :
+      J (toL1 f) ≤
+        totalVariation (toL1 f) + ((e : ℝ) : EReal)) :
+    regularizedLeastSquaresPullback toL1 K g α J f ≤
+      tvRegularizedLeastSquaresPullback toL1 K g α f + (α : EReal) * ((e : ℝ) : EReal) := by
+  rw [regularizedLeastSquaresPullback_apply, tvRegularizedLeastSquaresPullback_apply]
+  have hαE : (0 : EReal) ≤ (α : EReal) := by exact_mod_cast hα0
+  have hmul : (α : EReal) * J (toL1 f) ≤
+      (α : EReal) * (totalVariation (toL1 f) + (e : EReal)) :=
+    mul_le_mul_of_nonneg_left hJ hαE
+  rw [EReal.left_distrib_of_nonneg_of_ne_top hαE (EReal.coe_ne_top α)] at hmul
+  rw [add_assoc]
+  exact add_le_add le_rfl hmul
+
+/-- For nonnegative weight α, an upper bound of J plus e on TV at the pullback point
+bounds the TV least-squares objective by the penalized objective plus α times e. -/
+lemma tvPullback_le_regularizedPullback_add_of_tv_le
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
+    (toL1 : MeasureTheory.Lp ℝ p (domainMeasure Ω) → MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ]
+      MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (α : ℝ)
+    (hα0 : 0 ≤ α)
+    (J : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) → EReal)
+    (e : ℝ)
+    (f : MeasureTheory.Lp ℝ p (domainMeasure Ω))
+    (hTV :
+      totalVariation (toL1 f) ≤
+        J (toL1 f) + ((e : ℝ) : EReal)) :
+    tvRegularizedLeastSquaresPullback toL1 K g α f ≤
+      regularizedLeastSquaresPullback toL1 K g α J f + (α : EReal) * ((e : ℝ) : EReal) := by
+  rw [tvRegularizedLeastSquaresPullback_apply, regularizedLeastSquaresPullback_apply]
+  have hαE : (0 : EReal) ≤ (α : EReal) := by exact_mod_cast hα0
+  have hmul : (α : EReal) * totalVariation (toL1 f) ≤
+      (α : EReal) * (J (toL1 f) + (e : EReal)) :=
+    mul_le_mul_of_nonneg_left hTV hαE
+  rw [EReal.left_distrib_of_nonneg_of_ne_top hαE (EReal.coe_ne_top α)] at hmul
+  rw [add_assoc]
+  exact add_le_add le_rfl hmul
+
 variable {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
   {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
   [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
