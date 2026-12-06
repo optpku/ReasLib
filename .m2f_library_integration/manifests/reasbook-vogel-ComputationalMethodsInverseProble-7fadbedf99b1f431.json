@@ -1,0 +1,70 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "dbe76acd082e1b14bd8aac69c5d2d881f110441ce2230db5b97b4b67a424c32a",
+      "before_sha256": "c8bb91ac92553d231aeb4ca12d80a2547d9a9cd825002728951ad3bc330420e9",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/ConverseHolder.lean"
+    },
+    {
+      "after_sha256": "150997d52db606d744ddf74bbafe382daf777bce9319b1daf6152c19feb0a73b",
+      "before_sha256": "06242e2e4eb630c0c2c7c93754e711d74047ef135c283fb8137c4defa2982a1e",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SpecialFunctions/Pow.lean"
+    },
+    {
+      "after_sha256": "d59290a4760a3ea98863c830a60f82dc23d79d691d3c3ff5c3ee928be66a1f3b",
+      "before_sha256": "2fbada80342b3489e8c418cc9d2f20e35846bd82f033b5b28d9e84e4b68cd276",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Function/LpDual.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Real.dualPower",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/Pow.lean",
+      "source_name": "VariationalRegularization.LpDual.dualPower"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.norm_dualPower",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/Pow.lean",
+      "source_name": "VariationalRegularization.LpDual.norm_dualPower"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.dualPower_mul",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/Pow.lean",
+      "source_name": "VariationalRegularization.LpDual.dualPower_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.rpow_bound_of_le_mul_rpow",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/Pow.lean",
+      "source_name": "VariationalRegularization.LpDual.rpow_bound_of_le_mul_rpow"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.memLp_conjugate_of_unitIndicator",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.density_memLp_conjugate"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.LpDual.ConverseHolder",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "dbe76acd082e1b14bd8aac69c5d2d881f110441ce2230db5b97b4b67a424c32a",
+  "source_digest_before": "c8bb91ac92553d231aeb4ca12d80a2547d9a9cd825002728951ad3bc330420e9",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/ConverseHolder.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/ConverseHolder.lean",
+      "ReasLib/Analysis/SpecialFunctions/Pow.lean",
+      "ReasLib/MeasureTheory/Function/LpDual.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

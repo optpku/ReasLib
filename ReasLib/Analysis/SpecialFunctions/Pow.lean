@@ -13,6 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.NormPow
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Data.Real.ConjExponents
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Tactic.Ring
@@ -593,3 +594,49 @@ theorem Real.sq_le_mul_rpow_abs_of_lt_scaled_sq
     _ = ε ^ (-δ) * (Real.rpow v (δ / 2))⁻¹ * Real.rpow |x| (2 + δ) := by
       rw [mul_inv_rev, Real.rpow_neg hε.le]
       ac_rfl
+
+namespace Real
+
+/-- The signed power used in Hölder duality tests is the real power `‖t‖ ^ (q - 1)`,
+negated when `t < 0`. -/
+noncomputable def dualPower (q t : ℝ) : ℝ :=
+  if t < 0 then -(‖t‖ ^ (q - 1)) else ‖t‖ ^ (q - 1)
+
+/-- The norm of a signed power is the `(q - 1)`st power of the norm. -/
+lemma norm_dualPower (q t : ℝ) : ‖dualPower q t‖ = ‖t‖ ^ (q - 1) := by
+  unfold dualPower
+  split <;> simp only [norm_neg, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg t) _)]
+
+/-- For `1 < q`, multiplying the signed power of `t` by `t` gives `‖t‖ ^ q`. -/
+lemma dualPower_mul {q : ℝ} (hq : 1 < q) (t : ℝ) :
+    dualPower q t * t = ‖t‖ ^ q := by
+  have h : dualPower q t * t = ‖t‖ ^ (q - 1) * ‖t‖ := by
+    by_cases ht : t < 0
+    · simp only [dualPower, if_pos ht, Real.norm_of_nonpos ht.le]
+      ring
+    · simp only [dualPower, if_neg ht, Real.norm_of_nonneg (le_of_not_gt ht)]
+  rw [h]
+  by_cases ht : t = 0
+  · subst t
+    simp [Real.zero_rpow (by linarith : q ≠ 0)]
+  · have htpos : 0 < ‖t‖ := norm_pos_iff.mpr ht
+    calc
+      _ = ‖t‖ ^ (q - 1) * ‖t‖ ^ (1 : ℝ) := by rw [Real.rpow_one]
+      _ = ‖t‖ ^ ((q - 1) + 1) := (Real.rpow_add htpos _ _).symm
+      _ = _ := by rw [sub_add_cancel]
+
+/-- For Hölder-conjugate exponents `p` and `q`, if nonnegative `I` and `C` satisfy
+`I ≤ C * I ^ p⁻¹`, then `I ≤ C ^ q`. -/
+lemma rpow_bound_of_le_mul_rpow {I C p q : ℝ} (hI : 0 ≤ I) (hC : 0 ≤ C)
+    (hpq : p.HolderConjugate q) (h : I ≤ C * I ^ p⁻¹) : I ≤ C ^ q := by
+  rcases eq_or_lt_of_le hI with hzero | hpos
+  · rw [← hzero]
+    exact Real.rpow_nonneg hC _
+  have hsplit : I ^ p⁻¹ * I ^ q⁻¹ = I := by
+    rw [← Real.rpow_add hpos, hpq.inv_add_inv_eq_one, Real.rpow_one]
+  have hroot : I ^ q⁻¹ ≤ C := by
+    nlinarith [Real.rpow_pos_of_pos hpos p⁻¹]
+  have hp := Real.rpow_le_rpow (Real.rpow_nonneg hI _) hroot hpq.symm.pos.le
+  rwa [← Real.rpow_mul hI, inv_mul_cancel₀ hpq.symm.ne_zero, Real.rpow_one] at hp
+
+end Real
