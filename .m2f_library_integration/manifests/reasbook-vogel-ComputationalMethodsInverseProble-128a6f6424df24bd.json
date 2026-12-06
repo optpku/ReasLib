@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "a2541a722a7eacc47169e5170a84906de77c9b7291ea129c604bae3f3b4e00e0",
+      "before_sha256": "36afe72f69c1e6b247cb4739f830dd44f1639a603b519d787af8b09f4c8380f8",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Definition_2_40.lean"
+    },
+    {
+      "after_sha256": "eb22b79d5c27b55e996168a7d5728a5213c1ad17f9c1a0aa689f28a620fcb5e3",
+      "before_sha256": "3e2a6e3247a0c5b481564d3bdb5370ddfb9a8854e375083056ad3cb6f120f54b",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Calculus/Gradient/Hessian.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "fderiv_fderiv_eq_inner_hessian",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Hessian.lean",
+      "source_name": "hessianRepresentation"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_40",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "a2541a722a7eacc47169e5170a84906de77c9b7291ea129c604bae3f3b4e00e0",
+  "source_digest_before": "36afe72f69c1e6b247cb4739f830dd44f1639a603b519d787af8b09f4c8380f8",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Definition_2_40.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Definition_2_40.lean",
+      "ReasLib/Analysis/Calculus/Gradient/Hessian.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
