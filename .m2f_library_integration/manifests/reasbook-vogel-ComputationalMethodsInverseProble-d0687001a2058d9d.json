@@ -1,0 +1,100 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "7efae57559cff174d844753a33403d0d58aa31256eb6c67d9e96343620e932e6",
+      "before_sha256": "c9df41c3ad1a3f36226ca8890acc19575cdc60a8af21056988531c6c7fbc8860",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Definition_8_4_1/Approximation.lean"
+    },
+    {
+      "after_sha256": "01bc89914f1afb1c2e7c21b330043599a4641ccc778888bdd446c98693852289",
+      "before_sha256": "a904ae15e64f80428eed9e80c8bfe228b62bcfd109a76f998105968a4a261074",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation.lean"
+    },
+    {
+      "after_sha256": "d1dd0fb654e889e857d15e35df0c00a2477e89601087899e7b787037ac143fe4",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.approximateTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.approximateTotalVariation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.approximateTotalVariation_def",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.approximateTotalVariation_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.smoothNormApproxTotalVariation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.Approximation.J_β"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation_def",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.smoothNormApproxTotalVariation_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation_eq_approximateTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.smoothNormApproxTotalVariation_eq_approximateTotalVariation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.huberApproxTotalVariation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.Approximation.J_ε"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation_def",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.huberApproxTotalVariation_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation_eq_approximateTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean",
+      "source_name": "VariationalRegularization.huberApproxTotalVariation_eq_approximateTotalVariation"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_4_1.Approximation",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "7efae57559cff174d844753a33403d0d58aa31256eb6c67d9e96343620e932e6",
+  "source_digest_before": "c9df41c3ad1a3f36226ca8890acc19575cdc60a8af21056988531c6c7fbc8860",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Definition_8_4_1/Approximation.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Definition_8_4_1/Approximation.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/Dual.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
