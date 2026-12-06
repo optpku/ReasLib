@@ -99,8 +99,7 @@ lemma edgeIncMatrix_submatrix_equitable_of_coloring
   · intro e
     let support : Finset ι := Finset.univ.filter fun i ↦ B i e ≠ 0
     have hsupportCard : support.card ≤ 2 := by
-      simpa [B, support] using
-        edgeIncMatrix_submatrix_colSupport_le_two (G := G) row e
+      exact edgeIncMatrix_submatrix_colSupport_le_two (G := G) row e
     have hcases : support.card = 0 ∨ support.card = 1 ∨ support.card = 2 := by
       omega
     rcases hcases with hzero | hone | htwo

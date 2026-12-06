@@ -69,7 +69,7 @@ private lemma digraphIncidence_submatrix_nonzero_eq_head_or_tail
   · exact Or.inl hhead
   · by_cases htail : f i = tail (g j)
     · exact Or.inr htail
-    · exact (hij (by simp [digraph_incidence_matrix, hhead, htail])).elim
+    · exact (hij (digraph_incidence_matrix_eq_zero_of_ne_endpoints ℤ tail head htail hhead)).elim
 
 /-- With injective row selection, each column of a square directed incidence submatrix
 has at most two nonzero entries. -/
