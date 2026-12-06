@@ -99,6 +99,22 @@ lemma criticalExponent_eq_coe_conjExponent
     _ = (NNReal.conjExponent d : ENNReal) := by
           simp [NNReal.conjExponent]
 
+/-- In dimension greater than one, the real critical Sobolev exponent is the Hölder
+conjugate of the dimension. -/
+lemma criticalExponent_toReal_holderConjugate
+    (h1d : 1 < d) :
+    ((d : ENNReal).toReal).HolderConjugate ((criticalExponent d).toReal) := by
+  have hd : (1 : ℝ≥0) < d := by exact_mod_cast h1d
+  rw [criticalExponent_eq_coe_conjExponent h1d]
+  simpa using (NNReal.HolderConjugate.conjExponent hd).coe
+
+/-- In dimension greater than one, the critical Sobolev exponent and the dimension
+form a Hölder conjugate pair in `ENNReal`. -/
+lemma criticalExponent_holderConjugate
+    (h1d : 1 < d) :
+    (criticalExponent d).HolderConjugate (d : ENNReal) :=
+  ENNReal.HolderConjugate.of_toReal (criticalExponent_toReal_holderConjugate h1d).symm
+
 /-- On a domain with bounded BV extension, an ambient derivative-integral estimate
 for smooth compactly supported functions gives a uniform `eLpNorm` bound on each
 zero-centered BV closed ball at the same exponent. -/
