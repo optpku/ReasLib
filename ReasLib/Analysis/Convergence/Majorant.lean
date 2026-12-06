@@ -300,7 +300,7 @@ theorem rAtLeastLinearConvergenceTo_iff_exists_nonneg_qLinearMajorant
           exact Finset.mem_range.mpr (Nat.lt_succ_of_le hk)
         have hs_le :
             ‖x k - xStar‖ / β ^ (k + 1) ≤ s := by
-          simpa [s] using
+          simpa only [s] using
             (Finset.le_sup' (fun j ↦ ‖x j - xStar‖ / β ^ (j + 1)) hk_mem :
               ‖x k - xStar‖ / β ^ (k + 1) ≤
                 (Finset.range (N + 1)).sup' (by simp) (fun j ↦ ‖x j - xStar‖ / β ^ (j + 1)))
@@ -910,7 +910,7 @@ theorem rAtLeastQuadraticConvergenceTo_iff_exists_nonneg_qQuadraticMajorant
           exact Finset.mem_range.mpr (Nat.lt_succ_of_le hk)
         have hs_le :
             ‖x k - xStar‖ / β ^ (2 ^ (k + 1 : ℕ)) ≤ s := by
-          simpa [s] using
+          simpa only [s] using
             (Finset.le_sup' (fun j ↦ ‖x j - xStar‖ / β ^ (2 ^ (j + 1 : ℕ))) hk_mem :
               ‖x k - xStar‖ / β ^ (2 ^ (k + 1 : ℕ)) ≤
                 (Finset.range (N + 1)).sup' (by simp)

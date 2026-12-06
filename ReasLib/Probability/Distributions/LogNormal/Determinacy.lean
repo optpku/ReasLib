@@ -181,8 +181,8 @@ theorem not_isMomentDeterminate_standardLogNormal :
           AEStronglyMeasurable (fun x : ℝ ↦ |x| ^ n * logNormalPerturbationPDFReal α x)
             volume := by
         exact
-          ((((measurable_id.abs).pow_const n).mul
-              (measurable_logNormalPerturbationPDFReal α))).aestronglyMeasurable
+          ((continuous_abs.measurable.pow_const n).mul
+            (measurable_logNormalPerturbationPDFReal α)).aestronglyMeasurable
       refine
         Integrable.mono' (hstd.const_mul 2) hmeas ?_
       filter_upwards with x

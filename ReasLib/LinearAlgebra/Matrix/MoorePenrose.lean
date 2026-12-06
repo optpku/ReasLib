@@ -43,4 +43,10 @@ theorem isMoorePenroseInverse_iff (B : Matrix κ ι ℝ) (A : Matrix ι κ ℝ) 
         (B * A).transpose = B * A :=
   Iff.rfl
 
+/-- The Penrose identities are invariant under exchanging the matrix with its pseudoinverse. -/
+theorem isMoorePenroseInverse_comm (B : Matrix κ ι ℝ) (A : Matrix ι κ ℝ) :
+    IsMoorePenroseInverse B A ↔ IsMoorePenroseInverse A B := by
+  rw [isMoorePenroseInverse_iff B A, isMoorePenroseInverse_iff A B]
+  constructor <;> rintro ⟨h₁, h₂, h₃, h₄⟩ <;> exact ⟨h₂, h₁, h₄, h₃⟩
+
 end Matrix

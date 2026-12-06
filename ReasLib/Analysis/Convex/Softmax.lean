@@ -8,6 +8,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic

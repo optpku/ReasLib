@@ -503,7 +503,7 @@ theorem Set.eq_on_Ioo_of_crossLimits {α : Type*} [PartialOrder α] [Topological
     ∀ ⦃x⦄, x ∈ Set.Ioo a b → l₂ x = l₁ x ∧ r₁ x = r₂ x := by
   intro x hx
   have hneLeft : (𝓝[<] x).NeBot :=
-    nhdsWithin_Iio_self_neBot' ⟨x - 1, by simp⟩
+    nhdsLT_neBot_of_exists_lt ⟨x - 1, by simp⟩
   have hneRight : (𝓝[>] x).NeBot := nhdsWithin_Ioi_neBot le_rfl
   have hLeft : l₁ x ≤ l₂ x := by
     apply le_of_tendsto_of_tendsto (hr₁ x hx) (hr₂ x hx)

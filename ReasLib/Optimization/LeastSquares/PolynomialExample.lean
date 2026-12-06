@@ -968,9 +968,6 @@ private theorem normalMatrix_ne_hessianMatrix_atZero :
   have h00' := h00
   norm_num [normalMatrix, hessianMatrix, correctionMatrix,
     residual, zeroPoint] at h00'
-  have h00'' : 4 + (-35 : ℝ) * 2 = 0 := by
-    simpa using h00'
-  linarith
 
 /-- At the origin, the Euclidean action of the Jacobian Gram matrix differs from
 the derivative of the polynomial least-squares objective gradient. -/

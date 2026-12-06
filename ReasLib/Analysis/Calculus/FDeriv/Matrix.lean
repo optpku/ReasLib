@@ -157,7 +157,7 @@ public theorem compositeNonsmoothDirectionalValue_eq_subgradientEval_fderiv
         (WithLp.toLp 2 ((compositeNonsmoothJacobianTranspose f x).mulVec lam.ofLp))
       = inner ℝ d (Matrix.toEuclideanLin A.transpose lam) := by
           -- Express the transposed Jacobian as a Euclidean linear map.
-          simp [A, compositeNonsmoothJacobianTranspose_eq, Matrix.toEuclideanLin_apply]
+          simp [A, compositeNonsmoothJacobianTranspose_eq, Matrix.toLpLin_apply]
     _ = inner ℝ (LinearMap.adjoint (Matrix.toEuclideanLin A) lam) d := by
           -- Commute the real inner product so the matrix adjoint theorem applies.
           simp [hAdj, real_inner_comm]

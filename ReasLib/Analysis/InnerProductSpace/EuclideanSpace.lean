@@ -12,6 +12,7 @@ import Mathlib.Tactic.FieldSimp
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Tactic.Ring
 public import ReasLib.LinearAlgebra.Dual.Basis

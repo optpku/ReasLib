@@ -58,7 +58,7 @@ private theorem maxAbsIndexSet_nonempty [hι : Nonempty ι] (v : ι → ℝ) :
 private theorem abs_le_maxAbs [hι : Nonempty ι] (v : ι → ℝ) (i : ι) :
     |v i| ≤ maxAbs v := by
   -- This is the defining upper-bound property of the finite supremum.
-  simpa [maxAbs] using Finset.le_sup' (f := fun j => |v j|) (Finset.mem_univ i)
+  simpa only [maxAbs] using Finset.le_sup' (f := fun j => |v j|) (Finset.mem_univ i)
 
 /-- A nonzero vector has a positive maximum absolute value. -/
 private theorem maxAbs_pos_of_ne_zero [hι : Nonempty ι] {v : ι → ℝ} (hv : v ≠ 0) :

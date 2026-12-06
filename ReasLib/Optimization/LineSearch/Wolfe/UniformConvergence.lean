@@ -11,6 +11,7 @@ public import ReasLib.Optimization.LineSearch.ProfileDeriv
 public import ReasLib.Optimization.LineSearch.Wolfe
 public import ReasLib.Optimization.SublevelSet
 import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.Instances.NNReal.Lemmas
 
@@ -123,7 +124,7 @@ private theorem objective_values_tendsto
     rintro _ ⟨k, rfl⟩
     exact hm ⟨x k, rfl⟩
   -- A bounded antitone real sequence converges.
-  exact Real.tendsto_of_bddBelow_antitone h_range_bddBelow h_antitone
+  exact ⟨_, tendsto_atTop_ciInf h_antitone h_range_bddBelow⟩
 
 /-- Consecutive objective drops along a Wolfe–Powell descent trajectory tend to zero because
 the bounded-below objective values converge. -/

@@ -89,5 +89,5 @@ theorem LinearMap.interior_sublevel_eq_empty_of_nowhere_continuous
   have hlocal : ∃ x₀ ∈ (univ : Set E), Filter.IsBoundedUnder (· ≤ ·) (𝓝 x₀) f :=
     ⟨x, mem_univ x, hbounded⟩
   have hcontOn : ContinuousOn (f : E → ℝ) univ :=
-    ((hconv.continuousOn_tfae isOpen_univ univ_nonempty).out 3 1).mp hlocal
+    ((hconv.continuousOn_tfae isOpen_univ univ_nonempty).out 4 2).mp hlocal
   exact hdisc x (hcontOn.continuousAt (isOpen_univ.mem_nhds (mem_univ x)))
