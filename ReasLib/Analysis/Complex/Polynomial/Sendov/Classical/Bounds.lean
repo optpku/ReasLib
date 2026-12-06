@@ -135,6 +135,43 @@ lemma c_pos_of_le_half_M (hn : 2 ≤ n) (hα : 0 ≤ α) (hhalf : α ≤ M n / 2
   simp only [c]
   linarith
 
+/-- For `2 ≤ n` and `α = M n * (1 - a ^ 2) / 2`, the endpoint value `β(1) = 1 - 2ax + a²`
+recovers the coefficient `a * x` as `1 - β(1) / 2 - α / M n`. -/
+lemma mul_eq_one_sub_beta_half {n : ℕ} {a x α : ℝ} (hn : 2 ≤ n)
+    (hα : α = M n * (1 - a ^ 2) / 2) :
+    a * x = 1 - Real.normalizedQuadratic (a * x) (a ^ 2) 1 / 2 - α / M n := by
+  have hM : M n ≠ 0 := (M_pos hn).ne'
+  simp only [Real.normalizedQuadratic_one, hα]
+  field_simp
+  ring
+
+/-- For `2 ≤ n` and positive `α = M n * (1 - a ^ 2) / 2`, an endpoint value at most
+`α / (3 + α)` gives `c n α ≤ a * x`. Substituting the upper bound lowers the coefficient. -/
+lemma c_le_mul {n : ℕ} {a x α : ℝ} (hn : 2 ≤ n) (hα : α = M n * (1 - a ^ 2) / 2)
+    (hα0 : 0 < α) (hbeta : Real.normalizedQuadratic (a * x) (a ^ 2) 1 ≤ α / (3 + α)) :
+    c n α ≤ a * x := by
+  rw [mul_eq_one_sub_beta_half hn hα]
+  simp only [c]
+  have h3 : (0 : ℝ) < 3 + α := three_add_pos hα0.le
+  have : α / (2 * (3 + α)) = (α / (3 + α)) / 2 := by field_simp
+  rw [this]
+  linarith
+
+/-- For `2 ≤ n`, `x ^ 2 ≤ 1`, and positive `α = M n * (1 - a ^ 2) / 2`, an endpoint
+value at most `α / (3 + α)` ensures feasibility `c n α ^ 2 ≤ A n α`.
+Indeed `0 < c n α ≤ a * x` and `(a * x) ^ 2 ≤ a ^ 2 = A n α`. -/
+lemma feasible_of_beta {n : ℕ} {a x α : ℝ} (hn : 2 ≤ n) (hx : x ^ 2 ≤ 1)
+    (hα : α = M n * (1 - a ^ 2) / 2) (hα0 : 0 < α)
+    (hbeta : Real.normalizedQuadratic (a * x) (a ^ 2) 1 ≤ α / (3 + α)) : c n α ^ 2 ≤ A n α := by
+  have hcpos : 0 < c n α := c_pos_of_le_half_M hn hα0.le (alpha_le_half hn hα)
+  have hcle : c n α ≤ a * x := c_le_mul hn hα hα0 hbeta
+  have hfeas : (a * x) ^ 2 ≤ a ^ 2 := by
+    simpa only [mul_pow, mul_one] using mul_le_mul_of_nonneg_left hx (sq_nonneg a)
+  have hsq : c n α ^ 2 ≤ (a * x) ^ 2 := by
+    simpa only [pow_two] using mul_le_mul hcle hcle hcpos.le (hcpos.le.trans hcle)
+  rw [A_eq_sq hn hα]
+  exact hsq.trans hfeas
+
 /-- For `2 ≤ n` and `0 ≤ α`, the coefficient `c n α` is at most one. If it is also
 positive, the zero `1 / c n α` of the chord lies at or beyond `1`. -/
 lemma c_le_one (hn : 2 ≤ n) (hα : 0 ≤ α) : c n α ≤ 1 := by
