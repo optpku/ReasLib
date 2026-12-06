@@ -10,6 +10,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.Trace
+public import ReasLib.Analysis.Matrix.ComplexFrobenius
 public import ReasLib.Analysis.Matrix.FrobeniusInner
 public import ReasLib.Analysis.Matrix.Norm
 public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
@@ -31,34 +32,6 @@ variable {m n : ℕ}
 universe u v w
 
 namespace Matrix
-
-namespace Norms.Frobenius
-
-public section
-
-/-- The Frobenius inner product on finite complex matrices is the pairing in the
-nested finite-product ℓ² model. -/
-scoped instance frobeniusInnerProductSpaceComplex
-    {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ] :
-    InnerProductSpace ℂ (Matrix ι κ ℂ) where
-  inner A B := inner ℂ (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (A i))
-    (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (B i))
-  norm_sq_eq_re_inner A :=
-    norm_sq_eq_re_inner (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (A i))
-  conj_inner_symm A B :=
-    inner_conj_symm (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (A i))
-      (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (B i))
-  add_left A B C :=
-    inner_add_left (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (A i))
-      (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (B i))
-      (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (C i))
-  smul_left A B z :=
-    inner_smul_left (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (A i))
-      (WithLp.toLp 2 fun i ↦ WithLp.toLp 2 (B i)) z
-
-end
-
-end Norms.Frobenius
 
 /-- Entrywise complexification of finite real matrices carries their Frobenius inner product
 to its image under `Complex.ofReal`. -/
