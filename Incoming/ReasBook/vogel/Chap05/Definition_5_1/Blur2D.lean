@@ -6,144 +6,106 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.Convolution
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Probability.Distributions.Gaussian.Real
-public import Mathlib.Probability.Distributions.Poisson.Basic
+public import ReasLib.Analysis.InverseProblems.Blur.Discrete
+public import ReasLib.Probability.Distributions.PoissonGaussian
 
-public section
+/-!
+# Planar image blur and pixel observations
 
-open MeasureTheory ProbabilityTheory
+Continuous planar blur integrates a four-variable point spread function against the input image.
+Pixel energy integrates the image against planar volume restricted to the pixel region.
+
+Sampling the kernel on a grid gives the discrete blur weights. Midpoint coordinates give
+midpoint quadrature, and an explicit error array gives the noisy observation. The single-pixel
+noise law convolves a real-valued Poisson count with a centered Gaussian.
+-/
+
+open MeasureTheory
 open scoped BigOperators Convolution NNReal
 
-noncomputable section
-
-namespace Blur2D
-
-/-- The continuous two-dimensional blur operator with a four-variable point spread function. -/
-@[expose] def operator
+/- vogel | Chap05.Definition_5_1 | ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Definition_5_1.Blur2D -/
+#check (_root_.Blur2D.operator : ∀
     (k : (ℝ × ℝ) → (ℝ × ℝ) → ℝ)
-    (f : (ℝ × ℝ) → ℝ) : (ℝ × ℝ) → ℝ :=
-  fun p ↦ ∫ q : ℝ × ℝ, k p q * f q
+    (f : (ℝ × ℝ) → ℝ), (ℝ × ℝ) → ℝ)
 
-/-- Pointwise formula for `Blur2D.operator`. -/
-theorem operator_apply
+#check (_root_.Blur2D.operator_apply : ∀
     (k : (ℝ × ℝ) → (ℝ × ℝ) → ℝ)
     (f : (ℝ × ℝ) → ℝ)
-    (p : ℝ × ℝ) :
-    operator k f p = ∫ q : ℝ × ℝ, k p q * f q := rfl
+    (p : ℝ × ℝ),
+    _root_.Blur2D.operator k f p = ∫ q : ℝ × ℝ, k p q * f q)
 
-/-- The pixel-integrated energy of a continuous image over a measurable region. -/
-@[expose] def pixelEnergy (Ω : Set (ℝ × ℝ)) (g : (ℝ × ℝ) → ℝ) : ℝ :=
-  ∫ p in Ω, g p
+#check (_root_.Blur2D.pixelEnergy : ∀ (Ω : Set (ℝ × ℝ)) (g : (ℝ × ℝ) → ℝ), ℝ)
 
-/-- Defining formula for `Blur2D.pixelEnergy`. -/
-theorem pixelEnergy_def (Ω : Set (ℝ × ℝ)) (g : (ℝ × ℝ) → ℝ) :
-    pixelEnergy Ω g = ∫ p in Ω, g p := rfl
+#check (_root_.Blur2D.pixelEnergy_def : ∀ (Ω : Set (ℝ × ℝ)) (g : (ℝ × ℝ) → ℝ),
+    _root_.Blur2D.pixelEnergy Ω g = ∫ p in Ω, g p)
 
-/-- The single-pixel Poisson-plus-Gaussian noise law on `ℝ`. -/
-@[expose] def pixelNoiseLaw (gij σ2 : ℝ≥0) : Measure ℝ :=
-  (ProbabilityTheory.poissonMeasure gij).map (Nat.cast : ℕ → ℝ) ∗
-    ProbabilityTheory.gaussianReal 0 σ2
+#check (_root_.Blur2D.pixelNoiseLaw : ∀ (gij σ2 : ℝ≥0), Measure ℝ)
 
-/-- Defining formula for `Blur2D.pixelNoiseLaw`. -/
-theorem pixelNoiseLaw_def (gij σ2 : ℝ≥0) :
-    pixelNoiseLaw gij σ2 =
+#check (_root_.Blur2D.pixelNoiseLaw_def : ∀ (gij σ2 : ℝ≥0),
+    _root_.Blur2D.pixelNoiseLaw gij σ2 =
       (ProbabilityTheory.poissonMeasure gij).map (Nat.cast : ℕ → ℝ) ∗
-        ProbabilityTheory.gaussianReal 0 σ2 := rfl
+        ProbabilityTheory.gaussianReal 0 σ2)
 
-/-- The sampled four-index discrete point spread function obtained from midpoint quadrature. -/
-@[expose] def sampledPSF {n_x n_y : ℕ}
+#check (@_root_.Blur2D.sampledPSF : ∀ {n_x n_y : ℕ}
     (k : (ℝ × ℝ) → (ℝ × ℝ) → ℝ)
     (Δx Δy : ℝ)
     (xcoord : Fin n_x → ℝ)
-    (ycoord : Fin n_y → ℝ) :
-    Fin n_x → Fin n_x → Fin n_y → Fin n_y → ℝ :=
-  fun i μ j ν ↦ k (xcoord i, ycoord j) (xcoord μ, ycoord ν) * Δx * Δy
+    (ycoord : Fin n_y → ℝ),
+    Fin n_x → Fin n_x → Fin n_y → Fin n_y → ℝ)
 
-/-- Entrywise formula for `Blur2D.sampledPSF`. -/
-theorem sampledPSF_apply {n_x n_y : ℕ}
+#check (@_root_.Blur2D.sampledPSF_apply : ∀ {n_x n_y : ℕ}
     (k : (ℝ × ℝ) → (ℝ × ℝ) → ℝ)
     (Δx Δy : ℝ)
     (xcoord : Fin n_x → ℝ)
     (ycoord : Fin n_y → ℝ)
     (i μ : Fin n_x)
-    (j ν : Fin n_y) :
-    sampledPSF k Δx Δy xcoord ycoord i μ j ν =
-      k (xcoord i, ycoord j) (xcoord μ, ycoord ν) * Δx * Δy := rfl
+    (j ν : Fin n_y),
+    _root_.Blur2D.sampledPSF k Δx Δy xcoord ycoord i μ j ν =
+      k (xcoord i, ycoord j) (xcoord μ, ycoord ν) * Δx * Δy)
 
-/-- The deterministic discrete blur associated with a four-index discrete point spread function. -/
-@[expose] def discreteBlur {n_x n_y : ℕ}
+#check (@_root_.Blur2D.discreteBlur : ∀ {n_x n_y : ℕ}
     (t : Fin n_x → Fin n_x → Fin n_y → Fin n_y → ℝ)
-    (f : Matrix (Fin n_x) (Fin n_y) ℝ) : Matrix (Fin n_x) (Fin n_y) ℝ :=
-  fun i j ↦ ∑ μ, ∑ ν, t i μ j ν * f μ ν
+    (f : Matrix (Fin n_x) (Fin n_y) ℝ), Matrix (Fin n_x) (Fin n_y) ℝ)
 
-/-- Entrywise formula for `Blur2D.discreteBlur`. -/
-theorem discreteBlur_apply {n_x n_y : ℕ}
+#check (@_root_.Blur2D.discreteBlur_apply : ∀ {n_x n_y : ℕ}
     (t : Fin n_x → Fin n_x → Fin n_y → Fin n_y → ℝ)
     (f : Matrix (Fin n_x) (Fin n_y) ℝ)
     (i : Fin n_x)
-    (j : Fin n_y) :
-    discreteBlur t f i j = ∑ μ, ∑ ν, t i μ j ν * f μ ν := rfl
+    (j : Fin n_y),
+    _root_.Blur2D.discreteBlur t f i j = ∑ μ, ∑ ν, t i μ j ν * f μ ν)
 
-/-- The noisy discrete image obtained by adding an explicit error array to the discrete blur. -/
-@[expose] def observedImage {n_x n_y : ℕ}
+#check (@_root_.Blur2D.observedImage : ∀ {n_x n_y : ℕ}
     (t : Fin n_x → Fin n_x → Fin n_y → Fin n_y → ℝ)
-    (f η : Matrix (Fin n_x) (Fin n_y) ℝ) : Matrix (Fin n_x) (Fin n_y) ℝ :=
-  fun i j ↦ discreteBlur t f i j + η i j
+    (f η : Matrix (Fin n_x) (Fin n_y) ℝ), Matrix (Fin n_x) (Fin n_y) ℝ)
 
-/-- Entrywise formula for `Blur2D.observedImage`. -/
-theorem observedImage_apply {n_x n_y : ℕ}
+#check (@_root_.Blur2D.observedImage_apply : ∀ {n_x n_y : ℕ}
     (t : Fin n_x → Fin n_x → Fin n_y → Fin n_y → ℝ)
     (f η : Matrix (Fin n_x) (Fin n_y) ℝ)
     (i : Fin n_x)
-    (j : Fin n_y) :
-    observedImage t f η i j = discreteBlur t f i j + η i j := rfl
+    (j : Fin n_y),
+    _root_.Blur2D.observedImage t f η i j = _root_.Blur2D.discreteBlur t f i j + η i j)
 
-/-- The sampled noisy datum obtained by first discretizing the point spread
-function with midpoint quadrature and then adding an explicit noise image. -/
-def sampledObservedImage {n_x n_y : ℕ}
+#check (@_root_.Blur2D.sampledObservedImage : ∀ {n_x n_y : ℕ}
     (k : (ℝ × ℝ) → (ℝ × ℝ) → ℝ)
     (Δx Δy : ℝ)
     (xcoord : Fin n_x → ℝ)
     (ycoord : Fin n_y → ℝ)
-    (f η : Matrix (Fin n_x) (Fin n_y) ℝ) : Matrix (Fin n_x) (Fin n_y) ℝ :=
-  observedImage (sampledPSF k Δx Δy xcoord ycoord) f η
+    (f η : Matrix (Fin n_x) (Fin n_y) ℝ), Matrix (Fin n_x) (Fin n_y) ℝ)
 
-/-- The reduced two-variable kernel corresponding to spatial translation invariance. -/
-@[expose] def translationInvariantKernel (κ : (ℝ × ℝ) → ℝ) :
-    (ℝ × ℝ) → (ℝ × ℝ) → ℝ :=
-  fun p q ↦ κ (p - q)
+#check (_root_.Blur2D.translationInvariantKernel : ∀ (κ : (ℝ × ℝ) → ℝ),
+    (ℝ × ℝ) → (ℝ × ℝ) → ℝ)
 
-/-- Entrywise formula for `Blur2D.translationInvariantKernel`. -/
-theorem translationInvariantKernel_apply
-    (κ : (ℝ × ℝ) → ℝ)
-    (p q : ℝ × ℝ) :
-    translationInvariantKernel κ p q = κ (p - q) := rfl
+#check (_root_.Blur2D.translationInvariantKernel_apply : ∀ (κ : (ℝ × ℝ) → ℝ) (p q : ℝ × ℝ),
+    _root_.Blur2D.translationInvariantKernel κ p q = κ (p - q))
 
-/-- The translation-invariant blur operator is the convolution of the image with the reduced PSF. -/
-theorem operator_eq_convolution
-    (κ f : (ℝ × ℝ) → ℝ) :
-    operator (translationInvariantKernel κ) f =
-      MeasureTheory.convolution f κ (ContinuousLinearMap.mul ℝ ℝ) MeasureSpace.volume := by
-  funext p
-  rw [operator_apply, MeasureTheory.convolution_def]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun q => ?_))
-  show κ (p - q) * f q = f q * κ (p - q)
-  ring
+#check (_root_.Blur2D.operator_eq_convolution : ∀ (κ f : (ℝ × ℝ) → ℝ),
+    _root_.Blur2D.operator (_root_.Blur2D.translationInvariantKernel κ) f =
+      MeasureTheory.convolution f κ (ContinuousLinearMap.mul ℝ ℝ) MeasureSpace.volume)
 
-/-- The offset-indexed discrete point spread function for a translation-invariant blur model. -/
-@[expose] def translationInvariantDiscretePSF
-    (κ : (ℝ × ℝ) → ℝ)
-    (Δx Δy : ℝ) : ℤ → ℤ → ℝ :=
-  fun i j ↦ κ (((i : ℝ) * Δx), ((j : ℝ) * Δy)) * Δx * Δy
+#check (_root_.Blur2D.translationInvariantDiscretePSF : ∀ (κ : (ℝ × ℝ) → ℝ) (Δx Δy : ℝ),
+    ℤ → ℤ → ℝ)
 
-/-- Entrywise formula for `Blur2D.translationInvariantDiscretePSF`. -/
-theorem translationInvariantDiscretePSF_apply
-    (κ : (ℝ × ℝ) → ℝ)
-    (Δx Δy : ℝ)
-    (i j : ℤ) :
-    translationInvariantDiscretePSF κ Δx Δy i j =
-      κ (((i : ℝ) * Δx), ((j : ℝ) * Δy)) * Δx * Δy := rfl
-
-end Blur2D
+#check (_root_.Blur2D.translationInvariantDiscretePSF_apply : ∀
+    (κ : (ℝ × ℝ) → ℝ) (Δx Δy : ℝ) (i j : ℤ),
+    _root_.Blur2D.translationInvariantDiscretePSF κ Δx Δy i j =
+      κ (((i : ℝ) * Δx), ((j : ℝ) * Δy)) * Δx * Δy)
