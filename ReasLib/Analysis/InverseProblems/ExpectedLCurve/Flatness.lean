@@ -257,4 +257,127 @@ theorem normalizedTerms_tendsto_zero_of_cornerMeanSquareConvergent
   (NormalizedCurvatureProfile.ofMeanSquareConvergent μ K fTrue Rtikh η alphaL
     h_regime h_ms).normalizedTerms_tendsto_zero
 
+/-- If the leading and derivative-dependent normalized expected-curvature terms
+both tend to zero along `alphaL`, then the signed expected curvature tends to zero
+along the same sequence. -/
+theorem expectedCurvatureAlong_tendsto_zero_of_normalizedTerms
+    (h_leading :
+      Filter.Tendsto
+        (expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)))
+    (h_derivative :
+      Filter.Tendsto
+        (expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (fun n ↦ expectedCurvature μ K Rtikh fTrue η n (alphaL n))
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_sum :
+      Filter.Tendsto
+        (fun n ↦
+          expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n +
+            expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n)
+        Filter.atTop (nhds (0 : ℝ)) := by
+    -- Add the two vanishing normalized terms before applying the outer minus sign.
+    simpa using h_leading.add h_derivative
+  have h_neg :
+      Filter.Tendsto
+        (fun n ↦
+          -(expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n +
+            expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n))
+        Filter.atTop (nhds (0 : ℝ)) := by
+    -- Negating a sequence that tends to `0` preserves the limit.
+    simpa using h_sum.neg
+  -- Rewrite the curvature sequence once into the normalized-term normal form.
+  rw [expectedCurvatureAlong_eq_neg_add]
+  exact h_neg
+
+/-- For a positive sequence of pointwise corners of the expected Tikhonov L-curve,
+mean-square convergence in a finite spectral flatness regime forces the attained
+expected curvature to tend to zero. -/
+theorem expectedCurvatureAlong_tendsto_zero_of_meanSquareConvergent
+    (h_corner :
+      ∀ n,
+        LCurve.IsCornerParameter
+          (expectedCurvature μ K Rtikh fTrue η n) (alphaL n))
+    (h_alpha_pos : ∀ n, 0 < alphaL n)
+    (h_regime : EnergyBounds.FlatnessRegime
+      (expectedResidualSq μ K Rtikh fTrue η)
+      (expectedSolutionSq μ K Rtikh fTrue η)
+      (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL)
+    (h_ms :
+      ParameterChoice.IsMeanSquareConvergent
+        (TikhonovEstimation.objectiveAlong
+          (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL)) :
+    Filter.Tendsto
+      (fun n ↦ expectedCurvature μ K Rtikh fTrue η n (alphaL n))
+      Filter.atTop (nhds (0 : ℝ)) := by
+  obtain ⟨h_leading, h_derivative⟩ :=
+    normalizedTerms_tendsto_zero_of_cornerMeanSquareConvergent
+      μ K Rtikh fTrue η alphaL h_corner h_alpha_pos h_regime h_ms
+  exact
+    expectedCurvatureAlong_tendsto_zero_of_normalizedTerms
+      μ K Rtikh fTrue η alphaL h_leading h_derivative
+
+/-- Let `alphaL` be a positive sequence of pointwise corners of the expected
+Tikhonov L-curve in a finite spectral flatness regime. If the attained signed
+curvature fails to tend to zero, then the expected squared reconstruction error
+fails to tend to zero. The regime supplies a positive residual noise floor, a
+resolved spectral mode at the parameter scale, and the limits `α → 0` and
+`n α² → 0`. -/
+theorem meanSquareNonconvergent_of_cornerCurvature_not_tendsto_zero
+    (h_corner :
+      ∀ n,
+        LCurve.IsCornerParameter
+          (expectedCurvature μ K Rtikh fTrue η n) (alphaL n))
+    (h_alpha_pos : ∀ n, 0 < alphaL n)
+    (h_regime : EnergyBounds.FlatnessRegime
+      (expectedResidualSq μ K Rtikh fTrue η)
+      (expectedSolutionSq μ K Rtikh fTrue η)
+      (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL)
+    (h_curvature :
+      ¬ Filter.Tendsto
+        (fun n ↦ expectedCurvature μ K Rtikh fTrue η n (alphaL n))
+        Filter.atTop (nhds (0 : ℝ))) :
+    ParameterChoice.IsMeanSquareNonconvergent
+      (TikhonovEstimation.objectiveAlong
+        (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL) := by
+  exact ParameterChoice.isMeanSquareNonconvergent_of_not_meanSquareConvergent
+    (Function.mt
+      (expectedCurvatureAlong_tendsto_zero_of_meanSquareConvergent
+        μ K Rtikh fTrue η alphaL h_corner h_alpha_pos h_regime)
+      h_curvature)
+
+/-- Suppose the positive parameters `alphaL` minimize negated expected Tikhonov
+L-curve curvature over the positive parameters at each index. In a finite
+spectral flatness regime, failure of the attained curvature to tend to zero
+implies mean-square nonconvergence. The explicit positivity assumption gives
+membership in the competitor set. -/
+theorem meanSquareNonconvergent_of_cornerFamily_curvature_not_tendsto_zero
+    (h_corner :
+      ParameterChoice.IsOptimalParameterFamily
+        (fun n α ↦ -(expectedCurvature μ K Rtikh fTrue η n α))
+        (fun _ ↦ Set.Ioi (0 : ℝ)) alphaL)
+    (h_alpha_pos : ∀ n, 0 < alphaL n)
+    (h_regime : EnergyBounds.FlatnessRegime
+      (expectedResidualSq μ K Rtikh fTrue η)
+      (expectedSolutionSq μ K Rtikh fTrue η)
+      (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL)
+    (h_curvature :
+      ¬ Filter.Tendsto
+        (fun n ↦ expectedCurvature μ K Rtikh fTrue η n (alphaL n))
+        Filter.atTop (nhds (0 : ℝ))) :
+    ParameterChoice.IsMeanSquareNonconvergent
+      (TikhonovEstimation.objectiveAlong
+        (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL) := by
+  have h_pointwise_corner :
+      ∀ n,
+        LCurve.IsCornerParameter
+          (expectedCurvature μ K Rtikh fTrue η n) (alphaL n) := by
+    -- Translate the optimal-family owner back to the pointwise corner condition.
+    exact (cornerFamily_iff μ K Rtikh fTrue η alphaL).mp h_corner
+  exact
+    meanSquareNonconvergent_of_cornerCurvature_not_tendsto_zero
+      μ K Rtikh fTrue η alphaL h_pointwise_corner h_alpha_pos h_regime h_curvature
+
 end TikhonovExpectedCurve
