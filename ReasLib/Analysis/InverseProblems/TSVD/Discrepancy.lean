@@ -6,9 +6,11 @@ Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 
 module
 
+public import Mathlib.Analysis.Asymptotics.Theta
 public import Mathlib.Data.PNat.Notation
 public import ReasLib.Analysis.InverseProblems.TSVD.Objective
 public import ReasLib.Analysis.InverseProblems.TSVD.ScalarResidual
+import Mathlib.Tactic.Linarith
 
 /-!
 # The discrepancy principle for TSVD
@@ -118,6 +120,44 @@ theorem isDiscrepancyChoiceFamily_iff
     IsDiscrepancyChoiceFamily K d Rtsvd σ m ↔
       ∀ᶠ n in Filter.atTop, IsDiscrepancyChoiceAt K d Rtsvd σ n (m n) := by
   rfl
+
+open scoped Asymptotics
+
+/-- Suppose `b, c, σ > 0` and `p, q > 1`. At every sufficiently large sample
+size `n` and every cutoff `j ≤ n`, assume the raw squared TSVD data residual
+equals the strict power-law tail of exponent `p + q` scaled by `b * c`,
+plus `σ ^ 2 / n` per unretained noise mode. If the cutoffs `m n ≤ n`
+eventually have residual at most `σ ^ 2` and, for positive cutoffs, residual
+at the preceding index at least `σ ^ 2`, then `m` is asymptotically
+equivalent to `indexBenchmark b c p q σ`. The scalar proof uses integral
+tail bounds to place the cutoff within one of the benchmark. -/
+theorem isEquivalent_indexBenchmark
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
+    (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
+    (b c p q σ : ℝ) (m : ℕ → ℕ)
+    (hb : 0 < b) (hc : 0 < c) (hp : 1 < p) (hq : 1 < q) (hσ : 0 < σ)
+    (hmodel : HasPowerResidualModel
+      (fun n m ↦ ‖K n (Rtsvd n m (d n)) - d n‖ ^ 2) b c p q σ)
+    (hchoice : IsDiscrepancyChoiceFamily K d Rtsvd σ m) :
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun n ↦ (m n : ℝ)) (indexBenchmark b c p q σ) := by
+  exact isEquivalent_of_powerResidualModel hb hc (by linarith) hσ hmodel hchoice
+
+/-- For positive `b, c, σ` and `p, q > 1`, a TSVD cutoff family that
+eventually satisfies the adjacent threshold rule has the asymptotic order of
+`indexBenchmark b c p q σ` under the exact power-law model for the raw squared
+residual on all admissible cutoffs at sufficiently large sample sizes. -/
+theorem isTheta_indexBenchmark
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
+    (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
+    (b c p q σ : ℝ) (m : ℕ → ℕ)
+    (hb : 0 < b) (hc : 0 < c) (hp : 1 < p) (hq : 1 < q) (hσ : 0 < σ)
+    (hmodel : HasPowerResidualModel
+      (fun n m ↦ ‖K n (Rtsvd n m (d n)) - d n‖ ^ 2) b c p q σ)
+    (hchoice : IsDiscrepancyChoiceFamily K d Rtsvd σ m) :
+    (fun n ↦ (m n : ℝ)) =Θ[Filter.atTop] indexBenchmark b c p q σ :=
+  (isEquivalent_indexBenchmark K d Rtsvd b c p q σ m
+    hb hc hp hq hσ hmodel hchoice).isTheta
 
 end
 
