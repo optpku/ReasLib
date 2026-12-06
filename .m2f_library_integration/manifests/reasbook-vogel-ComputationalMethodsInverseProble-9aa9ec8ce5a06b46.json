@@ -1,0 +1,57 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "fdb3f03ed5520c2880a2279d6d97d62e0e79c5e1c4b1fc9bae79f9e70486ca62",
+      "before_sha256": "d4a2980c2d2b234c0e436c0ea4b2a7e20cf0444ac9ed32cd1530a015d8e48419",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_19/Objective.lean"
+    },
+    {
+      "after_sha256": "8a442cf791deb151a61df4a68fa3f8c42d71a9db2a012ceea62431409ccd380c",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.regularizedLeastSquaresPullback",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "source_name": "VariationalRegularization.regularizedLeastSquaresFunctional"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.regularizedLeastSquaresPullback_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "source_name": "VariationalRegularization.regularizedLeastSquaresFunctional_def"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.tvRegularizedLeastSquaresPullback",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "source_name": "VariationalRegularization.tvRegularizedLeastSquaresFunctional"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.tvRegularizedLeastSquaresPullback_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "source_name": "VariationalRegularization.tvRegularizedLeastSquaresFunctional_def"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_19.Objective",
+  "plan_version": 3,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "fdb3f03ed5520c2880a2279d6d97d62e0e79c5e1c4b1fc9bae79f9e70486ca62",
+  "source_digest_before": "d4a2980c2d2b234c0e436c0ea4b2a7e20cf0444ac9ed32cd1530a015d8e48419",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_19/Objective.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_19/Objective.lean",
+      "ReasLib/Analysis/InverseProblems/VariationalObjective.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
