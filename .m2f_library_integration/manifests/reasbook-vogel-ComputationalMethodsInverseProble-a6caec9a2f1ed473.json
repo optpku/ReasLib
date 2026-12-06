@@ -1,0 +1,88 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "f4504018390c2f3e916756e306238e67f397df6d8b299ff1891880b02ac3a3fd",
+      "before_sha256": "34dc0bf38a57a1d64ffff85a34d3c22b4ee133d739f49fc4417db9e0ce3d270a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_19/KernelMoment.lean"
+    },
+    {
+      "after_sha256": "527523299be7c64236955630a71ecb6cd94e5adfc50a7038db87105a014842e4",
+      "before_sha256": "68c8344cf2a7f93e6ad2943aa66ae372b89f8a5c015590f186aab6da541703d6",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean"
+    },
+    {
+      "after_sha256": "b4de72f0f73584add00fdb3fbdb787d6bc3d27af4a58b63ea220963983eb32ca",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrand",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.integrand"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrand_def",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.integrand_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSum",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.quadratureSum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSum_def",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.quadratureSum_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSeries",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.quadratureSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSeries_def",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.quadratureSeries_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integral",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.integral"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integral_def",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean",
+      "source_name": "KernelMoment.integral_def"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_19.KernelMoment",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "f4504018390c2f3e916756e306238e67f397df6d8b299ff1891880b02ac3a3fd",
+  "source_digest_before": "34dc0bf38a57a1d64ffff85a34d3c22b4ee133d739f49fc4417db9e0ce3d270a",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_19/KernelMoment.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_19/KernelMoment.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelMoment/Basic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
