@@ -64,6 +64,14 @@ theorem expectedResidualSq_apply (n : ℕ) (α : ℝ) :
   -- Expose the owner wrapper once to recover the defining integral.
   rfl
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- The expected residual energy at `n` and `α` is nonnegative because it is the
+integral of a squared norm. -/
+theorem expectedResidualSq_nonnegative (n : ℕ) (α : ℝ) :
+    0 ≤ expectedResidualSq μ K Rtikh fTrue η n α := by
+  rw [expectedResidualSq_apply]
+  exact MeasureTheory.integral_nonneg fun _ ↦ sq_nonneg _
+
 /-- The expected solution energy of the Tikhonov L-curve is the integral of the squared
 norm of the reconstruction from noisy data at data size `n` and parameter `α`. -/
 @[expose] def expectedSolutionSq : ℕ → ℝ → ℝ :=
