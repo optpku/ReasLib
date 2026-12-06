@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "9de8bbb50bb3da20e307047c30b140a1f69ac94f8cd75b15ed7a6c7c82311d6e",
+      "before_sha256": "d899547434535199e190ed7c5c5f4214e203146a1edf06d3577bfee36926a40e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Definition_5_25/Array.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.of_vec",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Vec.lean",
+      "source_name": "Matrix.of_vec"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.vec_of_swap",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Vec.lean",
+      "source_name": "Matrix.vec_of_swap"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Definition_5_25.Array",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "9de8bbb50bb3da20e307047c30b140a1f69ac94f8cd75b15ed7a6c7c82311d6e",
+  "source_digest_before": "d899547434535199e190ed7c5c5f4214e203146a1edf06d3577bfee36926a40e",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Definition_5_25/Array.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Definition_5_25/Array.lean",
+      "ReasLib/LinearAlgebra/Matrix/Vec.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
