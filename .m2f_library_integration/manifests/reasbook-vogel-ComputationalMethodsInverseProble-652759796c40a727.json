@@ -1,0 +1,289 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "6a123e091e117236c1886786a8ebc75125f7ee53bbfdd0d45376b10a8aba0c6e",
+      "before_sha256": "75b2347f629c3c0586161d10896491f4fdda4e12a18cc6a723ad14472a35c71d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_19.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.sum_Icc_one_eq_sumRangeShift"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSum_eq_sumRangeSeries",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.quadratureSum_eq_sumRangeSeries"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.positive_p_of_decay"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.positive_p_of_negOneDecay"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrand_le_rpow_tail",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrand_le_rpow_tail"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrand_nonneg",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrand_nonneg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrand_le_rpow_local",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrand_le_rpow_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrandAntitoneOn_Ioi_nonpos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrandAntitoneOn_Ioi_nonpos"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.integrandIntegrableOn_Ioi_nonpos"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.rpowSeriesTail_isBigO"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureTail_isBigO_power",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureTail_isBigO_power"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "AntitoneOn.tsum_sub_integral_Ioi_zero_bounds",
+      "owner_file": "ReasLib/Analysis/SumIntegralComparisons.lean",
+      "source_name": "KernelMoment.zeroBasedAntitoneTailSandwich"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.shiftedScaledIntegrableOn_Ioi_zero"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.shiftedScaledIntegral_eq_tailIntegral"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.sumRangeShift_sub_sumRange_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.integrableOn_Ioi_zero_affine",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ChangeOfVariables.lean",
+      "source_name": "KernelMoment.shiftedScaledIntegrableOn_Ioi_zero_offset"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.integral_Ioi_zero_affine",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ChangeOfVariables.lean",
+      "source_name": "KernelMoment.shiftedScaledIntegral_eq_tailIntegral_offset"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.integrandIntegrableOn_Ioi_pos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrandDeriv",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrandDeriv"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrandDeriv_def",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrandDeriv_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrandContinuousAt_zero_pos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrandContinuousAt_zero_pos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.scaledIntegrandIntegral_eq_integral",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.scaledIntegrandIntegral_eq_integral"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrandDeriv_eq_split",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrandDeriv_eq_split"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.integrandDeriv_eq_quotientRule"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.integrand_nonneg_of_nonneg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrand_hasDerivAt_pos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "KernelMoment.integrand_hasDerivAt_pos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integrandDerivIntegrableOn_Ioi_pos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.integrandDerivIntegrableOn_Ioi_pos"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.continuousOn_Icc_of_continuousAt_differentiableOn"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.continuousOn_Ici_of_continuousAt_differentiableOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ReasLib.OneVariable.rightEndpointCellError_le_mul_integral_norm_deriv",
+      "owner_file": "ReasLib/Analysis/OneVariable/RiemannSum.lean",
+      "source_name": "KernelMoment.rightSampleCellError_le_mulIntegralDeriv"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSeriesGap_pos_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureSeriesGap_pos_isBigO"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSeriesGap_nonpos_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureSeriesGap_nonpos_isBigO"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureTail_negOne_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureTail_negOne_isBigO"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.one_sub_inv_one_add_pow_le_mul"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.invSubIntegrandNegOne_le_rpow"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "KernelMoment.integrandIntegrableOn_Ioi_negOne"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSeriesLogGap_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureSeriesLogGap_isBigO"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureApproxPos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureApproxPos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureApproxPos_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureApproxPos_isBigO"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureApproxNonpos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureApproxNonpos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureApproxNonpos_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureApproxNonpos_isBigO"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureApproxNegOne",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureApproxNegOne"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureApproxNegOne_isBigO",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "KernelMoment.quadratureApproxNegOne_isBigO"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_19",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "6a123e091e117236c1886786a8ebc75125f7ee53bbfdd0d45376b10a8aba0c6e",
+  "source_digest_before": "75b2347f629c3c0586161d10896491f4fdda4e12a18cc6a723ad14472a35c71d",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_19.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_19.lean",
+      "ReasLib/Analysis/OneVariable/RiemannSum.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "ReasLib/Analysis/SumIntegralComparisons.lean",
+      "ReasLib/MeasureTheory/Integral/ChangeOfVariables.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
