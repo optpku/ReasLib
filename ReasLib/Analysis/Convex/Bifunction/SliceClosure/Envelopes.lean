@@ -216,8 +216,9 @@ theorem mixedClosure_shiftedDual_concaveClosure_zero
       -(convexClosureInSecond (concaveClosureInFirst K)) u xStar := by
   let q : (Fin n → ℝ) → EReal := fun y ↦ (convexClosureInSecond (concaveClosureInFirst K)) u (xStar + y)
   have hqLsc : LowerSemicontinuous q :=
-    (ERealFunction.lowerSemicontinuous_ballInfEnvelope
-      (concaveClosureInFirst K u)).comp_continuous (continuous_const.add continuous_id)
+    LowerSemicontinuous.comp
+      (ERealFunction.lowerSemicontinuous_ballInfEnvelope (concaveClosureInFirst K u))
+      (continuous_const.add continuous_id)
   have hqClosure : convexFunctionClosure q = q := by
     rw [convexFunctionClosure_eq_lowerSemicontinuousClosure,
       ERealFunction.lowerSemicontinuousClosure_eq_envelope_of_no_bot q

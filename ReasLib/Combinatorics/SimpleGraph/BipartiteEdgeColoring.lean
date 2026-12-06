@@ -87,7 +87,9 @@ private lemma reindexedEdgeIncMatrix_apply (v : V) (j : Fin (Nat.card G.edgeSet)
   -- Unfold the matrix reindexing once so the selected `Fin`-entry becomes the original
   -- edge-indexed incidence entry.
   rw [Matrix.reindex_apply]
-  simp [Matrix.submatrix_apply]
+  change G.edgeIncMatrix ℤ ((Finite.equivFin V).symm ((Finite.equivFin V) v))
+    ((Finite.equivFin G.edgeSet).symm j) = _
+  rw [Equiv.symm_apply_apply]
 
 open scoped Classical in
 /-- The reindexed edge-incidence entry is the `0/1` indicator that the
@@ -380,9 +382,9 @@ lemma isProperEdgeLabeling_of_equitableIncidenceColoring
     exact_mod_cast hcard_le_one
   have huniq : ∀ {e e' : G.edgeSet}, e ∈ S → e' ∈ S → e = e' :=
     Finset.card_le_one_iff.mp hcard_le_one_nat
-  rw [EdgeLabeling.labelSubgraph_adj_iff] at hw₀ hw
-  rcases hw₀ with ⟨hadj₀, hcolor₀⟩
-  rcases hw with ⟨hadj, hcolor⟩
+  let labeling : G.EdgeLabeling (Fin k) := fun e ↦ κ ((Finite.equivFin G.edgeSet) e)
+  rcases (EdgeLabeling.labelSubgraph_adj_iff labeling).mp hw₀ with ⟨hadj₀, hcolor₀⟩
+  rcases (EdgeLabeling.labelSubgraph_adj_iff labeling).mp hw with ⟨hadj, hcolor⟩
   let e₀ : G.edgeSet := ⟨s(v, w₀), (G.mem_edgeSet).2 hadj₀⟩
   let e : G.edgeSet := ⟨s(v, w), (G.mem_edgeSet).2 hadj⟩
   have hmem₀ : e₀ ∈ S := by
@@ -391,14 +393,14 @@ lemma isProperEdgeLabeling_of_equitableIncidenceColoring
     refine ⟨by simp, ?_⟩
     constructor
     · simp [e₀, hadj₀.ne]
-    · simpa [e₀] using hcolor₀
+    · simpa [e₀, labeling] using hcolor₀
   have hmem : e ∈ S := by
     dsimp [S]
     rw [Finset.mem_filter]
     refine ⟨by simp, ?_⟩
     constructor
     · simp [e, hadj.ne]
-    · simpa [e] using hcolor
+    · simpa [e, labeling] using hcolor
   have hedge : e₀ = e := huniq hmem₀ hmem
   -- Equality of the two incident edges identifies the opposite endpoints.
   have hsym2 : s(v, w₀) = s(v, w) := by
@@ -488,8 +490,8 @@ lemma isEdgeCover_labelSubgraph_of_equitableIncidenceColoring
     -- Use the chosen incident edge to witness that `v` lies in the support of the fixed color
     -- class.
     refine ⟨w, ?_⟩
-    rw [EdgeLabeling.labelSubgraph_adj_iff]
-    exact ⟨hadj, hcolor'⟩
+    let labeling : G.EdgeLabeling (Fin k) := fun e ↦ κ ((Finite.equivFin G.edgeSet) e)
+    exact (EdgeLabeling.labelSubgraph_adj_iff labeling).mpr ⟨hadj, hcolor'⟩
 
 /-- A finite bipartite graph has a proper edge labeling with a palette of
 `G.maxDegree` colors. -/

@@ -41,7 +41,7 @@ theorem IsPolyhedralConvexSet.recessionCone {n : ℕ} {C : Set (Fin n → ℝ)}
     (hCpoly : IsPolyhedralConvexSet n C) (hCne : C.Nonempty) :
     IsPolyhedralConvexSet n (Set.rayRecessionCone ℝ C) := by
   have hCfg : IsFinitelyGeneratedConvexSet n C :=
-    ((polyhedral_closed_finiteFaces_finitelyGenerated_equiv hCpoly.convex).out 0 2).1 hCpoly
+    ((polyhedral_closed_finiteFaces_finitelyGenerated_equiv hCpoly.convex).out 1 3).1 hCpoly
   obtain ⟨S₀, S₁, hS₀fin, hS₁fin, hCeq⟩ := hCfg
   have hS₀ne := points_nonempty_of_mixedConvexHull_nonempty (mixedHullNonemptyOfEq hCne hCeq)
   rw [hCeq, rayRecessionCone_mixedConvexHull_eq hS₀fin hS₁fin hS₀ne]

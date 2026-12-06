@@ -515,8 +515,7 @@ private lemma reindexedEdgeIncMatrix_mulVec_apply
           refine Fintype.sum_equiv (Finite.equivFin G.edgeSet).symm _ _ ?_
           intro e
           rw [Equiv.apply_symm_apply]
-          rw [Matrix.reindex_apply]
-          simp [SimpleGraph.edgeIncMatrix]
+          rw [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply] <;> rfl
     _ = ∑ e : G.edgeSet, (G.edgeIncMatrix ℝ) v e * graphEdgeCoordinateReindex (G := G) y e := by
           refine Finset.sum_congr rfl ?_
           intro e he
@@ -616,8 +615,7 @@ private lemma matchingFeasibleSet_isIntegral
     have hIntegralImage :
         is_integral (graphEdgeCoordinateReindex (G := G) '' P) := by
       -- The edge-coordinate equivalence preserves the integer-point owner.
-      simpa [graphEdgeCoordinateReindex, P] using
-        is_integral.image_funCongrLeft
+      exact is_integral.image_funCongrLeft
           ((Finite.equivFin G.edgeSet).symm) hIntegralP
     -- Identify the native feasible owner with the image of the `Fin`-indexed polyhedron.
     convert hIntegralImage using 1

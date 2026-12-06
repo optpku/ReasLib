@@ -783,7 +783,11 @@ private lemma fixedFirstBlockRows_mulVec_original
             if j = Fin.castAdd p i then -1 else 0)) *ᵥ u)
         (Fin.castAdd (n + n) i) =
       (M *ᵥ u) i := by
-  simp [Matrix.mulVec, dotProduct]
+  exact congrArg (fun row : Fin (n + p) → ℝ ↦ row ⬝ᵥ u)
+    (Fin.append_left (fun (r : Fin m) (j : Fin (n + p)) ↦ M r j)
+      (Fin.append
+        (fun (r : Fin n) j ↦ if j = Fin.castAdd p r then (1 : ℝ) else 0)
+        (fun (r : Fin n) j ↦ if j = Fin.castAdd p r then (-1 : ℝ) else 0)) i)
 
 /-- Adjoining a fixed leading block adds the upper coordinate rows for
 that block. -/
@@ -800,8 +804,15 @@ private lemma fixedFirstBlockRows_mulVec_upper
             if j = Fin.castAdd p i then -1 else 0)) *ᵥ u)
         (Fin.natAdd m (Fin.castAdd n i)) =
       u (Fin.castAdd p i) := by
-  rw [Matrix.mulVec, dotProduct, Fin.append_right, Fin.append_left]
-  simp [Pi.single_apply]
+  let upper (r : Fin n) (j : Fin (n + p)) : ℝ := if j = Fin.castAdd p r then 1 else 0
+  let lower (r : Fin n) (j : Fin (n + p)) : ℝ := if j = Fin.castAdd p r then -1 else 0
+  have hrow :
+      Fin.append (fun (r : Fin m) (j : Fin (n + p)) ↦ M r j) (Fin.append upper lower)
+        (Fin.natAdd m (Fin.castAdd n i)) = upper i := by
+    rw [Fin.append_right, Fin.append_left]
+  calc
+    _ = upper i ⬝ᵥ u := congrArg (fun row ↦ row ⬝ᵥ u) hrow
+    _ = _ := by simp [upper, dotProduct, ite_mul]
 
 /-- Adjoining a fixed leading block adds the lower coordinate rows for
 that block. -/
@@ -818,8 +829,15 @@ private lemma fixedFirstBlockRows_mulVec_lower
             if j = Fin.castAdd p i then -1 else 0)) *ᵥ u)
         (Fin.natAdd m (Fin.natAdd n i)) =
       -u (Fin.castAdd p i) := by
-  rw [Matrix.mulVec, dotProduct, Fin.append_right, Fin.append_right]
-  simp [Pi.single_apply]
+  let upper (r : Fin n) (j : Fin (n + p)) : ℝ := if j = Fin.castAdd p r then 1 else 0
+  let lower (r : Fin n) (j : Fin (n + p)) : ℝ := if j = Fin.castAdd p r then -1 else 0
+  have hrow :
+      Fin.append (fun (r : Fin m) (j : Fin (n + p)) ↦ M r j) (Fin.append upper lower)
+        (Fin.natAdd m (Fin.natAdd n i)) = lower i := by
+    rw [Fin.append_right, Fin.append_right]
+  calc
+    _ = lower i ⬝ᵥ u := congrArg (fun row ↦ row ⬝ᵥ u) hrow
+    _ = _ := by simp [lower, dotProduct, ite_mul]
 
 /-- The right-hand sides inherited from the original system are unchanged
 after adjoining the fixed-leading-block inequalities. -/

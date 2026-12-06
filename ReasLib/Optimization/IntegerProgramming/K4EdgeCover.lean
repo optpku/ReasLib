@@ -1823,7 +1823,10 @@ private def preservesCovers (σ : Equiv.Perm (Fin 6)) : Prop :=
 cover set. -/
 private lemma preservesCovers_refl :
     preservesCovers (Equiv.refl (Fin 6)) := by
-  simp [preservesCovers, relabel]
+  change id '' rational_matrix_polyhedron constraintMatrix constraintRhs =
+      rational_matrix_polyhedron constraintMatrix constraintRhs ∧
+    id '' explicitCoverSet = explicitCoverSet
+  simp
 
 /-- The generator `(1 2)(3 4)` preserves the covering polyhedron and
 the explicit-cover set. -/

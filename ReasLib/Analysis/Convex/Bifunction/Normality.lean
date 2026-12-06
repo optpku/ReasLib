@@ -68,7 +68,7 @@ private theorem zero_mem_interior_conjugate_of_bounded_sublevel {m : ℕ}
       exact ⟨e x, hx, e.symm_apply_apply x⟩
   have hb' : Bornology.IsBounded (realSublevelSet f r) := by
     rw [← himage]
-    exact e.symm.lipschitz.isBounded_image hb
+    exact (ContinuousLinearEquiv.lipschitzWith e.symm).isBounded_image hb
   have hclosedSub (a : ℝ) : IsClosed (realSublevelSet f a) :=
     (lowerSemicontinuous_iff_isClosed_real_sublevelSets f).1 hclosed a
   have hcone : Set.rayRecessionCone ℝ (realSublevelSet f r) = {0} :=

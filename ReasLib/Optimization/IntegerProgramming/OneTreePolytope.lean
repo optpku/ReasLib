@@ -385,7 +385,7 @@ private noncomputable def ambientEdgeAvoidingRootToDeletedRootEdge :
   have hab : G.Adj e.1.1.out.1 e.1.1.out.2 := by
     exact G.mem_edgeSet.mp (by simpa [e.1.1.out_eq] using e.1.2)
   exact ((deletedRootGraph (G := G) (root := root)).mem_edgeSet).2 <| by
-    simpa [deletedRootGraph, SimpleGraph.induce_adj, a, b] using hab
+    exact hab
 
 /-- Embedding an edge back into the ambient coordinates after restricting it to the deleted-root
 graph recovers the original edge. -/
@@ -463,7 +463,7 @@ private theorem mem_deletedRootInducedEdgeFinset_iff_mem_mappedAmbientInducedEdg
     have hDeletedAdj :
         (deletedRootGraph (G := G) (root := root)).Adj e.1.out.1 e.1.out.2 :=
       ((deletedRootGraph (G := G) (root := root)).mem_edgeSet).1 heEdge
-    simpa [deletedRootGraph, SimpleGraph.induce_adj] using hDeletedAdj
+    exact hDeletedAdj
   -- Rewrite both induced-edge owners to the same endpoint pair in ambient coordinates.
   rw [mem_inducedEdgeFinset_endpoints_iff
     (H := deletedRootGraph (G := G) (root := root)) (S := (S : Set _)) (e := e)]
@@ -558,11 +558,10 @@ private theorem deletedRootInducedSum_eq_mappedAmbientSum
         (deletedRootRestriction (G := G) (root := root) x) =
       (((deletedRootGraph (G := G) (root := root)).inducedEdgeCoordFinset (S : Set _)).map
         (deletedRootEdgeEmbedding (G := G) (root := root))).sum x := by
-          simpa [deletedRootRestriction] using
-            (Finset.sum_map
+          exact (Finset.sum_map
               (f := x)
-              (deletedRootEdgeEmbedding (G := G) (root := root))
-              ((deletedRootGraph (G := G) (root := root)).inducedEdgeCoordFinset (S : Set _))).symm
+              ((deletedRootGraph (G := G) (root := root)).inducedEdgeCoordFinset (S : Set _))
+              (deletedRootEdgeEmbedding (G := G) (root := root))).symm
     _ = (G.inducedEdgeCoordFinset (((S.map (deletedRootVertexEmbedding (root := root))) : Finset V) : Set V)).sum x := by
           rw [hmap]
 
@@ -1171,7 +1170,7 @@ private theorem deletedRootInduced_sum_eq_card_deleteVerts
         = (G.inducedEdgeCoordFinset (S : Set V)).sum (H.edgeIncidenceVector ℝ) := by
             rw [← hS]
     _ = Fintype.card ((H.induce (S : Set V)).edgeSet) := by
-          simpa using H.sum_edgeIncidenceVector_induced S
+          exact H.sum_edgeIncidenceVector_induced S
     _ = Fintype.card ((H.deleteVerts ({root} : Set V)).edgeSet) := by
           rw [deleteVerts_edgeSet_eq_induce_compl_singleton (G := G) (root := root) (H := H),
             hS]
@@ -1191,11 +1190,12 @@ private theorem rootCutIncidenceSum_eq_degree
     calc
       (G.cutEdgeFinset ({root} : Set V)).sum (H.edgeIncidenceVector ℝ) =
           rootCutInH.sum (fun _ ↦ (1 : ℝ)) := by
-            simpa [rootCutInH, SimpleGraph.Subgraph.edgeIncidenceVector_apply] using
-              (Finset.sum_filter
-                (s := G.cutEdgeFinset ({root} : Set V))
-                (p := fun e : G.edgeSet ↦ e.1 ∈ H.edgeSet)
-                (f := fun _ ↦ (1 : ℝ))).symm
+            change _ = ((G.cutEdgeFinset ({root} : Set V)).filter
+              fun e : G.edgeSet ↦ e.1 ∈ H.edgeSet).sum (fun _ ↦ (1 : ℝ))
+            rw [Finset.sum_filter]
+            refine Finset.sum_congr rfl ?_
+            intro e _
+            exact SimpleGraph.Subgraph.edgeIncidenceVector_apply ℝ H e
       _ = (rootCutInH.card : ℝ) := by
             simp
   let edgeEmbedding : G.edgeSet ↪ Sym2 V :=
@@ -1552,7 +1552,7 @@ theorem subgraphIncidenceVector_mem_oneTreeLinearRelaxation
     calc
       (G.inducedEdgeCoordFinset (S : Set V)).sum (H.edgeIncidenceVector ℝ) =
           Fintype.card ((H.induce (S : Set V)).edgeSet) := by
-            simpa using H.sum_edgeIncidenceVector_induced S
+            exact H.sum_edgeIncidenceVector_induced S
       _ ≤ (S.card - 1 : ℝ) := by
             have hnat :
                 Fintype.card ((H.induce (S : Set V)).edgeSet) ≤ S.card - 1 :=

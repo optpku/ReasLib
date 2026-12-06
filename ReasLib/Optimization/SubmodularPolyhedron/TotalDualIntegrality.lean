@@ -565,7 +565,9 @@ theorem systemMatrix_mulVec_apply
             Matrix.ofRowSupports_mulVec_apply (Finset.univ : Finset (Finset α))
               (LinearEquiv.funCongrLeft ℝ ℝ eCols y) (eRows.symm i)
     _ = ((Fintype.equivFin (Finset α)).symm i).sum (fun a ↦ y (eCols a)) := by
-          simp [eRows, eCols, Equiv.subtypeUnivEquiv_symm_apply]
+          change ((Fintype.equivFin (Finset α)).symm i).sum
+            (fun a ↦ y (eCols a)) = _
+          rfl
 
 /-- Evaluating the matrix dual equality at a ground element is exactly the
 subset-indexed row sum over all sets containing that element. -/

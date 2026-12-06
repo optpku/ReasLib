@@ -478,7 +478,10 @@ theorem mem_coneDualFeasibleSet_positive_iff {n : ℕ} {xStar : Fin n → ℝ} :
     xStar ∈ coneDualFeasibleSet (ConvexCone.positive ℝ (Fin n → ℝ)) ↔ 0 ≤ xStar := by
   rw [← neg_mem_polar_iff_mem_coneDualFeasibleSet]
   have hcarrier : (ConvexCone.positive ℝ (Fin n → ℝ) : Set (Fin n → ℝ)) =
-      {x | 0 ≤ x} := by ext x; simp [ConvexCone.positive]
+      {x | 0 ≤ x} := by
+    ext x
+    change x ∈ Set.Ici 0 ↔ 0 ≤ x
+    rfl
   change -xStar ∈ (PointedCone.dual (-dotProductBilin ℝ ℝ)
     (ConvexCone.positive ℝ (Fin n → ℝ) : Set (Fin n → ℝ)) : Set (Fin n → ℝ)) ↔ _
   rw [hcarrier, PointedCone.negDotProduct_dual_nonnegOrthant]

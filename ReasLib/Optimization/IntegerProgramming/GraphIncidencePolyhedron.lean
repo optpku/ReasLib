@@ -304,8 +304,7 @@ private lemma reindexedGraphEdgeIncMatrix_mulVec_apply
           refine Fintype.sum_equiv (Finite.equivFin G.edgeSet).symm _ _ ?_
           intro e
           rw [Equiv.apply_symm_apply]
-          rw [Matrix.reindex_apply]
-          simp [edgeIncMatrix]
+          rw [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply] <;> rfl
     _ = ∑ e : G.edgeSet, (edgeIncMatrix G ℝ) v e * graphEdgeCoordinateReindex (G := G) y e := by
           refine Finset.sum_congr rfl ?_
           intro e he
@@ -394,7 +393,7 @@ private theorem graphEdgeCoordinates_mem_integerVectors
   refine ⟨fun j ↦ z ((Finite.equivFin G.edgeSet).symm j), ?_⟩
   -- Reindex the native integer witness coordinatewise along the chosen finite edge enumeration.
   funext j
-  simp [graphEdgeCoordinates]
+  rfl
 
 /-- Reindexing a native feasible edge vector places it in the canonical
 `Fin`-indexed incidence presentation. -/
@@ -521,7 +520,7 @@ private theorem splitFinObjective_dot_eq_projection
             congr 1
             · refine Finset.sum_congr rfl ?_
               intro j hj
-              simp [splitFinObjective, Fin.append_left]
+              rw [splitFinObjective, Fin.append_left]
             · refine Finset.sum_congr rfl ?_
               intro j hj
               rw [splitFinObjective, Fin.append_right]
@@ -592,8 +591,7 @@ private theorem splitFinGraphEdgeIncMatrix_apply_castAdd
         (-(graphFinIncMatrixInt (G := G)))) i
         (finSumFinEquiv.symm (Fin.castAdd (Nat.card G.edgeSet) j)) : ℤ) : ℝ) =
       (((graphFinIncMatrixInt (G := G)).map (Int.castRingHom ℝ)) i j)
-  rw [finSumFinEquiv_symm_apply_castAdd]
-  simp
+  rw [finSumFinEquiv_symm_apply_castAdd, Matrix.fromCols_apply_inl, Matrix.map_apply] <;> rfl
 
 /-- The negative split copy of the canonical `Fin` split matrix is the
 negated reindexed incidence column. -/
@@ -1364,6 +1362,8 @@ private lemma splitFinProjection_fixedSupportExtension
       graphEdgeCoordinates (G := G) (fixedSupportNativeVector (G := G) F σ u) := by
   -- Freeze the support owner first, then compare the two surviving split coordinates edgewise.
   ext j
+  simp only [splitFinProjection, graphEdgeCoordinates, fixedSupportExtension,
+    fixedSupportNativeVector, Fin.append_left, Fin.append_right]
   let e : G.edgeSet := (Finite.equivFin G.edgeSet).symm j
   by_cases hmem : (Finite.equivFin G.edgeSet).symm j ∈ F
   · by_cases hσ : σ ⟨(Finite.equivFin G.edgeSet).symm j, hmem⟩
@@ -1899,16 +1899,10 @@ private lemma edgeFamilyIncidenceSubmatrix_eq_zero_of_not_mem_edgeComponent
   by_contra hne
   have hvEdge :
       v.1 ∈ ((e : G.edgeSet) : Sym2 V) := by
-    have hne' :
-        ((G.edgeIncMatrix ℤ).submatrix
-            (Function.Embedding.subtype (edgeFamilySubgraph G F).support) id) v e.1 ≠ 0 := by
-      simpa [edgeFamilyIncidenceSubmatrix, SimpleGraph.edgeIncMatrix, Matrix.submatrix_apply] using
-        hne
-    exact
-      SimpleGraph.edgeIncMatrix_submatrix_mem_edge_of_ne_zero
-        (G := G)
-        (row := (Function.Embedding.subtype (edgeFamilySubgraph G F).support))
-        (i := v) (e := e.1) hne'
+    apply (G.edge_mem_incidenceSet_iff (a := v.1) (e := e.1)).1
+    by_contra hmem
+    exact hne ((G.incMatrix_apply_eq_zero_iff (R := ℤ)
+      (a := v.1) (e := (e.1 : Sym2 V))).2 hmem)
   have hvEnds : v.1 = e.1.1.out.1 ∨ v.1 = e.1.1.out.2 := by
     apply Sym2.mem_iff.mp
     exact (congrArg (fun q : Sym2 V ↦ v.1 ∈ q) e.1.1.out_eq).mpr hvEdge
@@ -3436,8 +3430,7 @@ theorem incidencePolyhedron_isIntegral_of_halved_rhs
         (G := G) (b := b) hb c z hz
   have hIntegralImage : is_integral (graphEdgeCoordinateReindex (G := G) '' P) := by
     -- The edge-coordinate equivalence preserves the integer-point owner.
-    simpa [graphEdgeCoordinateReindex, P] using
-      is_integral.image_funCongrLeft
+    exact is_integral.image_funCongrLeft
         ((Finite.equivFin G.edgeSet).symm) hIntegralP
   have hImage :
       incidencePolyhedron G b = graphEdgeCoordinateReindex (G := G) '' P := by

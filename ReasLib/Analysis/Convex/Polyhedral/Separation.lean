@@ -1529,7 +1529,7 @@ private lemma exists_positive_tilt
             (IsClosed C₁ ∧ {C' : Set (Fin n → ℝ) | IsFace (𝕜 := ℝ) C₁ C'}.Finite),
           IsFinitelyGeneratedConvexSet n C₁].TFAE :=
       polyhedral_closed_finiteFaces_finitelyGenerated_equiv (n := n) (C := C₁) hC₁conv
-    have hC₁fg : IsFinitelyGeneratedConvexSet n C₁ := (hTFAE.out 0 2).1 hC₁poly
+    have hC₁fg : IsFinitelyGeneratedConvexSet n C₁ := (hTFAE.out 1 3).1 hC₁poly
     rcases hC₁fg with ⟨S₀, S₁, hS₀fin, hS₁fin, hC₁eqMixed⟩
     have hS₀subsetC₁ : S₀ ⊆ C₁ := by
       intro x hxS₀

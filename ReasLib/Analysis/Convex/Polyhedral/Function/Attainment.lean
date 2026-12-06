@@ -153,7 +153,8 @@ private lemma isClosed_objectiveValues_of_isCompact
             (∀ i, 0 ≤ lam i)} :=
     objectiveValues_eq_image
       (n := n) (k := k) (m := m) (a := a) (α := α) (x := x)
-  simpa [hEq] using himage_closed
+  rw [hEq]
+  exact himage_closed
 
 /-- Finite generation of the feasible coefficient set implies
 closedness of the associated real objective-value set. -/
@@ -287,7 +288,7 @@ private lemma finitelyGenerated_feasibleCoeffs
           (IsClosed F ∧ {C' : Set (Fin m → ℝ) | IsFace (𝕜 := ℝ) F C'}.Finite),
         IsFinitelyGeneratedConvexSet m F].TFAE :=
     polyhedral_closed_finiteFaces_finitelyGenerated_equiv (n := m) (C := F) hconvF
-  exact (hTFAE.out 0 2).1 hpolyF
+  exact (hTFAE.out 1 3).1 hpolyF
 
 /-- Closedness of the real objective-value set attached to one
 finitely generated representation at fixed `x`. -/
