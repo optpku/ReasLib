@@ -6,35 +6,28 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import ReasLib.Analysis.InverseProblems.GaussMarkov
 
-public section
+/-!
+# The precision-form Gauss–Markov operator
 
-noncomputable section
+For a design matrix `K` and noise covariance `C_N`, the operator matrix is
+`(Kᵀ * C_N⁻¹ * K)⁻¹ * Kᵀ * C_N⁻¹`, using the total matrix inverse.
+-/
 
 open scoped Matrix
 
-namespace LinearGaussian
-
 universe u v
 
-section
+/- vogel | Chap04.Theorem_4_32 | ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Theorem_4_32.Operator
+The precision-form Gauss–Markov operator matrix.
+-/
+#check (_root_.LinearGaussian.gaussMarkovOperator :
+  ∀ {m : Type u} {n : Type v} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n],
+    Matrix m n ℝ → Matrix m m ℝ → Matrix n m ℝ)
 
-variable {m : Type u} {n : Type v}
-variable [Fintype m] [DecidableEq m]
-variable [Fintype n] [DecidableEq n]
-
-/-- The precision-form Gauss-Markov operator matrix `(Kᵀ * C_N⁻¹ * K)⁻¹ * Kᵀ * C_N⁻¹`. -/
-def gaussMarkovOperator (K : Matrix m n ℝ) (C_N : Matrix m m ℝ) : Matrix n m ℝ :=
-  (Kᵀ * C_N⁻¹ * K)⁻¹ * Kᵀ * C_N⁻¹
-
-/-- The defining formula for `LinearGaussian.gaussMarkovOperator`. -/
-theorem gaussMarkovOperator_def (K : Matrix m n ℝ) (C_N : Matrix m m ℝ) :
-    gaussMarkovOperator K C_N = (Kᵀ * C_N⁻¹ * K)⁻¹ * Kᵀ * C_N⁻¹ := by
-  rfl
-
-end
-
-end LinearGaussian
+/- The defining formula for `LinearGaussian.gaussMarkovOperator`. -/
+#check (_root_.LinearGaussian.gaussMarkovOperator_def :
+  ∀ {m : Type u} {n : Type v} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    (K : Matrix m n ℝ) (C_N : Matrix m m ℝ),
+    _root_.LinearGaussian.gaussMarkovOperator K C_N = (Kᵀ * C_N⁻¹ * K)⁻¹ * Kᵀ * C_N⁻¹)
