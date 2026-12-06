@@ -7,22 +7,18 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import ReasLib.Analysis.InverseProblems.SpectralFilter.Basic
 
-public section
+/-!
+# Scalar filters in Vogel's Exercise 1.5
 
-noncomputable section
+The two checks identify the scalar weights for TSVD and Tikhonov regularization.
+-/
 
-namespace SpectralFilter
-
-/-- The TSVD scalar filter `w_α(λ)` keeps the spectral component when `α ≤ λ`
+/- vogel | Chap01.Exercise_1_5 | ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_5.Filters
+The TSVD scalar filter `w_α(λ)` keeps the spectral component when `α ≤ λ`
 and truncates it otherwise. -/
-@[expose]
-def tsvd (α lam : ℝ) : ℝ :=
-  if α ≤ lam then 1 else 0
+#check (_root_.SpectralFilter.tsvd : (α lam : ℝ) → ℝ)
 
-/-- The Tikhonov scalar filter `w_α(λ) = λ / (α + λ)`. -/
-@[expose]
-def tikhonov (α lam : ℝ) : ℝ :=
-  lam / (α + lam)
-
-end SpectralFilter
+/- The Tikhonov scalar filter `w_α(λ) = λ / (α + λ)`. -/
+#check (_root_.SpectralFilter.tikhonov : (α lam : ℝ) → ℝ)

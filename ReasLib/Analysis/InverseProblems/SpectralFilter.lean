@@ -9,6 +9,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.Real.Sqrt
+public import ReasLib.Analysis.InverseProblems.SpectralFilter.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
@@ -37,17 +38,6 @@ open Filter
 open scoped Topology
 
 namespace SpectralFilter
-
-/-- The TSVD scalar filter `w_α(λ)` keeps the spectral component when `α ≤ λ`
-and truncates it otherwise. -/
-@[expose]
-def tsvd (α lam : ℝ) : ℝ :=
-  if α ≤ lam then 1 else 0
-
-/-- The Tikhonov scalar filter `w_α(λ) = λ / (α + λ)`. -/
-@[expose]
-def tikhonov (α lam : ℝ) : ℝ :=
-  lam / (α + lam)
 
 /-- The TSVD scalar weight is one at or above the regularization threshold. -/
 theorem tsvd_eq_one_of_le {α lam : ℝ} (h : α ≤ lam) : tsvd α lam = 1 :=
