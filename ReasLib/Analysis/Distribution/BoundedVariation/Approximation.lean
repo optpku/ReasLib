@@ -11,6 +11,7 @@ public import ReasLib.Analysis.Distribution.BoundedVariation.Extension
 public import ReasLib.Analysis.Distribution.BoundedVariation.Mollification
 public import ReasLib.Analysis.Distribution.TotalVariation.Smooth
 public import ReasLib.MeasureTheory.Measure.EuclideanDomain
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
@@ -405,6 +406,64 @@ theorem exists_smooth_compactSupport_approx_tv
     (hs.of_le (by simp)) hc (Set.subset_univ _)
   simp only [domainMeasure_top_eq_volume] at heq
   exact heq.trans_le hd
+
+open Filter MeasureTheory
+open scoped Topology
+
+/-- On a bounded BV extension domain `Ω`, every `u : BV Ω` has a sequence of ambient
+smooth compactly supported approximants with `L¹(domainMeasure Ω)` error at most
+`1 / (n + 1)` at index `n`. Their derivative norm integrals over ambient volume are
+at most `C * ‖u‖` for one nonnegative constant `C` uniform in `u` and `n`.
+The supports may meet the boundary of `Ω`. -/
+theorem exists_smooth_compactSupport_recovery_seq
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    [HasBoundedBVExtension Ω] :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u : BV Ω,
+      ∃ φ : ℕ → EuclideanSpace ℝ (Fin d) → ℝ,
+        ∀ n : ℕ,
+          ContDiff ℝ ∞ (φ n) ∧ HasCompactSupport (φ n) ∧
+          eLpNorm (fun x ↦ u.toL1 x - φ n x) 1 (domainMeasure Ω) ≤
+            ENNReal.ofReal (1 / (n + 1 : ℝ)) ∧
+          (∫ x, ‖fderiv ℝ (φ n) x‖ ∂volume) ≤ C * ‖u‖ := by
+  classical
+  obtain ⟨C, hC, happrox⟩ := exists_smooth_compactSupport_approx (Ω := Ω)
+  refine ⟨C, hC, ?_⟩
+  intro u
+  have h : ∀ n : ℕ, ∃ φ : EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
+      eLpNorm (fun x ↦ u.toL1 x - φ x) 1 (domainMeasure Ω) ≤
+        ENNReal.ofReal (1 / (n + 1 : ℝ)) ∧
+      (∫ x, ‖fderiv ℝ φ x‖ ∂volume) ≤ C * ‖u‖ :=
+    fun n ↦ happrox u (1 / (n + 1 : ℝ)) (by positivity)
+  choose φ hφ using h
+  exact ⟨φ, hφ⟩
+
+/-- A sequence of ambient smooth functions with `L¹(domainMeasure Ω)` error at most
+`1 / (n + 1)` from `u.toL1` converges in measure on `Ω` to `u.toL1`, regardless of
+the supports of the approximants. -/
+theorem tendstoInMeasure_of_reciprocal_l1Error
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (u : BV Ω) (φ : ℕ → EuclideanSpace ℝ (Fin d) → ℝ)
+    (hs : ∀ n, ContDiff ℝ ∞ (φ n))
+    (herr : ∀ n, eLpNorm (fun x ↦ u.toL1 x - φ n x) 1 (domainMeasure Ω) ≤
+      ENNReal.ofReal (1 / (n + 1 : ℝ))) :
+    TendstoInMeasure (domainMeasure Ω) φ atTop u.toL1 := by
+  have hbound (n : ℕ) : eLpNorm (fun x ↦ φ n x - u.toL1 x) 1 (domainMeasure Ω) ≤
+      ENNReal.ofReal (1 / (n + 1 : ℝ)) := by
+    change eLpNorm (φ n - (u.toL1 : EuclideanSpace ℝ (Fin d) → ℝ)) 1 (domainMeasure Ω) ≤ _
+    rw [eLpNorm_sub_comm]
+    exact herr n
+  have hupper : Tendsto (fun n : ℕ ↦ ENNReal.ofReal (1 / (n + 1 : ℝ))) atTop (nhds 0) := by
+    simpa only [Function.comp_def, ENNReal.ofReal_zero] using
+      ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+        (tendsto_one_div_add_atTop_nhds_zero_nat :
+          Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) atTop (nhds 0))
+  have hlim : Tendsto (fun n ↦ eLpNorm (fun x ↦ φ n x - u.toL1 x) 1 (domainMeasure Ω))
+      atTop (nhds 0) := by
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hupper
+      (fun _ ↦ bot_le) hbound
+  exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero
+    (fun n ↦ (hs n).continuous.aestronglyMeasurable) (Lp.aestronglyMeasurable u.toL1) hlim
 
 end BV
 end VariationalRegularization

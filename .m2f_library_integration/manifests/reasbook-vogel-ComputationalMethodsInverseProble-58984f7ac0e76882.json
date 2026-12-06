@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "f769bf02091af2ab8ee7f44529f660af3b245db7057a747937bb7a67d820a2dd",
+      "before_sha256": "26f60a4bba1045ddaed399ef094e771c4b907cb7d141643a52387f90c2ca6464",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/ApproximationRecovery.lean"
+    },
+    {
+      "after_sha256": "7316862d8a3a9104986fa24f1b6fdc84bd91015977951d89b099376ab8b9cada",
+      "before_sha256": "5c7d19f05c52d88638b2cdd664e316ab200d5980b2b92016e9c012249d45bd84",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.exists_smooth_compactSupport_recovery_seq",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportRecoverySeq_of_bv"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.exists_smooth_compactSupport_approx_twoBudgets",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.existsSmoothCompactSupportApprox_of_bv_twoBudgets"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.tendstoInMeasure_of_reciprocal_l1Error",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.BVCompactness.recoverySeq_tendstoInMeasure"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.ApproximationRecovery",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "f769bf02091af2ab8ee7f44529f660af3b245db7057a747937bb7a67d820a2dd",
+  "source_digest_before": "26f60a4bba1045ddaed399ef094e771c4b907cb7d141643a52387f90c2ca6464",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/ApproximationRecovery.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/ApproximationRecovery.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Approximation.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
