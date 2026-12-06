@@ -15,6 +15,8 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Probability.Distributions.Uniform
 public import ReasLib.Probability.PMF.Uniform
 
+import Mathlib.Tactic.FunProp
+
 /-!
 # Translation-invariant random walks on the integer lattice
 
@@ -31,8 +33,6 @@ from the origin is the convolution of the base `n`-step law with its reflection.
 
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapters 17 and 18.
 -/
-
-import Mathlib.Tactic.FunProp
 
 public section
 

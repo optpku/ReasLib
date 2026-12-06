@@ -12,6 +12,11 @@ public import Mathlib.Data.PNat.Defs
 public import ReasLib.Analysis.Seminorm.QuadraticDistance
 public import ReasLib.Analysis.Convex.StandardSimplex
 
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
 /-!
 # The standard simplex in Euclidean coordinates
 
@@ -29,11 +34,6 @@ sum at most one.
 * Yurii Nesterov, *Introductory Lectures on Convex Optimization: A Basic Course*, Chapter 6.
 * Wenyu Sun and Ya-Xiang Yuan, *Optimization Theory and Methods: Nonlinear Programming*, Chapter 1.
 -/
-
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 public section
 
