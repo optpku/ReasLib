@@ -24,7 +24,6 @@ public section
 noncomputable section
 
 namespace TikhonovExpectedCurve
-namespace NormalizedCurvatureProfile
 
 universe u v w
 
@@ -32,6 +31,8 @@ variable {Ω : Type u} [MeasurableSpace Ω]
 variable {H : Type v} {F : Type w}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+
+namespace NormalizedCurvatureProfile
 
 /-- Construct the normalized expected-curvature profile from mean-square convergence
 along `alphaL` in a finite Tikhonov spectral flatness regime. The regime supplies
@@ -140,4 +141,120 @@ theorem ofMeanSquareConvergent_z
   rfl
 
 end NormalizedCurvatureProfile
+
+variable (μ : MeasureTheory.Measure Ω)
+variable (K : ℕ → H →L[ℝ] F)
+variable (Rtikh : ℕ → ℝ → F →L[ℝ] H)
+variable (fTrue : H)
+variable (η : ℕ → Ω → F)
+variable (alphaL : ℕ → ℝ)
+
+/-- The leading normalized expected curvature term along `alphaL` tends to
+zero if it agrees pointwise with the leading scalar profile of a sequence `u`
+that tends to zero. -/
+theorem leadingNormalizedAlong_tendsto_zero_of_profile {u : ℕ → ℝ}
+    (h_profile :
+      ∀ n,
+        expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n =
+          u n * (1 + u n) / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL)
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_eq :
+      expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL =
+        fun n ↦ u n * (1 + u n) / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ) := by
+    -- Package the pointwise profile identity into a function equality once.
+    funext n
+    exact h_profile n
+  -- Reuse the scalar profile limit after rewriting the concrete normalized term.
+  simpa [h_eq] using LCurve.leadingCurvatureProfile_tendsto_zero (u := u) hu
+
+/-- The derivative-dependent normalized expected curvature term along `alphaL`
+tends to zero if it agrees pointwise with the scalar quotient profile and both
+profile sequences `u` and `z` tend to zero. -/
+theorem derivativeNormalizedAlong_tendsto_zero_of_profile {u z : ℕ → ℝ}
+    (h_profile :
+      ∀ n,
+        expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n =
+          z n / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ)))
+    (hz : Filter.Tendsto z Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL)
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_eq :
+      expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL =
+        fun n ↦ z n / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ) := by
+    -- Package the pointwise profile identity into a function equality once.
+    funext n
+    exact h_profile n
+  -- Reuse the scalar profile limit after rewriting the concrete normalized term.
+  simpa [h_eq] using LCurve.derivativeCurvatureProfile_tendsto_zero (u := u) (z := z) hu hz
+
+/-- Both normalized expected curvature terms along `alphaL` tend to zero
+given their respective pointwise scalar formulas and the limits `u → 0`
+and `z → 0`. -/
+theorem normalizedTerms_tendsto_zero_of_profiles {u z : ℕ → ℝ}
+    (h_leading_profile :
+      ∀ n,
+        expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n =
+          u n * (1 + u n) / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+    (h_derivative_profile :
+      ∀ n,
+        expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n =
+          z n / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ)))
+    (hz : Filter.Tendsto z Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+        (expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)) ∧
+      Filter.Tendsto
+        (expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)) :=
+  ⟨leadingNormalizedAlong_tendsto_zero_of_profile μ K Rtikh fTrue η alphaL h_leading_profile hu,
+    derivativeNormalizedAlong_tendsto_zero_of_profile μ K Rtikh fTrue η alphaL
+      h_derivative_profile hu hz⟩
+
+variable {μ K Rtikh fTrue η alphaL} in
+/-- A normalized curvature profile gives convergence to zero of both normalized
+expected curvature terms via its pointwise formulas and vanishing scalar ratios. -/
+theorem NormalizedCurvatureProfile.normalizedTerms_tendsto_zero
+    (profile : NormalizedCurvatureProfile μ K Rtikh fTrue η alphaL) :
+    Filter.Tendsto
+        (expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)) ∧
+      Filter.Tendsto
+        (expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)) :=
+  normalizedTerms_tendsto_zero_of_profiles μ K Rtikh fTrue η alphaL
+    profile.leading_profile profile.derivative_profile profile.hu profile.hz
+
+/-- In a finite spectral flatness regime, mean-square convergence along a
+positive sequence of pointwise expected L-curve corners forces both normalized
+expected curvature terms to tend to zero. The corner and positivity hypotheses
+specify the parameter choice, and the proof uses the regime and mean-square limit. -/
+theorem normalizedTerms_tendsto_zero_of_cornerMeanSquareConvergent
+    (_h_corner :
+      ∀ n,
+        LCurve.IsCornerParameter
+          (expectedCurvature μ K Rtikh fTrue η n) (alphaL n))
+    (_h_alpha_pos : ∀ n, 0 < alphaL n)
+    (h_regime : EnergyBounds.FlatnessRegime
+      (expectedResidualSq μ K Rtikh fTrue η)
+      (expectedSolutionSq μ K Rtikh fTrue η)
+      (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL)
+    (h_ms :
+      ParameterChoice.IsMeanSquareConvergent
+        (TikhonovEstimation.objectiveAlong
+          (TikhonovEstimation.expectedObjective μ K Rtikh fTrue η) alphaL)) :
+    Filter.Tendsto
+        (expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)) ∧
+      Filter.Tendsto
+        (expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL)
+        Filter.atTop (nhds (0 : ℝ)) :=
+  (NormalizedCurvatureProfile.ofMeanSquareConvergent μ K fTrue Rtikh η alphaL
+    h_regime h_ms).normalizedTerms_tendsto_zero
+
 end TikhonovExpectedCurve

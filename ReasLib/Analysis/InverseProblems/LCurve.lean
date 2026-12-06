@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Filter.Extr
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import ReasLib.Analysis.SpecialFunctions.Logarithm
 import ReasLib.Analysis.SpecialFunctions.Pow
 import Mathlib.Tactic.FieldSimp
@@ -144,6 +145,39 @@ lemma derivativeCurvature_eq_profile {R S d a : ℝ} (hR : 0 < R) :
     simp
   · have hR3 : (R : ℝ) ^ 3 ≠ 0 := pow_ne_zero 3 hR.ne'
     field_simp
+
+/-- If the scalar ratios `u` and `z` tend to zero, the derivative-dependent
+curvature profile tends to zero because its denominator tends to one. -/
+theorem derivativeCurvatureProfile_tendsto_zero {u z : ℕ → ℝ}
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ)))
+    (hz : Filter.Tendsto z Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (fun n ↦ z n / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_base :
+      Filter.Tendsto (fun n ↦ 1 + u n ^ 2) Filter.atTop (nhds (1 : ℝ)) := by
+    simpa [pow_two] using tendsto_const_nhds.add (hu.mul hu)
+  have h_den :
+      Filter.Tendsto (fun n ↦ Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+        Filter.atTop (nhds (1 : ℝ)) := by
+    simpa using h_base.rpow_const (Or.inl one_ne_zero)
+  change Filter.Tendsto (z / fun n ↦ Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+    Filter.atTop (nhds (0 : ℝ))
+  simpa only [zero_div] using hz.div h_den one_ne_zero
+
+/-- The leading scalar curvature profile tends to zero when its normalized
+ratio `u` tends to zero, since the numerator `u · (1 + u)` tends to zero. -/
+theorem leadingCurvatureProfile_tendsto_zero {u : ℕ → ℝ}
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (fun n ↦ u n * (1 + u n) / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_one_add : Filter.Tendsto (fun n ↦ 1 + u n) Filter.atTop (nhds (1 : ℝ)) := by
+    simpa using tendsto_const_nhds.add hu
+  have h_num :
+      Filter.Tendsto (fun n ↦ u n * (1 + u n)) Filter.atTop (nhds (0 : ℝ)) := by
+    simpa using hu.mul h_one_add
+  exact derivativeCurvatureProfile_tendsto_zero hu h_num
 
 /-- The signed energy curvature at `α` is the negative of the sum of the
 leading and derivative-dependent normalized terms. -/
