@@ -7,7 +7,11 @@ Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Semicontinuity.Basic
 public import ReasLib.Analysis.Distribution.TotalVariation.Basic
+public import ReasLib.Analysis.Distribution.TotalVariation.Lp
+import Mathlib.Tactic.Positivity
 
 /-!
 # Variational least-squares objectives
@@ -82,5 +86,76 @@ theorem tvRegularizedLeastSquaresPullback_apply
     tvRegularizedLeastSquaresPullback toL1 K g α f =
       ((‖K f - g‖ ^ 2 / 2 : ℝ) : EReal) +
         (α : EReal) * totalVariation (toL1 f) := rfl
+
+variable {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+  {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
+  [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+
+/-- For positive TV weight, the squared L² discrepancy with total variation
+pulled back along the inclusion to L¹ is lower semicontinuous on Lᵖ. -/
+theorem tvRegularizedLeastSquares_lowerSemicontinuous
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ] MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω)) {α : ℝ} (hα : 0 < α) :
+    LowerSemicontinuous (tvRegularizedLeastSquaresPullback
+      (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+        (show (1 : ENNReal) ≤ p from Fact.out)) K g α) := by
+  have hq : Continuous (fun f : MeasureTheory.Lp ℝ p (domainMeasure Ω) ↦
+      ((‖K f - g‖ ^ 2 / 2 : ℝ) : EReal)) :=
+    continuous_coe_real_ereal.comp (((K.continuous.sub continuous_const).norm.pow 2).div_const 2)
+  have hm : Continuous (fun t : EReal ↦ (α : EReal) * t) := by
+    apply continuous_iff_continuousAt.2
+    intro t
+    have hαne : (α : EReal) ≠ 0 := by exact_mod_cast hα.ne'
+    exact (EReal.continuousAt_mul (p := ((α : EReal), t))
+      (Or.inl hαne) (Or.inl hαne)
+      (Or.inl (EReal.coe_ne_bot α)) (Or.inl (EReal.coe_ne_top α))).comp
+        (continuous_const.prodMk continuous_id).continuousAt
+  have ht := hm.comp_lowerSemicontinuous
+    (totalVariation_inclusion_lowerSemicontinuous (Ω := Ω) (p := p))
+    (fun _ _ h ↦ mul_le_mul_of_nonneg_left h (by exact_mod_cast hα.le))
+  exact hq.lowerSemicontinuous.add' ht fun f ↦
+    EReal.continuousAt_add (Or.inl (EReal.coe_ne_top _)) (Or.inl (EReal.coe_ne_bot _))
+
+/-- The TV-regularized least-squares objective on Lᵖ is nonnegative at every
+point when the weight is nonnegative. -/
+theorem tvRegularizedLeastSquares_nonneg
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ] MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω)) {α : ℝ} (hα : 0 ≤ α)
+    (f : MeasureTheory.Lp ℝ p (domainMeasure Ω)) :
+    0 ≤ tvRegularizedLeastSquaresPullback
+      (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+        (show (1 : ENNReal) ≤ p from Fact.out)) K g α f := by
+  rw [tvRegularizedLeastSquaresPullback_apply]
+  exact add_nonneg (by positivity) (mul_nonneg (by exact_mod_cast hα) (totalVariation_nonneg _))
+
+/-- A finite TV-regularized objective value at positive weight implies finite
+total variation of the included L¹ function. -/
+theorem totalVariation_ne_top_of_tvObjective_lt_top
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ] MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω)) {α : ℝ} (hα : 0 < α)
+    {f : MeasureTheory.Lp ℝ p (domainMeasure Ω)}
+    (hf : tvRegularizedLeastSquaresPullback
+      (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+        (show (1 : ENNReal) ≤ p from Fact.out)) K g α f < ⊤) :
+    totalVariation (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+      (show (1 : ENNReal) ≤ p from Fact.out) f) ≠ ⊤ := by
+  intro htv
+  rw [tvRegularizedLeastSquaresPullback_apply, htv] at hf
+  simp [EReal.coe_mul_top_of_pos hα] at hf
+
+/-- Finite total variation of the included L¹ function gives a finite
+TV-regularized least-squares objective value for any real weight. -/
+theorem tvObjective_lt_top_of_totalVariation_lt_top
+    (K : MeasureTheory.Lp ℝ p (domainMeasure Ω) →L[ℝ] MeasureTheory.Lp ℝ 2 (domainMeasure Ω))
+    (g : MeasureTheory.Lp ℝ 2 (domainMeasure Ω)) (α : ℝ)
+    {f : MeasureTheory.Lp ℝ p (domainMeasure Ω)}
+    (hf : totalVariation (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+      (show (1 : ENNReal) ≤ p from Fact.out) f) < ⊤) :
+    tvRegularizedLeastSquaresPullback
+      (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+        (show (1 : ENNReal) ≤ p from Fact.out)) K g α f < ⊤ := by
+  rw [tvRegularizedLeastSquaresPullback_apply, ← totalVariation_inclusion_coe_toReal hf.ne,
+    ← EReal.coe_mul, ← EReal.coe_add]
+  exact EReal.coe_lt_top _
 
 end VariationalRegularization

@@ -8,8 +8,10 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Geometry.Euclidean.Triangle
+import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
 /-!
@@ -59,6 +61,20 @@ theorem norm_sub_sq_eq_midpoint_expansion (x y z : H) :
   have h := EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq z x y
   simp only [dist_eq_norm] at h
   linarith only [h]
+
+/-- Half the squared distance of the midpoint of a and b to g equals the
+mean of the endpoint half-squared distances to g, minus ‖a - b‖² / 8. -/
+theorem half_norm_sub_sq_midpoint (a b g : H) :
+    ‖(1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b - g‖ ^ 2 / 2 =
+      (‖a - g‖ ^ 2 / 2 + ‖b - g‖ ^ 2 / 2) / 2 - ‖a - b‖ ^ 2 / 8 := by
+  have hmid : (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b - g =
+      (1 / 2 : ℝ) • ((a - g) + (b - g)) := by module
+  rw [hmid, norm_smul]
+  norm_num only [Real.norm_of_nonneg (by norm_num : 0 ≤ (1 / 2 : ℝ))]
+  have h := parallelogram_law_with_norm ℝ (a - g) (b - g)
+  have hsub : (a - g) - (b - g) = a - b := by abel
+  rw [hsub] at h
+  nlinarith
 
 /-- For `α ∈ (0,1)`, the difference between `‖x‖²` and the squared norm of
 `(1 - α⁻¹) • x + α⁻¹ • y`, scaled by `α²`, equals
