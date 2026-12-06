@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import ReasLib.Probability.Moments.CoordinateCovariance
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.Ring
 
@@ -34,8 +35,8 @@ universe u v
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {n : Type v}
 
-/-- The covariance matrix of a finite real random vector is symmetric for any measure. -/
-theorem covarianceMatrix_isSymm [Finite n]
+/-- The covariance matrix is symmetric for any measure and any coordinate index type. -/
+theorem covarianceMatrix_isSymm
     {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
     Matrix.IsSymm (covarianceMatrix μ X) := by
   refine Matrix.IsSymm.ext fun i j ↦ ?_
@@ -93,6 +94,17 @@ theorem covarianceMatrix_posSemidef [Finite n]
       (f := fun i ω ↦ x i * X ω i) fun i _ ↦ (hX i).const_mul (x i)
   rw [covarianceMatrix_quadraticForm_eq_covariance hX x, covariance_self hLx.aemeasurable]
   exact variance_nonneg _ μ
+
+/-- Under a probability measure, the covariance matrix of a square-integrable finite real
+random vector is positive semidefinite. -/
+lemma covarianceMatrix_posSemidef_of_memLp [Fintype n]
+    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
+    {X : Ω → EuclideanSpace ℝ n} (hX : MeasureTheory.MemLp X 2 μ) :
+    (covarianceMatrix μ X).PosSemidef := by
+  -- Reduce the vector hypothesis to the coordinatewise hypothesis.
+  have hcoord : ∀ i, MeasureTheory.MemLp (fun ω ↦ X ω i) 2 μ :=
+    MeasureTheory.memLp_piLp_iff.mp hX
+  exact covarianceMatrix_posSemidef hcoord
 
 /-- The covariance matrix of a zero finite real random vector is the zero matrix. -/
 theorem covarianceMatrix_zero [Finite n] {μ : MeasureTheory.Measure Ω} :
