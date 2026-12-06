@@ -12,6 +12,7 @@ public import Mathlib.Topology.Order.LiminfLimsup
 public import ReasLib.Algebra.Order.Ring.Abs
 public import ReasLib.Analysis.Distribution.DivergencePairing
 public import ReasLib.Analysis.Distribution.TotalVariation.Basic
+public import ReasLib.Analysis.Distribution.TotalVariation.BoundedSets
 public import ReasLib.Analysis.Distribution.TotalVariation.Dual
 
 /-!
@@ -20,8 +21,8 @@ public import ReasLib.Analysis.Distribution.TotalVariation.Dual
 Total variation is the extended-real supremum of the divergence pairings
 with compactly supported `C¹` vector fields bounded in norm by one.
 It is lower semicontinuous for strong `L¹` convergence, subadditive, and
-invariant under negation. The module also defines BV-bounded sets and
-re-exports the penalized dual approximations.
+invariant under negation. The module also re-exports BV-bounded sets and
+the penalized dual approximations.
 
 ## References
 
@@ -96,35 +97,6 @@ theorem totalVariation_eq_abs_sub_of_pairing_eq_sub_mul
     exact EReal.coe_le_coe_iff.mpr
       (Real.sub_mul_le_abs_sub_of_abs_le_one f0 f1 (midpointValue w) (hmidpoint_le_one w))
   · rw [hpairing v, hmidpoint_sign, Real.sub_mul_sign_eq_abs_sub]
-
-/-- A set of `L¹(Ω)` functions is BV-bounded if a single real constant bounds
-the sum of the `L¹(Ω)` norm and the distributional total variation of every
-function in the set. -/
-@[expose]
-def IsBVBounded
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (S : Set (MeasureTheory.Lp ℝ 1 (domainMeasure Ω))) : Prop :=
-  ∃ C : ℝ, ∀ ⦃f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)⦄, f ∈ S →
-    ((‖f‖ : ℝ) : EReal) + totalVariation f ≤ (C : EReal)
-
-/-- The defining BV-bound inequality for a BV-bounded set. -/
-theorem IsBVBounded.norm_add_totalVariation_le
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    {S : Set (MeasureTheory.Lp ℝ 1 (domainMeasure Ω))}
-    (hS : IsBVBounded S) :
-    ∃ C : ℝ, ∀ ⦃f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)⦄, f ∈ S →
-      ((‖f‖ : ℝ) : EReal) + totalVariation f ≤ (C : EReal) :=
-  hS
-
-/-- A subset of a BV-bounded set is BV-bounded. -/
-theorem IsBVBounded.mono
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    {S T : Set (MeasureTheory.Lp ℝ 1 (domainMeasure Ω))}
-    (hT : IsBVBounded T)
-    (hST : S ⊆ T) :
-    IsBVBounded S := by
-  rcases hT with ⟨C, hC⟩
-  exact ⟨C, fun {_f} hfS ↦ hC (hST hfS)⟩
 
 /-- The total variation is nonnegative. -/
 lemma totalVariation_nonneg
