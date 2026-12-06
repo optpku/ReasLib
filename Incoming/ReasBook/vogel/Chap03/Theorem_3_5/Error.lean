@@ -6,46 +6,34 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_3.EnergyNorm
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_4.QuadraticFunctional
+public import ReasLib.Analysis.Matrix.QuadraticError
 
-public section
+/-!
+# Quadratic approximation error
 
-noncomputable section
-
-open scoped Matrix.Energy
-
-namespace QuadraticOptimization
+The displacement subtracts the candidate obtained by applying the negative total
+inverse of `A` to `b`. When `A` is positive definite, the candidate solves
+`A x = -b` and minimizes the affine quadratic, and the scalar error is the
+`A`-energy norm of the displacement.
+-/
 
 universe u
 
-variable {n : Type u} [Fintype n] [DecidableEq n]
+/- vogel | Chap03.Theorem_3_5 | ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_5.Error -/
+#check (_root_.Matrix.QuadraticError.displacement :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n],
+    Matrix n n ℝ → EuclideanSpace ℝ n → EuclideanSpace ℝ n → EuclideanSpace ℝ n)
 
-/-- The error of an approximate solution `f` from the exact solution
-`quadraticFunctionalMinimizer b A` of `A x = -b`. -/
-@[expose]
-def error (A : Matrix n n ℝ) (b f : EuclideanSpace ℝ n) :
-    EuclideanSpace ℝ n :=
-  f - quadraticFunctionalMinimizer b A
+#check (_root_.Matrix.QuadraticError.energyNorm :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n] (A : Matrix n n ℝ),
+    EuclideanSpace ℝ n → A.PosDef → EuclideanSpace ℝ n → ℝ)
 
-/-- The `A`-energy norm of `QuadraticOptimization.error A b f`. -/
-@[expose]
-def energyNormError
-    (A : Matrix n n ℝ) (b : EuclideanSpace ℝ n) (hA : A.PosDef)
-    (f : EuclideanSpace ℝ n) : ℝ :=
-  ‖error A b f‖_[A, hA]
+#check (_root_.Matrix.QuadraticError.displacement_eq_sub :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n] (A : Matrix n n ℝ) (b f : EuclideanSpace ℝ n),
+    Matrix.QuadraticError.displacement A b f = f - A.quadraticMinimizer b)
 
-/-- Unfolding lemma for `QuadraticOptimization.error`. -/
-theorem error_eq_sub
-    (A : Matrix n n ℝ) (b f : EuclideanSpace ℝ n) :
-    error A b f = f - quadraticFunctionalMinimizer b A :=
-  rfl
-
-/-- Unfolding lemma for `QuadraticOptimization.energyNormError`. -/
-theorem energyNormError_eq
-    (A : Matrix n n ℝ) (b : EuclideanSpace ℝ n) (hA : A.PosDef)
-    (f : EuclideanSpace ℝ n) :
-    energyNormError A b hA f = ‖error A b f‖_[A, hA] :=
-  rfl
-
-end QuadraticOptimization
+#check (_root_.Matrix.QuadraticError.energyNorm_eq :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n] (A : Matrix n n ℝ) (b : EuclideanSpace ℝ n)
+    (hA : A.PosDef) (f : EuclideanSpace ℝ n),
+    Matrix.QuadraticError.energyNorm A b hA f = Matrix.energyNorm A hA
+      (Matrix.QuadraticError.displacement A b f))

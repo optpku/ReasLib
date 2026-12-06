@@ -1,20 +1,26 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Authors: ReasLib, ReasBook, Chenyi Li, Wanli Ma, Zichen Wang, Yifan Bai
 -/
 
 module
 
 public import ReasLib.Analysis.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.CenteredQuadratic
+public import ReasLib.Analysis.Matrix.PosDef
 import ReasLib.Analysis.Calculus.Gradient.CriticalPoint
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
-# Objective gaps for positive definite quadratics
+# Displacements and objective gaps for quadratics
+
+The displacement from the total inverse candidate is defined for every real
+square matrix. For a positive definite matrix, the candidate is stationary and
+minimizes the quadratic. The matrix energy norm of the displacement measures
+the approximation error.
 
 For a quadratic objective with positive definite Hessian `G`, the objective
 gap at `x` equals one half of the quadratic form of `G` on the displacement
@@ -34,6 +40,31 @@ namespace Matrix.QuadraticError
 noncomputable section
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The displacement of `f` from the total inverse candidate `A.quadraticMinimizer b`.
+If `A` is positive definite, the candidate solves `A x = -b` and minimizes the affine
+quadratic with matrix `A` and linear coefficient `b`. -/
+@[expose] def displacement (A : Matrix ι ι ℝ) (b f : EuclideanSpace ℝ ι) :
+    EuclideanSpace ℝ ι :=
+  f - A.quadraticMinimizer b
+
+/-- For positive definite `A`, the `A`-energy norm of the displacement of `f` from
+the quadratic minimizer with linear coefficient `b`. -/
+@[expose] def energyNorm (A : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ ι) : ℝ :=
+  Matrix.energyNorm A hA (displacement A b f)
+
+/-- The displacement from the total inverse candidate is `f - A.quadraticMinimizer b`. -/
+theorem displacement_eq_sub (A : Matrix ι ι ℝ) (b f : EuclideanSpace ℝ ι) :
+    displacement A b f = f - A.quadraticMinimizer b :=
+  rfl
+
+/-- For positive definite `A`, the quadratic error norm is the matrix energy norm
+applied to the displacement from the minimizer. -/
+theorem energyNorm_eq (A : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (hA : A.PosDef)
+    (f : EuclideanSpace ℝ ι) :
+    energyNorm A b hA f = Matrix.energyNorm A hA (displacement A b f) :=
+  rfl
 
 /-- The objective gap `quadraticObjective G b c x - quadraticObjective G b c xStar`. -/
 @[expose] def gap
