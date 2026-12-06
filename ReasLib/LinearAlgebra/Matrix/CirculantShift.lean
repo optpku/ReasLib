@@ -39,6 +39,17 @@ theorem circulantRightShift_eq_circulant (n : ℕ) [Zero α] [One α] :
     circulantRightShift n =
       Matrix.circulant (fun i : Fin n ↦ if i.1 = 1 % n then (1 : α) else 0) := rfl
 
+/-- Applying a semiring homomorphism entrywise to a power of the circulant right shift
+gives the same power of the circulant right shift over the target semiring. -/
+theorem map_circulantRightShift_pow {β : Type*} [Semiring α] [Semiring β]
+    (f : α →+* β) {n : ℕ} (j : ℕ) :
+    ((circulantRightShift (α := α) n) ^ j).map f = (circulantRightShift (α := β) n) ^ j := by
+  have hshift : (circulantRightShift (α := α) n).map f = circulantRightShift (α := β) n := by
+    simp only [circulantRightShift_eq_circulant, Matrix.map_circulant]
+    refine congrArg Matrix.circulant (funext fun i ↦ ?_)
+    split_ifs <;> simp only [map_one, map_zero]
+  rw [Matrix.map_pow, hshift]
+
 /-- The right-shift matrix has entry `1` when the row is the cyclic successor of the
 column, and entry `0` otherwise. -/
 @[simp] theorem circulantRightShift_apply (n : ℕ) [Zero α] [One α] (i j : Fin n) :

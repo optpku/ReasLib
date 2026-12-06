@@ -441,21 +441,6 @@ theorem circulantFrobeniusApproximation_mem_circulantMatrices
   refine ⟨fun j ↦ Complex.ofReal (circulantFrobeniusCoeffs A j), ?_⟩
   rw [circulantFrobeniusApproximation_eq_circulant_coeffs, Matrix.map_circulant]
 
-/-- Entrywise complexification commutes with taking powers of the circulant right shift. -/
-private theorem map_circulantRightShift_pow_ofReal (n m : ℕ) :
-    ((Matrix.circulantRightShift (α := ℝ) n) ^ m).map Complex.ofReal =
-      (Matrix.circulantRightShift (α := ℂ) n) ^ m := by
-  have hshift : (Matrix.circulantRightShift (α := ℝ) n).map Complex.ofRealHom =
-      Matrix.circulantRightShift (α := ℂ) n := by
-    change (Matrix.circulant (fun i : Fin n ↦ if i.1 = 1 % n then (1 : ℝ) else 0)).map
-        Complex.ofRealHom =
-      Matrix.circulant (fun i : Fin n ↦ if i.1 = 1 % n then (1 : ℂ) else 0)
-    rw [Matrix.map_circulant]
-    refine congrArg Matrix.circulant (funext fun i ↦ ?_)
-    split <;> simp
-  change ((Matrix.circulantRightShift (α := ℝ) n) ^ m).map Complex.ofRealHom = _
-  rw [Matrix.map_pow, hshift]
-
 /-- The complexification of the explicit real circulant approximation of `A` is a best
 approximation to the complexification of `A` among all complex circulant matrices in
 Frobenius norm. -/
@@ -473,7 +458,7 @@ theorem circulantFrobeniusApproximation_isBest
   let basis : Fin n → Matrix (Fin n) (Fin n) ℂ := fun j ↦
     (((Matrix.circulantRightShift n : Matrix (Fin n) (Fin n) ℝ) ^ (j : ℕ)).map Complex.ofReal)
   have hbasis (j : Fin n) : basis j = (Matrix.circulantRightShift (α := ℂ) n) ^ (j : ℕ) :=
-    map_circulantRightShift_pow_ofReal n j
+    map_circulantRightShift_pow Complex.ofRealHom j
   have hCdecomp : C = ∑ j : Fin n, coeffs j • basis j := by
     -- Expand the candidate circulant matrix in the right-shift basis.
     dsimp only [C]
