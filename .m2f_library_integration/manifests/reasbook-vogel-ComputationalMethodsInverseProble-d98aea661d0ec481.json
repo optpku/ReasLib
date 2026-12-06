@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "988161216cb14112871d288da5b849bc151b20e64b97f9a8a0107b4f121b8950",
+      "before_sha256": "df61e13fff7978409c4dffa3503e760b2b911a864755d92a83dafe89af17121f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_27/Profile.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.sum_Icc_one_eq_sumRangeShift"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.quadratureSum_eq_sumRangeSeries",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean",
+      "source_name": "TikhonovDiscrepancy.quadratureSum_eq_sumRangeSeries_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Tikhonov.rescaledStep_rpow",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerLaw.lean",
+      "source_name": "TikhonovDiscrepancy.rescaledStep_rpow_eq_ratio"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Tikhonov.rescaledMode_rpow",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerLaw.lean",
+      "source_name": "TikhonovDiscrepancy.rescaledMode_rpow_eq_ratio"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Tikhonov.powerLawDenominator_eq_rescaled",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerLaw.lean",
+      "source_name": "TikhonovDiscrepancy.tikhonovDenominator_eq_rescaledMode"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_27.Profile",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "988161216cb14112871d288da5b849bc151b20e64b97f9a8a0107b4f121b8950",
+  "source_digest_before": "df61e13fff7978409c4dffa3503e760b2b911a864755d92a83dafe89af17121f",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_27/Profile.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_27/Profile.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/PowerLaw.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelMoment.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
