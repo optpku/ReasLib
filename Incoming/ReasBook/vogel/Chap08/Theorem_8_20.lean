@@ -6,9 +6,9 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_19
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_20.Minimizer
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Notation_2_4
+public import ReasLib.Analysis.InverseProblems.VariationalMinimizer
+public import ReasLib.Analysis.Convex.Set
+public import ReasLib.Optimization.Applications.Tikhonov.Quadratic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
 public section
