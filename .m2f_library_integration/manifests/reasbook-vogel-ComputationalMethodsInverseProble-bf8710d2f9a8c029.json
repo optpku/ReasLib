@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "150d3b3bfa330b9163a45c2dfe0a316a0bd682d23f8bf50b3c82b404d9bba763",
+      "before_sha256": "d741a775806fc407d25895a0714c07459820414ca84fdf0725a5f0a0e36b5353",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/BoundedRepresentation.lean"
+    },
+    {
+      "after_sha256": "2fbada80342b3489e8c418cc9d2f20e35846bd82f033b5b28d9e84e4b68cd276",
+      "before_sha256": "48271e75737d61f1ae8d94bfbaa286dd6360a29d342d5949fe837225a1103686",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Function/LpDual.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.apply_simpleFunc_eq_integral_of_unitIndicator",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.functional_eq_integral_simple"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.apply_bounded_eq_integral_of_unitIndicator",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.functional_eq_integral_bounded"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.LpDual.BoundedRepresentation",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "150d3b3bfa330b9163a45c2dfe0a316a0bd682d23f8bf50b3c82b404d9bba763",
+  "source_digest_before": "d741a775806fc407d25895a0714c07459820414ca84fdf0725a5f0a0e36b5353",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/BoundedRepresentation.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/BoundedRepresentation.lean",
+      "ReasLib/MeasureTheory/Function/LpDual.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -7,6 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import ReasLib.Data.ENNReal.Holder
 public import Mathlib.MeasureTheory.VectorMeasure.Basic
 public import ReasLib.MeasureTheory.Function.LpIndicator
@@ -3040,5 +3041,91 @@ public theorem exists_integrable_density_on_indicators (hp : p ≠ ∞) (ℓ : S
     (SignedMeasure.withDensityᵥ_rnDeriv_eq ν μ (indicatorSignedMeasure_absolutelyContinuous μ p hp ℓ))
   rw [withDensityᵥ_apply (SignedMeasure.integrable_rnDeriv ν μ) hs] at h
   exact h.symm
+
+open Filter
+open scoped Topology
+
+/-- On a finite measure space with `1 ≤ p`, a continuous real-linear functional on `Lp`
+whose values on measurable unit indicators are set integrals of an integrable density
+agrees algebraically with integration against that density on every real simple function. -/
+public lemma apply_simpleFunc_eq_integral_of_unitIndicator (ℓ : StrongDual ℝ (Lp ℝ p μ))
+    {g : α → ℝ} (hg : Integrable g μ)
+    (hrep : ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ)
+    (f : SimpleFunc α ℝ) :
+    ℓ ((f.memLp_of_isFiniteMeasure p μ).toLp f) = ∫ x, f x * g x ∂μ := by
+  classical
+  induction f using SimpleFunc.induction with
+  | @const c s hs =>
+    let f := SimpleFunc.piecewise s hs (SimpleFunc.const α c) (SimpleFunc.const α 0)
+    have hfun : (f : α → ℝ) = c • (s.indicator fun _ ↦ (1 : ℝ)) := by
+      ext x
+      by_cases hx : x ∈ s <;> simp [f, hx]
+    have hLp : (f.memLp_of_isFiniteMeasure p μ).toLp f = c • Lp.unitIndicator μ p s := by
+      rw [Lp.unitIndicator_of_measurable μ p hs, indicatorConstLp, ← MemLp.toLp_const_smul]
+      apply MemLp.toLp_congr
+      exact Filter.EventuallyEq.of_eq hfun
+    change ℓ ((f.memLp_of_isFiniteMeasure p μ).toLp f) = _
+    rw [hLp, map_smul, smul_eq_mul, hrep s hs]
+    have hint : (fun x ↦ f x * g x) = s.indicator (fun x ↦ c * g x) := by
+      funext x
+      by_cases hx : x ∈ s <;> simp [f, hx]
+    rw [hint, integral_indicator hs, integral_const_mul]
+  | @add f k hd ihf ihk =>
+    have hLp : ((f + k).memLp_of_isFiniteMeasure p μ).toLp (f + k) =
+        (f.memLp_of_isFiniteMeasure p μ).toLp f + (k.memLp_of_isFiniteMeasure p μ).toLp k := by
+      exact MemLp.toLp_add (f.memLp_of_isFiniteMeasure p μ) (k.memLp_of_isFiniteMeasure p μ)
+    obtain ⟨C, hC⟩ := f.exists_forall_norm_le
+    obtain ⟨D, hD⟩ := k.exists_forall_norm_le
+    have hfi := hg.bdd_mul f.aestronglyMeasurable (Filter.Eventually.of_forall hC)
+    have hki := hg.bdd_mul k.aestronglyMeasurable (Filter.Eventually.of_forall hD)
+    rw [hLp, map_add, ihf, ihk, ← integral_add hfi hki]
+    congr 1
+    funext x
+    exact (add_mul (f x) (k x) (g x)).symm
+
+/-- On a finite measure space with `1 ≤ p < ∞`, a continuous real-linear functional on
+`Lp` whose values on measurable unit indicators are set integrals of an integrable density
+agrees with integration against that density on every bounded real measurable function.
+Both limits use the same uniformly bounded simple approximants. -/
+public theorem apply_bounded_eq_integral_of_unitIndicator (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ))
+    {g : α → ℝ} (hg : Integrable g μ)
+    (hrep : ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ)
+    {f : α → ℝ} (hf : Measurable f) {C : ℝ}
+    (hbound : ∀ x, ‖f x‖ ≤ C) :
+    ℓ ((MemLp.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hbound)).toLp f) =
+      ∫ x, f x * g x ∂μ := by
+  let hfLp : MemLp f p μ :=
+    MemLp.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hbound)
+  let F : ℕ → SimpleFunc α ℝ :=
+    fun n ↦ SimpleFunc.approxOn f hf (Set.range f ∪ {0}) 0 (by simp) n
+  have hFn : ∀ n x, ‖F n x‖ ≤ 2 * C := by
+    intro n x
+    have h := SimpleFunc.norm_approxOn_zero_le hf
+      (s := Set.range f ∪ {0}) (by simp) x n
+    exact h.trans (by nlinarith [hbound x])
+  have hpoint : ∀ x, Tendsto (fun n ↦ F n x) atTop (𝓝 (f x)) := by
+    intro x
+    exact SimpleFunc.tendsto_approxOn hf (s := Set.range f ∪ {0}) (y₀ := 0) (by simp)
+      (subset_closure (Or.inl (Set.mem_range_self x)))
+  have hLp : Tendsto (fun n ↦ ((F n).memLp_of_isFiniteMeasure p μ).toLp (F n))
+      atTop (𝓝 (hfLp.toLp f)) :=
+    SimpleFunc.tendsto_approxOn_range_Lp hp hf hfLp
+  have hℓ := ℓ.continuous.tendsto (hfLp.toLp f) |>.comp hLp
+  have hint : Tendsto (fun n ↦ ∫ x, F n x * g x ∂μ) atTop (𝓝 (∫ x, f x * g x ∂μ)) := by
+    apply tendsto_integral_of_dominated_convergence (fun x ↦ (2 * C) * ‖g x‖)
+    · exact fun n ↦ (F n).aestronglyMeasurable.mul hg.aestronglyMeasurable
+    · exact hg.norm.const_mul (2 * C)
+    · intro n
+      exact Filter.Eventually.of_forall (fun x ↦ by
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_right (hFn n x) (norm_nonneg _))
+    · exact Filter.Eventually.of_forall (fun x ↦ (hpoint x).mul_const (g x))
+  have heq : (fun n ↦ ℓ (((F n).memLp_of_isFiniteMeasure p μ).toLp (F n))) =
+      (fun n ↦ ∫ x, F n x * g x ∂μ) := by
+    funext n
+    exact apply_simpleFunc_eq_integral_of_unitIndicator μ p ℓ hg hrep (F n)
+  simp only [Function.comp_def] at hℓ
+  rw [heq] at hℓ
+  exact tendsto_nhds_unique hℓ hint
 
 end ContinuousLinearMap
