@@ -6,27 +6,21 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Algebra.Order.Floor.Semifield
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Data.Real.Basic
+public import ReasLib.Analysis.InverseProblems.TSVD.TruncationIndex
 
-public section
+/-!
+# Vogel's TSVD benchmark truncation index
 
-noncomputable section
+This module records the benchmark index in equation (7.63) and its pointwise floor formula.
+-/
 
-namespace TsvdEstimation
+/- vogel | Chap07.Prop_7_15 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_15.OptimalIndex
+The explicit TSVD benchmark truncation-index sequence from equation (7.63).
+-/
+#check (_root_.TsvdEstimation.optimalIndex : ∀ (b c p q σ : ℝ), ℕ → ℕ)
 
-/-- The explicit TSVD benchmark truncation-index sequence from `(7.63)`. -/
-def optimalIndex (b c p q σ : ℝ) : ℕ → ℕ :=
-  fun n ↦
-    Nat.floor
-      (((b * c) ^ (1 / (p + q))) * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q)))))
-
-/-- The defining floor formula for `optimalIndex`. -/
-theorem optimalIndex_def (b c p q σ : ℝ) (n : ℕ) :
-    optimalIndex b c p q σ n =
+#check (_root_.TsvdEstimation.optimalIndex_def :
+  ∀ (b c p q σ : ℝ) (n : ℕ),
+    _root_.TsvdEstimation.optimalIndex b c p q σ n =
       Nat.floor
-        (((b * c) ^ (1 / (p + q))) * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q))))) := by
-  rfl
-
-end TsvdEstimation
+        (((b * c) ^ (1 / (p + q))) * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q))))))

@@ -6,10 +6,8 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib.Algebra.Order.Floor.Semifield
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Data.Real.Basic
 public import ReasLib.Analysis.InverseProblems.TSVD.ErrorBenchmark
+public import ReasLib.Analysis.InverseProblems.TSVD.TruncationIndex
 
 /-!
 # Power-law benchmarks for truncated singular value decomposition
@@ -32,21 +30,6 @@ public section
 noncomputable section
 
 namespace TsvdEstimation
-
-/-- The explicit truncated singular value decomposition (TSVD) benchmark truncation-index
-sequence gives, at each sample size, the natural floor of a product of real powers. -/
-@[expose] def optimalIndex (b c p q σ : ℝ) : ℕ → ℕ :=
-  fun n ↦
-    Nat.floor
-      (((b * c) ^ (1 / (p + q))) * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q)))))
-
-/-- The pointwise natural floor formula for the TSVD benchmark truncation index, valid for
-all real parameters and all natural sample sizes. -/
-theorem optimalIndex_def (b c p q σ : ℝ) (n : ℕ) :
-    optimalIndex b c p q σ n =
-      Nat.floor
-        (((b * c) ^ (1 / (p + q))) * (((σ ^ 2) / (n : ℝ)) ^ (-(1 / (p + q))))) := by
-  rfl
 
 /-- The real-valued profile whose floor defines the TSVD optimal truncation
 index. -/
