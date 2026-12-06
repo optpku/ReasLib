@@ -9,10 +9,13 @@ module
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 public import ReasLib.Analysis.InnerProductSpace.Positive
+public import ReasLib.Analysis.InnerProductSpace.Rayleigh
 public import ReasLib.Optimization.Algorithms.Newton.Step
 public import ReasLib.Optimization.Algorithms.Newton.System
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import ReasLib.Analysis.Calculus.FDeriv.Estimates
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -35,7 +38,9 @@ successive error is bounded by the square of the current error times
 For a supplied Newton sequence in a complete real inner-product space,
 the module gives a quadratic bound with constant `K / μ` and a halving
 bound when the sequence starts in the open convergence ball and genuine
-second derivatives exist throughout that ball.
+second derivatives exist throughout that ball. The halving bound implies convergence,
+and the infimum of the stationary Hessian's Rayleigh quotient supplies the lower
+bound `μ` when that Hessian is self-adjoint and strongly positive.
 
 ## References
 
@@ -271,6 +276,140 @@ theorem iterate_quadratic_and_half_error_bounds
       have hn := norm_nonneg (f v - fStar)
       linarith
   exact ⟨fun v ↦ hstep v (hball v), fun v ↦ hhalf v (hball v)⟩
+
+/-- If the objective has genuine second derivatives throughout the convergence ball and
+satisfies the local Newton model at `fStar` with Lipschitz constant `K` and lower bound `μ`,
+a Newton sequence starting in the ball satisfies the quadratic error bound with constant
+`K / μ` at every step. -/
+theorem iterate_quadratic_error_bound
+    (J : H → ℝ) (f : ℕ → H) (fStar : H) {K : NNReal} {μ : ℝ}
+    (hSecondDerivative :
+      ∀ y ∈ Metric.ball fStar (1 / (2 * convergenceConstant K μ)),
+        HasFDerivAt J (fderiv ℝ J y) y ∧
+          HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) y) y)
+    (hModel : HasQuadraticConvergenceModel J fStar K μ)
+    (hNewton : IsIterateSequence J f)
+    (h0 : StartsInConvergenceBall f fStar K μ) :
+    ∀ v : ℕ,
+      ‖f (v + 1) - fStar‖ ≤
+        convergenceConstant K μ * ‖f v - fStar‖ ^ 2 := by
+  exact (iterate_quadratic_and_half_error_bounds J f fStar hSecondDerivative hModel hNewton h0).1
+
+/-- Under the local Newton model at `fStar` and genuine second derivatives throughout the
+convergence ball, a Newton sequence starting in that ball converges to `fStar`. -/
+theorem tendsto_of_quadratic_model
+    (J : H → ℝ) (f : ℕ → H) (fStar : H) {K : NNReal} {μ : ℝ}
+    (hSecondDerivative :
+      ∀ y ∈ Metric.ball fStar (1 / (2 * convergenceConstant K μ)),
+        HasFDerivAt J (fderiv ℝ J y) y ∧
+          HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) y) y)
+    (hModel : HasQuadraticConvergenceModel J fStar K μ)
+    (hNewton : IsIterateSequence J f)
+    (h0 : StartsInConvergenceBall f fStar K μ) :
+    Filter.Tendsto f Filter.atTop (nhds fStar) := by
+  have hhalf :=
+    (iterate_quadratic_and_half_error_bounds J f fStar hSecondDerivative hModel hNewton h0).2
+  have hgeom : ∀ v : ℕ, ‖f v - fStar‖ ≤ (1 / 2 : ℝ) ^ v * ‖f 0 - fStar‖ := by
+    intro v
+    exact le_geom (u := fun k ↦ ‖f k - fStar‖) (c := (1 / 2 : ℝ)) (by norm_num) v
+      (fun k _ ↦ by simpa [div_eq_mul_inv, mul_comm] using hhalf k)
+  rw [tendsto_iff_dist_tendsto_zero]
+  have ht : Filter.Tendsto (fun v : ℕ ↦ (1 / 2 : ℝ) ^ v * ‖f 0 - fStar‖)
+      Filter.atTop (nhds 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
+      (by norm_num : (1 / 2 : ℝ) < 1)).mul_const ‖f 0 - fStar‖
+  exact squeeze_zero (fun _ ↦ dist_nonneg) (fun v ↦ by simpa [dist_eq_norm] using hgeom v) ht
+
+/-- The infimum of the Rayleigh quotient of the Hessian of `J` at `fStar` over nonzero
+directions. -/
+@[expose] def hessianRayleighInf (J : H → ℝ) (fStar : H) : ℝ :=
+  (hessian J fStar).rayleighInf
+
+/-- The Newton convergence constant given by the Hessian Lipschitz constant `γ` divided
+by the Rayleigh infimum of the Hessian at `fStar`. -/
+@[expose] def spectralConvergenceConstant (J : H → ℝ) (fStar : H) (γ : NNReal) : ℝ :=
+  convergenceConstant γ (hessianRayleighInf J fStar)
+
+/-- On a nontrivial space, the Rayleigh infimum of a self-adjoint strongly positive
+Hessian is positive. -/
+theorem hessianRayleighInf_pos
+    [Nontrivial H]
+    (J : H → ℝ) (fStar : H)
+    (hHess :
+      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar)) :
+    0 < hessianRayleighInf J fStar := by
+  obtain ⟨μ, hμ, hLower⟩ := hHess.exists_inner_lowerBound
+  refine hμ.trans_le (((hessian J fStar).le_rayleighInf_iff μ).2 ?_)
+  intro h
+  simpa [ContinuousLinearMap.reApplyInnerSelf_apply] using hLower h
+
+/-- For a self-adjoint strongly positive Hessian at `fStar` on a nontrivial space, its
+Rayleigh infimum times the squared norm of a direction bounds its quadratic form below. -/
+theorem hessianRayleighInf_mul_norm_sq_le_inner
+    [Nontrivial H]
+    (J : H → ℝ) (fStar : H)
+    (_hHess :
+      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
+    (h : H) :
+    hessianRayleighInf J fStar * ‖h‖ ^ 2 ≤ inner ℝ (hessian J fStar h) h := by
+  simpa [hessianRayleighInf, ContinuousLinearMap.reApplyInnerSelf_apply] using
+    (hessian J fStar).rayleighInf_mul_norm_sq_le_reApplyInnerSelf h
+
+/-- Stationarity at `fStar`, a self-adjoint strongly positive Hessian there, and a global
+Hessian Lipschitz bound give the local Newton model with the Hessian's Rayleigh infimum
+as its positive quadratic-form lower bound. -/
+theorem HasQuadraticConvergenceModel.ofStronglyPositiveHessian
+    [Nontrivial H]
+    (J : H → ℝ) (fStar : H) {γ : NNReal}
+    (hgrad : gradient J fStar = 0)
+    (hHess :
+      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
+    (hLip : LipschitzWith γ (hessian J)) :
+    HasQuadraticConvergenceModel J fStar γ (hessianRayleighInf J fStar) := by
+  exact HasQuadraticConvergenceModel.ofComponents hgrad hHess hLip
+    (hessianRayleighInf_pos J fStar hHess)
+    (hessianRayleighInf_mul_norm_sq_le_inner J fStar hHess)
+
+/-- Suppose `fStar` is stationary for `J`, its Hessian is self-adjoint and strongly
+positive there, and the Hessian is globally `γ`-Lipschitz. If `J` has genuine second
+derivatives throughout the open convergence ball, a Newton sequence starting strictly
+within radius `1 / (2 * spectralConvergenceConstant J fStar γ)` converges to `fStar`.
+At every step the error is at most the same spectral convergence constant times the
+square of the preceding error. -/
+theorem tendsto_and_quadratic_error_bound
+    (J : H → ℝ) (f : ℕ → H) (fStar : H) {γ : NNReal}
+    (hSecondDerivative :
+      ∀ y ∈ Metric.ball fStar (1 / (2 * spectralConvergenceConstant J fStar γ)),
+        HasFDerivAt J (fderiv ℝ J y) y ∧
+          HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) y) y)
+    (hgrad : gradient J fStar = 0)
+    (hHess :
+      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
+    (hLip : LipschitzWith γ (hessian J))
+    (hNewton : IsIterateSequence J f)
+    (h0 : ‖f 0 - fStar‖ < 1 / (2 * spectralConvergenceConstant J fStar γ)) :
+    Filter.Tendsto f Filter.atTop (nhds fStar) ∧
+      ∀ v : ℕ,
+        ‖f (v + 1) - fStar‖ ≤ spectralConvergenceConstant J fStar γ * ‖f v - fStar‖ ^ 2 := by
+  obtain hH | hH := subsingleton_or_nontrivial H
+  · have hEmpty :
+        (Set.range fun x : {h : H // h ≠ 0} ↦ (hessian J fStar).rayleighQuotient x) = ∅ := by
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro _ ⟨x, rfl⟩
+      exact x.property (@Subsingleton.elim H hH x.val 0)
+    have hInf : hessianRayleighInf J fStar = 0 := by
+      change sInf (Set.range fun x : {h : H // h ≠ 0} ↦ (hessian J fStar).rayleighQuotient x) = 0
+      rw [hEmpty, Real.sInf_empty]
+    have hFalse : ‖f 0 - fStar‖ < 0 := by
+      simpa [spectralConvergenceConstant, convergenceConstant_eq, hInf] using h0
+    exact (not_lt_of_ge (norm_nonneg _) hFalse).elim
+  · have hModel :=
+      @HasQuadraticConvergenceModel.ofStronglyPositiveHessian H _ _ _ hH
+        J fStar γ hgrad hHess hLip
+    have hStart : StartsInConvergenceBall f fStar γ (hessianRayleighInf J fStar) :=
+      (startsInConvergenceBall_iff f fStar γ (hessianRayleighInf J fStar)).2 h0
+    exact ⟨tendsto_of_quadratic_model J f fStar hSecondDerivative hModel hNewton hStart,
+      iterate_quadratic_error_bound J f fStar hSecondDerivative hModel hNewton hStart⟩
 
 end HilbertSpace
 

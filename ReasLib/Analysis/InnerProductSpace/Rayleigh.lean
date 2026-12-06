@@ -17,6 +17,9 @@ norm is the supremum of the absolute value of its quadratic form on the
 closed unit ball. The proof uses invariance of the Rayleigh quotient under
 nonzero rescaling to evaluate it on unit vectors.
 
+For continuous linear endomorphisms, the infimum of the Rayleigh quotient on nonzero
+vectors gives the optimal quadratic-form lower bound on a nontrivial space.
+
 For algebraic linear endomorphisms, the module defines the Rayleigh quotient and its
 infimum and supremum on the nonzero vectors of a subspace.
 
@@ -31,6 +34,46 @@ public section
 open scoped InnerProduct InnerProductSpace
 
 universe u
+
+namespace ContinuousLinearMap
+
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+
+/-- The infimum of the Rayleigh quotient of a continuous linear endomorphism `T` over
+nonzero vectors. -/
+@[expose] noncomputable def rayleighInf (T : E →L[𝕜] E) : ℝ :=
+  ⨅ x : {x : E // x ≠ 0}, T.rayleighQuotient x
+
+/-- The Rayleigh infimum of `T` times the squared norm of any vector `x` is at most the
+real part of the quadratic form of `T` at `x`. -/
+theorem rayleighInf_mul_norm_sq_le_reApplyInnerSelf (T : E →L[𝕜] E) (x : E) :
+    T.rayleighInf * ‖x‖ ^ 2 ≤ T.reApplyInnerSelf x := by
+  by_cases hx : x = 0
+  · simp [hx, reApplyInnerSelf_apply]
+  · have hBdd : BddBelow (Set.range fun y : {y : E // y ≠ 0} ↦ T.rayleighQuotient y) := by
+      refine ⟨-‖T‖, ?_⟩
+      rintro _ ⟨y, rfl⟩
+      exact (abs_le.mp (T.rayleighQuotient_le_norm y)).1
+    have hle : T.rayleighInf ≤ T.rayleighQuotient x :=
+      ciInf_le hBdd (⟨x, hx⟩ : {y : E // y ≠ 0})
+    exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hx))).mp hle
+
+/-- On a nontrivial space, `μ` lies below the Rayleigh infimum of `T` exactly when
+`μ * ‖x‖ ^ 2` lies below the real part of its quadratic form for every vector `x`. -/
+theorem le_rayleighInf_iff [Nontrivial E] (T : E →L[𝕜] E) (μ : ℝ) :
+    μ ≤ T.rayleighInf ↔ ∀ x : E, μ * ‖x‖ ^ 2 ≤ T.reApplyInnerSelf x := by
+  constructor
+  · intro hμ x
+    exact (mul_le_mul_of_nonneg_right hμ (sq_nonneg ‖x‖)).trans
+      (T.rayleighInf_mul_norm_sq_le_reApplyInnerSelf x)
+  · intro h
+    obtain ⟨x₀, hx₀⟩ := exists_ne (0 : E)
+    change μ ≤ sInf (Set.range fun x : {x : E // x ≠ 0} ↦ T.rayleighQuotient x)
+    refine le_csInf ⟨T.rayleighQuotient x₀, ⟨⟨x₀, hx₀⟩, rfl⟩⟩ ?_
+    rintro _ ⟨x, rfl⟩
+    exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr x.property))).mpr (h x)
+
+end ContinuousLinearMap
 
 namespace IsSelfAdjoint
 
