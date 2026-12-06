@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Xuanzhi Ren
+Authors: ReasLib, ReasBook, Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -8,6 +8,8 @@ module
 
 public import Mathlib.MeasureTheory.Function.Holder
 public import ReasLib.Data.ENNReal.Holder
+public import Mathlib.MeasureTheory.VectorMeasure.Basic
+public import ReasLib.MeasureTheory.Function.LpIndicator
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import ReasLib.MeasureTheory.BorelSpace.Real
@@ -26,7 +28,8 @@ for `1 ≤ p ≤ ∞`. For finite `p` this map is surjective, so every
 continuous real-linear functional is represented by a unique density.
 The proof takes Radon–Nikodym derivatives of signed measures obtained by
 testing the functional on indicators in finite-measure pieces, then
-assembles them into a global density.
+assembles them into a global density. For a finite measure, evaluating the
+functional on unit indicators also defines a global signed measure directly.
 -/
 
 open MeasureTheory ENNReal
@@ -2984,5 +2987,58 @@ public theorem bijective_mul_lpPairing {p : ℝ≥0∞} [Fact (1 ≤ p)] [SigmaF
       ((mul ℝ ℝ).lpPairing μ (conjExponent p) p :
         Lp ℝ (conjExponent p) μ → StrongDual ℝ (Lp ℝ p μ)) :=
   ⟨isometry_mul_lpPairing.injective, surjective_mul_lpPairing⟩
+
+end ContinuousLinearMap
+
+namespace ContinuousLinearMap
+
+variable {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ]
+  (p : ENNReal) [Fact (1 ≤ p)]
+
+/-- On a finite measure space with `1 ≤ p < ∞`, evaluation of a bounded linear
+functional on the real `Lp` unit indicators defines a signed measure. -/
+@[expose] public def indicatorSignedMeasure (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ)) : SignedMeasure α where
+  measureOf' s := ℓ (Lp.unitIndicator μ p s)
+  empty' := by simp
+  not_measurable' s hs := by simp only [Lp.unitIndicator, dif_neg hs, map_zero]
+  m_iUnion' s hs hd := (Lp.hasSum_unitIndicator μ p hs hd hp).mapL ℓ
+
+/-- On any set, the signed measure evaluates to the functional applied to
+the total unit indicator of that set. -/
+public lemma indicatorSignedMeasure_apply (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ))
+    (s : Set α) : indicatorSignedMeasure μ p hp ℓ s = ℓ (Lp.unitIndicator μ p s) := rfl
+
+/-- Null sets have zero unit indicator in `Lp`, hence zero functional measure. -/
+public lemma indicatorSignedMeasure_absolutelyContinuous (hp : p ≠ ∞)
+    (ℓ : StrongDual ℝ (Lp ℝ p μ)) :
+    indicatorSignedMeasure μ p hp ℓ ≪ᵥ μ.toENNRealVectorMeasure := by
+  intro s hs0
+  by_cases hs : MeasurableSet s
+  · have hμs : μ s = 0 := by simpa only [Measure.toENNRealVectorMeasure_apply_measurable hs] using hs0
+    rw [indicatorSignedMeasure_apply, Lp.unitIndicator_of_measurable μ p hs]
+    have hi : indicatorConstLp p hs (measure_ne_top μ s) (1 : ℝ) = 0 := by
+      have hp0 : 0 < p := lt_of_lt_of_le zero_lt_one Fact.out
+      have hpr : 0 < p.toReal := ENNReal.toReal_pos hp0.ne' hp
+      apply norm_eq_zero.mp
+      rw [norm_indicatorConstLp hp0.ne' hp]
+      simp only [measureReal_def, hμs, ENNReal.toReal_zero, norm_one, one_mul]
+      exact Real.zero_rpow (one_div_pos.mpr hpr).ne'
+    rw [hi, map_zero]
+  · exact VectorMeasure.not_measurable _ hs
+
+/-- On a finite measure space with `1 ≤ p < ∞`, a continuous real-linear functional
+on `Lp` has a measurable, integrable Radon–Nikodym density whose set integrals
+give its values on all measurable unit indicators. -/
+public theorem exists_integrable_density_on_indicators (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ)) :
+    ∃ g : α → ℝ, Measurable g ∧ Integrable g μ ∧
+      ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ := by
+  let ν := indicatorSignedMeasure μ p hp ℓ
+  refine ⟨ν.rnDeriv μ, SignedMeasure.measurable_rnDeriv ν μ,
+    SignedMeasure.integrable_rnDeriv ν μ, ?_⟩
+  intro s hs
+  have h := congrArg (fun v : SignedMeasure α ↦ v s)
+    (SignedMeasure.withDensityᵥ_rnDeriv_eq ν μ (indicatorSignedMeasure_absolutelyContinuous μ p hp ℓ))
+  rw [withDensityᵥ_apply (SignedMeasure.integrable_rnDeriv ν μ) hs] at h
+  exact h.symm
 
 end ContinuousLinearMap

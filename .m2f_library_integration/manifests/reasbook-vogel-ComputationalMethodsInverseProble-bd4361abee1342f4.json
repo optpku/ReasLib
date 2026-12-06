@@ -1,0 +1,100 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "18d40ba0b7e7f3cfd109fe6b5ae321b2cd493d4b927955a43f10e02d5a897b08",
+      "before_sha256": "29f96f62d520507e71886517926392aebf6b19940cf05a34b1c437798b16b162",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/IndicatorMeasure.lean"
+    },
+    {
+      "after_sha256": "48271e75737d61f1ae8d94bfbaa286dd6360a29d342d5949fe837225a1103686",
+      "before_sha256": "c0fde94e44a649aeb2f540d894fe28179eb622afc0b08be6e047d3cef79d2818",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Function/LpDual.lean"
+    },
+    {
+      "after_sha256": "c21adfb40cb50d9213489c68744bc6a81d7bb885fc8b4aa06c8bb8191d7814b8",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/MeasureTheory/Function/LpIndicator.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.unitIndicator",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpIndicator.lean",
+      "source_name": "VariationalRegularization.LpDual.indicator"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.unitIndicator_of_measurable",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpIndicator.lean",
+      "source_name": "VariationalRegularization.LpDual.indicator_of_measurable"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.unitIndicator_empty",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpIndicator.lean",
+      "source_name": "VariationalRegularization.LpDual.indicator_empty"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.unitIndicator_union",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpIndicator.lean",
+      "source_name": "VariationalRegularization.LpDual.indicator_union"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.unitIndicator_finset_biUnion",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpIndicator.lean",
+      "source_name": "VariationalRegularization.LpDual.indicator_finset_iUnion"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.hasSum_unitIndicator",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpIndicator.lean",
+      "source_name": "VariationalRegularization.LpDual.hasSum_indicator"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.indicatorSignedMeasure",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.functionalMeasure"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.indicatorSignedMeasure_apply",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.functionalMeasure_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.indicatorSignedMeasure_absolutelyContinuous",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.functionalMeasure_absolutelyContinuous"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.exists_integrable_density_on_indicators",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.exists_integrable_density"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.LpDual.IndicatorMeasure",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "18d40ba0b7e7f3cfd109fe6b5ae321b2cd493d4b927955a43f10e02d5a897b08",
+  "source_digest_before": "29f96f62d520507e71886517926392aebf6b19940cf05a34b1c437798b16b162",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/IndicatorMeasure.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual/IndicatorMeasure.lean",
+      "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "ReasLib/MeasureTheory/Function/LpIndicator.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
