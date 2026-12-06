@@ -6,24 +6,30 @@ Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 
 module
 
+public import ReasLib.Analysis.Distribution.BoundedVariation.Embedding
 public import ReasLib.Analysis.Distribution.BoundedVariation.Extension
+public import ReasLib.Analysis.Distribution.TotalVariation.BoundedSets
 
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Convolution.Compactness
 import ReasLib.Analysis.Distribution.BoundedVariation.Mollification
+import ReasLib.MeasureTheory.Function.LpSeminorm
 import ReasLib.MeasureTheory.Measure.EuclideanDomain
 import ReasLib.Topology.MetricSpace.TotallyBounded
 
 /-!
-# Compactness of BV closed balls in L¹
+# Strong compactness of BV images
 
 On bounded open Euclidean domains of finite measure with a bounded BV extension,
-closed balls in BV admit finite and compact `L¹` approximations and have relatively
-compact `L¹` images.
+closed balls in BV have finite and compact `L¹` approximations and relatively
+compact L¹ images. Interpolation extends relative compactness to all strict
+subcritical Lᵖ images of BV-bounded families.
 -/
 
 public section
@@ -152,3 +158,437 @@ theorem isCompact_closure_toL1_closedBall
   exact (totallyBounded_toL1_closedBall hΩ R).closure.isCompact_of_isClosed isClosed_closure
 
 end VariationalRegularization.BV
+
+namespace VariationalRegularization.BVCompactness
+
+open scoped ENNReal
+
+variable {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+
+private lemma sub_mem_closedBall_two_mul
+    {R : ℝ}
+    {u v : BV Ω}
+    (hu : u ∈ Metric.closedBall (0 : BV Ω) R)
+    (hv : v ∈ Metric.closedBall (0 : BV Ω) R) :
+    u - v ∈ Metric.closedBall (0 : BV Ω) (2 * R) := by
+  -- Rewrite closed-ball membership as BV norm bounds.
+  rw [Metric.mem_closedBall, dist_zero_right] at hu hv ⊢
+  -- The BV triangle inequality places the difference inside the doubled-radius ball.
+  calc
+    ‖u - v‖ ≤ ‖u‖ + ‖v‖ := norm_sub_le _ _
+    _ ≤ R + R := add_le_add hu hv
+    _ = 2 * R := by rw [two_mul]
+
+private lemma subcriticalDifference_uniformCriticalBound
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    (h1d : 1 < d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (R : ℝ) :
+    ∃ C : ℝ,
+      0 ≤ C ∧
+      ∀ ⦃u v : BV Ω⦄,
+        u ∈ Metric.closedBall (0 : BV Ω) R →
+        v ∈ Metric.closedBall (0 : BV Ω) R →
+        MeasureTheory.eLpNorm (u - v).toL1 (criticalExponent d) (domainMeasure Ω) ≤
+          ENNReal.ofReal C := by
+  rcases criticalClosedBall_exactBound (d := d) (Ω := Ω) h1d hΩ (2 * R) with ⟨C, hC, hCball⟩
+  refine ⟨C, hC, ?_⟩
+  intro u v hu hv
+  -- Apply the critical estimate on the doubled closed ball.
+  exact hCball (sub_mem_closedBall_two_mul hu hv)
+
+private lemma subcriticalDifference_uniformEndpointBound
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))}
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 1))))
+    [HasBoundedBVExtension Ω]
+    (R : ℝ) :
+    ∃ C : ℝ,
+      0 ≤ C ∧
+      ∀ ⦃u v : BV Ω⦄,
+        u ∈ Metric.closedBall (0 : BV Ω) R →
+        v ∈ Metric.closedBall (0 : BV Ω) R →
+        ∀ᵐ x ∂domainMeasure Ω, ‖(u - v).toL1 x‖ ≤ C := by
+  rcases endpointClosedBall_aeBound (Ω := Ω) hΩ (2 * R) with ⟨C, hC, hCball⟩
+  refine ⟨C, hC, ?_⟩
+  intro u v hu hv
+  -- Apply the essential-supremum bound on the doubled closed ball.
+  exact hCball (sub_mem_closedBall_two_mul hu hv)
+
+private lemma subcriticalDifference_dist_eq_eLpNorm
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (u v : BV Ω) :
+    dist (toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp u)
+        (toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp v) =
+      (MeasureTheory.eLpNorm
+        ((((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+          (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ))
+        p (domainMeasure Ω)).toReal ∧
+    dist u.toL1 v.toL1 =
+      (MeasureTheory.eLpNorm
+        ((((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+          (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ))
+        1 (domainMeasure Ω)).toReal := by
+  constructor
+  · -- Identify the Lᵖ difference with the representative of the BV difference.
+    let fu := toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp u
+    let fv := toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp v
+    let fuv : (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ :=
+      ((fu - fv : MeasureTheory.Lp ℝ p (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ)
+    have hbridge :
+        MeasureTheory.eLpNorm
+            ((fu : EuclideanSpace ℝ (Fin d) → ℝ) - (fv : EuclideanSpace ℝ (Fin d) → ℝ))
+            p (domainMeasure Ω) =
+          MeasureTheory.eLpNorm fuv p (domainMeasure Ω) := by
+      -- First pass from function subtraction to the underlying `AEEqFun` of the `Lp`
+      -- difference, which is the surface where the BV representative law lives.
+      exact
+        MeasureTheory.eLpNorm_congr_ae
+          (by simpa [fu, fv, fuv] using (MeasureTheory.Lp.coeFn_sub fu fv).symm)
+    have hrep :
+        fuv =
+          (((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+            (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) := by
+      -- The strict-subcritical embedding difference carries exactly the BV difference
+      -- representative supplied by `toSubcriticalLp_sub_toAEEqFun`.
+      exact toSubcriticalLp_sub_toAEEqFun hd hΩ hp u v
+    rw [MeasureTheory.Lp.dist_def]
+    congr 1
+    calc
+      MeasureTheory.eLpNorm
+          ((fu : EuclideanSpace ℝ (Fin d) → ℝ) - (fv : EuclideanSpace ℝ (Fin d) → ℝ))
+          p (domainMeasure Ω) =
+        MeasureTheory.eLpNorm fuv p (domainMeasure Ω) := hbridge
+      _ =
+        MeasureTheory.eLpNorm
+          ((((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+            (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ)) p (domainMeasure Ω) := by
+            simpa using
+              congrArg
+                (fun z : (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ =>
+                  MeasureTheory.eLpNorm z p (domainMeasure Ω))
+                hrep
+  · -- The same transport now collapses the auxiliary `L¹` distance to the identical BV difference
+    -- representative, so both distances are measured on the same function.
+    let fuv : (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ :=
+      ((u.toL1 - v.toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ)
+    have hL1 :
+        MeasureTheory.eLpNorm
+            ((u.toL1 : EuclideanSpace ℝ (Fin d) → ℝ) -
+              (v.toL1 : EuclideanSpace ℝ (Fin d) → ℝ))
+            1 (domainMeasure Ω) =
+          MeasureTheory.eLpNorm
+            ((((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+              (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ))
+            1 (domainMeasure Ω) := by
+      calc
+        MeasureTheory.eLpNorm
+            ((u.toL1 : EuclideanSpace ℝ (Fin d) → ℝ) -
+              (v.toL1 : EuclideanSpace ℝ (Fin d) → ℝ))
+            1 (domainMeasure Ω) =
+          MeasureTheory.eLpNorm fuv 1 (domainMeasure Ω) := by
+            -- The auxiliary `L¹` metric uses the same subtraction bridge as the strict-subcritical
+            -- metric, only at exponent `1`.
+            exact
+              MeasureTheory.eLpNorm_congr_ae
+                (by simpa [fuv] using (MeasureTheory.Lp.coeFn_sub u.toL1 v.toL1).symm)
+        _ =
+          MeasureTheory.eLpNorm
+            ((((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+              (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ))
+            1 (domainMeasure Ω) := by
+            -- `BV.toL1_sub` identifies the auxiliary `L¹` difference with the same BV
+            -- representative used on the strict-subcritical side.
+            simp only [fuv, BV.toL1_sub]
+    simpa [MeasureTheory.Lp.dist_def] using congrArg ENNReal.toReal hL1
+
+private lemma subcriticalDifference_small_of_l1_small_endpoint
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))}
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 1))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent 1)
+    (R : ℝ) :
+    ∀ ε > 0, ∃ δ > 0, ∀ ⦃u v : BV Ω⦄,
+      u ∈ Metric.closedBall (0 : BV Ω) R →
+      v ∈ Metric.closedBall (0 : BV Ω) R →
+      dist u.toL1 v.toL1 < δ →
+      dist (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp u)
+        (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp v) < ε := by
+  intro ε hε
+  by_cases hp1 : p = 1
+  · subst hp1
+    refine ⟨ε, hε, ?_⟩
+    intro u v hu hv huv
+    have hu_eq :
+        toSubcriticalLp (d := 1) (Ω := Ω) (p := (1 : ENNReal)) (Nat.le_refl 1) hΩ hp u = u.toL1 := by
+      -- At exponent `1`, the endpoint strict-subcritical embedding is just the canonical `L¹` point.
+      apply Subtype.ext
+      exact
+        toSubcriticalLp_toAEEqFun
+          (d := 1) (Ω := Ω) (p := (1 : ENNReal)) (Nat.le_refl 1) hΩ hp u
+    have hv_eq :
+        toSubcriticalLp (d := 1) (Ω := Ω) (p := (1 : ENNReal)) (Nat.le_refl 1) hΩ hp v = v.toL1 := by
+      -- The same identification holds for the second endpoint BV point.
+      apply Subtype.ext
+      exact
+        toSubcriticalLp_toAEEqFun
+          (d := 1) (Ω := Ω) (p := (1 : ENNReal)) (Nat.le_refl 1) hΩ hp v
+    -- After identifying both strict-subcritical points with their `L¹` representatives, the
+    -- required estimate is exactly the assumed `L¹` closeness.
+    simpa [hu_eq, hv_eq] using huv
+  · have hp_top : p ≠ (⊤ : ENNReal) := by
+      -- In dimension `1`, strict subcriticality means exactly `p < ∞`.
+      simpa [criticalExponent_one] using (ne_of_lt hp)
+    rcases subcriticalDifference_uniformEndpointBound (Ω := Ω) hΩ R with ⟨C, hC, hCball⟩
+    let K : ℝ := max C 1
+    have hK_nonneg : 0 ≤ K := le_trans hC (le_max_left C 1)
+    have hK_pos : 0 < K := lt_of_lt_of_le zero_lt_one (le_max_right C 1)
+    have hp_ne_zero : p ≠ 0 := by
+      exact (lt_of_lt_of_le zero_lt_one (show (1 : ENNReal) ≤ p from Fact.out)).ne'
+    have hp_toReal_pos : 0 < p.toReal := ENNReal.toReal_pos hp_ne_zero hp_top
+    have hp_toReal_gt_one : 1 < p.toReal := by
+      exact
+        (ENNReal.toReal_lt_toReal ENNReal.one_ne_top hp_top).2
+          (lt_of_le_of_ne Fact.out (by simpa [eq_comm] using hp1))
+    refine ⟨ε ^ p.toReal / (K ^ (p.toReal - 1) + 1), by positivity, ?_⟩
+    intro u v hu hv huv
+    let w : (EuclideanSpace ℝ (Fin 1)) →ₘ[domainMeasure Ω] ℝ :=
+      (((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin 1)) →ₘ[domainMeasure Ω] ℝ)
+    rcases
+        subcriticalDifference_dist_eq_eLpNorm
+          (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp u v with
+      ⟨hdistp, hdist1⟩
+    have hw_bound : ∀ᵐ x ∂domainMeasure Ω, ‖w x‖ ≤ K := by
+      filter_upwards [hCball hu hv] with x hx
+      exact hx.trans (le_max_left C 1)
+    have hpow :
+        MeasureTheory.eLpNorm w p (domainMeasure Ω) ^ p.toReal ≤
+          ENNReal.ofReal (K ^ (p.toReal - 1)) *
+            MeasureTheory.eLpNorm w 1 (domainMeasure Ω) := by
+      calc
+        MeasureTheory.eLpNorm w p (domainMeasure Ω) ^ p.toReal =
+            MeasureTheory.eLpNorm (fun x ↦ ‖w x‖ ^ p.toReal) 1 (domainMeasure Ω) := by
+              rw [MeasureTheory.eLpNorm_norm_rpow (f := fun x ↦ w x) (p := (1 : ENNReal))
+                hp_toReal_pos, ENNReal.ofReal_toReal hp_top, one_mul]
+        _ ≤ ENNReal.ofReal (K ^ (p.toReal - 1)) *
+              MeasureTheory.eLpNorm (fun x ↦ w x) 1 (domainMeasure Ω) :=
+            eLpNorm_norm_rpow_one_le_of_ae_bound
+              (p := p) Fact.out hp_top hw_bound
+        _ = ENNReal.ofReal (K ^ (p.toReal - 1)) *
+              MeasureTheory.eLpNorm w 1 (domainMeasure Ω) := by rfl
+    have hw_one_ne_top :
+        MeasureTheory.eLpNorm w 1 (domainMeasure Ω) ≠ ⊤ := by
+      simpa [w, BV.toL1_sub] using MeasureTheory.Lp.eLpNorm_ne_top (u.toL1 - v.toL1)
+    have hpow_real :
+        (MeasureTheory.eLpNorm w p (domainMeasure Ω)).toReal ^ p.toReal ≤
+          K ^ (p.toReal - 1) * (MeasureTheory.eLpNorm w 1 (domainMeasure Ω)).toReal := by
+      have hKpow_nonneg : 0 ≤ K ^ (p.toReal - 1) := Real.rpow_nonneg hK_nonneg _
+      have hpow_toReal :=
+        ENNReal.toReal_mono
+          (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hw_one_ne_top)
+          hpow
+      simpa [ENNReal.toReal_rpow, ENNReal.toReal_mul, ENNReal.toReal_ofReal hKpow_nonneg] using
+        hpow_toReal
+    have hdist_pow :
+        dist
+            (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp u)
+            (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp v) ^ p.toReal ≤
+          K ^ (p.toReal - 1) * dist u.toL1 v.toL1 := by
+      simpa [w, hdistp, hdist1] using hpow_real
+    have hdist_pow_lt :
+        dist
+            (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp u)
+            (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp v) ^ p.toReal <
+          ε ^ p.toReal := by
+      calc
+        dist
+            (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp u)
+            (toSubcriticalLp (d := 1) (Ω := Ω) (p := p) (Nat.le_refl 1) hΩ hp v) ^ p.toReal ≤
+          K ^ (p.toReal - 1) * dist u.toL1 v.toL1 := hdist_pow
+        _ < K ^ (p.toReal - 1) * (ε ^ p.toReal / (K ^ (p.toReal - 1) + 1)) := by
+          gcongr
+        _ < ε ^ p.toReal := by
+          have hfrac :
+              K ^ (p.toReal - 1) / (K ^ (p.toReal - 1) + 1) < 1 := by
+            have hpow_nonneg : 0 ≤ K ^ (p.toReal - 1) := Real.rpow_nonneg hK_nonneg _
+            have hden_pos : 0 < K ^ (p.toReal - 1) + 1 := by positivity
+            exact (div_lt_one hden_pos).2 (by linarith)
+          have heps_pow_pos : 0 < ε ^ p.toReal := Real.rpow_pos_of_pos hε _
+          have hmul_lt :
+              ε ^ p.toReal * (K ^ (p.toReal - 1) / (K ^ (p.toReal - 1) + 1)) < ε ^ p.toReal := by
+            nlinarith [mul_lt_mul_of_pos_left hfrac heps_pow_pos]
+          have hrewrite :
+              K ^ (p.toReal - 1) * (ε ^ p.toReal / (K ^ (p.toReal - 1) + 1)) =
+                ε ^ p.toReal * (K ^ (p.toReal - 1) / (K ^ (p.toReal - 1) + 1)) := by
+            ring
+          rw [hrewrite]
+          exact hmul_lt
+    -- Compare `p`-powers on nonnegative distances, then peel off the positive exponent `p.toReal`.
+    exact
+      (Real.rpow_lt_rpow_iff dist_nonneg (le_of_lt hε) hp_toReal_pos).1
+        (by simpa using hdist_pow_lt)
+
+private lemma subcriticalDifference_small_of_l1_small
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (R : ℝ) :
+    ∀ ε > 0, ∃ δ > 0, ∀ ⦃u v : BV Ω⦄,
+      u ∈ Metric.closedBall (0 : BV Ω) R →
+      v ∈ Metric.closedBall (0 : BV Ω) R →
+      dist u.toL1 v.toL1 < δ →
+      dist (toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp u)
+        (toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp v) < ε := by
+  intro ε hε
+  by_cases hp1 : p = 1
+  · subst hp1
+    refine ⟨ε, hε, ?_⟩
+    intro u v hu hv huv
+    have hu_eq :
+        toSubcriticalLp (d := d) (Ω := Ω) (p := (1 : ENNReal)) hd hΩ hp u = u.toL1 := by
+      -- At exponent `1`, the strict-subcritical embedding is exactly the canonical `L¹` point.
+      apply Subtype.ext
+      exact toSubcriticalLp_toAEEqFun (d := d) (Ω := Ω) (p := (1 : ENNReal)) hd hΩ hp u
+    have hv_eq :
+        toSubcriticalLp (d := d) (Ω := Ω) (p := (1 : ENNReal)) hd hΩ hp v = v.toL1 := by
+      -- The same identification holds for the second BV point.
+      apply Subtype.ext
+      exact toSubcriticalLp_toAEEqFun (d := d) (Ω := Ω) (p := (1 : ENNReal)) hd hΩ hp v
+    -- After identifying both strict-subcritical points with their `L¹` representatives, the
+    -- desired estimate is exactly the assumed `L¹` closeness.
+    simpa [hu_eq, hv_eq] using huv
+  · -- Interpolate with the endpoint bound when `d = 1` and the finite critical bound otherwise.
+    by_cases hd1 : d = 1
+    · subst hd1
+      exact
+        subcriticalDifference_small_of_l1_small_endpoint
+          (Ω := Ω) (p := p) hΩ hp R ε hε
+    · -- Apply the L¹/Lᵠ interpolation modulus to the BV difference at the finite critical exponent.
+      have h1d : 1 < d := lt_of_le_of_ne hd (by simpa [eq_comm] using hd1)
+      have hqcrit_top : criticalExponent d ≠ (⊤ : ENNReal) := by
+        rw [criticalExponent_eq_div_of_ne_one (d := d) hd1]
+        exact ENNReal.div_ne_top ENNReal.coe_ne_top (by exact_mod_cast Nat.sub_ne_zero_of_lt h1d)
+      have hp_top : p ≠ (⊤ : ENNReal) := by
+        intro hp_top
+        exact (not_lt_of_ge (hp_top ▸ le_top)).elim hp
+      have hp_toReal_gt_one : 1 < p.toReal := by
+        exact
+          (ENNReal.toReal_lt_toReal ENNReal.one_ne_top hp_top).2
+            (lt_of_le_of_ne Fact.out (by simpa [eq_comm] using hp1))
+      have hp_toReal_lt_crit :
+          p.toReal < (criticalExponent d).toReal := by
+        exact (ENNReal.toReal_lt_toReal hp_top hqcrit_top).2 hp
+      rcases subcriticalDifference_uniformCriticalBound (d := d) (Ω := Ω) h1d hΩ R with
+        ⟨C, hC, hCball⟩
+      rcases
+          eLpNorm_toReal_lt_of_one_small_of_high_le
+            (μ := domainMeasure Ω)
+            (p := p)
+            (q := criticalExponent d)
+            hp_toReal_gt_one
+            hp_toReal_lt_crit
+            hqcrit_top
+            hC
+            ε hε with
+        ⟨δ, hδ, hδprop⟩
+      refine ⟨δ, hδ, ?_⟩
+      intro u v hu hv huv
+      let w : (EuclideanSpace ℝ (Fin d)) → ℝ :=
+        fun x ↦
+          ((((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+            (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) x)
+      have hw1 : MeasureTheory.MemLp w 1 (domainMeasure Ω) := by
+        simpa [w] using MeasureTheory.Lp.memLp ((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
+      have hwq :
+          MeasureTheory.MemLp w (criticalExponent d) (domainMeasure Ω) := by
+        refine ⟨?_, ?_⟩
+        · simpa [w] using
+            (MeasureTheory.Lp.memLp ((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))).aestronglyMeasurable
+        · exact lt_of_le_of_lt (hCball hu hv) ENNReal.ofReal_lt_top
+      rcases
+          subcriticalDifference_dist_eq_eLpNorm
+            (d := d) (Ω := Ω) (p := p) hd hΩ hp u v with
+        ⟨hdistp, hdist1⟩
+      have huv' :
+          (MeasureTheory.eLpNorm w 1 (domainMeasure Ω)).toReal < δ := by
+        simpa [w, hdist1] using huv
+      have hdistp' :
+          (MeasureTheory.eLpNorm w p (domainMeasure Ω)).toReal < ε :=
+        hδprop hw1 hwq (by simpa [w] using hCball hu hv) huv'
+      simpa [w, hdistp] using hdistp'
+
+/-- On a bounded open domain of finite measure with bounded BV extension, a BV closed ball
+has totally bounded image in Lᵖ for every strictly subcritical exponent `p ≥ 1`. -/
+lemma totallyBounded_subcriticalLpImage_closedBall
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (R : ℝ) :
+    TotallyBounded (subcriticalLpImage hd hΩ hp (Metric.closedBall (0 : BV Ω) R)) := by
+  rw [subcriticalLpImage_eq_image]
+  exact Metric.totallyBounded_image_of_dist_control
+    (BV.totallyBounded_toL1_closedBall hΩ R)
+    (subcriticalDifference_small_of_l1_small hd hΩ hp R)
+
+/-- On a bounded open domain of finite measure with bounded BV extension, the
+Lᵖ image of a BV closed ball has compact closure for `1 ≤ p < criticalExponent d`. -/
+lemma isCompact_closure_subcriticalLpImage_closedBall
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (R : ℝ) :
+    IsCompact (closure (subcriticalLpImage hd hΩ hp (Metric.closedBall (0 : BV Ω) R))) := by
+  exact (totallyBounded_subcriticalLpImage_closedBall hd hΩ hp R).closure.isCompact_of_isClosed
+    isClosed_closure
+
+/-- On a bounded open domain of finite measure with bounded BV extension in positive
+dimension, a BV-bounded family has compact closure in Lᵖ for every exponent
+`1 ≤ p < criticalExponent d`. -/
+theorem isCompact_closure_subcriticalLpImage
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (S : Set (BV Ω))
+    (hS : IsBVBounded (BV.toL1 '' S))
+    (hp : p < criticalExponent d) :
+    IsCompact (closure (subcriticalLpImage hd hΩ hp S)) := by
+  -- The BV-bounded family lies in a single BV closed ball.
+  rcases BV.subset_closedBall_of_isBVBounded S hS with ⟨R, hR⟩
+  have hmono :
+      subcriticalLpImage hd hΩ hp S ⊆
+        subcriticalLpImage hd hΩ hp (Metric.closedBall (0 : BV Ω) R) := by
+    exact subcriticalLpImage_mono (d := d) (Ω := Ω) (p := p) hd hΩ hp hR
+  -- The closure of the smaller image is a closed subset of the compact closed-ball image.
+  exact
+    (isCompact_closure_subcriticalLpImage_closedBall (d := d) (Ω := Ω) (p := p) hd hΩ hp R).of_isClosed_subset
+      isClosed_closure (closure_mono hmono)
+
+end VariationalRegularization.BVCompactness

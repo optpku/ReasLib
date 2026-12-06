@@ -6,6 +6,7 @@ Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 
 module
 
+public import ReasLib.Analysis.Distribution.BoundedVariation.Normed
 public import ReasLib.Analysis.Distribution.TotalVariation.Basic
 
 /-!
@@ -13,7 +14,8 @@ public import ReasLib.Analysis.Distribution.TotalVariation.Basic
 
 A set of `L¹` functions on an open Euclidean domain is BV-bounded if the sum of the
 `L¹` norm and distributional total variation admits a common real upper bound on the set.
-The bound also applies to every subset.
+The bound also applies to every subset and places the corresponding BV functions
+in a closed ball for the BV norm.
 -/
 
 public section
@@ -52,5 +54,28 @@ theorem IsBVBounded.mono
     IsBVBounded S := by
   rcases hT with ⟨C, hC⟩
   exact ⟨C, fun {_f} hfS ↦ hC (hST hfS)⟩
+
+/-- A family whose L¹ norms plus distributional total variations are uniformly bounded
+is contained in a zero-centered closed ball for the BV norm. -/
+lemma BV.subset_closedBall_of_isBVBounded
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (S : Set (BV Ω))
+    (hS : IsBVBounded (BV.toL1 '' S)) :
+    ∃ R : ℝ, S ⊆ Metric.closedBall (0 : BV Ω) R := by
+  rcases hS.norm_add_totalVariation_le with ⟨C, hC⟩
+  refine ⟨max C 0, ?_⟩
+  intro u hu
+  -- Convert the `‖·‖ + TV` estimate into a bound for the BV norm of `u`.
+  rw [Metric.mem_closedBall, dist_zero_right]
+  have hbound :
+      ((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1 ≤ (C : EReal) := by
+    exact hC ⟨u, hu, rfl⟩
+  have hbot :
+      (((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1) ≠ ⊥ := by
+    exact (EReal.add_ne_bot_iff).2 ⟨EReal.coe_ne_bot ‖u.toL1‖, BV.lpTotalVariation_ne_bot u⟩
+  have hnorm : ‖u‖ ≤ C := by
+    rw [BV.norm_def]
+    exact EReal.toReal_le_toReal hbound hbot (EReal.coe_ne_top C)
+  exact hnorm.trans (le_max_left C 0)
 
 end VariationalRegularization

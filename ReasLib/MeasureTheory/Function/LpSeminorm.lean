@@ -9,11 +9,14 @@ module
 public import Mathlib.Analysis.Seminorm
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import ReasLib.Topology.Algebra.Support
@@ -30,7 +33,8 @@ the essential supremum as the exponent tends to infinity. The module also
 gives an `L¹` formula for indicators and an error bound for cutting off an
 approximant by a function equal to one on the target’s support. Uniform
 convergence with eventual support in a set of finite measure gives an
-extended `L²` limit.
+extended `L²` limit. An additive interpolation bound controls intermediate
+seminorms by an L¹ seminorm and a finite higher-exponent seminorm.
 -/
 
 @[expose] public section
@@ -527,5 +531,329 @@ lemma eLpNorm_indicator_one_eq_setLIntegral_abs (f : α → ℝ) {s : Set α} (h
   refine lintegral_congr_ae ?_
   filter_upwards with x
   simp [Real.enorm_eq_ofReal_abs]
+
+/-- An almost-everywhere bound `‖f x‖ ≤ C` bounds the L¹ seminorm of
+`x ↦ ‖f x‖ ^ p.toReal` by `C ^ (p.toReal - 1)` times the L¹ seminorm of `f`
+for `1 ≤ p < ∞`. -/
+lemma eLpNorm_norm_rpow_one_le_of_ae_bound
+    {α : Type*}
+    {_m : MeasurableSpace α}
+    {μ : MeasureTheory.Measure α}
+    {p : ENNReal}
+    (hp1 : 1 ≤ p)
+    (hp_top : p ≠ (⊤ : ENNReal))
+    {f : α → ℝ}
+    {C : ℝ}
+    (hbound : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
+    MeasureTheory.eLpNorm (fun x ↦ ‖f x‖ ^ p.toReal) 1 μ ≤
+      ENNReal.ofReal (C ^ (p.toReal - 1)) * MeasureTheory.eLpNorm f 1 μ := by
+  have hp_pow_nonneg : 0 ≤ p.toReal - 1 := by
+    have hp_toReal : 1 ≤ p.toReal := ENNReal.toReal_mono hp_top hp1
+    linarith
+  -- Compare the pointwise `p`-power by peeling off one factor of `‖f x‖`.
+  have hpointwise :
+      ∀ᵐ x ∂μ, ‖‖f x‖ ^ p.toReal‖ ≤ C ^ (p.toReal - 1) * ‖f x‖ := by
+    filter_upwards [hbound] with x hx
+    have hfx_nonneg : 0 ≤ ‖f x‖ := norm_nonneg _
+    calc
+      ‖‖f x‖ ^ p.toReal‖ = ‖f x‖ ^ p.toReal := by
+        rw [Real.norm_of_nonneg (Real.rpow_nonneg hfx_nonneg _)]
+      _ = ‖f x‖ ^ ((p.toReal - 1) + 1) := by rw [sub_add_cancel]
+      _ = ‖f x‖ ^ (p.toReal - 1) * ‖f x‖ := by
+        rw [Real.rpow_add_of_nonneg hfx_nonneg hp_pow_nonneg zero_le_one, Real.rpow_one]
+      _ ≤ C ^ (p.toReal - 1) * ‖f x‖ := by
+        exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hfx_nonneg hx hp_pow_nonneg) hfx_nonneg
+  -- Apply the monotonicity lemma at exponent `1`.
+  exact
+    MeasureTheory.eLpNorm_le_mul_eLpNorm_of_ae_le_mul hpointwise 1
+
+private lemma intermediatePower_le_thresholdLinear_add_highPower
+    {x T a b : ℝ}
+    (hx : 0 ≤ x)
+    (hT : 0 < T)
+    (ha_one : 1 < a)
+    (hab : a < b) :
+    x ^ a ≤ T ^ (a - 1) * x + T ^ (a - b) * x ^ b := by
+  by_cases hxt : x ≤ T
+  · have ha_sub_nonneg : 0 ≤ a - 1 := by linarith
+    have hxa :
+        x ^ a = x ^ (a - 1) * x := by
+      simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
+        (Real.rpow_add_of_nonneg hx ha_sub_nonneg zero_le_one (x := x))
+    have hpow :
+        x ^ (a - 1) ≤ T ^ (a - 1) := Real.rpow_le_rpow hx hxt ha_sub_nonneg
+    have htail_nonneg : 0 ≤ T ^ (a - b) * x ^ b := by
+      positivity
+    -- On the region `x ≤ T`, absorb the whole `x^a` term into the linear threshold part.
+    calc
+      x ^ a = x ^ (a - 1) * x := hxa
+      _ ≤ T ^ (a - 1) * x := by gcongr
+      _ ≤ T ^ (a - 1) * x + T ^ (a - b) * x ^ b := by linarith
+  · have hTx : T ≤ x := le_of_not_ge hxt
+    have hx_pos : 0 < x := lt_of_lt_of_le hT hTx
+    have hxb_nonneg : 0 ≤ x ^ b := Real.rpow_nonneg hx b
+    have hlin_nonneg : 0 ≤ T ^ (a - 1) * x := by
+      positivity
+    have hpow :
+        x ^ (a - b) ≤ T ^ (a - b) := by
+      exact Real.rpow_le_rpow_of_nonpos hT hTx (by linarith)
+    have hxa :
+        x ^ a = x ^ b * x ^ (a - b) := by
+      simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
+        (Real.rpow_add hx_pos b (a - b))
+    -- On the tail `T ≤ x`, keep the high-power part and bound the negative exponent by monotonicity.
+    calc
+      x ^ a = x ^ b * x ^ (a - b) := hxa
+      _ ≤ x ^ b * T ^ (a - b) := by gcongr
+      _ = T ^ (a - b) * x ^ b := by ring
+      _ ≤ T ^ (a - 1) * x + T ^ (a - b) * x ^ b := by linarith
+
+/-- For a function in L¹ and Lᵠ with `1 < p.toReal < q.toReal` and finite `q`, a
+positive threshold bounds the `p.toReal` power of its Lᵖ seminorm by a weighted
+sum of its L¹ seminorm and the `q.toReal` power of its Lᵠ seminorm. -/
+lemma eLpNorm_rpow_le_one_add_high
+    {α : Type*}
+    {_m : MeasurableSpace α}
+    {μ : MeasureTheory.Measure α}
+    {w : α → ℝ}
+    {p q : ENNReal}
+    (hw1 : MeasureTheory.MemLp w 1 μ)
+    (hwq : MeasureTheory.MemLp w q μ)
+    (hp_one : 1 < p.toReal)
+    (hpq : p.toReal < q.toReal)
+    (hq_top : q ≠ (⊤ : ENNReal))
+    {T : ℝ}
+    (hT : 0 < T) :
+    (MeasureTheory.eLpNorm w p μ).toReal ^ p.toReal ≤
+      T ^ (p.toReal - 1) * (MeasureTheory.eLpNorm w 1 μ).toReal +
+        T ^ (p.toReal - q.toReal) * (MeasureTheory.eLpNorm w q μ).toReal ^ q.toReal := by
+  have hp_top : p ≠ (⊤ : ENNReal) := by
+    intro hp_top
+    rw [hp_top, ENNReal.toReal_top] at hp_one
+    linarith
+  have hp_ne_zero : p ≠ 0 := by
+    intro hp_zero
+    rw [hp_zero, ENNReal.toReal_zero] at hp_one
+    linarith
+  have hp_toReal_pos : 0 < p.toReal := by linarith
+  have hq_toReal_pos : 0 < q.toReal := lt_trans hp_toReal_pos hpq
+  have hq_ne_zero : q ≠ 0 := by
+    intro hq_zero
+    simp [hq_zero] at hq_toReal_pos
+  -- The real-variable threshold split is now isolated in
+  -- `intermediatePower_le_thresholdLinear_add_highPower`; the remaining work is to transport that
+  -- inequality through `MeasureTheory.eLpNorm_one_eq_lintegral_enorm` and
+  -- `MeasureTheory.eLpNorm_norm_rpow`.
+  let A : ℝ := T ^ (p.toReal - 1)
+  let B : ℝ := T ^ (p.toReal - q.toReal)
+  have hA_nonneg : 0 ≤ A := by
+    -- The low-amplitude threshold coefficient is nonnegative because `T > 0`.
+    dsimp [A]
+    positivity
+  have hB_nonneg : 0 ≤ B := by
+    -- The high-power threshold coefficient is also nonnegative on the positive threshold.
+    dsimp [B]
+    positivity
+  have hw_enorm_aemeas : AEMeasurable (fun x ↦ ‖w x‖ₑ) μ := hw1.enorm.aemeasurable
+  have hwq_rpow_aemeas : AEMeasurable (fun x ↦ ‖w x‖ₑ ^ q.toReal) μ := by
+    -- The `q`-power tail is measurable because the `L^q` datum already controls the norm field.
+    exact hwq.enorm.aemeasurable.pow_const q.toReal
+  have hpointwise :
+      ∀ᵐ x ∂μ, ‖w x‖ₑ ^ p.toReal ≤
+        ENNReal.ofReal A * ‖w x‖ₑ + ENNReal.ofReal B * ‖w x‖ₑ ^ q.toReal := by
+    filter_upwards with x
+    -- Lift the real threshold split to the `ℝ≥0∞` integrand surface used by `eLpNorm`.
+    have hx :
+        ENNReal.ofReal (‖w x‖ ^ p.toReal) ≤
+          ENNReal.ofReal (A * ‖w x‖ + B * ‖w x‖ ^ q.toReal) := by
+      exact
+        ENNReal.ofReal_le_ofReal
+          (intermediatePower_le_thresholdLinear_add_highPower
+            (x := ‖w x‖)
+            (T := T)
+            (a := p.toReal)
+            (b := q.toReal)
+            (norm_nonneg _)
+            hT
+            hp_one
+            hpq)
+    have hAx_nonneg : 0 ≤ A * ‖w x‖ := by positivity
+    have hBx_nonneg : 0 ≤ B * ‖w x‖ ^ q.toReal := by positivity
+    have hnorm_enorm : ‖w x‖ₑ = ENNReal.ofReal ‖w x‖ := by
+      simpa using (ofReal_norm (w x)).symm
+    calc
+      ‖w x‖ₑ ^ p.toReal = ENNReal.ofReal (‖w x‖ ^ p.toReal) := by
+        rw [hnorm_enorm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg (w x)) ENNReal.toReal_nonneg]
+      _ ≤ ENNReal.ofReal (A * ‖w x‖ + B * ‖w x‖ ^ q.toReal) := hx
+      _ = ENNReal.ofReal A * ‖w x‖ₑ + ENNReal.ofReal B * ‖w x‖ₑ ^ q.toReal := by
+        rw [ENNReal.ofReal_add hAx_nonneg hBx_nonneg]
+        rw [ENNReal.ofReal_mul hA_nonneg, ENNReal.ofReal_mul hB_nonneg]
+        rw [hnorm_enorm, ENNReal.ofReal_rpow_of_nonneg (norm_nonneg (w x)) ENNReal.toReal_nonneg]
+  have hlintegral :
+      ∫⁻ x, ‖w x‖ₑ ^ p.toReal ∂μ ≤
+        ENNReal.ofReal A * ∫⁻ x, ‖w x‖ₑ ∂μ +
+          ENNReal.ofReal B * ∫⁻ x, ‖w x‖ₑ ^ q.toReal ∂μ := by
+    -- Integrate the pointwise threshold decomposition and pull constants outside the lintegrals.
+    calc
+      ∫⁻ x, ‖w x‖ₑ ^ p.toReal ∂μ ≤
+          ∫⁻ x, (ENNReal.ofReal A * ‖w x‖ₑ + ENNReal.ofReal B * ‖w x‖ₑ ^ q.toReal) ∂μ :=
+        MeasureTheory.lintegral_mono_ae hpointwise
+      _ = ∫⁻ x, ENNReal.ofReal A * ‖w x‖ₑ ∂μ +
+            ∫⁻ x, ENNReal.ofReal B * ‖w x‖ₑ ^ q.toReal ∂μ := by
+          rw [MeasureTheory.lintegral_add_right' _ (hwq_rpow_aemeas.const_mul _)]
+      _ = ENNReal.ofReal A * ∫⁻ x, ‖w x‖ₑ ∂μ +
+            ENNReal.ofReal B * ∫⁻ x, ‖w x‖ₑ ^ q.toReal ∂μ := by
+          rw [MeasureTheory.lintegral_const_mul'' _ hw_enorm_aemeas,
+            MeasureTheory.lintegral_const_mul'' _ hwq_rpow_aemeas]
+  have hqpow :
+      ∫⁻ x, ‖w x‖ₑ ^ q.toReal ∂μ =
+        MeasureTheory.eLpNorm w q μ ^ q.toReal := by
+    -- Rewrite the `q`-power lintegral back to the canonical `eLpNorm` quantity.
+    rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hq_ne_zero hq_top]
+    rw [← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hq_toReal_pos.ne', ENNReal.rpow_one]
+  have hpow :
+      MeasureTheory.eLpNorm w p μ ^ p.toReal ≤
+        ENNReal.ofReal A * MeasureTheory.eLpNorm w 1 μ +
+          ENNReal.ofReal B * (MeasureTheory.eLpNorm w q μ ^ q.toReal) := by
+    -- Express both sides on the same `lintegral` surface before returning to `eLpNorm`.
+    calc
+      MeasureTheory.eLpNorm w p μ ^ p.toReal = ∫⁻ x, ‖w x‖ₑ ^ p.toReal ∂μ := by
+        rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top]
+        rw [← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hp_toReal_pos.ne', ENNReal.rpow_one]
+      _ ≤ ENNReal.ofReal A * ∫⁻ x, ‖w x‖ₑ ∂μ +
+            ENNReal.ofReal B * ∫⁻ x, ‖w x‖ₑ ^ q.toReal ∂μ := hlintegral
+      _ = ENNReal.ofReal A * MeasureTheory.eLpNorm w 1 μ +
+            ENNReal.ofReal B * (MeasureTheory.eLpNorm w q μ ^ q.toReal) := by
+          rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm, hqpow]
+  have hqpow_ne_top : MeasureTheory.eLpNorm w q μ ^ q.toReal ≠ ⊤ := by
+    -- The `L^q` hypothesis guarantees finiteness of the high-power tail term.
+    exact ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg (ne_of_lt hwq.2)
+  have hleft_ne_top :
+      ENNReal.ofReal A * MeasureTheory.eLpNorm w 1 μ ≠ ⊤ := by
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ne_of_lt hw1.2)
+  have hright_ne_top :
+      ENNReal.ofReal B * (MeasureTheory.eLpNorm w q μ ^ q.toReal) ≠ ⊤ := by
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hqpow_ne_top
+  have hpow_toReal :=
+    ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hleft_ne_top, hright_ne_top⟩) hpow
+  -- Move back from `ℝ≥0∞` to the real-valued `toReal` norm surface used by the target statement.
+  simpa [A, B, ENNReal.toReal_rpow, ENNReal.toReal_mul, ENNReal.toReal_ofReal hA_nonneg,
+    ENNReal.toReal_ofReal hB_nonneg, ENNReal.toReal_add hleft_ne_top hright_ne_top] using
+    hpow_toReal
+
+private lemma interpolationThresholdChoice
+    {a b C ε : ℝ}
+    (_ha : 1 < a)
+    (hab : a < b)
+    (hC : 0 ≤ C)
+    (hε : 0 < ε) :
+    ∃ T > 0, ∃ δ > 0,
+      T ^ (a - 1) * δ + T ^ (a - b) * C ^ b < ε ^ a := by
+  have hab_pos : 0 < b - a := sub_pos.mpr hab
+  have hεa_half_pos : 0 < ε ^ a / 2 := by
+    positivity
+  have htail_tendsto :
+      Filter.Tendsto (fun T : ℝ ↦ T ^ (a - b) * C ^ b) Filter.atTop (nhds 0) := by
+    -- The negative exponent `a - b` forces the tail term to vanish as `T → ∞`.
+    have hpow_tendsto : Filter.Tendsto (fun T : ℝ ↦ T ^ (a - b)) Filter.atTop (nhds 0) := by
+      simpa [sub_eq_add_neg, add_comm] using tendsto_rpow_neg_atTop hab_pos
+    simpa [mul_comm] using hpow_tendsto.mul_const (C ^ b)
+  have htail_eventually :
+      ∀ᶠ T : ℝ in Filter.atTop, 1 ≤ T ∧ T ^ (a - b) * C ^ b < ε ^ a / 2 := by
+    filter_upwards [Filter.eventually_ge_atTop (1 : ℝ),
+      htail_tendsto.eventually (Metric.ball_mem_nhds 0 hεa_half_pos)] with T hT hball
+    constructor
+    · exact hT
+    · have hT_nonneg : 0 ≤ T := le_trans (by norm_num) hT
+      have htail_nonneg : 0 ≤ T ^ (a - b) * C ^ b := by
+        positivity
+      -- Once `T` is positive, the ball estimate around `0` is the desired upper bound.
+      simpa [Metric.mem_ball, Real.dist_eq, sub_zero, abs_mul,
+        abs_of_nonneg (Real.rpow_nonneg hT_nonneg _), abs_of_nonneg (Real.rpow_nonneg hC _),
+        abs_of_nonneg htail_nonneg] using hball
+  rcases Filter.eventually_atTop.1 htail_eventually with ⟨T, hT⟩
+  have hT_ge : 1 ≤ T := (hT T le_rfl).1
+  have htail_lt : T ^ (a - b) * C ^ b < ε ^ a / 2 := (hT T le_rfl).2
+  have hT_pos : 0 < T := lt_of_lt_of_le zero_lt_one hT_ge
+  let δ : ℝ := (ε ^ a / 2) / T ^ (a - 1)
+  have hTpow_pos : 0 < T ^ (a - 1) := Real.rpow_pos_of_pos hT_pos _
+  have hδ_pos : 0 < δ := by
+    -- Spend half of the `ε^a` budget on the `L¹` contribution.
+    dsimp [δ]
+    positivity
+  refine ⟨T, hT_pos, δ, hδ_pos, ?_⟩
+  have hmain :
+      T ^ (a - 1) * δ = ε ^ a / 2 := by
+    -- The chosen `δ` makes the threshold-linear term exactly half of the target budget.
+    rw [show δ = (ε ^ a / 2) / T ^ (a - 1) by rfl, mul_div_cancel₀ _ hTpow_pos.ne']
+  calc
+    T ^ (a - 1) * δ + T ^ (a - b) * C ^ b
+        = ε ^ a / 2 + T ^ (a - b) * C ^ b := by rw [hmain]
+    _ < ε ^ a / 2 + ε ^ a / 2 := add_lt_add_right htail_lt _
+    _ = ε ^ a := by ring
+
+/-- For `1 < p.toReal < q.toReal` with finite `q`, a uniform Lᵠ bound makes the
+Lᵖ seminorm uniformly small when the L¹ seminorm is sufficiently small. -/
+lemma eLpNorm_toReal_lt_of_one_small_of_high_le
+    {α : Type*}
+    {_m : MeasurableSpace α}
+    {μ : MeasureTheory.Measure α}
+    {p q : ENNReal}
+    (hp_one : 1 < p.toReal)
+    (hpq : p.toReal < q.toReal)
+    (hq_top : q ≠ (⊤ : ENNReal))
+    {C : ℝ}
+    (hC : 0 ≤ C) :
+    ∀ ε > 0, ∃ δ > 0,
+      ∀ ⦃w : α → ℝ⦄,
+        MeasureTheory.MemLp w 1 μ →
+        MeasureTheory.MemLp w q μ →
+        MeasureTheory.eLpNorm w q μ ≤ ENNReal.ofReal C →
+        (MeasureTheory.eLpNorm w 1 μ).toReal < δ →
+        (MeasureTheory.eLpNorm w p μ).toReal < ε := by
+  intro ε hε
+  -- Choose a threshold for the high-exponent bound, then apply the seminorm inequality.
+  rcases interpolationThresholdChoice hp_one hpq hC hε with ⟨T, hT, δ, hδ, hchoice⟩
+  refine ⟨δ, hδ, ?_⟩
+  intro w hw1 hwq hwq_bound hw1_small
+  have hq_toReal_le :
+      (MeasureTheory.eLpNorm w q μ).toReal ≤ C := by
+    -- The uniform `L^q` bound is stored as an `ℝ≥0∞` inequality, so convert it once to `ℝ`.
+    exact ENNReal.toReal_le_of_le_ofReal hC hwq_bound
+  have hq_toReal_rpow_le :
+      (MeasureTheory.eLpNorm w q μ).toReal ^ q.toReal ≤ C ^ q.toReal := by
+    -- Raise the converted `L^q` bound to the interpolation exponent.
+    exact Real.rpow_le_rpow ENNReal.toReal_nonneg hq_toReal_le ENNReal.toReal_nonneg
+  have hp_interp :=
+    eLpNorm_rpow_le_one_add_high
+      (w := w) (p := p) (q := q) hw1 hwq hp_one hpq hq_top hT
+  have hlow :
+      T ^ (p.toReal - 1) * (MeasureTheory.eLpNorm w 1 μ).toReal <
+        T ^ (p.toReal - 1) * δ := by
+    -- The chosen `δ` makes the low-order term arbitrarily small.
+    exact mul_lt_mul_of_pos_left hw1_small (by positivity)
+  have hhigh :
+      T ^ (p.toReal - q.toReal) * (MeasureTheory.eLpNorm w q μ).toReal ^ q.toReal ≤
+        T ^ (p.toReal - q.toReal) * C ^ q.toReal := by
+    -- The uniform `L^q` bound controls the high-order interpolation term.
+    exact mul_le_mul_of_nonneg_left hq_toReal_rpow_le (by positivity)
+  have hp_pow_lt :
+      (MeasureTheory.eLpNorm w p μ).toReal ^ p.toReal < ε ^ p.toReal := by
+    calc
+      (MeasureTheory.eLpNorm w p μ).toReal ^ p.toReal ≤
+          T ^ (p.toReal - 1) * (MeasureTheory.eLpNorm w 1 μ).toReal +
+            T ^ (p.toReal - q.toReal) * (MeasureTheory.eLpNorm w q μ).toReal ^ q.toReal :=
+        hp_interp
+      _ < T ^ (p.toReal - 1) * δ + T ^ (p.toReal - q.toReal) * C ^ q.toReal :=
+        add_lt_add_of_lt_of_le hlow hhigh
+      _ < ε ^ p.toReal := hchoice
+  by_contra hp_not_lt
+  have hε_le : ε ≤ (MeasureTheory.eLpNorm w p μ).toReal := le_of_not_gt hp_not_lt
+  have hε_pow_le :
+      ε ^ p.toReal ≤ (MeasureTheory.eLpNorm w p μ).toReal ^ p.toReal := by
+    -- Positive exponents preserve order on the nonnegative norm surface.
+    have hp_nonneg : 0 ≤ p.toReal := by linarith
+    exact Real.rpow_le_rpow hε.le hε_le hp_nonneg
+  exact (not_lt_of_ge hε_pow_le) hp_pow_lt
 
 end MeasureTheory

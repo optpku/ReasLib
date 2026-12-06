@@ -17,7 +17,8 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 On bounded open Euclidean domains with bounded BV extension, the canonical
 embeddings into Lᵖ up to the critical exponent preserve the underlying
 almost-everywhere class. They give strong, critical weak, and one-dimensional
-endpoint weak-* images of BV subsets.
+endpoint weak-* images of BV subsets. At strict subcritical exponents, the
+embedding preserves the almost-everywhere class of differences.
 -/
 
 public section
@@ -164,6 +165,72 @@ theorem lpImage_mono
     (S : Set (BV Ω)) :
     Set (MeasureTheory.Lp ℝ p (domainMeasure Ω)) :=
   lpImage hd hΩ (le_of_lt hp) S
+
+/-- The difference of two subcritical Lᵖ images represents the same almost-everywhere
+class as the L¹ representative of the BV difference. -/
+lemma toSubcriticalLp_sub_toAEEqFun
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (u v : BV Ω) :
+    (((toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp u -
+        toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp v :
+          MeasureTheory.Lp ℝ p (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ)) =
+      (((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) := by
+  -- Compare the two `AEEqFun` representatives pointwise almost everywhere.
+  apply MeasureTheory.AEEqFun.ext
+  filter_upwards with x
+  -- The strict-subcritical packaging is transparent on the underlying `L¹(Ω)` representatives.
+  simp [toSubcriticalLp_toAEEqFun, BV.toL1_sub]
+
+/-- At a strictly subcritical exponent, the canonical BV-to-Lᵖ map agrees pointwise
+with the strict subcritical embedding. -/
+lemma toLp_eq_toSubcriticalLp
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (u : BV Ω) :
+    toLp (d := d) (Ω := Ω) (p := p) hd hΩ (le_of_lt hp) u =
+      toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp u := by
+  apply Subtype.ext
+  -- Both `Lp` points are represented by the same canonical `L¹` function.
+  calc
+    ((toLp (d := d) (Ω := Ω) (p := p) hd hΩ (le_of_lt hp) u :
+        MeasureTheory.Lp ℝ p (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) =
+      ((u.toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
+        (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) := by
+          exact toLp_toAEEqFun (d := d) (Ω := Ω) (p := p) hd hΩ (le_of_lt hp) u
+    _ =
+      ((toSubcriticalLp (d := d) (Ω := Ω) (p := p) hd hΩ hp u :
+          MeasureTheory.Lp ℝ p (domainMeasure Ω)) :
+          (EuclideanSpace ℝ (Fin d)) →ₘ[domainMeasure Ω] ℝ) := by
+            exact (toSubcriticalLp_toAEEqFun (d := d) (Ω := Ω) (p := p) hd hΩ hp u).symm
+
+/-- The strictly subcritical Lᵖ image of a BV subset is its set image under
+the strictly subcritical embedding. -/
+theorem subcriticalLpImage_eq_image
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
+    {p : ENNReal}
+    [Fact (1 ≤ p)]
+    (hd : 1 ≤ d)
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    [HasBoundedBVExtension Ω]
+    (hp : p < criticalExponent d)
+    (S : Set (BV Ω)) :
+    subcriticalLpImage hd hΩ hp S = toSubcriticalLp hd hΩ hp '' S := by
+  rw [subcriticalLpImage, lpImage]
+  exact Set.image_congr' (toLp_eq_toSubcriticalLp hd hΩ hp)
 
 /-- The strictly subcritical Lᵖ image of a BV subset preserves set inclusion. -/
 theorem subcriticalLpImage_mono
