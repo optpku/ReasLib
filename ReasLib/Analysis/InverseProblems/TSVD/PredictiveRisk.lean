@@ -12,8 +12,11 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.InverseProblems.SingularFourierDecay
 public import ReasLib.Analysis.InverseProblems.SingularValueDecay
+public import ReasLib.Analysis.InverseProblems.TSVD.Benchmark
+public import ReasLib.Analysis.InverseProblems.TSVD.OptimalIndexBalance
 public import ReasLib.Analysis.InverseProblems.TSVD.EstimationObjective
 public import ReasLib.Analysis.InverseProblems.TSVD.Reconstruction
+import ReasLib.Order.Minimizer.FiniteDifference
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
@@ -77,6 +80,8 @@ end
 
 open scoped TsvdEstimation.Notation Topology
 open Filter MeasureTheory
+
+section
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {H : Type v} {F : Type w}
@@ -367,5 +372,284 @@ theorem predictiveRisk_endpoints_not_minimizers_eventually :
         (h_p := h_p) (h_q := h_q) (h_σ := h_σ)
         (h_noise_modeVariance := h_noise_modeVariance))
 
+
+end
+
+/-- At positive sample size and cutoff and for nonzero `c`, the scalar predictive-risk
+increment is the estimation-error increment scaled by `(c / n) * m ^ (-p)`.
+For positive `c` the multiplier is positive, so the increments have the same sign. -/
+theorem predictiveStep_eq_mul_estimationStep {b c p q σ : ℝ}
+    {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (hc : c ≠ 0) :
+    σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) * (m : ℝ) ^ (-(p + q)) =
+      ((c / (n : ℝ)) * (m : ℝ) ^ (-p)) *
+        (-b * (m : ℝ) ^ (-q) + (σ ^ 2 / (n : ℝ)) * (1 / c) * (m : ℝ) ^ p) := by
+  have hm0 : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
+  have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+  have hsplit : (m : ℝ) ^ (-(p + q)) = (m : ℝ) ^ (-p) * (m : ℝ) ^ (-q) := by
+    rw [show -(p + q) = -p + -q by ring, Real.rpow_add hm0]
+  have hcancel : (m : ℝ) ^ (-p) * (m : ℝ) ^ p = 1 := by
+    rw [← Real.rpow_add hm0, neg_add_cancel, Real.rpow_zero]
+  have hnoise :
+      ((c / (n : ℝ)) * (m : ℝ) ^ (-p)) *
+        ((σ ^ 2 / (n : ℝ)) * (1 / c) * (m : ℝ) ^ p) = σ ^ 2 / (n : ℝ) ^ 2 := by
+    calc
+      _ = (σ ^ 2 / (n : ℝ) ^ 2) * (c * (1 / c)) * ((m : ℝ) ^ (-p) * (m : ℝ) ^ p) := by
+        field_simp [hc, hn0]
+      _ = _ := by simp [hc, hcancel, div_eq_mul_inv]
+  rw [mul_add, hnoise, hsplit]
+  ring
+
+/-- The scalar predictive-risk increment is nondecreasing on positive cutoffs
+when the signal amplitude product and the exponent sum are nonnegative. -/
+theorem predictiveStep_mono {b c p q σ : ℝ} {n j₁ j₂ : ℕ}
+    (h1 : 0 < j₁) (h12 : j₁ ≤ j₂) (hbc : 0 ≤ b * c) (hpq : 0 ≤ p + q) :
+    σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) * (j₁ : ℝ) ^ (-(p + q)) ≤
+      σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) * (j₂ : ℝ) ^ (-(p + q)) := by
+  have hj1 : (0 : ℝ) < (j₁ : ℝ) := by exact_mod_cast h1
+  have hj12 : (j₁ : ℝ) ≤ (j₂ : ℝ) := by exact_mod_cast h12
+  have hdecay := Real.rpow_le_rpow_of_nonpos hj1 hj12 (neg_nonpos.mpr hpq)
+  exact sub_le_sub_left (mul_le_mul_of_nonneg_left hdecay (div_nonneg hbc (Nat.cast_nonneg n))) _
+
+/-- At the sample-size cutoff, the scalar predictive-risk increment is eventually
+positive for positive `b, c, σ` and `p, q > 1`. The decaying signal term is bounded
+by `b * c / n ^ 3`, which is smaller than `σ ^ 2 / n ^ 2` once `n > b * c / σ ^ 2`. -/
+theorem predictiveStep_diagonal_pos_eventually {b c p q σ : ℝ}
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q) (h_σ : 0 < σ) :
+    ∀ᶠ n : ℕ in atTop,
+      0 < σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) * (n : ℝ) ^ (-(p + q)) := by
+  have hthr : ∀ᶠ n : ℕ in atTop, (b * c) / σ ^ 2 < (n : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop ((b * c) / σ ^ 2))
+  filter_upwards [hthr, eventually_ge_atTop (2 : ℕ)] with n hn hn2
+  have hn2' : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn2
+  have hn0 : (0 : ℝ) < (n : ℝ) := by linarith
+  have hn1 : (1 : ℝ) < (n : ℝ) := by linarith
+  have hσ2 : 0 < σ ^ 2 := pow_pos h_σ 2
+  have hle : (n : ℝ) ^ (-(p + q)) ≤ (n : ℝ) ^ (-2 : ℝ) :=
+    (Real.rpow_le_rpow_left_iff hn1).2 (by linarith)
+  have hterm : (b * c) / (n : ℝ) * (n : ℝ) ^ (-2 : ℝ) = (b * c) / (n : ℝ) ^ 3 := by
+    rw [Real.rpow_neg hn0.le, Real.rpow_two]
+    field_simp
+  apply sub_pos.mpr
+  calc
+    _ ≤ (b * c) / (n : ℝ) * (n : ℝ) ^ (-2 : ℝ) :=
+      mul_le_mul_of_nonneg_left hle (by positivity)
+    _ = (b * c) / (n : ℝ) ^ 3 := hterm
+    _ < σ ^ 2 / (n : ℝ) ^ 2 := by
+      rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (n : ℝ) ^ 3)]
+      have hcancel : σ ^ 2 / (n : ℝ) ^ 2 * (n : ℝ) ^ 3 = σ ^ 2 * (n : ℝ) := by
+        field_simp
+      rw [hcancel, mul_comm (σ ^ 2)]
+      exact (div_lt_iff₀ hσ2).1 hn
+
+section PredictiveRiskMinimizers
+
+variable {Ω : Type u} [MeasurableSpace Ω]
+variable {H : Type v} {F : Type w}
+variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+
+variable (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+variable (K : ℕ → H →L[ℝ] F)
+variable (S : (n : ℕ) → ContinuousLinearMap.SingularSystem (K n))
+variable (h_length : ∀ n, (S n).length = ⊤)
+variable (fTrue : H) (b c p q σ : ℝ)
+variable (η : ℕ → Ω → F)
+variable (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
+
+section Endpoints
+
+variable (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q) (h_σ : 0 < σ)
+variable (h_noise_memLp : ∀ n, MemLp (η n) 2 μ)
+variable (h_noise_modeVariance : ∀ n i, i < n → ∫ ω,
+  (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) (η n ω)) ^ 2 ∂μ =
+    σ ^ 2 / (n : ℝ))
+variable (h_singularDecay :
+  ∀ n, (S n).HasAlgebraicSingularValueSquareDecay (h_length n) c p)
+variable (h_fourierDecay :
+  ∀ n, (S n).HasAlgebraicFourierCoefficientSquareDecay (h_length n) fTrue b q)
+variable (h_tsvd : IsTsvdReconstructionFamily K S h_length Rtsvd)
+
+include h_b h_c h_noise_memLp h_noise_modeVariance h_singularDecay h_fourierDecay h_tsvd in
+/-- Under exact algebraic square decay with positive amplitudes and square-integrable
+noise with observed-mode second moment `σ ^ 2 / n`, cutoff `1` eventually has smaller
+expected predictive risk than cutoff `0`. -/
+theorem predictiveRisk_one_lt_zero_eventually :
+    ∀ᶠ n : ℕ in atTop,
+      expectedPredictiveRiskObjective μ K Rtsvd fTrue η n 1 <
+        expectedPredictiveRiskObjective μ K Rtsvd fTrue η n 0 := by
+  have hthr : ∀ᶠ n : ℕ in atTop, σ ^ 2 / (b * c) < (n : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop (σ ^ 2 / (b * c)))
+  filter_upwards [hthr, eventually_ge_atTop (1 : ℕ)] with n hn hn1
+  have hn0 : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn1
+  have hstep := predictiveRisk_backwardStep_eq_of_modeVariance
+    μ K S h_length fTrue b c p q σ η Rtsvd h_tsvd (m := 1) hn1 (by decide)
+    (h_noise_memLp n) (h_singularDecay n) (h_fourierDecay n)
+    (h_noise_modeVariance n 0 hn1)
+  simp only [Nat.sub_self, Nat.cast_one, Real.one_rpow, mul_one] at hstep
+  -- The sample-size threshold makes the first difference negative.
+  have hquot : σ ^ 2 / (n : ℝ) < b * c := by
+    rw [div_lt_iff₀ hn0]
+    simpa only [mul_comm] using (div_lt_iff₀ (mul_pos h_b h_c)).1 hn
+  have hfactor : σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) =
+      (σ ^ 2 / (n : ℝ) - b * c) / (n : ℝ) := by
+    field_simp
+  apply sub_neg.mp
+  rw [hstep, hfactor]
+  exact div_neg_of_neg_of_pos (sub_neg.mpr hquot) hn0
+
+include h_b h_c h_p h_q h_σ h_noise_memLp h_noise_modeVariance
+  h_singularDecay h_fourierDecay h_tsvd in
+/-- Under exact algebraic square decay with positive amplitudes and `p, q > 1`,
+and square-integrable noise with observed-mode second moment `σ ^ 2 / n` for
+positive `σ`, cutoff `n - 1` eventually has smaller predictive risk than cutoff `n`. -/
+theorem predictiveRisk_pred_lt_self_eventually :
+    ∀ᶠ n : ℕ in atTop,
+      expectedPredictiveRiskObjective μ K Rtsvd fTrue η n (n - 1) <
+        expectedPredictiveRiskObjective μ K Rtsvd fTrue η n n := by
+  filter_upwards [predictiveStep_diagonal_pos_eventually h_b h_c h_p h_q h_σ,
+    eventually_ge_atTop (1 : ℕ)] with n hpos hn
+  have hstep := predictiveRisk_backwardStep_eq_of_modeVariance
+    μ K S h_length fTrue b c p q σ η Rtsvd h_tsvd (m := n) hn hn
+    (h_noise_memLp n) (h_singularDecay n) (h_fourierDecay n)
+    (h_noise_modeVariance n (n - 1) (by omega))
+  exact sub_pos.mp (hstep.symm ▸ hpos)
+
+end Endpoints
+
+/-- If the scalar predictive-risk increment is positive at the positive sample
+size `n`, then the predictive risk at `n` is no greater than at any cutoff
+`m ≥ n`. This uses exact algebraic square decay with nonnegative `b * c` and
+`p + q`, and the noise second-moment law in every mode at sample size `n`. -/
+theorem predictiveRisk_le_of_diagonalStep_pos
+    (h_tsvd : IsTsvdReconstructionFamily K S h_length Rtsvd)
+    {n : ℕ} (hn : 0 < n) (hbc : 0 ≤ b * c) (hpq : 0 ≤ p + q)
+    (h_noise_memLp : MemLp (η n) 2 μ)
+    (h_singularDecay : (S n).HasAlgebraicSingularValueSquareDecay (h_length n) c p)
+    (h_fourierDecay : (S n).HasAlgebraicFourierCoefficientSquareDecay (h_length n) fTrue b q)
+    (h_noise_modeVariance : ∀ i, ∫ ω,
+      (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) (η n ω)) ^ 2 ∂μ =
+        σ ^ 2 / (n : ℝ))
+    (hstep : 0 < σ ^ 2 / (n : ℝ) ^ 2 - (b * c) / (n : ℝ) * (n : ℝ) ^ (-(p + q)))
+    {m : ℕ} (hmn : n ≤ m) :
+    expectedPredictiveRiskObjective μ K Rtsvd fTrue η n n ≤
+      expectedPredictiveRiskObjective μ K Rtsvd fTrue η n m := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
+  clear hmn
+  induction k with
+  | zero => simp
+  | succ k ih =>
+      have hpred : n + k + 1 - 1 = n + k := by omega
+      have hstepn := predictiveRisk_backwardStep_eq_of_modeVariance
+        μ K S h_length fTrue b c p q σ η Rtsvd h_tsvd (m := n + k + 1) hn (by omega)
+        h_noise_memLp h_singularDecay h_fourierDecay (h_noise_modeVariance _)
+      rw [hpred] at hstepn
+      have hpos := lt_of_lt_of_le hstep
+        (predictiveStep_mono (j₂ := n + k + 1) hn (by omega) hbc hpq)
+      exact ih.trans (sub_pos.mp (hstepn.symm ▸ hpos)).le
+
+variable (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q) (h_σ : 0 < σ)
+variable (h_noise_memLp : ∀ n, MeasureTheory.MemLp (η n) 2 μ)
+variable (h_noise_meanZero : ∀ n, ∫ ω, η n ω ∂μ = 0)
+variable
+  (h_noise_modeVariance :
+    ∀ n i,
+      ∫ ω,
+        (inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) (η n ω)) ^ 2 ∂μ =
+          σ ^ 2 / (n : ℝ))
+variable (h_singularDecay :
+  ∀ n, (S n).HasAlgebraicSingularValueSquareDecay (h_length n) c p)
+variable (h_fourierDecay :
+  ∀ n, (S n).HasAlgebraicFourierCoefficientSquareDecay (h_length n) fTrue b q)
+variable (h_tsvd : IsTsvdReconstructionFamily K S h_length Rtsvd)
+
+include h_b h_c h_p h_q h_σ h_noise_memLp h_noise_meanZero h_noise_modeVariance
+  h_singularDecay h_fourierDecay h_tsvd
+
+/-- For TSVD with positive amplitudes and noise scale, exact algebraic square decay
+with `p, q > 1`, and square-integrable mean-zero noise with second moments
+`σ ^ 2 / n` in all modes, an interior minimizer of expected predictive risk on
+the admissible interval lies
+between the floor of the real balance point minus one and the floor itself.
+The two one-step signs give weak bounds, allowing ties. -/
+theorem predictiveRisk_interiorMinimizer_window
+    {n mStar : ℕ} (hn : 0 < n)
+    (hmin :
+      IsMinOn (expectedPredictiveRiskObjective μ K Rtsvd fTrue η n)
+        (admissibleIndexSet n) mStar)
+    (hm_pos : 0 < mStar) (hm_lt : mStar < n) :
+    optimalIndex b c p q σ n - 1 ≤ mStar ∧ mStar ≤ optimalIndex b c p q σ n := by
+  have hpq : 0 < p + q := by linarith
+  have hmin_icc :
+      IsMinOn (expectedPredictiveRiskObjective μ K Rtsvd fTrue η n) (Set.Icc 0 n) mStar := hmin
+  -- The two one-step signs at the interior minimizer.
+  have hback := IsMinOn.backwardDiff_nonpos _ n mStar hmin_icc hm_lt
+  have hfwd := IsMinOn.fwdDiff_nonneg _ n mStar hmin_icc hm_lt
+  rw [fwdDiff] at hfwd
+  have hbackeq := predictiveRisk_backwardStep_eq_of_modeVariance
+    μ K S h_length fTrue b c p q σ η Rtsvd h_tsvd (m := mStar) hn hm_pos
+    (h_noise_memLp n) (h_singularDecay n) (h_fourierDecay n)
+    (h_noise_modeVariance n (mStar - 1))
+  have hpred : mStar + 1 - 1 = mStar := by omega
+  have hfwdeq := predictiveRisk_backwardStep_eq_of_modeVariance
+    μ K S h_length fTrue b c p q σ η Rtsvd h_tsvd (m := mStar + 1) hn (Nat.succ_pos _)
+    (h_noise_memLp n) (h_singularDecay n) (h_fourierDecay n)
+    (by simpa only [hpred] using h_noise_modeVariance n mStar)
+  rw [hpred] at hfwdeq
+  rw [hbackeq, predictiveStep_eq_mul_estimationStep hn hm_pos h_c.ne'] at hback
+  rw [hfwdeq, predictiveStep_eq_mul_estimationStep hn (Nat.succ_pos _) h_c.ne'] at hfwd
+  -- The positive factors transfer the predictive-risk signs to estimation-error signs.
+  have hstep_back := nonpos_of_mul_nonpos_right hback (by positivity)
+  have hstep_fwd := nonneg_of_mul_nonneg_right hfwd (by positivity)
+  -- Convert the two signs into bounds by the real balance point.
+  have hupper := le_benchmark_of_stepExpr_nonpos h_b h_c hpq h_σ
+    (x := (mStar : ℝ)) (by exact_mod_cast hm_pos) hn hstep_back
+  have hlower := benchmark_le_of_stepExpr_nonneg h_b h_c hpq h_σ
+    (x := ((mStar + 1 : ℕ) : ℝ)) (by positivity) hn hstep_fwd
+  have hprofile := balancePoint_eq_optimalIndexProfile b c p q σ hn h_b h_c
+  rw [hprofile] at hupper hlower
+  have hprofile_nonneg : 0 ≤ optimalIndexProfile b c p q σ n := by
+    rw [optimalIndexProfile_def]
+    positivity
+  rw [optimalIndex_def, ← optimalIndexProfile_def]
+  constructor
+  · -- The lower benchmark bound gives the natural floor minus one.
+    have hfloor_le := Nat.floor_le_of_le hlower
+    omega
+  · -- The upper benchmark bound puts the cutoff below the floor.
+    exact (Nat.le_floor_iff hprofile_nonneg).2 hupper
+
+/-- For TSVD with positive amplitudes and noise scale, exact algebraic square decay
+with `p, q > 1`, and square-integrable mean-zero noise with second moments
+`σ ^ 2 / n` in all modes, any family minimizing predictive risk on the
+admissible intervals eventually lies strictly between `0` and `n`. -/
+theorem predictiveRisk_minimizer_interior_eventually
+    {mP : ℕ → ℕ}
+    (hmin :
+      ∀ n,
+        IsMinOn (expectedPredictiveRiskObjective μ K Rtsvd fTrue η n) (admissibleIndexSet n) (mP n)) :
+    ∀ᶠ n in atTop, 0 < mP n ∧ mP n < n := by
+  have h_observed := fun (n i : ℕ) (_ : i < n) ↦ h_noise_modeVariance n i
+  filter_upwards [
+    predictiveRisk_one_lt_zero_eventually μ K S h_length fTrue b c p q σ η Rtsvd
+      h_b h_c h_noise_memLp h_observed h_singularDecay h_fourierDecay h_tsvd,
+    predictiveRisk_pred_lt_self_eventually μ K S h_length fTrue b c p q σ η Rtsvd
+      h_b h_c h_p h_q h_σ h_noise_memLp h_observed h_singularDecay h_fourierDecay h_tsvd,
+    predictiveStep_diagonal_pos_eventually h_b h_c h_p h_q h_σ,
+    eventually_ge_atTop (1 : ℕ)] with n hone hpred hpos hn
+  have hlow := isMinOn_iff.1 (hmin n)
+  constructor
+  · by_contra hnot
+    have hzero : mP n = 0 := Nat.eq_zero_of_not_pos hnot
+    have hle := hlow 1 ⟨Nat.zero_le _, hn⟩
+    rw [hzero] at hle
+    exact (not_lt_of_ge hle) hone
+  · by_contra hnot
+    have htail := predictiveRisk_le_of_diagonalStep_pos μ K S h_length fTrue b c p q σ η Rtsvd
+      h_tsvd hn (mul_pos h_b h_c).le (by linarith) (h_noise_memLp n)
+      (h_singularDecay n) (h_fourierDecay n) (h_noise_modeVariance n) hpos (Nat.le_of_not_lt hnot)
+    have hle := hlow (n - 1) ⟨Nat.zero_le _, Nat.sub_le _ _⟩
+    exact (not_lt_of_ge (htail.trans hle)) hpred
+
+end PredictiveRiskMinimizers
 
 end TsvdEstimation
