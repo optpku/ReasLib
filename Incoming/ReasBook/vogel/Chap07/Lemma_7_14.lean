@@ -6,9 +6,25 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Algebra.Group.ForwardDiff
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Order.Filter.Extr
+public import ReasLib.Order.Minimizer.FiniteDifference
+
+/-!
+# Finite differences at a minimizing index
+
+At a minimizing index `mStar < n` of a real-valued sequence on `Set.Icc 0 n`,
+the backward difference is nonpositive and the unit forward difference is
+nonnegative. At `mStar = 0`, the backward difference vanishes by natural
+number subtraction.
+-/
+
+/- vogel | Chap07.Lemma_7_14 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Lemma_7_14 -/
+#check (_root_.IsMinOn.backwardDiff_nonpos :
+  ∀ (F : ℕ → ℝ) (n mStar : ℕ), IsMinOn F (Set.Icc 0 n) mStar → mStar < n →
+    F mStar - F (mStar - 1) ≤ 0)
+
+#check (_root_.IsMinOn.fwdDiff_nonneg :
+  ∀ (F : ℕ → ℝ) (n mStar : ℕ), IsMinOn F (Set.Icc 0 n) mStar → mStar < n →
+    0 ≤ fwdDiff 1 F mStar)
 
 public section
 
@@ -19,10 +35,8 @@ nonpositive. The source's lower-bound hypothesis `0 < mStar` is redundant over
 theorem backwardDiff_nonpos_of_isMinOn
     (F : ℕ → ℝ) (n mStar : ℕ) (hmin : IsMinOn F (Set.Icc 0 n) mStar)
     (hmn : mStar < n) :
-    F mStar - F (mStar - 1) ≤ 0 := by
-  rw [isMinOn_iff] at hmin
-  rw [sub_nonpos]
-  exact hmin (mStar - 1) ⟨Nat.zero_le _, le_trans (Nat.pred_le _) (Nat.le_of_lt hmn)⟩
+    F mStar - F (mStar - 1) ≤ 0 :=
+  IsMinOn.backwardDiff_nonpos F n mStar hmin hmn
 
 /-- Lemma 7.14 (2). If `mStar` minimizes `F` on `Set.Icc 0 n` and satisfies
 `mStar < n`, then the forward first difference `fwdDiff 1 F mStar` is
@@ -31,7 +45,5 @@ nonnegative. The source's lower-bound hypothesis `0 < mStar` is redundant over
 theorem forwardDiff_nonneg_of_isMinOn
     (F : ℕ → ℝ) (n mStar : ℕ) (hmin : IsMinOn F (Set.Icc 0 n) mStar)
     (hmn : mStar < n) :
-    0 ≤ fwdDiff 1 F mStar := by
-  rw [isMinOn_iff] at hmin
-  rw [fwdDiff, sub_nonneg]
-  exact hmin (mStar + 1) ⟨Nat.zero_le _, Nat.add_one_le_iff.mpr hmn⟩
+    0 ≤ fwdDiff 1 F mStar :=
+  IsMinOn.fwdDiff_nonneg F n mStar hmin hmn
