@@ -6,103 +6,63 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Order.Filter.Extr
+public import ReasLib.Probability.Likelihood
 
-public section
+/-!
+# Likelihood and maximum-likelihood estimation
 
-noncomputable section
+Fixing the observed data gives a likelihood as a function of the model parameter.
+Maximum-likelihood estimators maximize it over the feasible set, and strict positivity on
+that set makes maximizing the log-likelihood equivalent.
+-/
 
 namespace ProbabilityTheory
 
 universe u v
 
-/-- The fixed-data likelihood function obtained by freezing the observed data `d` in the model
-`model`. -/
-@[expose]
-def likelihood {Θ : Type u} {Data : Type v} (model : Θ → Data → ℝ) (d : Data) : Θ → ℝ :=
-  fun theta ↦ model theta d
+/- vogel | Chap04.Definition_4_15 | ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_15.Likelihood -/
+#check (@_root_.ProbabilityTheory.likelihood :
+  ∀ {Θ : Type u} {Data : Type v} (model : Θ → Data → ℝ) (d : Data), Θ → ℝ)
 
-/-- The likelihood function evaluates to the model value at the fixed data `d`. -/
-theorem likelihood_apply {Θ : Type u} {Data : Type v} (model : Θ → Data → ℝ) (d : Data)
-    (theta : Θ) :
-    likelihood model d theta = model theta d :=
-  rfl
+#check (@_root_.ProbabilityTheory.likelihood_apply :
+  ∀ {Θ : Type u} {Data : Type v} (model : Θ → Data → ℝ) (d : Data) (theta : Θ),
+    likelihood model d theta = model theta d)
 
-/-- The log-likelihood function associated to the objective `L`. -/
-@[expose]
-def logLikelihood {Θ : Type u} (L : Θ → ℝ) : Θ → ℝ :=
-  fun theta ↦ Real.log (L theta)
+#check (@_root_.ProbabilityTheory.logLikelihood :
+  ∀ {Θ : Type u} (L : Θ → ℝ), Θ → ℝ)
 
-/-- The log-likelihood evaluates to `Real.log (L theta)` pointwise. -/
-theorem logLikelihood_apply {Θ : Type u} (L : Θ → ℝ) (theta : Θ) :
-    logLikelihood L theta = Real.log (L theta) :=
-  rfl
+#check (@_root_.ProbabilityTheory.logLikelihood_apply :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (theta : Θ), logLikelihood L theta = Real.log (L theta))
 
-/-- A parameter `thetaHat` is a maximum-likelihood estimator on `s` when it maximizes `L` on
-that parameter set and belongs to it. -/
-@[expose]
-def IsMLEOn {Θ : Type u} (L : Θ → ℝ) (s : Set Θ) (thetaHat : Θ) : Prop :=
-  thetaHat ∈ s ∧ IsMaxOn L s thetaHat
+#check (@_root_.ProbabilityTheory.IsMLEOn :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (s : Set Θ) (thetaHat : Θ), Prop)
 
-/-- `IsMLEOn L s thetaHat` means that `thetaHat` belongs to `s` and maximizes `L` on `s`. -/
-theorem isMLEOn_iff {Θ : Type u} (L : Θ → ℝ) (s : Set Θ) (thetaHat : Θ) :
-    IsMLEOn L s thetaHat ↔ thetaHat ∈ s ∧ IsMaxOn L s thetaHat :=
-  Iff.rfl
+#check (@_root_.ProbabilityTheory.isMLEOn_iff :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (s : Set Θ) (thetaHat : Θ),
+    IsMLEOn L s thetaHat ↔ thetaHat ∈ s ∧ IsMaxOn L s thetaHat)
 
-namespace IsMLEOn
+#check (@_root_.ProbabilityTheory.IsMLEOn.mem :
+  ∀ {Θ : Type u} {L : Θ → ℝ} {s : Set Θ} {thetaHat : Θ}
+    (h : IsMLEOn L s thetaHat), thetaHat ∈ s)
 
-/-- An estimator on `s` lies in the parameter set `s`. -/
-theorem mem {Θ : Type u} {L : Θ → ℝ} {s : Set Θ} {thetaHat : Θ}
-    (h : IsMLEOn L s thetaHat) :
-    thetaHat ∈ s :=
-  h.1
+#check (@_root_.ProbabilityTheory.IsMLEOn.isMaxOn :
+  ∀ {Θ : Type u} {L : Θ → ℝ} {s : Set Θ} {thetaHat : Θ}
+    (h : IsMLEOn L s thetaHat), IsMaxOn L s thetaHat)
 
-/-- An estimator on `s` maximizes the likelihood on `s`. -/
-theorem isMaxOn {Θ : Type u} {L : Θ → ℝ} {s : Set Θ} {thetaHat : Θ}
-    (h : IsMLEOn L s thetaHat) :
-    IsMaxOn L s thetaHat :=
-  h.2
+#check (@_root_.ProbabilityTheory.IsMLE :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (thetaHat : Θ), Prop)
 
-end IsMLEOn
+#check (@_root_.ProbabilityTheory.isMLE_iff :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (thetaHat : Θ),
+    IsMLE L thetaHat ↔ IsMaxOn L Set.univ thetaHat)
 
-/-- A parameter `thetaHat` is a maximum-likelihood estimator when it maximizes `L` on the full
-parameter space. -/
-@[expose]
-def IsMLE {Θ : Type u} (L : Θ → ℝ) (thetaHat : Θ) : Prop :=
-  IsMLEOn L Set.univ thetaHat
+#check (@_root_.ProbabilityTheory.isMLEOn_iff_isMaxOn_logLikelihood :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (s : Set Θ) (thetaHat : Θ)
+    (hpos : ∀ ⦃theta⦄, theta ∈ s → 0 < L theta),
+    IsMLEOn L s thetaHat ↔ thetaHat ∈ s ∧ IsMaxOn (logLikelihood L) s thetaHat)
 
-/-- `IsMLE L thetaHat` is the unrestricted `Set.univ` specialization of `IsMLEOn`. -/
-theorem isMLE_iff {Θ : Type u} (L : Θ → ℝ) (thetaHat : Θ) :
-    IsMLE L thetaHat ↔ IsMaxOn L Set.univ thetaHat := by
-  simp [IsMLE, IsMLEOn]
-
-/-- On a parameter set where the likelihood is strictly positive, maximizing the likelihood is
-equivalent to belonging to the parameter set and maximizing the log-likelihood. -/
-theorem isMLEOn_iff_isMaxOn_logLikelihood {Θ : Type u} (L : Θ → ℝ) (s : Set Θ) (thetaHat : Θ)
-    (hpos : ∀ ⦃theta⦄, theta ∈ s → 0 < L theta) :
-    IsMLEOn L s thetaHat ↔ thetaHat ∈ s ∧ IsMaxOn (logLikelihood L) s thetaHat := by
-  constructor
-  · rintro ⟨hthetaHat, hmax⟩
-    have hmax' : ∀ theta ∈ s, L theta ≤ L thetaHat := by
-      simpa [IsMaxOn, IsMaxFilter] using hmax
-    refine ⟨hthetaHat, ?_⟩
-    change ∀ theta ∈ s, Real.log (L theta) ≤ Real.log (L thetaHat)
-    intro theta htheta
-    exact Real.log_le_log (hpos htheta) (hmax' theta htheta)
-  · rintro ⟨hthetaHat, hmax⟩
-    refine ⟨hthetaHat, ?_⟩
-    change ∀ theta ∈ s, L theta ≤ L thetaHat
-    change ∀ theta ∈ s, Real.log (L theta) ≤ Real.log (L thetaHat) at hmax
-    intro theta htheta
-    exact (Real.log_le_log_iff (hpos htheta) (hpos hthetaHat)).1 (hmax theta htheta)
-
-/-- On the full parameter space, strict positivity of the likelihood implies that maximum-
-likelihood estimators are exactly the maximizers of the log-likelihood. -/
-theorem isMLE_iff_isMaxOn_logLikelihood {Θ : Type u} (L : Θ → ℝ) (thetaHat : Θ)
-    (hpos : ∀ theta, 0 < L theta) :
-    IsMLE L thetaHat ↔ IsMaxOn (logLikelihood L) Set.univ thetaHat := by
-  simpa [IsMLE, IsMLEOn] using
-    (isMLEOn_iff_isMaxOn_logLikelihood L Set.univ thetaHat fun {_} _ ↦ hpos _)
+#check (@_root_.ProbabilityTheory.isMLE_iff_isMaxOn_logLikelihood :
+  ∀ {Θ : Type u} (L : Θ → ℝ) (thetaHat : Θ) (hpos : ∀ theta, 0 < L theta),
+    IsMLE L thetaHat ↔ IsMaxOn (logLikelihood L) Set.univ thetaHat)
 
 end ProbabilityTheory
