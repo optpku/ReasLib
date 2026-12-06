@@ -6,9 +6,9 @@ ReasBook module-path adaptation: Chengliang Tan.
 -/
 module
 
-public import HigherDerivativeSendov_2026.Sendov.Classical.Common.Chord
-
-@[expose] public section
+public import ReasLib.Analysis.SpecialFunctions.QuadraticIntegrals
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Bounds
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.PolarQuadratic
 
 /-!
 # The raw inequalities, and the dictionary between them and `Sendov.Classical.R`
@@ -26,57 +26,43 @@ polynomial, no complex number and no `q_j` survives into them.  That is what mak
 target — that the two are not simultaneously satisfiable for `n ≥ 5` — a self-contained
 real-variable statement.
 
-This file fixes `P` and records the dictionary.  The key entry is that `α` and `a` determine
+This file links the polar quadratic `P` to the raw inequality `(1Q)` and records the dictionary.
+The key entry is that `α` and `a` determine
 each other: with `α = (n-1)(1-a²)/2` one has `A n α = a²` *exactly*, so the `A` of
 `Sendov.Classical.Defs` and the `a²` of the blog post are the same thing, and `β(t)` is
 `Sendov.Classical.QQ (a*x) (a^2) t` while `Q n α t` is `Sendov.Classical.QQ (c n α) (A n α) t`.
 
 ## Main statements
 
-* `Sendov.Classical.Ppolar_eq`: `P` as a sum of squares, hence nonnegative for `|x| ≤ 1`;
+* `Sendov.Classical.Ppolar_eq`: `P` as a completed square plus a remainder, hence nonnegative for
+  `|x| ≤ 1`. Completing the square likewise gives nonnegativity of the origin-side quadratic;
 * `Sendov.Classical.A_eq_sq`: `A n α = a²`;
 * `Sendov.Classical.alpha_pos`, `Sendov.Classical.alpha_le_half`: the range of `α`.
 -/
 
 namespace Sendov.Classical
 
-/-- The integrand of the raw polar inequality `(1Q)`. -/
-noncomputable def Ppolar (a x t : ℝ) : ℝ :=
-  a ^ 2 + 2 * a * t * x * (1 - a ^ 2) + t ^ 2 * (1 - a ^ 2) ^ 2
+/- sendov | Sendov.Classical.Reduction | HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Setup -/
+#check (_root_.Sendov.Classical.Ppolar : ℝ → ℝ → ℝ → ℝ)
 
-variable {n : ℕ} {a x t α : ℝ}
+#check (_root_.Sendov.Classical.Ppolar_eq :
+  ∀ (a x t : ℝ),
+    Ppolar a x t = (a + t * (1 - a ^ 2) * x) ^ 2 + t ^ 2 * (1 - a ^ 2) ^ 2 * (1 - x ^ 2))
 
-/-- `P` is a sum of squares once `|x| ≤ 1`; this is the same computation that makes
-`Sendov.Classical.QQ_nonneg` work. -/
-lemma Ppolar_eq (a x t : ℝ) :
-    Ppolar a x t = (a + t * (1 - a ^ 2) * x) ^ 2 + t ^ 2 * (1 - a ^ 2) ^ 2 * (1 - x ^ 2) := by
-  simp only [Ppolar]; ring
+#check (_root_.Sendov.Classical.Ppolar_nonneg :
+  ∀ {x : ℝ} (hx : x ^ 2 ≤ 1) (a t : ℝ), 0 ≤ Ppolar a x t)
 
-lemma Ppolar_nonneg (hx : x ^ 2 ≤ 1) (a t : ℝ) : 0 ≤ Ppolar a x t := by
-  rw [Ppolar_eq]
-  exact add_nonneg (sq_nonneg _) (mul_nonneg (by positivity) (by linarith))
+#check (_root_.Sendov.Classical.continuous_Ppolar :
+  ∀ (a x : ℝ), Continuous fun t : ℝ => Ppolar a x t)
 
-lemma continuous_Ppolar (a x : ℝ) : Continuous fun t : ℝ => Ppolar a x t := by
-  simp only [Ppolar]; fun_prop
+#check (_root_.Sendov.Classical.A_eq_sq :
+  ∀ {n : ℕ} {a α : ℝ} (hn : 2 ≤ n) (hα : α = M n * (1 - a ^ 2) / 2), A n α = a ^ 2)
 
-/-- With `α = (n-1)(1-a²)/2`, the `A` of `Sendov.Classical.Defs` is exactly `a²`. -/
-lemma A_eq_sq (hn : 2 ≤ n) (hα : α = M n * (1 - a ^ 2) / 2) : A n α = a ^ 2 := by
-  have hM : M n ≠ 0 := (M_pos hn).ne'
-  simp only [A, hα]
-  field_simp
-  ring
+#check (_root_.Sendov.Classical.alpha_pos :
+  ∀ {n : ℕ} {a α : ℝ} (hn : 2 ≤ n) (ha1 : a < 1) (_ha0 : 0 ≤ a)
+    (hα : α = M n * (1 - a ^ 2) / 2), 0 < α)
 
-lemma alpha_pos (hn : 2 ≤ n) (ha1 : a < 1) (_ha0 : 0 ≤ a)
-    (hα : α = M n * (1 - a ^ 2) / 2) : 0 < α := by
-  have hM : 0 < M n := M_pos hn
-  rw [hα]
-  have : 0 < 1 - a ^ 2 := by nlinarith
-  positivity
-
-lemma alpha_le_half (hn : 2 ≤ n) (hα : α = M n * (1 - a ^ 2) / 2) :
-    α ≤ M n / 2 := by
-  have hM : 0 < M n := M_pos hn
-  rw [hα]
-  nlinarith [sq_nonneg a]
+#check (_root_.Sendov.Classical.alpha_le_half :
+  ∀ {n : ℕ} {a α : ℝ} (hn : 2 ≤ n) (hα : α = M n * (1 - a ^ 2) / 2), α ≤ M n / 2)
 
 end Sendov.Classical

@@ -57,6 +57,33 @@ coefficient `A n α` to be nonnegative. -/
 lemma A_nonneg (hfeas : c n α ^ 2 ≤ A n α) : 0 ≤ A n α :=
   le_trans (sq_nonneg _) hfeas
 
+/-- For `2 ≤ n`, substituting `α = M n * (1 - a ^ 2) / 2` in the normalized
+quadratic's squared-radius coefficient gives `A n α = a ^ 2`. -/
+lemma A_eq_sq {n : ℕ} {a α : ℝ} (hn : 2 ≤ n)
+    (hα : α = M n * (1 - a ^ 2) / 2) : A n α = a ^ 2 := by
+  have hM : M n ≠ 0 := (M_pos hn).ne'
+  simp only [A, hα]
+  field_simp
+  ring
+
+/-- For `2 ≤ n` and `0 ≤ a < 1`, the normalized parameter
+`α = M n * (1 - a ^ 2) / 2` is positive. -/
+lemma alpha_pos {n : ℕ} {a α : ℝ} (hn : 2 ≤ n) (ha1 : a < 1) (_ha0 : 0 ≤ a)
+    (hα : α = M n * (1 - a ^ 2) / 2) : 0 < α := by
+  have hM : 0 < M n := M_pos hn
+  rw [hα]
+  have : 0 < 1 - a ^ 2 := by
+    nlinarith [mul_nonneg _ha0 (sub_nonneg.mpr ha1.le)]
+  positivity
+
+/-- For `2 ≤ n` and any real radius parameter `a`, the normalized parameter
+`α = M n * (1 - a ^ 2) / 2` is at most `M n / 2`. -/
+lemma alpha_le_half {n : ℕ} {a α : ℝ} (hn : 2 ≤ n) (hα : α = M n * (1 - a ^ 2) / 2) :
+    α ≤ M n / 2 := by
+  have hM : 0 < M n := M_pos hn
+  rw [hα]
+  nlinarith [mul_nonneg hM.le (sq_nonneg a)]
+
 /-- For `2 ≤ n`, feasibility bounds `α` by `M n / 2 = (n - 1) / 2` in ℝ,
 since it forces `A n α = 1 - 2 * α / M n` to be nonnegative. -/
 lemma alpha_le_half_M (hn : 2 ≤ n) (hfeas : c n α ^ 2 ≤ A n α) : α ≤ M n / 2 := by
