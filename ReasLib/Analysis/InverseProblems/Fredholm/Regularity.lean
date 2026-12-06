@@ -210,4 +210,16 @@ theorem gaussianBlurL2_hasSmoothRepresentative (C γ : ℝ)
   · exact (gaussianBlurL2_apply C γ z).symm
   · exact (gaussianBlurFunction_contDiff C γ z).contDiffOn
 
+/-- For any real amplitude `C` and width parameter `γ`, a real `L²(0, 1)` class
+`fTrue` in the range of the adjoint Gaussian blur has a representative that is
+infinitely differentiable on all of `ℝ`. Self-adjointness identifies this range
+with the range of the Gaussian blur, whose outputs have smooth representatives. -/
+theorem sourceCondition_hasSmoothRepresentative (C γ : ℝ)
+    (fTrue z : MeasureTheory.Lp ℝ 2 unitIntervalMeasure)
+    (h_source : fTrue = ContinuousLinearMap.adjoint (gaussianBlurL2 C γ) z) :
+    MeasureTheory.Lp.HasContDiffRepresentativeOn unitIntervalMeasure Set.univ fTrue := by
+  -- Rewrite the source condition through self-adjointness, then apply smoothing.
+  rw [h_source, gaussianBlurL2_adjoint_eq]
+  exact gaussianBlurL2_hasSmoothRepresentative C γ z
+
 end Fredholm1D
