@@ -1,0 +1,132 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "a22320e38fcc5290a39e2bae601c8830b8543a73dad94bd09eba294251d510db",
+      "before_sha256": "f1b711cd8470b6d9cb86bd41ebb8e599247d5d7a008b543361874d3aaa0d4ca2",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Polar.lean"
+    },
+    {
+      "after_sha256": "c7ea40799c22bcde51d6249a35f85c0c94a71902b933d3a2533e098309140b75",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/AffineNorm.lean"
+    },
+    {
+      "after_sha256": "b82b62b8b7c59203774c1230edcf86c0b0699a58c1d3dd9c2a5905539b454a05",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarInequalities.lean"
+    },
+    {
+      "after_sha256": "0c896ebc66f24ac723f7c2f93094291843a1b0b360b678bf3b76bfc3f0a35ce0",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/UnitDisk.lean"
+    },
+    {
+      "after_sha256": "e8ba05c47ff0a6ea50bc290d1bc0028d8a27facb21ce620dba3497654c38dd1c",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Normed/MultisetProducts.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Complex.norm_sub_le_norm_one_sub_mul",
+      "owner_file": "ReasLib/Analysis/Complex/UnitDisk.lean",
+      "source_name": "Sendov.Classical.norm_sub_le_norm_one_sub_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.norm_prod",
+      "owner_file": "ReasLib/Analysis/Normed/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.norm_multiset_prod"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.prod_map_le_prod_map₀",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.prod_map_le_of_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "map_multiset_prod",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.norm_prod_map"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.prod_map_nonneg",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.prod_map_norm_nonneg"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.one_le_integral_prod_norm",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarInequalities.lean",
+      "source_name": "Sendov.Classical.one_le_integral_prod_norm"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.norm_sq_add_real_mul",
+      "owner_file": "ReasLib/Analysis/Complex/AffineNorm.lean",
+      "source_name": "Sendov.Classical.norm_sq_add_real_mul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.prod_map_pow",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.prod_map_sq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.sum_norm_sq_split",
+      "owner_file": "ReasLib/Analysis/Complex/AffineNorm.lean",
+      "source_name": "Sendov.Classical.sum_norm_sq_split"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.sum_norm_sq_le_card",
+      "owner_file": "ReasLib/Analysis/Complex/UnitDisk.lean",
+      "source_name": "Sendov.Classical.sum_norm_sq_le_card"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.continuous_prod_norm",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarInequalities.lean",
+      "source_name": "Sendov.Classical.continuous_prod_norm"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.prod_norm_le_Ppolar",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarInequalities.lean",
+      "source_name": "Sendov.Classical.prod_norm_le_Ppolar"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.one_le_integral_Ppolar",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarInequalities.lean",
+      "source_name": "Sendov.Classical.one_le_integral_Ppolar"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Analytic.Polar",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "a22320e38fcc5290a39e2bae601c8830b8543a73dad94bd09eba294251d510db",
+  "source_digest_before": "f1b711cd8470b6d9cb86bd41ebb8e599247d5d7a008b543361874d3aaa0d4ca2",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Polar.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Polar.lean",
+      "ReasLib/Analysis/Complex/AffineNorm.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarInequalities.lean",
+      "ReasLib/Analysis/Complex/UnitDisk.lean",
+      "ReasLib/Analysis/Normed/MultisetProducts.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
