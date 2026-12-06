@@ -1,0 +1,57 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "eec31e3ed84b45b8fe06c70f40f894acd1c0b580a34d52511a11d726c3911513",
+      "before_sha256": "018790040151aab823a7719e7ec77dc582b868b696fe117e0397d06e4fc96b9b",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_25/DiscrepancyChoice.lean"
+    },
+    {
+      "after_sha256": "cec2cbaa2e427c7070f0cc9324bfa2e0324e992c87f777f9ed13a2a99c8c58d6",
+      "before_sha256": "8e0dbd66e5f5a2c9a400987bb97bbc5bb01dac3ca37669f0d79e142de454fc26",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TsvdDiscrepancy.IsDiscrepancyChoiceAt",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean",
+      "source_name": "TsvdDiscrepancy.IsDiscrepancyChoiceAt"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdDiscrepancy.isDiscrepancyChoiceAt_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean",
+      "source_name": "TsvdDiscrepancy.isDiscrepancyChoiceAt_iff"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdDiscrepancy.IsDiscrepancyChoiceFamily",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean",
+      "source_name": "TsvdDiscrepancy.IsDiscrepancyChoiceFamily"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdDiscrepancy.isDiscrepancyChoiceFamily_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean",
+      "source_name": "TsvdDiscrepancy.isDiscrepancyChoiceFamily_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_25.DiscrepancyChoice",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "eec31e3ed84b45b8fe06c70f40f894acd1c0b580a34d52511a11d726c3911513",
+  "source_digest_before": "018790040151aab823a7719e7ec77dc582b868b696fe117e0397d06e4fc96b9b",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_25/DiscrepancyChoice.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_25/DiscrepancyChoice.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

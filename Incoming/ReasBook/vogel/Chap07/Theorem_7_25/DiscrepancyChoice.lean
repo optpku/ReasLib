@@ -6,52 +6,48 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_25.ScalarResidual
-public import Mathlib.Analysis.Normed.Operator.Basic
+public import ReasLib.Analysis.InverseProblems.TSVD.Discrepancy
 
-public section
-noncomputable section
-namespace TsvdDiscrepancy
+/-!
+# TSVD discrepancy choices
+
+The adjacent cutoff rule uses the raw squared data residual and applies
+eventually along a discrepancy family.
+-/
+
 universe u v
-variable {H : Type u} {F : Type v}
-variable [NormedAddCommGroup H] [NormedSpace ℝ H]
-variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- TSVD discrepancy choice using the raw squared residual and the adjacent
-integer threshold rule. With mode variance `σ²/n`, the total noise threshold is
-`σ²`; dividing the residual by `n` again would give the wrong scale. -/
-@[expose] def IsDiscrepancyChoiceAt
-    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
-    (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
-    (σ : ℝ) (n m : ℕ) : Prop :=
-  IsResidualDiscrepancyChoiceAt
-    (fun n m ↦ ‖K n (Rtsvd n m (d n)) - d n‖ ^ 2) σ n m
+#check (_root_.TsvdDiscrepancy.IsDiscrepancyChoiceAt :
+  ∀ {H : Type u} {F : Type v} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F],
+    (ℕ → H →L[ℝ] F) → (ℕ → F) → (ℕ → ℕ → F →L[ℝ] H) → ℝ → ℕ → ℕ → Prop)
 
-/-- The pointwise characterization of the corrected discrepancy rule. -/
-theorem isDiscrepancyChoiceAt_iff
-    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
-    (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
-    (σ : ℝ) (n m : ℕ) :
-    IsDiscrepancyChoiceAt K d Rtsvd σ n m ↔
+#check (_root_.TsvdDiscrepancy.isDiscrepancyChoiceAt_iff :
+  ∀ {H : Type u} {F : Type v} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F) (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
+    (σ : ℝ) (n m : ℕ),
+    TsvdDiscrepancy.IsDiscrepancyChoiceAt K d Rtsvd σ n m ↔
       m ≤ n ∧ ‖K n (Rtsvd n m (d n)) - d n‖ ^ 2 ≤ σ ^ 2 ∧
-        (0 < m → σ ^ 2 ≤ ‖K n (Rtsvd n (m - 1) (d n)) - d n‖ ^ 2) := by
-  rfl
+        (0 < m → σ ^ 2 ≤ ‖K n (Rtsvd n (m - 1) (d n)) - d n‖ ^ 2))
 
-/-- Asymptotic discrepancy families satisfy the crossing rule beyond a finite
-prefix. The scalar spectral model has such admissible choices eventually,
-as proved by `exists_discrepancyChoice_eventually`. -/
-@[expose] def IsDiscrepancyChoiceFamily
-    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
-    (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
-    (σ : ℝ) (m : ℕ → ℕ) : Prop :=
-  ∀ᶠ n in Filter.atTop, IsDiscrepancyChoiceAt K d Rtsvd σ n (m n)
+#check (_root_.TsvdDiscrepancy.IsDiscrepancyChoiceFamily :
+  ∀ {H : Type u} {F : Type v} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F],
+    (ℕ → H →L[ℝ] F) → (ℕ → F) → (ℕ → ℕ → F →L[ℝ] H) → ℝ → (ℕ → ℕ) → Prop)
 
-/-- The defining characterization of a discrepancy family. -/
-theorem isDiscrepancyChoiceFamily_iff
-    (K : ℕ → H →L[ℝ] F) (d : ℕ → F)
-    (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
-    (σ : ℝ) (m : ℕ → ℕ) :
-    IsDiscrepancyChoiceFamily K d Rtsvd σ m ↔
-      ∀ᶠ n in Filter.atTop, IsDiscrepancyChoiceAt K d Rtsvd σ n (m n) := by
-  rfl
-end TsvdDiscrepancy
+/- vogel | Chap07.Theorem_7_25 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_25.DiscrepancyChoice
+At positive sample size `n`, mode variance `σ²/n` gives total noise threshold
+`σ²` for the raw squared residual. A further division by `n` changes that scale.
+An asymptotic discrepancy family satisfies the crossing rule beyond a finite
+prefix. Separately, `TsvdDiscrepancy.exists_discrepancyChoice_eventually` gives
+eventual admissible choices for the scalar power-law residual under `1 < p + q`
+and `0 < σ`.
+-/
+#check (_root_.TsvdDiscrepancy.isDiscrepancyChoiceFamily_iff :
+  ∀ {H : Type u} {F : Type v} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (K : ℕ → H →L[ℝ] F) (d : ℕ → F) (Rtsvd : ℕ → ℕ → F →L[ℝ] H)
+    (σ : ℝ) (m : ℕ → ℕ),
+    TsvdDiscrepancy.IsDiscrepancyChoiceFamily K d Rtsvd σ m ↔
+      ∀ᶠ n in Filter.atTop, TsvdDiscrepancy.IsDiscrepancyChoiceAt K d Rtsvd σ n (m n))
