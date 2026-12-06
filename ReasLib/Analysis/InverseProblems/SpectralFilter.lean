@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasLib, ReasBook, ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -112,6 +112,19 @@ theorem tsvd_bias_coeff_sq_le
   · simpa [tsvd_eq_one_of_le hcut] using hα.le
   · have hlt : σ ^ 2 < α := lt_of_not_ge hcut
     simpa [tsvd_eq_zero_of_lt hlt] using hlt.le
+
+/-- For positive cutoff `α` and singular value `s`, the squared Gramian-weighted TSVD
+residual `((1 - tsvd α (s ^ 2)) * s ^ 2) ^ 2` is at most `α ^ 2`. -/
+theorem tsvd_residual_sq_le
+    {α s : ℝ} (hα_pos : 0 < α) (_hs_pos : 0 < s) :
+    (((1 - SpectralFilter.tsvd α (s ^ 2)) * s ^ 2) ^ 2) ≤ α ^ 2 := by
+  by_cases hcut : α ≤ s ^ 2
+  · -- In the retained branch the TSVD residual coefficient vanishes.
+    simpa [SpectralFilter.tsvd_eq_one_of_le hcut] using (sq_nonneg α)
+  · -- In the truncated branch the residual is exactly `s ^ 2`, which is `< α`.
+    have hsq_lt : s ^ 2 < α := lt_of_not_ge hcut
+    simpa [SpectralFilter.tsvd_eq_zero_of_lt hsq_lt] using
+      (sq_le_sq₀ (sq_nonneg s) hα_pos.le).2 hsq_lt.le
 
 /-- For positive cutoff `α` and singular value `σ`, the squared TSVD inverse
 coefficient is at most `1 / α`. -/

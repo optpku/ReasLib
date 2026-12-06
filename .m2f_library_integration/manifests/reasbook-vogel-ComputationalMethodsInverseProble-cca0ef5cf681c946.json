@@ -1,0 +1,143 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "28a39422573657faed07435e155f217672e3b70b4f349646e45e1d6d443cb112",
+      "before_sha256": "8ad98945205cec8e2baeb461b7b675c3a64607de6b46d25015d1e17e24ff58e3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Exercise_1_10.lean"
+    },
+    {
+      "after_sha256": "21b49baba3d3a7fd014e16e0026bcf781b7cf04cf3b8be8b5d65329e31ad8b54",
+      "before_sha256": "97bb2f9263de2a66c212902903bafdd08b51001163530de054da070c4f44ed83",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean"
+    },
+    {
+      "after_sha256": "67f68ca9f4df0739873a8e0d5b6c35b55cc87f92ee843f4d8aa78333042706b9",
+      "before_sha256": "37b9ccd4dab074c00178ec9cd78de30cba9336d5c7f40d7450abb0856dc18a80",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD.lean"
+    },
+    {
+      "after_sha256": "4c4b0e0ac05a3b9d33f33ae7a6d285a5566894865fcae9d1a9590ac0320b2f35",
+      "before_sha256": "f9acc39813e4a4212d588139f74d007ec2c6259aa878e242ff20dcae047e8d53",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Matrix/EuclideanAction.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.eq_transpose_apply_of_eq_gramian_apply",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "tsvdGramianSourceCondition_toSourceCondition"
+    },
+    {
+      "action": "promote",
+      "final_name": "SpectralFilter.tsvd_residual_sq_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "source_name": "tsvdResidualSq_mul_sq_le_alphaSq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toEuclideanLin_norm_sq_eq_of_orthogonal",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "orthogonal_toEuclideanLin_norm_sq_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toEuclideanLin_diagonal_norm_sq_le",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "diagonal_toEuclideanLin_norm_sq_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.transpose_mul_self_eq_svd_sq",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "gramianMatrix_eq_svdSquares"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.tsvd_reconstructionMatrix_mul",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdOperatorMatrix_mul_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toEuclideanLin_mul_apply",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "toEuclideanLin_mul_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toEuclideanLin_apply_transpose_of_orthogonal",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "orthogonal_toEuclideanLin_apply_transpose"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toEuclideanLin_transpose_apply_of_orthogonal",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "orthogonal_toEuclideanLin_transpose_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.tsvd_noiseError_norm_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdNoiseError_norm_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.toEuclideanLin_gramian_in_right_coordinates",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "gramianSource_toVCoordinates"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.tsvd_gramian_truncationError_eq_diagonal",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdGramianTruncationError_eq_diagonalForm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.tsvd_gramian_truncationError_norm_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdGramianTruncationError_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.tsvd_gramian_error_norm_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdGramianSourceCondition_error_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.bias_add_noise_le_of_aPriori_cutoff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdGramianSourceCondition_aPrioriAlpha"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.tsvd_gramian_error_norm_le_of_aPriori_cutoff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "source_name": "tsvdGramianSourceCondition_error_le_of_aPrioriAlpha"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_10",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "28a39422573657faed07435e155f217672e3b70b4f349646e45e1d6d443cb112",
+  "source_digest_before": "8ad98945205cec8e2baeb461b7b675c3a64607de6b46d25015d1e17e24ff58e3",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Exercise_1_10.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Exercise_1_10.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD.lean",
+      "ReasLib/Analysis/Matrix/EuclideanAction.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
