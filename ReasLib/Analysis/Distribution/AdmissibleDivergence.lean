@@ -35,6 +35,47 @@ open scoped BigOperators
 
 variable {d : ℕ}
 
+/-- The coordinate divergence of an admissible test field on `Ω`. -/
+@[expose]
+def admissibleDivergence
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
+  ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i
+
+/-- The defining coordinate formula for `admissibleDivergence`. -/
+theorem admissibleDivergence_def
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) :
+    admissibleDivergence v x =
+      ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i := rfl
+
+/-- Negating an admissible field negates its divergence. -/
+@[simp] lemma admissibleDivergence_negate
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (v : AdmissibleTestField Ω)
+    (x : EuclideanSpace ℝ (Fin d)) :
+    admissibleDivergence v.negate x = -admissibleDivergence v x := by
+  -- Rewrite the derivative of the negated test field once, then simplify the coordinate sum.
+  have hneg : fderiv ℝ (⇑(-v.toTestFunction)) x = -fderiv ℝ v.toTestFunction x := by
+    change fderiv ℝ (fun y => -v.toTestFunction y) x = -fderiv ℝ v.toTestFunction x
+    simp
+  rw [admissibleDivergence_def, admissibleDivergence_def, AdmissibleTestField.negate_toTestFunction]
+  rw [hneg]
+  simp
+
+/-- The zero admissible field gives zero divergence. -/
+@[simp] lemma AdmissibleTestField.divergence_zero
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (x : EuclideanSpace ℝ (Fin d)) :
+    admissibleDivergence (AdmissibleTestField.zero Ω) x = 0 := by
+  -- Rewrite the derivative of the zero test field and simplify the coordinate sum.
+  have hzero :
+      fderiv ℝ (⇑(0 : TestFunction Ω (EuclideanSpace ℝ (Fin d)) 1)) x = 0 := by
+    change fderiv ℝ (fun _ : EuclideanSpace ℝ (Fin d) => (0 : EuclideanSpace ℝ (Fin d))) x = 0
+    simp
+  rw [admissibleDivergence_def, AdmissibleTestField.zero_toTestFunction, hzero]
+  simp
+
 /-- The divergence of an admissible test field is the sum of coordinate projections of its
 derivative in the coordinate directions. -/
 private lemma admissibleDivergence_eq_sum_projFDeriv

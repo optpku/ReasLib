@@ -10,14 +10,12 @@ public import Mathlib.Analysis.Distribution.TestFunction
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Admissible test fields and their divergence
+# Admissible test fields
 
 An admissible test field on a Euclidean open set is a continuously
 differentiable vector field with compact support contained in the open set
-and pointwise norm at most one there. Its divergence is the sum of the
-diagonal entries of its Fréchet derivative. The zero field and the negative
-of any admissible field are admissible, and divergence respects zero and
-negation.
+and pointwise norm at most one there. The zero field and the pointwise
+negative of any admissible field are admissible.
 -/
 
 public section
@@ -114,48 +112,5 @@ def negate
     (-v.toTestFunction) (admissibleTestField_negNormLeOne v)
 
 end AdmissibleTestField
-
-open scoped BigOperators
-
-/-- The coordinate divergence of an admissible test field on `Ω`. -/
-@[expose]
-def admissibleDivergence
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
-  ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i
-
-/-- The defining coordinate formula for `admissibleDivergence`. -/
-theorem admissibleDivergence_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω) (x : EuclideanSpace ℝ (Fin d)) :
-    admissibleDivergence v x =
-      ∑ i : Fin d, fderiv ℝ v.toTestFunction x (EuclideanSpace.single i (1 : ℝ)) i := rfl
-
-/-- Negating an admissible field negates its divergence. -/
-@[simp] lemma admissibleDivergence_negate
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (v : AdmissibleTestField Ω)
-    (x : EuclideanSpace ℝ (Fin d)) :
-    admissibleDivergence v.negate x = -admissibleDivergence v x := by
-  -- Rewrite the derivative of the negated test field once, then simplify the coordinate sum.
-  have hneg : fderiv ℝ (⇑(-v.toTestFunction)) x = -fderiv ℝ v.toTestFunction x := by
-    change fderiv ℝ (fun y => -v.toTestFunction y) x = -fderiv ℝ v.toTestFunction x
-    simp
-  rw [admissibleDivergence_def, admissibleDivergence_def, AdmissibleTestField.negate_toTestFunction]
-  rw [hneg]
-  simp
-
-/-- The zero admissible field gives zero divergence. -/
-@[simp] lemma AdmissibleTestField.divergence_zero
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (x : EuclideanSpace ℝ (Fin d)) :
-    admissibleDivergence (AdmissibleTestField.zero Ω) x = 0 := by
-  -- Rewrite the derivative of the zero test field and simplify the coordinate sum.
-  have hzero :
-      fderiv ℝ (⇑(0 : TestFunction Ω (EuclideanSpace ℝ (Fin d)) 1)) x = 0 := by
-    change fderiv ℝ (fun _ : EuclideanSpace ℝ (Fin d) => (0 : EuclideanSpace ℝ (Fin d))) x = 0
-    simp
-  rw [admissibleDivergence_def, AdmissibleTestField.zero_toTestFunction, hzero]
-  simp
 
 end VariationalRegularization
