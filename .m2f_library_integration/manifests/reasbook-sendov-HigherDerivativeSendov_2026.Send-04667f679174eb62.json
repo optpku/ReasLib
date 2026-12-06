@@ -1,0 +1,240 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "31e57c0a826a6dada16e18f78eaf2100ebb1839fd60f3c1e51da753e42bfb3bc",
+      "before_sha256": "1f7b85fd8e6782795e323a65351cd71852a7d36f088aa5392a7f741311b2cc20",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Recurrence.lean"
+    },
+    {
+      "after_sha256": "62ee78fce9e18b4e1a84c34e64643be2d735473c65bff9a09ca26c38e232281f",
+      "before_sha256": "49cfce806bbdf43ee43053854fda72c29140adc4fb303599e6919caf33102d8f",
+      "operation": "edit",
+      "path": "ReasLib/Algebra/Polynomial/IntCoefficients.lean"
+    },
+    {
+      "after_sha256": "1df0edeebc3cd6990e11e43c2623176672a5869426e969fe37df1d1bbd415ff5",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Algebra/Polynomial/QuadraticPower.lean"
+    },
+    {
+      "after_sha256": "05c4a422ba263a07b66b0da13711bcc80819e615d3c35dfa71d9e3a684f23e0f",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean"
+    },
+    {
+      "after_sha256": "c7ca251307132ae92b33bd6ae66d06c8a1fc42db9dedaccf1c4bdaa7e8e8c921",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/MeasureTheory/Integral/PolynomialMoment.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.horner",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pev"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.add",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.padd"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.multiplyPadded",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pmul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.horner_nil",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pev_nil"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.horner_cons",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pev_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.horner_add",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pev_padd"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.horner_map_mul",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pev_map_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.horner_multiplyPadded",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pev_pmul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.addRows",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.radd"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.scaleRow",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rscale"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow_nil",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev_nil"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow_cons",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow_addRows",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev_radd"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow_scaleRow",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev_rscale"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow_shift",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev_shift"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.quadraticStep",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.qstep"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.quadraticPower",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.qrow"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.evalRow_quadraticPower",
+      "owner_file": "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "source_name": "Sendov.Classical.rev_qrow"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.weightedRow",
+      "owner_file": "ReasLib/MeasureTheory/Integral/PolynomialMoment.lean",
+      "source_name": "Sendov.Classical.irow"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.continuous_evalRow",
+      "owner_file": "ReasLib/MeasureTheory/Integral/PolynomialMoment.lean",
+      "source_name": "Sendov.Classical.continuous_rev"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.integral_weightedRow",
+      "owner_file": "ReasLib/MeasureTheory/Integral/PolynomialMoment.lean",
+      "source_name": "Sendov.Classical.integral_irow"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.integral_moment_rec",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.integral_moment_rec"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.gg0",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.gg0"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.gg1",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.gg1"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.gg2",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.gg2"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.gg0_length",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.gg0_length"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.gg1_length",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.gg1_length"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.gg2_length",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.gg2_length"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.DQ_eq",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.DQ_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.integral_moment_of",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "source_name": "Sendov.Classical.integral_moment_of"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Recurrence",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "31e57c0a826a6dada16e18f78eaf2100ebb1839fd60f3c1e51da753e42bfb3bc",
+  "source_digest_before": "1f7b85fd8e6782795e323a65351cd71852a7d36f088aa5392a7f741311b2cc20",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Recurrence.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Recurrence.lean",
+      "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "ReasLib/Algebra/Polynomial/QuadraticPower.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/IntegerMomentRecurrence.lean",
+      "ReasLib/MeasureTheory/Integral/PolynomialMoment.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

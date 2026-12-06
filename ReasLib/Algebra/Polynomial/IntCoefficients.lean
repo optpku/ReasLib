@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 the contributors to this file and Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, Terence Tao, sendov
+ReasBook module-path adaptation: Chengliang Tan.
 -/
 
 module
@@ -187,6 +188,12 @@ def multiply : List ℤ → List ℤ → List ℤ
   | [], _ => []
   | _, [] => []
   | a :: p, q => add (scale a q) (0 :: multiply p q)
+
+/-- Convolve ascending integer coefficient lists, retaining the zero padding
+from each left coefficient even when the right list is empty. -/
+def multiplyPadded : List ℤ → List ℤ → List ℤ
+  | [], _ => []
+  | a :: p, q => add (q.map (fun b => a * b)) (0 :: multiplyPadded p q)
 
 /-- Subtract ascending integer coefficient lists by adding the negated second list. -/
 def subtract (p q : List ℤ) : List ℤ := add p (scale (-1) q)
@@ -573,6 +580,38 @@ def horner {R : Type*} [Ring R] (x : R) (p : List ℤ) : R :=
 /-- Horner evaluation adds the cast head to the argument times the tail evaluation. -/
 @[simp] theorem horner_cons {R : Type*} [Ring R] (x : R) (a : ℤ) (p : List ℤ) :
     horner x (a :: p) = (a : R) + x * horner x p := rfl
+
+/-- Horner evaluation at a point of a commutative ring preserves zero-padded addition. -/
+theorem horner_add {R : Type*} [CommRing R] (x : R) (p q : List ℤ) :
+    horner x (add p q) = horner x p + horner x q := by
+  induction p generalizing q with
+  | nil => simp [add]
+  | cons a p ih =>
+    cases q with
+    | nil => simp [add]
+    | cons b q =>
+      simp only [add, horner_cons, ih, _root_.Int.cast_add]
+      ring
+
+/-- Horner evaluation of coefficients multiplied by an integer is the original
+evaluation multiplied by that integer's cast. -/
+theorem horner_map_mul {R : Type*} [CommRing R] (x : R) (a : ℤ) (q : List ℤ) :
+    horner x (q.map (fun b => a * b)) = (a : R) * horner x q := by
+  induction q with
+  | nil => simp
+  | cons b q ih =>
+    simp only [List.map_cons, horner_cons, ih, _root_.Int.cast_mul]
+    ring
+
+/-- Horner evaluation at a point of a commutative ring turns padded convolution
+into multiplication. -/
+theorem horner_multiplyPadded {R : Type*} [CommRing R] (x : R) (p q : List ℤ) :
+    horner x (multiplyPadded p q) = horner x p * horner x q := by
+  induction p with
+  | nil => simp [multiplyPadded]
+  | cons a p ih =>
+    simp only [multiplyPadded, horner_add, horner_map_mul, horner_cons, ih, _root_.Int.cast_zero]
+    ring
 
 /-- The computable integer encoding is exact Horner evaluation after casting. -/
 theorem cast_encoded {R : Type*} [Ring R] (b : ℤ) (p : List ℤ) :
