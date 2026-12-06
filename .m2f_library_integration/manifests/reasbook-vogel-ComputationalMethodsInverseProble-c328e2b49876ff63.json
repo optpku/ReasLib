@@ -1,0 +1,65 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "23ec37c8719fd38703318c11d4c689d6862b6df013786d884655a0af5f6109a0",
+      "before_sha256": "30a337089ec1da7340698c51a638e08abf3add95b80bf26404a76ec58e25c2b7",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_7/Representation.lean"
+    },
+    {
+      "after_sha256": "0023c577cd6dc814851bdfd3b81c746f302421c11a5bc8f279f68fad6fc98a13",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Convex/Conjugate/Optimizer.lean"
+    },
+    {
+      "after_sha256": "40dfa949332796626739f2159135952fecd67295ca242807b4cf1709939b4ead",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InnerProductSpace/Asymptotics.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "isLittleO_inner_sub_of_continuousAt",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/Asymptotics.lean",
+      "source_name": "VariationalRegularization.isLittleO_inner_sub_of_continuousAt"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "hasGradientAt_inner_sub_comp_of_inversePoint",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/LocalInverseRepresentation.lean",
+      "source_name": "VariationalRegularization.hasGradientAt_representative_of_localInversePoint"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "eventually_hasGradientAt_of_localInverseRepresentation",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/LocalInverseRepresentation.lean",
+      "source_name": "VariationalRegularization.hasGradientAt_of_localInverseRepresentation"
+    },
+    {
+      "action": "promote",
+      "final_name": "ConvexAnalysis.hasGradientAt_conjugateFunctionalToReal_of_continuousOptimizer",
+      "owner_file": "ReasLib/Analysis/Convex/Conjugate/Optimizer.lean",
+      "source_name": "VariationalRegularization.hasGradientAt_conjugateFunctionalToReal_of_continuous_optimizer"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_7.Representation",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "23ec37c8719fd38703318c11d4c689d6862b6df013786d884655a0af5f6109a0",
+  "source_digest_before": "30a337089ec1da7340698c51a638e08abf3add95b80bf26404a76ec58e25c2b7",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_7/Representation.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_7/Representation.lean",
+      "ReasLib/Analysis/Calculus/Gradient/LocalInverseRepresentation.lean",
+      "ReasLib/Analysis/Convex/Conjugate/Optimizer.lean",
+      "ReasLib/Analysis/InnerProductSpace/Asymptotics.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
