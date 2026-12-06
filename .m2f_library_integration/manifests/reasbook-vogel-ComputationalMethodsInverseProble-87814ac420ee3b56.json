@@ -1,0 +1,126 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "051dfaee31907c762e9e71d8e59fc03451166224aa00a48ca23a5c3da2475380",
+      "before_sha256": "81d717273d17fd7d26d9b5398a98fa285f88844c9afb5c93d86e0bcbfe5b57be",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/SmoothVariation.lean"
+    },
+    {
+      "after_sha256": "91e88d0c63a158fd206c25be38fa1cacf22d9a41595e3c06c8fae6dffd5e56d1",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Calculus/Gradient/Integrability.lean"
+    },
+    {
+      "after_sha256": "5ad51fb1b576ac37cf5ce2243927f573e685c3948f9c50a9d2bed37ec40e460b",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation/Smooth.lean"
+    },
+    {
+      "after_sha256": "5e84e37561c44a6f044e47815ba2f36b997db4eae80cddcab7077e288228ef7f",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Sobolev/W11/Smooth.lean"
+    },
+    {
+      "after_sha256": "eee22e6b35439c260f310de15503ea52fa596f2a0d32365f7ed55e5cb5773c39",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "ContDiff.continuous_gradient",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Integrability.lean",
+      "source_name": "VariationalRegularization.BVCompactness.smoothCompactSupport_rieszGradientContinuous"
+    },
+    {
+      "action": "promote",
+      "final_name": "HasCompactSupport.gradient",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Integrability.lean",
+      "source_name": "VariationalRegularization.BVCompactness.smoothCompactSupport_rieszGradientHasCompactSupport"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContDiff.memLp_gradient",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Integrability.lean",
+      "source_name": "VariationalRegularization.BVCompactness.smoothCompactSupport_rieszGradientMemLp"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.integral_norm_gradient_eq_integral_norm_fderiv",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Integrability.lean",
+      "source_name": "VariationalRegularization.BVCompactness.integral_norm_rieszGradient_eq_integral_norm_fderiv"
+    },
+    {
+      "action": "promote",
+      "final_name": "EuclideanSpace.continuous_divergence_summand",
+      "owner_file": "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean",
+      "source_name": "VariationalRegularization.BVCompactness.rawDivergenceSummandContinuous"
+    },
+    {
+      "action": "promote",
+      "final_name": "EuclideanSpace.continuous_divergence",
+      "owner_file": "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean",
+      "source_name": "VariationalRegularization.BVCompactness.rawDivergenceContinuous"
+    },
+    {
+      "action": "promote",
+      "final_name": "EuclideanSpace.divergence_eq_zero_of_notMem_tsupport",
+      "owner_file": "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean",
+      "source_name": "VariationalRegularization.BVCompactness.rawDivergence_eq_zero_of_notMem_tsupport"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "EuclideanSpace.integral_divergence_eq_zero_of_succ",
+      "owner_file": "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean",
+      "source_name": "VariationalRegularization.BVCompactness.compactlySupported_divergence_eq_zero_volume"
+    },
+    {
+      "action": "promote",
+      "final_name": "EuclideanSpace.integral_divergence_eq_zero",
+      "owner_file": "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean",
+      "source_name": "VariationalRegularization.BVCompactness.compactlySupported_divergence_eq_zero_volume_fin"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.W11.exists_of_contDiff_hasCompactSupport",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11/Smooth.lean",
+      "source_name": "VariationalRegularization.BVCompactness.smoothCompactSupport_memW11"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.totalVariation_toReal_eq_integral_norm_fderiv",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Smooth.lean",
+      "source_name": "VariationalRegularization.BVCompactness.smoothCompactSupport_totalVariationToReal_eq_integral_norm_fderiv"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.integral_norm_fderiv_le_of_totalVariation_toReal_le",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Smooth.lean",
+      "source_name": "VariationalRegularization.BVCompactness.integral_norm_fderiv_le_of_smoothCompactSupport_totalVariationToReal_le"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.SmoothVariation",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "051dfaee31907c762e9e71d8e59fc03451166224aa00a48ca23a5c3da2475380",
+  "source_digest_before": "81d717273d17fd7d26d9b5398a98fa285f88844c9afb5c93d86e0bcbfe5b57be",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/SmoothVariation.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/SmoothVariation.lean",
+      "ReasLib/Analysis/Calculus/Gradient/Integrability.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/Smooth.lean",
+      "ReasLib/Analysis/Sobolev/W11/Smooth.lean",
+      "ReasLib/MeasureTheory/Integral/EuclideanDivergence.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
