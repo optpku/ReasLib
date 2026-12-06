@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d28b128a916d08693cd9e520cb29298c76303a57b2bf559e8b2e3ce1c69eccbf",
+      "before_sha256": "73be698d7864061597f0ab676f2c3655dbbba0dbd12ab64dcacf75e092df0246",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_18/Comparison.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.Lp.inclusion",
+      "owner_file": "ReasLib/MeasureTheory/Function/Lp.lean",
+      "source_name": "VariationalRegularization.lpToL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.Lp.coe_inclusionContinuousLinear",
+      "owner_file": "ReasLib/MeasureTheory/Function/Lp.lean",
+      "source_name": "VariationalRegularization.lpToL1_toAEEqFun"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.Lp.inclusion_ae_eq",
+      "owner_file": "ReasLib/MeasureTheory/Function/Lp.lean",
+      "source_name": "VariationalRegularization.lpToL1_ae_eq"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_18.Comparison",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d28b128a916d08693cd9e520cb29298c76303a57b2bf559e8b2e3ce1c69eccbf",
+  "source_digest_before": "73be698d7864061597f0ab676f2c3655dbbba0dbd12ab64dcacf75e092df0246",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_18/Comparison.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_18/Comparison.lean",
+      "ReasLib/MeasureTheory/Function/Lp.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
