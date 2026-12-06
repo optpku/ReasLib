@@ -78,8 +78,16 @@ theorem snoc_mulVec
     (Fin.snoc A r) *ᵥ x = Fin.snoc (A *ᵥ x) (r ⬝ᵥ x) := by
   funext i
   cases i using Fin.lastCases with
-  | last => simp only [Matrix.mulVec, Fin.snoc_last]
-  | cast i => simp only [Matrix.mulVec, Fin.snoc_castSucc]
+  | last =>
+    simp only [Matrix.mulVec, Fin.snoc_last]
+    change Fin.snoc (α := fun _ : Fin (m + 1) => ι → R) (fun i j => A i j)
+      r (Fin.last m) ⬝ᵥ x = r ⬝ᵥ x
+    rw [Fin.snoc_last]
+  | cast i =>
+    simp only [Matrix.mulVec, Fin.snoc_castSucc]
+    change Fin.snoc (α := fun _ : Fin (m + 1) => ι → R) (fun i j => A i j)
+      r i.castSucc ⬝ᵥ x = A i ⬝ᵥ x
+    rw [Fin.snoc_castSucc]
 
 /-- Multiplying a row vector by a matrix with appended row `r` adds the last
 multiplier times `r` to the contribution of the original rows. -/
@@ -89,7 +97,9 @@ theorem vecMul_snoc
     u ᵥ* (Fin.snoc A r) =
       (fun i ↦ u i.castSucc) ᵥ* A + u (Fin.last m) • r := by
   funext j
-  simp only [Matrix.vecMul, dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  change (∑ i, u i * Fin.snoc (α := fun _ : Fin (m + 1) => ι → R)
+    (fun i k => A i k) r i j) =
+    (∑ i : Fin m, u i.castSucc * A i j) + u (Fin.last m) * r j
   rw [Fin.sum_univ_castSucc]
   simp only [Fin.snoc_castSucc, Fin.snoc_last]
 

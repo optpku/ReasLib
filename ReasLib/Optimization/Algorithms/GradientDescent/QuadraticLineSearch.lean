@@ -61,7 +61,7 @@ theorem profile_eq_completedSquare
     apply hx
     apply WithLp.ofLp_injective 2
     apply (Matrix.mulVec_injective_iff_isUnit.mpr hG.isUnit)
-    simpa only [g, Matrix.ofLp_toEuclideanLin_apply, WithLp.ofLp_zero, Matrix.mulVec_zero]
+    simpa only [g, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, WithLp.ofLp_zero, Matrix.mulVec_zero]
       using congrArg WithLp.ofLp hg0
   have hc_pos : 0 < c := by
     -- The quadratic coefficient of the ray profile is positive away from the stationary point.
@@ -176,7 +176,7 @@ theorem closedForm_exactLineSearch
     apply hx
     apply WithLp.ofLp_injective 2
     apply (Matrix.mulVec_injective_iff_isUnit.mpr hG.isUnit)
-    simpa only [g, Matrix.ofLp_toEuclideanLin_apply, WithLp.ofLp_zero, Matrix.mulVec_zero]
+    simpa only [g, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, WithLp.ofLp_zero, Matrix.mulVec_zero]
       using congrArg WithLp.ofLp hg0
   have hc_pos : 0 < c := by
     -- Positive definiteness makes the quadratic coefficient of the ray strictly positive.
@@ -202,7 +202,7 @@ theorem closedForm_exactLineSearch
                 (G := G) hG hx
   refine (isExactLineSearchStepOnNonnegativeRay_iff _ _ _ _).2 ?_
   refine ⟨?_, ?_⟩
-  · simpa [g, a, c, αcf, Matrix.toEuclideanLin_apply] using hαcf_nonneg
+  · simpa [g, a, c, αcf, Matrix.toLpLin_apply] using hαcf_nonneg
   · intro β hβ
     have hProfileβ :=
       profile_eq_completedSquare

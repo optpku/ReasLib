@@ -1412,7 +1412,8 @@ lemma exists_embedding_drop_zero_weights {E : Type*} [AddCommMonoid E] [Module �
     intro j
     have hmem : (e'.symm j).1 ∈ t := (e'.symm j).2
     have hmem' : w (e'.symm j).1 ≠ 0 := (Finset.mem_filter.mp hmem).2
-    simpa [w', e] using hmem'
+    change w (e'.symm j).1 ≠ 0
+    exact hmem'
   have hw'_nonneg : ∀ j, 0 ≤ w' j := by
     intro j
     simpa [w', e] using hw_nonneg (e j)
@@ -1439,7 +1440,8 @@ lemma exists_embedding_drop_zero_weights {E : Type*} [AddCommMonoid E] [Module �
     simp
   have hsum_equiv_w :
       ∑ j, w' j = ∑ i : t, w i.1 := by
-    simpa [w', e] using (Equiv.sum_comp e'.symm (fun i : t => w i.1))
+    change (∑ j : Fin k', w (e'.symm j).1) = _
+    exact Equiv.sum_comp e'.symm (fun i : t => w i.1)
   have hsum_w' : ∑ j, w' j = 1 := by
     calc
       ∑ j, w' j = ∑ i : t, w i.1 := hsum_equiv_w
@@ -1470,7 +1472,8 @@ lemma exists_embedding_drop_zero_weights {E : Type*} [AddCommMonoid E] [Module �
     simp
   have hsum_equiv_p :
       ∑ j, w' j • p (e j) = ∑ i : t, w i.1 • p i.1 := by
-    simpa [w', e] using (Equiv.sum_comp e'.symm (fun i : t => w i.1 • p i.1))
+    change (∑ j : Fin k', w (e'.symm j).1 • p (e'.symm j).1) = _
+    exact Equiv.sum_comp e'.symm (fun i : t => w i.1 • p i.1)
   have hsum_p :
       ∑ j, w' j • p (e j) = ∑ i, w i • p i := by
     calc
@@ -1501,7 +1504,8 @@ lemma exists_embedding_drop_zero_weights {E : Type*} [AddCommMonoid E] [Module �
     simp
   have hsum_equiv_a :
       ∑ j, w' j * a (e j) = ∑ i : t, w i.1 * a i.1 := by
-    simpa [w', e] using (Equiv.sum_comp e'.symm (fun i : t => w i.1 * a i.1))
+    change (∑ j : Fin k', w (e'.symm j).1 * a (e'.symm j).1) = _
+    exact Equiv.sum_comp e'.symm (fun i : t => w i.1 * a i.1)
   have hobj_eq :
       ∑ j, w' j * a (e j) = ∑ i, w i * a i := by
     calc

@@ -39,13 +39,13 @@ theorem objective_pos
   have hQuad :
       0 < dotProduct x (G.mulVec x) := by
     -- Positive definiteness makes the centered quadratic form strictly positive.
-    simpa [Matrix.toEuclideanLin_apply] using
+    simpa [Matrix.toLpLin_apply] using
       hG.dotProduct_mulVec_pos (x := x.ofLp) (by simpa using hx)
   -- The centered objective is one half of that positive quadratic form.
   have hHalf :
       0 < (1 / 2 : ℝ) * dotProduct x (G.mulVec x) := by
     nlinarith
-  simpa [quadraticObjective_apply, Matrix.toEuclideanLin_apply] using hHalf
+  simpa [quadraticObjective_apply, Matrix.toLpLin_apply] using hHalf
 
 /-- For a positive-definite matrix G and g = G x, the centered objective at x equals
 one half of the inverse quadratic form gᵀ G⁻¹ g. -/
@@ -58,7 +58,7 @@ theorem objective_eq_half_inverse_gradient_form
     -- Applying the inverse matrix to `g = G x` recovers the original point.
     apply WithLp.ofLp_injective 2
     have hDet : IsUnit G.det := (Matrix.isUnit_iff_isUnit_det G).mp hG.isUnit
-    simp only [g, Matrix.ofLp_toEuclideanLin_apply, Matrix.mulVec_mulVec,
+    simp only [g, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, Matrix.mulVec_mulVec,
       Matrix.nonsing_inv_mul G hDet, Matrix.one_mulVec]
   calc
     quadraticObjective G 0 0 x
@@ -86,7 +86,7 @@ theorem objective_eq_half_ellipsoidNorm_sq
   -- square root back to the identity `2 (quadraticObjective G 0 0) = ‖z‖_G^2`.
   calc
     quadraticObjective G 0 0 z = (1 / 2 : ℝ) * (z.ofLp ⬝ᵥ (G *ᵥ z.ofLp)) := by
-      simp [quadraticObjective_apply, Matrix.toEuclideanLin_apply]
+      simp [quadraticObjective_apply, Matrix.toLpLin_apply]
     _ = (1 / 2 : ℝ) * (Real.sqrt (z.ofLp ⬝ᵥ (G *ᵥ z.ofLp))) ^ (2 : ℕ) := by
       rw [Real.sq_sqrt hquad_nonneg]
     _ = (1 / 2 : ℝ) * (ellipsoidNorm G z) ^ (2 : ℕ) := by

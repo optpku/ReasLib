@@ -37,8 +37,10 @@ theorem mem_negDotProduct_dual_hull_range_iff
     {m n : Type*} [Fintype n] (A : Matrix m n ℝ) (x : n → ℝ) :
     x ∈ dual (-dotProductBilin ℝ ℝ) (hull ℝ (Set.range A) : Set (n → ℝ)) ↔
       ∀ i, dotProduct (A i) x ≤ 0 := by
-  rw [dual_hull, mem_dual, Set.forall_mem_range]
-  simp only [LinearMap.neg_apply, dotProductBilin_apply_apply, neg_nonneg]
+  rw [dual_hull, mem_dual]
+  change (∀ ⦃v : n → ℝ⦄, v ∈ Set.range (fun i : m => A i) →
+    0 ≤ ((-dotProductBilin ℝ ℝ) v) x) ↔ ∀ i, dotProduct (A i) x ≤ 0
+  simp only [Set.forall_mem_range, LinearMap.neg_apply, dotProductBilin_apply_apply, neg_nonneg]
 
 private theorem valid_zero_iff_mem_coordinate_bipolar
     {m n : Type*} [Fintype n] (A : Matrix m n ℝ) (c : n → ℝ) :

@@ -350,7 +350,7 @@ private theorem coe_sup_sum_nnnorm_eq_sup'_sum_abs {ι κ : Type}
   change ((Finset.univ.sup f : NNReal) : ℝ) = _
   rw [h]
   apply le_antisymm
-  · simpa [f, NNReal.coe_sum, Real.norm_eq_abs] using
+  · simpa only [f, NNReal.coe_sum, coe_nnnorm, Real.norm_eq_abs] using
       (Finset.le_sup' (f := fun i ↦ ∑ j, |a i j|) hi)
   · refine Finset.sup'_le _ _ fun k hk ↦ ?_
     have hle : f k ≤ f i := h ▸ Finset.le_sup hk

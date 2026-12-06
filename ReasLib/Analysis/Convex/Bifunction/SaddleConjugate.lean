@@ -83,20 +83,20 @@ theorem lowerSaddleConjugate_zero_eq_neg_minimaxValue
     (K : (Fin m → ℝ) → (Fin n → ℝ) → EReal) :
     lowerSaddleConjugate K 0 0 = -minimaxValue K := by
   rw [lowerSaddleConjugate, saddleConjugateTilt_zero, maximinValue, minimaxValue]
-  calc
-    (⨆ x, ⨅ u, -K u x) = ⨆ x, -(⨆ u, K u x) :=
-      congrArg iSup (funext fun x ↦ (EReal.negOrderIso.map_iSup (fun u ↦ K u x)).symm)
-    _ = _ := (EReal.negOrderIso.map_iInf (fun x ↦ ⨆ u, K u x)).symm
+  have hneg (x : Fin n → ℝ) : (⨅ u, -K u x) = -(⨆ u, K u x) :=
+    (EReal.negOrderIso.map_iSup (fun u ↦ K u x)).symm
+  simp_rw [hneg]
+  exact (EReal.negOrderIso.map_iInf (fun x ↦ ⨆ u, K u x)).symm
 
 /-- The upper saddle conjugate at the origin is the negative primal maximin. -/
 theorem upperSaddleConjugate_zero_eq_neg_maximinValue
     (K : (Fin m → ℝ) → (Fin n → ℝ) → EReal) :
     upperSaddleConjugate K 0 0 = -maximinValue K := by
   rw [upperSaddleConjugate, saddleConjugateTilt_zero, minimaxValue, maximinValue]
-  calc
-    (⨅ u, ⨆ x, -K u x) = ⨅ u, -(⨅ x, K u x) :=
-      congrArg iInf (funext fun u ↦ (EReal.negOrderIso.map_iInf (K u)).symm)
-    _ = _ := (EReal.negOrderIso.map_iSup (fun u ↦ ⨅ x, K u x)).symm
+  have hneg (u : Fin m → ℝ) : (⨆ x, -K u x) = -(⨅ x, K u x) :=
+    (EReal.negOrderIso.map_iInf (K u)).symm
+  simp_rw [hneg]
+  exact (EReal.negOrderIso.map_iSup (fun u ↦ ⨅ x, K u x)).symm
 
 /-- Agreement of the saddle conjugates at the origin implies primal minimax equality. -/
 theorem minimax_eq_maximin_of_zero_conjugates_eq

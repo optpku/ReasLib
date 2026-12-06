@@ -79,7 +79,9 @@ theorem exists_finset_trivial_rayRecessionCone
   have hcompact : IsCompact sphereOne := by
     simpa [sphereOne] using (isCompact_sphere (0 : E) (1 : ℝ))
   rcases hcompact.elim_finite_subfamily_closed
-      (t := fun i : I => Set.rayRecessionCone ℝ (C i)) hClosedRec hSphereInterEmpty with ⟨u, huEmpty⟩
+      (t := fun i : I => Set.rayRecessionCone ℝ (C i)) hClosedRec
+      (Set.disjoint_iff_inter_eq_empty.mpr hSphereInterEmpty) with ⟨u, huDisjoint⟩
+  have huEmpty := Set.disjoint_iff_inter_eq_empty.mp huDisjoint
   refine ⟨u, ?_⟩
   apply Set.Subset.antisymm
   · intro d hd
