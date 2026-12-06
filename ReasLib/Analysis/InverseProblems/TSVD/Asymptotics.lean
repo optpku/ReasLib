@@ -89,6 +89,51 @@ theorem optimalIndexCast_isEquivalent_profile
   exact Asymptotics.isEquivalent_nat_floor.comp_tendsto
     (optimalIndexProfile_tendstoAtTop b c p q σ h_b h_c h_p h_q h_σ)
 
+section
+
+open Filter Asymptotics
+open scoped Topology
+
+/-- If `b, c, σ` are positive and `p, q > 1`, any cutoff that eventually equals
+the optimal TSVD index or its predecessor is asymptotically equivalent to the
+real-valued optimal index profile. -/
+theorem optimalIndexWindow_isEquivalent_profile {b c p q σ : ℝ}
+    (hb : 0 < b) (hc : 0 < c) (hp : 1 < p) (hq : 1 < q) (hσ : 0 < σ)
+    {m : ℕ → ℕ} (hwindow : ∀ᶠ n in atTop,
+      m n = optimalIndex b c p q σ n ∨ m n + 1 = optimalIndex b c p q σ n) :
+    IsEquivalent atTop (fun n ↦ (m n : ℝ)) (optimalIndexProfile b c p q σ) := by
+  let M := optimalIndexProfile b c p q σ
+  let β := optimalIndex b c p q σ
+  have hMtop : Tendsto M atTop atTop := optimalIndexProfile_tendstoAtTop b c p q σ hb hc hp hq hσ
+  have hMpos : ∀ᶠ n in atTop, 0 < M n := hMtop.eventually (eventually_gt_atTop 0)
+  have hβratio : Tendsto (fun n ↦ (β n : ℝ) / M n) atTop (𝓝 1) :=
+    (isEquivalent_iff_tendsto_one (hMpos.mono fun n hn ↦ hn.ne')).1
+      (optimalIndexCast_isEquivalent_profile b c p q σ hb hc hp hq hσ)
+  have hInv : Tendsto (fun n ↦ 1 / M n) atTop (𝓝 0) := by
+    simpa only [one_div, Function.comp_def] using! tendsto_inv_atTop_zero.comp hMtop
+  apply isEquivalent_of_tendsto_one
+  change Tendsto (fun n ↦ (m n : ℝ) / M n) atTop (𝓝 1)
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (g := fun n ↦ (β n : ℝ) / M n - 1 / M n)
+    (h := fun n ↦ (β n : ℝ) / M n)
+    (by simpa using hβratio.sub hInv) hβratio
+  · filter_upwards [hwindow, hMpos] with n hn hMn
+    have hbound : (β n : ℝ) - 1 ≤ (m n : ℝ) := by
+      rcases hn with h | h
+      · change m n = β n at h
+        rw [h]
+        linarith
+      · have hcast : (m n : ℝ) + 1 = (β n : ℝ) := by exact_mod_cast h
+        linarith
+    simpa only [sub_div] using div_le_div_of_nonneg_right hbound hMn.le
+  · filter_upwards [hwindow, hMpos] with n hn hMn
+    have hbound : m n ≤ β n := by
+      change m n = β n ∨ m n + 1 = β n at hn
+      omega
+    exact div_le_div_of_nonneg_right (by exact_mod_cast hbound) hMn.le
+
+end
+
 /-- For positive `b` and `c` and exponents `p, q > 1`, the explicit optimal-index
 profile equals the discrepancy benchmark scaled by `(p + q - 1) ^ (1 / (p + q))`. -/
 private theorem optimalIndexProfile_eq_scaled_discrepancyBenchmark

@@ -7,11 +7,13 @@ Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, F
 module
 
 public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Data.Int.Interval
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.IntervalIntegral
 public import ReasLib.MeasureTheory.Integral.Improper
 
@@ -251,6 +253,23 @@ theorem tendsto_sum_range_succ_rpow_div {p : ℝ} (hp : 0 < p) :
     have heq' : ((m : ℝ) ^ (p + 1) / (p + 1)) / (m : ℝ) ^ (p + 1) = 1 / (p + 1) := by
       field_simp
     rwa [add_div, heq', heq] at h
+
+/-- For `p > 0`, the sum of the `p`th powers from `1` through `m` is
+asymptotically equivalent to `m ^ (p + 1) / (p + 1)` as `m` tends to infinity. -/
+theorem sum_range_succ_rpow_isEquivalent {p : ℝ} (hp : 0 < p) :
+    Asymptotics.IsEquivalent atTop (fun m : ℕ ↦ ∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p)
+      (fun m ↦ (m : ℝ) ^ (p + 1) / (p + 1)) := by
+  apply Asymptotics.isEquivalent_of_tendsto_one
+  have ht : Tendsto (fun m : ℕ ↦
+      ((∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p) / (m : ℝ) ^ (p + 1)) * (p + 1))
+      atTop (𝓝 1) := by
+    simpa only [one_div_mul_cancel (by linarith : p + 1 ≠ 0)] using
+      (tendsto_sum_range_succ_rpow_div hp).mul_const (p + 1)
+  convert ht using 1
+  funext m
+  dsimp
+  rw [div_div_eq_mul_div]
+  ring
 
 end Real
 

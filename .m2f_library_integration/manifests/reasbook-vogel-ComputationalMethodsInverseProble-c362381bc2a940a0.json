@@ -1,0 +1,109 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "9b4acf8b578949bb650d1f836a07c18e41e2561b3139e09f89409882cd518d6c",
+      "before_sha256": "d5d87b1d88625d5472cce398f1efe54f6f05753c7b23c9dd0f25091e14d09540",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/AsymptoticError.lean"
+    },
+    {
+      "after_sha256": "5ea5a7ba51a64e4a9875c433fd5f7c6066cc249132abd4f15953c1b2139ab961",
+      "before_sha256": "ed4ad2eb615f06b3c4d7120afbdb4a2b67f365e9c8a6505ffcf2ea998080d1b9",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean"
+    },
+    {
+      "after_sha256": "2777b33b485f415894403cc4f1c2f5cbb833b43c86a6edb52d4f211d83883af2",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/ErrorAsymptotics.lean"
+    },
+    {
+      "after_sha256": "85496bc690f6843605e31c33f7ce92623dfa6a52c6a422d9acd0e5c2b46e2231",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexScales.lean"
+    },
+    {
+      "after_sha256": "de6e1cce1531ec32e4c74f25f61531c707033b10d043fe37cf71dc90301beb42",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/PSeries/TailAsymptotic.lean"
+    },
+    {
+      "after_sha256": "4dd8cb2c1c95f4eb9e9689ddd5180c8406d650e8dab16f690ebefa652eeb025d",
+      "before_sha256": "1378d4cd09b97f69c0e18710987b9169d910bace7c22ba718c03081c31f9577c",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SumIntegralComparisons.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Real.sum_range_succ_rpow_isEquivalent",
+      "owner_file": "ReasLib/Analysis/SumIntegralComparisons.lean",
+      "source_name": "TsvdEstimation.powerSum_isEquivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.rpowTail_isEquivalent",
+      "owner_file": "ReasLib/Analysis/PSeries/TailAsymptotic.lean",
+      "source_name": "TsvdEstimation.powerTail_isEquivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.scalarError_isEquivalent",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorAsymptotics.lean",
+      "source_name": "TsvdEstimation.scalar_error_isEquivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexWindow_isEquivalent_profile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndexWindow_isEquivalent_profile"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexProfile_noiseScale",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexScales.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_noiseScale"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexProfile_errorScale",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexScales.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_errorConstant"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.scalarError_isEquivalent_of_optimalIndexWindow",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorAsymptotics.lean",
+      "source_name": "TsvdEstimation.scalar_error_at_optimalIndexWindow_isEquivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.expectedSqErrorAlong_isEquivalent_of_optimalIndexWindow",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorAsymptotics.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorAlong_isEquivalent_of_optimalIndexWindow"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_16.AsymptoticError",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "9b4acf8b578949bb650d1f836a07c18e41e2561b3139e09f89409882cd518d6c",
+  "source_digest_before": "d5d87b1d88625d5472cce398f1efe54f6f05753c7b23c9dd0f25091e14d09540",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/AsymptoticError.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/AsymptoticError.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/ErrorAsymptotics.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexScales.lean",
+      "ReasLib/Analysis/PSeries/TailAsymptotic.lean",
+      "ReasLib/Analysis/SumIntegralComparisons.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
