@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -86,6 +88,18 @@ private lemma shiftedInverseTerm_hasDerivWithinAt
   simpa [Pi.inv_apply, Pi.mul_apply, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
     hderiv_eq ▸ hinv.const_mul coeff
 
+/-- The function `y ↦ w / (lam + y)^2` has derivative `-2 * w / (lam + x)^3`
+at every `x` with `lam + x ≠ 0`. -/
+lemma hasDerivAt_const_div_add_sq {w lam x : ℝ} (hx : lam + x ≠ 0) :
+    HasDerivAt (fun y ↦ w / (lam + y) ^ 2) (-2 * w / (lam + x) ^ 3) x := by
+  have ht := (hasDerivAt_const x w).div (((hasDerivAt_id x).const_add lam).pow 2)
+    (pow_ne_zero 2 hx)
+  simp only [id_eq, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one, zero_mul, zero_sub] at ht
+  change HasDerivAt (fun y : ℝ ↦ w / (lam + y) ^ 2)
+    (-(w * (2 * (lam + x))) / ((lam + x) ^ 2) ^ 2) x at ht
+  convert! ht using 1
+  field_simp [hx]
+
 /-- One shifted squared reciprocal spectral term has
 derivative `-2c / (λ + μ)^3` on the positive damping ray. -/
 private lemma shiftedInverseSqTerm_hasDerivWithinAt
@@ -94,27 +108,8 @@ private lemma shiftedInverseSqTerm_hasDerivWithinAt
       (fun t : ℝ ↦ coeff / (eig + t) ^ 2)
       (-(2 * coeff / (eig + μ) ^ 3))
       (Set.Ioi 0) μ := by
-  have hden : HasDerivWithinAt (fun t : ℝ ↦ eig + t) 1 (Set.Ioi 0) μ := by
-    -- As above, the shifted denominator is affine in the damping parameter.
-    simpa using (hasDerivWithinAt_id μ (Set.Ioi 0)).const_add eig
-  have hinv := hden.inv hshift.ne'
-  have hinvSq := hinv.mul hinv
-  have hmul := hinvSq.const_mul coeff
-  have hmul' :
-      HasDerivWithinAt
-        (fun t : ℝ ↦ coeff * ((fun t : ℝ ↦ eig + t)⁻¹ t * (fun t : ℝ ↦ eig + t)⁻¹ t))
-        (-(2 * coeff / (eig + μ) ^ 3))
-        (Set.Ioi 0) μ := by
-    -- Normalize the derivative value of the inverse-square product.
-    refine hmul.congr_deriv ?_
-    simp [Pi.inv_apply, div_eq_mul_inv, pow_two, pow_three, mul_assoc, mul_left_comm, mul_comm]
-    field_simp [hshift.ne']
-    ring
-  -- Replace the inverse-square product with the equivalent reciprocal-square quotient.
-  refine hmul'.congr ?_ ?_
-  · intro t ht
-    simp [Pi.inv_apply, div_eq_mul_inv, pow_two]
-  · simp [Pi.inv_apply, div_eq_mul_inv, pow_two]
+  simpa only [neg_mul, neg_div] using
+    (hasDerivAt_const_div_add_sq (w := coeff) hshift.ne').hasDerivWithinAt
 
 /-- The Cauchy–Schwarz defect of the first three shifted reciprocal sums is nonnegative. -/
 private lemma spectral_cauchy_schwarz_defect_nonneg {ι : Type*} [Fintype ι]
