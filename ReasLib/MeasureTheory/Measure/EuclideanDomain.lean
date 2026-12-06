@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Restrict
 public import Mathlib.Topology.Sets.Opens
 
+import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Measure.Regular
 import Mathlib.MeasureTheory.Measure.WithDensity
 
@@ -125,6 +126,31 @@ lemma domainMeasure_le_volume (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (
   simpa only [domainMeasure_def, EuclideanSpace.euclideanHausdorffMeasure_eq_volume] using
     (Measure.restrict_le_self (μ := (volume : Measure (EuclideanSpace ℝ (Fin d))))
       (s := (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+
+/-- For a function whose topological support lies in the open domain `Ω`, its
+`eLpNorm` at any exponent agrees for the domain measure and ambient volume. -/
+lemma eLpNorm_eq_domainMeasure_of_tsupport_subset
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {F : Type*}
+    [TopologicalSpace F] [ESeminormedAddMonoid F]
+    {f : EuclideanSpace ℝ (Fin d) → F}
+    {p : ENNReal}
+    (hsubset : tsupport f ⊆ (Ω : Set (EuclideanSpace ℝ (Fin d)))) :
+    MeasureTheory.eLpNorm f p (domainMeasure Ω) =
+      MeasureTheory.eLpNorm f p MeasureTheory.volume := by
+  have heq : (Ω : Set (EuclideanSpace ℝ (Fin d))).indicator f = f := by
+    funext x
+    by_cases hx : x ∈ (Ω : Set (EuclideanSpace ℝ (Fin d)))
+    · simp [hx]
+    · have hfx : f x = 0 := image_eq_zero_of_notMem_tsupport fun htx ↦ hx (hsubset htx)
+      simp [hx, hfx]
+  calc
+    _ = MeasureTheory.eLpNorm ((Ω : Set (EuclideanSpace ℝ (Fin d))).indicator f) p MeasureTheory.volume := by
+      simpa only [domainMeasure_def, EuclideanSpace.euclideanHausdorffMeasure_eq_volume] using
+        (MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
+          (μ := MeasureTheory.volume) (f := f) (p := p) (s := (Ω : Set (EuclideanSpace ℝ (Fin d))))
+          Ω.2.measurableSet).symm
+    _ = _ := by rw [heq]
 
 /-- An ambient volume-integrable real function determines an `L¹` class on the open
 Euclidean domain `Ω` by restricting the measure to `Ω`. -/

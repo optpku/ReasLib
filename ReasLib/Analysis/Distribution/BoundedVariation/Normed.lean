@@ -468,6 +468,40 @@ namespace BV
 
 variable {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
 
+/-- The radius of a zero-centered BV closed ball bounds the underlying `L¹(Ω)` norm. -/
+theorem normToL1_le_of_mem_closedBall
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {R : ℝ}
+    {u : BV Ω}
+    (hu : u ∈ Metric.closedBall (0 : BV Ω) R) :
+    ‖u.toL1‖ ≤ R := by
+  -- Rewrite the closed-ball hypothesis to the BV norm bound and then use the contractive `toL1`
+  -- projection.
+  rw [Metric.mem_closedBall, dist_zero_right] at hu
+  exact (BV.normToL1_le u).trans hu
+
+/-- The radius of a zero-centered BV closed ball bounds the real total variation. -/
+theorem totalVariationToReal_le_of_mem_closedBall
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {R : ℝ}
+    {u : BV Ω}
+    (hu : u ∈ Metric.closedBall (0 : BV Ω) R) :
+    (totalVariation u.toL1).toReal ≤ R := by
+  -- The BV norm already dominates the total-variation contribution on the canonical carrier.
+  rw [Metric.mem_closedBall, dist_zero_right] at hu
+  exact (BV.lpTotalVariationToReal_le_norm u).trans hu
+
+/-- The radius of a zero-centered BV closed ball bounds both the underlying
+`L¹(Ω)` norm and the real total variation. -/
+theorem closedBall_normToL1_and_totalVariationToReal_le
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {R : ℝ}
+    {u : BV Ω}
+    (hu : u ∈ Metric.closedBall (0 : BV Ω) R) :
+    ‖u.toL1‖ ≤ R ∧ (totalVariation u.toL1).toReal ≤ R := by
+  -- Package the two radius bounds once so downstream analytic proofs can consume them together.
+  exact ⟨normToL1_le_of_mem_closedBall hu, totalVariationToReal_le_of_mem_closedBall hu⟩
+
 /-- The projection from `BV(Ω)` to its underlying real `L¹(Ω)` space is linear. -/
 def toL1Linear : BV(Ω) →ₗ[ℝ] MeasureTheory.Lp ℝ 1 (domainMeasure Ω) :=
   { toFun := BV.toL1
