@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "fb672697891faab17036325c62064784256c8667eb094e02882074ffd25f2f8d",
+      "before_sha256": "14c00632abb6c967dac97d30c74ea54d7004bc9fa71e0acecd706877a059f75f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Exercise_8_16/ERealUniformity.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "EReal.instPseudoEMetricSpace",
+      "owner_file": "ReasLib/Topology/Instances/EReal/Uniformity.lean",
+      "source_name": "EReal.instPseudoEMetricSpace"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Exercise_8_16.ERealUniformity",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "fb672697891faab17036325c62064784256c8667eb094e02882074ffd25f2f8d",
+  "source_digest_before": "14c00632abb6c967dac97d30c74ea54d7004bc9fa71e0acecd706877a059f75f",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Exercise_8_16/ERealUniformity.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Exercise_8_16/ERealUniformity.lean",
+      "ReasLib/Topology/Instances/EReal/Uniformity.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
