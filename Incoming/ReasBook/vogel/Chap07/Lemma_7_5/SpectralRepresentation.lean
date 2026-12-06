@@ -6,92 +6,61 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.LinearAlgebra.Matrix.Diagonal
-public import Mathlib.LinearAlgebra.UnitaryGroup
+public import ReasLib.Analysis.InverseProblems.SpectralRepresentation.Basic
 
-public section
+/-!
+# Influence and reconstruction matrix representations
 
-noncomputable section
+These checks record the orthogonality conditions and matrix formulas for
+the influence and reconstruction representations in Vogel's Chapter 7.
+-/
 
 open scoped Matrix
 
 universe u
 
-section
+#check (@_root_.HasInfluenceMatrixSpectralRep :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n],
+    (A U : Matrix n n ℝ) → (w : ℝ → ℝ) → (s : n → ℝ) → Prop)
 
-variable {n : Type u} [Fintype n] [DecidableEq n]
+#check (@_root_.HasInfluenceMatrixSpectralRep.ofOrthogonalEq :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n]
+    {U A : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ},
+    U ∈ Matrix.orthogonalGroup n ℝ →
+    A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ →
+    _root_.HasInfluenceMatrixSpectralRep A U w s)
 
-/-- The Chapter 7 influence matrix has the explicit orthogonal diagonalization
-`(7.39)` with diagonal weights `w (s i ^ 2)`. -/
-structure HasInfluenceMatrixSpectralRep
-    (A U : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) : Prop where
-  orthogonal : U ∈ Matrix.orthogonalGroup n ℝ
-  eq_spectralRep : A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ
-
-namespace HasInfluenceMatrixSpectralRep
-
-set_option linter.defProp false in
-/-- Build the Chapter 7 influence-matrix spectral representation from the
-explicit orthogonality and diagonalization hypotheses. -/
-def ofOrthogonalEq
-    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
-    (hA : A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ) :
-    HasInfluenceMatrixSpectralRep A U w s :=
-  ⟨hU, hA⟩
-
-/-- Unpack `HasInfluenceMatrixSpectralRep` into the underlying orthogonality and
-diagonalization conditions. -/
-theorem iff
-    (A U : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) :
-    HasInfluenceMatrixSpectralRep A U w s ↔
+/- vogel | Chap07.Lemma_7_5 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Lemma_7_5.SpectralRepresentation
+In (7.39), the orthogonal basis `U` diagonalizes the influence matrix with
+weights `w (s i ^ 2)`. The reconstruction formula (7.36) uses orthogonal
+factors `V` and `U` with weights `w (s i ^ 2) / s i` and the convention
+`w 0 = 0`.
+-/
+#check (@_root_.HasInfluenceMatrixSpectralRep.iff :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n]
+    (A U : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ),
+    _root_.HasInfluenceMatrixSpectralRep A U w s ↔
       U ∈ Matrix.orthogonalGroup n ℝ ∧
-        A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ := by
-  constructor
-  · intro h
-    exact ⟨h.orthogonal, h.eq_spectralRep⟩
-  · rintro ⟨hU, hA⟩
-    exact ofOrthogonalEq hU hA
+        A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ)
 
-end HasInfluenceMatrixSpectralRep
+#check (@_root_.HasReconstructionSpectralRep :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n],
+    (R U V : Matrix n n ℝ) → (w : ℝ → ℝ) → (s : n → ℝ) → Prop)
 
-/-- The Chapter 7 reconstruction matrix has the explicit filter representation
-`(7.36)` with scalar filter `w`, together with the convention `w 0 = 0`. -/
-structure HasReconstructionSpectralRep
-    (R U V : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) : Prop where
-  filter_zero : w 0 = 0
-  orthogonalU : U ∈ Matrix.orthogonalGroup n ℝ
-  orthogonalV : V ∈ Matrix.orthogonalGroup n ℝ
-  eq_spectralRep : R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ
+#check (@_root_.HasReconstructionSpectralRep.ofOrthogonalEq :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n]
+    {w : ℝ → ℝ} {U V R : Matrix n n ℝ} {s : n → ℝ},
+    w 0 = 0 →
+    U ∈ Matrix.orthogonalGroup n ℝ →
+    V ∈ Matrix.orthogonalGroup n ℝ →
+    R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ →
+    _root_.HasReconstructionSpectralRep R U V w s)
 
-namespace HasReconstructionSpectralRep
-
-set_option linter.defProp false in
-/-- Build the Chapter 7 reconstruction-matrix filter representation from the
-explicit zero-filter, orthogonality, and diagonalization hypotheses. -/
-def ofOrthogonalEq
-    (hw0 : w 0 = 0)
-    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
-    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
-    (hR : R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ) :
-    HasReconstructionSpectralRep R U V w s :=
-  ⟨hw0, hU, hV, hR⟩
-
-/-- Unpack `HasReconstructionSpectralRep` into the underlying Chapter 7 filter
-representation data. -/
-theorem iff
-    (R U V : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) :
-    HasReconstructionSpectralRep R U V w s ↔
+#check (@_root_.HasReconstructionSpectralRep.iff :
+  ∀ {n : Type u} [Fintype n] [DecidableEq n]
+    (R U V : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ),
+    _root_.HasReconstructionSpectralRep R U V w s ↔
       w 0 = 0 ∧
         U ∈ Matrix.orthogonalGroup n ℝ ∧
           V ∈ Matrix.orthogonalGroup n ℝ ∧
-            R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ := by
-  constructor
-  · intro h
-    exact ⟨h.filter_zero, h.orthogonalU, h.orthogonalV, h.eq_spectralRep⟩
-  · rintro ⟨hw0, hU, hV, hR⟩
-    exact ofOrthogonalEq hw0 hU hV hR
-
-end HasReconstructionSpectralRep
-
-end
+            R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ)

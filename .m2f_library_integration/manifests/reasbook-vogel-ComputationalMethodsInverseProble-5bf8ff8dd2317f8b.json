@@ -1,0 +1,76 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "1ba964785d1c6fc087e2447809ee90d469a8efe2bac6c3da36340ab221fb3330",
+      "before_sha256": "f21ae3f427b4ad8153f208c26eb2ab117c625c79caf7dacad402e29ef876cc05",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Lemma_7_5/SpectralRepresentation.lean"
+    },
+    {
+      "after_sha256": "164ea1fbff8c402fe2643b110e26270cdbd0b67e492fd5a1c67db9f0a503a5da",
+      "before_sha256": "b8024cad6e40ba3b4cd3cd08d7ee4f30868c6150c5cc58c68bd68ca9ec998aa2",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean"
+    },
+    {
+      "after_sha256": "65d4c41ccf7700383f5e5014a510cb3e8a8728be708f803289a629116442e9b1",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean",
+      "source_name": "HasInfluenceMatrixSpectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.ofOrthogonalEq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean",
+      "source_name": "HasInfluenceMatrixSpectralRep.ofOrthogonalEq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean",
+      "source_name": "HasInfluenceMatrixSpectralRep.iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasReconstructionSpectralRep",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean",
+      "source_name": "HasReconstructionSpectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasReconstructionSpectralRep.ofOrthogonalEq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean",
+      "source_name": "HasReconstructionSpectralRep.ofOrthogonalEq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasReconstructionSpectralRep.iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean",
+      "source_name": "HasReconstructionSpectralRep.iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Lemma_7_5.SpectralRepresentation",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "1ba964785d1c6fc087e2447809ee90d469a8efe2bac6c3da36340ab221fb3330",
+  "source_digest_before": "f21ae3f427b4ad8153f208c26eb2ab117c625c79caf7dacad402e29ef876cc05",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Lemma_7_5/SpectralRepresentation.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Lemma_7_5/SpectralRepresentation.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Basic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
