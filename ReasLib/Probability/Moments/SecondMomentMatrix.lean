@@ -12,6 +12,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import ReasLib.Probability.LinearEstimation
+public import ReasLib.Probability.Moments.SecondMomentMatrix.Basic
 
 /-!
 # Second-moment and cross-correlation matrices
@@ -43,27 +44,6 @@ universe u v
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {n : Type v}
-
-/-- The autocorrelation matrix of a real random vector `X` with respect to `μ`. Its entries
-are the uncentered coordinate second moments `∫ ω, X ω i * X ω j ∂μ`. -/
-@[expose]
-def secondMomentMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n) :
-    Matrix n n ℝ :=
-  fun i j ↦ ∫ ω, X ω i * X ω j ∂μ
-
-/-- Entry `(i, j)` of the second moment matrix is the uncentered coordinate second moment
-`∫ ω, X ω i * X ω j ∂μ`. -/
-theorem secondMomentMatrix_apply
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} (i j : n) :
-    secondMomentMatrix μ X i j = ∫ ω, X ω i * X ω j ∂μ := by
-  simp [secondMomentMatrix]
-
-/-- Transposing the second moment matrix of a real random vector leaves it unchanged. -/
-theorem secondMomentMatrix_transpose
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
-    Matrix.transpose (secondMomentMatrix μ X) = secondMomentMatrix μ X := by
-  ext i j
-  simp [secondMomentMatrix, mul_comm]
 
 /-- For a real random vector with square-integrable coordinates, the quadratic form of its
 uncentered second moment matrix along a finitely supported coefficient vector is the integral

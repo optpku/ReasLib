@@ -6,48 +6,43 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import ReasLib.Probability.Moments.SecondMomentMatrix.Basic
+
+/-!
+# The autocorrelation matrix
+
+The scoped notation `Γ[X; μ]` denotes the uncentered second-moment matrix of a real random vector.
+-/
 
 public section
-
-noncomputable section
-
-open scoped ProbabilityTheory
 
 namespace ProbabilityTheory
 
 universe u v
 
-section
-
-variable {Ω : Type u} [MeasurableSpace Ω]
-variable {n : Type v}
-
-/-- The autocorrelation matrix `Γ[X; μ]` of a real random vector, that is, the textbook
-object `ΓXX` with entries given by the uncentered coordinate second moments
-`∫ ω, X ω i * X ω j ∂μ`. -/
-def secondMomentMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n) :
-    Matrix n n ℝ :=
-  fun i j ↦ ∫ ω, X ω i * X ω j ∂μ
-
 /-- Scoped notation for the autocorrelation matrix `Γ[X; μ]` from Definition 4.27. -/
-scoped notation "Γ[" X "; " μ "]" => secondMomentMatrix μ X
+scoped notation "Γ[" X "; " μ "]" => _root_.ProbabilityTheory.secondMomentMatrix μ X
 
-/-- The entries of `Γ[X; μ]` are the uncentered coordinate second moments
+/- vogel | Chap04.Definition_4_27 | ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_27.SecondMoment
+The autocorrelation matrix `Γ[X; μ]` of a real random vector is the textbook object `ΓXX`,
+with entries given by the uncentered coordinate second moments `∫ ω, X ω i * X ω j ∂μ`.
+-/
+#check (@_root_.ProbabilityTheory.secondMomentMatrix :
+  ∀ {Ω : Type u} [MeasurableSpace Ω] {n : Type v},
+    MeasureTheory.Measure Ω → (Ω → EuclideanSpace ℝ n) → Matrix n n ℝ)
+
+/- The entries of `Γ[X; μ]` are the uncentered coordinate second moments
 `∫ ω, X ω i * X ω j ∂μ`. -/
-theorem secondMomentMatrix_apply
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} (i j : n) :
-    Γ[X; μ] i j = ∫ ω, X ω i * X ω j ∂μ := by
-  simp [secondMomentMatrix]
+#check (@_root_.ProbabilityTheory.secondMomentMatrix_apply :
+  ∀ {Ω : Type u} [MeasurableSpace Ω] {n : Type v}
+    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} (i j : n),
+    _root_.ProbabilityTheory.secondMomentMatrix μ X i j = ∫ ω, X ω i * X ω j ∂μ)
 
-/-- Transposing `Γ[X; μ]` does not change it. -/
-theorem secondMomentMatrix_transpose
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
-    Matrix.transpose Γ[X; μ] = Γ[X; μ] := by
-  ext i j
-  simp [secondMomentMatrix, mul_comm]
-
-end
+/- Transposing `Γ[X; μ]` does not change it. -/
+#check (@_root_.ProbabilityTheory.secondMomentMatrix_transpose :
+  ∀ {Ω : Type u} [MeasurableSpace Ω] {n : Type v}
+    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n},
+    Matrix.transpose (_root_.ProbabilityTheory.secondMomentMatrix μ X) =
+      _root_.ProbabilityTheory.secondMomentMatrix μ X)
 
 end ProbabilityTheory
