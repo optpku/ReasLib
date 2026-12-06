@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Analysis.Distribution.BoundedVariation
-public import ReasLib.Analysis.Distribution.TotalVariation
+public import ReasLib.Analysis.Distribution.TotalVariation.Algebra
 
 /-!
 # The normed space of functions of bounded variation

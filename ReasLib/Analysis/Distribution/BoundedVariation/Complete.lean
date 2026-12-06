@@ -7,6 +7,7 @@ Authors: ReasBook Team
 module
 
 public import ReasLib.Analysis.Distribution.BoundedVariation.Normed
+public import ReasLib.Analysis.Distribution.TotalVariation
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.Topology.MetricSpace.Cauchy
 
