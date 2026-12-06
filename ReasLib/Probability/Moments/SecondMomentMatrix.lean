@@ -13,6 +13,7 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import ReasLib.Probability.LinearEstimation
 public import ReasLib.Probability.Moments.SecondMomentMatrix.Basic
+public import ReasLib.Probability.Moments.SecondMomentMatrix.Trace
 
 /-!
 # Second-moment and cross-correlation matrices
@@ -118,45 +119,6 @@ theorem secondMomentMatrix_posSemidef
   · intro x
     rw [secondMomentMatrix_quadraticForm_eq_integral_sq hXcoord x]
     exact MeasureTheory.integral_nonneg fun ω ↦ by positivity
-
-/-- For a square-integrable real Euclidean random vector `X` under a finite measure `μ`,
-the integral of its squared norm equals the trace of its uncentered second-moment matrix. -/
-theorem integral_norm_sq_eq_trace_secondMomentMatrix
-    {Ω : Type u} {ι : Type v} [MeasurableSpace Ω] [Fintype ι]
-    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
-    {X : Ω → EuclideanSpace ℝ ι} (hX : MeasureTheory.MemLp X 2 μ) :
-    ∫ ω, ‖X ω‖ ^ 2 ∂μ = Matrix.trace (secondMomentMatrix μ X) := by
-  classical
-  -- Extract the scalar `L²` control for each coordinate of the random vector.
-  have hXcoord : ∀ i, MeasureTheory.MemLp (fun ω ↦ X ω i) 2 μ :=
-    MeasureTheory.memLp_piLp_iff.mp hX
-  -- Each coordinate square is integrable, so the finite sum may pass through the integral.
-  have hCoordSq : ∀ i, MeasureTheory.Integrable (fun ω ↦ (X ω i) ^ 2) μ := by
-    intro i
-    simpa [Real.norm_eq_abs, sq_abs] using (hXcoord i).integrable_norm_pow' (p := 2)
-  -- Normalize both sides to the same sum of coordinatewise second moments.
-  calc
-    ∫ ω, ‖X ω‖ ^ 2 ∂μ = ∫ ω, ∑ i, (X ω i) ^ 2 ∂μ := by
-      refine MeasureTheory.integral_congr_ae ?_
-      filter_upwards with ω
-      simp [EuclideanSpace.real_norm_sq_eq]
-    _ = ∑ i, ∫ ω, (X ω i) ^ 2 ∂μ := by
-      simpa using
-        (MeasureTheory.integral_finsetSum (s := Finset.univ)
-          (f := fun i ω ↦ (X ω i) ^ 2) fun i _ ↦ hCoordSq i)
-    _ = Matrix.trace (secondMomentMatrix μ X) := by
-      symm
-      simp [Matrix.trace, Matrix.diag_apply, secondMomentMatrix_apply, pow_two]
-
-/-- For a square-integrable real Euclidean random vector `X` under a probability measure `μ`,
-the expected squared norm equals the trace of its uncentered second-moment matrix. -/
-theorem expected_sqNorm_eq_trace_secondMomentMatrix
-    {Ω : Type u} {ι : Type v} [MeasurableSpace Ω] [Fintype ι]
-    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
-    {X : Ω → EuclideanSpace ℝ ι} (hX : MeasureTheory.MemLp X 2 μ) :
-    ∫ ω, ‖X ω‖ ^ 2 ∂μ = Matrix.trace (secondMomentMatrix μ X) :=
-  integral_norm_sq_eq_trace_secondMomentMatrix hX
-
 
 universe w
 
