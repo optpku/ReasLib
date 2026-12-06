@@ -1,0 +1,63 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "9bd8eaf24baa95c071ea7625ce4ae2837b98a48c74b25b10261a16e43a4271f1",
+      "before_sha256": "b6122c54459ae238c3d3a5541efdd3882c33b06554dd4e32dc48ce48b0d00394",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Defs.lean"
+    },
+    {
+      "after_sha256": "52c42bfe474bf5af3dd33ebffae0fc5cf729a296ddd4eb0075838ff2a05ec8da",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.M",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean",
+      "source_name": "Sendov.Classical.M"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.A",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean",
+      "source_name": "Sendov.Classical.A"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.c",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean",
+      "source_name": "Sendov.Classical.c"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.Q",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean",
+      "source_name": "Sendov.Classical.Q"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.R",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean",
+      "source_name": "Sendov.Classical.R"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Defs",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "9bd8eaf24baa95c071ea7625ce4ae2837b98a48c74b25b10261a16e43a4271f1",
+  "source_digest_before": "b6122c54459ae238c3d3a5541efdd3882c33b06554dd4e32dc48ce48b0d00394",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Defs.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Defs.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Defs.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

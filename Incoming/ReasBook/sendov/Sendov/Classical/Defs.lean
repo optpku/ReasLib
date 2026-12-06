@@ -6,23 +6,19 @@ ReasBook module-path adaptation: Chengliang Tan.
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-
-@[expose] public section
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Defs
 
 /-!
 # Definitions for the finite-range numerical claim
 
-This file fixes the notation of the numerical claim `stat`, the one step of the proof that is
-discharged by computation rather than by argument.  It contains definitions only; no statement
-is made here.
+This file re-exports the definitions for the numerical claim `stat`, the step of the proof
+discharged by computation. The definitions live in
+`ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Defs`.
 
-`stat` cannot be stated in this file, because every other file in the development imports it
-for the definitions below, and putting the claim at the bottom of the import graph would
-prevent it from being proved.  It is stated and proved in `Sendov.Classical.FiniteRange.Cover`, so
-auditing it means reading this file for the definitions and that one for the claim built from
-them.
+The definitions are shared throughout the development. The claim is stated and proved
+downstream in `Sendov.Classical.FiniteRange.Cover`, which can import the modules needed
+for its proof. Auditing the claim starts with the definitions in the shared module and
+continues with the claim built from them in `Sendov.Classical.FiniteRange.Cover`.
 
 For where `stat` enters the proof as a whole, see `Sendov.Classical.Reduction.Main` and the repository
 README; for the finite-range component on its own, see `docs/finite-range.md`.
@@ -47,7 +43,7 @@ What is left open is that `stat` is infeasible on the remaining range
 
 `5 ≤ n ≤ 97`,  `0 ≤ α ≤ 17`,  `c ^ 2 ≤ A`,
 
-which is exactly `Sendov.Classical.finite_range` below.
+which is exactly `Sendov.Classical.finite_range` in `Sendov.Classical.FiniteRange.Cover`.
 
 ## Main statements
 
@@ -79,7 +75,7 @@ The claim assembled from them lives in `Sendov.Classical.FiniteRange.Cover`:
 These are *not* inputs to the proof, and must not be used as hypotheses; they are recorded
 only to indicate the size of the margin.  Numerically, `R n α` attains a maximum of about
 `0.8529` over the feasible range, at `n = 53`, `α = 17` — which remains inside the range
-below, so shortening it does not make the claim easier.  For comparison, `R 5 0 ≈ 0.6458`
+above, so shortening it does not make the claim easier.  For comparison, `R 5 0 ≈ 0.6458`
 and `R 97 17 ≈ 0.2921`.  The feasibility constraint is binding at low degree: it caps
 `α ≲ 1.68` when `n = 5` and `α ≲ 2.19` when `n = 6`, and only ceases to cut into
 `[0, 17]` from `n = 36` onwards.
@@ -89,33 +85,14 @@ and `R 97 17 ≈ 0.2921`.  The feasibility constraint is binding at low degree: 
 * T. Tao, *A digestion of the proof of Sendov.Classical's conjecture*, blog post, 2026.
 -/
 
-namespace Sendov.Classical
-
-/-- `M n = n - 1`.  All of the quantities below are naturally expressed in terms of it. -/
-noncomputable def M (n : ℕ) : ℝ := (n : ℝ) - 1
-
-/-- `A n α = a ^ 2 = 1 - 2α/(n-1)`, from the definition `α = (n-1)(1-a²)/2` of `α`.
-The blog post's `a ^ 4` is therefore `A n α ^ 2`. -/
-noncomputable def A (n : ℕ) (α : ℝ) : ℝ := 1 - 2 * α / M n
-
-/-- `c n α = 1 - α/(n-1) - α/(2(3+α))`: the value taken by `a * x` after the substitution
-of `α/(3+α)` for `β(1)`.  This is `c(α)` in the blog post. -/
-noncomputable def c (n : ℕ) (α : ℝ) : ℝ := 1 - α / M n - α / (2 * (3 + α))
-
-/-- `Q n α t = 1 - 2 c t + A t ^ 2`: the quadratic replacing `β(t) = 1 - 2 a x t + a² t²`
-after the substitution of `α/(3+α)` for `β(1)`.  Note `Q n α 1 = α/(3+α)`. -/
-noncomputable def Q (n : ℕ) (α : ℝ) (t : ℝ) : ℝ := 1 - 2 * c n α * t + A n α * t ^ 2
-
-/-- `R n α` is the right-hand side of equation `stat` of the blog post:
-`1/6 + 1/(4(3+α)) + 1/(2(n-1)) + 1/(4(n-1)(3+α))
-    + a⁴ n (n-1) (n-2)/(4(3+α)) * ∫ t in 0..1, t³ (1 - 2c(α)t + a²t²) ^ ((n-4)/2)`. -/
-noncomputable def R (n : ℕ) (α : ℝ) : ℝ :=
-  1 / 6 + 1 / (4 * (3 + α)) + 1 / (2 * M n) + 1 / (4 * M n * (3 + α)) +
-    A n α ^ 2 * n * M n * ((n : ℝ) - 2) / (4 * (3 + α)) *
-      ∫ t in (0 : ℝ)..1, t ^ 3 * Q n α t ^ (((n : ℝ) - 4) / 2)
+/- sendov | Sendov.Classical.Defs | HigherDerivativeSendov_2026.Sendov.Classical.Defs -/
+#check (Sendov.Classical.R : ℕ → ℝ → ℝ)
+#check (Sendov.Classical.M : ℕ → ℝ)
+#check (Sendov.Classical.A : ℕ → ℝ → ℝ)
+#check (Sendov.Classical.c : ℕ → ℝ → ℝ)
+#check (Sendov.Classical.Q : ℕ → ℝ → ℝ → ℝ)
 
 /-! The claim itself is stated and proved in `Sendov.Classical.FiniteRange.Cover`
-(`Sendov.Classical.finite_range`, `Sendov.Classical.finite_range_contradiction`).  It cannot live here: this file
-sits at the bottom of the import graph, since every other file needs these definitions. -/
-
-end Sendov.Classical
+(`Sendov.Classical.finite_range`, `Sendov.Classical.finite_range_contradiction`).
+The shared definitions sit at the bottom of the import graph so that the downstream
+modules proving the claim can use them. -/
