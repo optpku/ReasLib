@@ -6,12 +6,18 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_12.SingularSystem
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import ReasLib.Analysis.InverseProblems.SingularFourierDecay
+public import ReasLib.Analysis.InverseProblems.FilterSeries.Basic
+public import ReasLib.Analysis.InverseProblems.SingularValueDecay
+public import ReasLib.Analysis.InverseProblems.TSVD.ReconstructionFamily
 
-public section
+/-!
+# Truncated singular value reconstruction families
 
-noncomputable section
+At cutoff `m`, the reconstruction sums the first `m` singular modes of the
+forward operator. Each term divides the left singular coefficient of the datum
+by the singular value and scales the corresponding right singular vector.
+-/
 
 open scoped BigOperators
 
@@ -25,36 +31,27 @@ variable {H : Type u} {F : Type v}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
 
-/-- A reconstruction family `R n m` is the Chapter 7 TSVD truncation family
-when it is the partial singular-system sum over the first `m` modes of `S n`.
-This packages the source truncation-index surface without introducing a local
-wrapper structure. -/
-@[expose] def IsTsvdReconstructionFamily
-    (K : ℕ → H →L[ℝ] F)
+#check (_root_.TsvdEstimation.IsTsvdReconstructionFamily :
+  ∀ (K : ℕ → H →L[ℝ] F)
     (S : (n : ℕ) → ContinuousLinearMap.SingularSystem (K n))
     (h_length : ∀ n, (S n).length = ⊤)
-    (R : ℕ → ℕ → F →L[ℝ] H) : Prop :=
-  ∀ n m g,
-    R n m g =
-      Finset.sum (Finset.range m) fun i ↦
-        (((1 / (S n).singularValue ((S n).natIndex (h_length n) i)) *
-            inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) g) •
-          ((S n).rightBasis ((S n).natIndex (h_length n) i) : H))
+    (R : ℕ → ℕ → F →L[ℝ] H), Prop)
 
-/-- Specification lemma for `IsTsvdReconstructionFamily`. -/
-@[simp] theorem isTsvdReconstructionFamily_iff
-    (K : ℕ → H →L[ℝ] F)
+/- vogel | Chap07.Prop_7_15 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_15.Reconstruction
+The reconstruction at cutoff `m` is the partial sum over the first `m` modes
+of the infinite singular system `S n`. -/
+#check (_root_.TsvdEstimation.isTsvdReconstructionFamily_iff :
+  ∀ (K : ℕ → H →L[ℝ] F)
     (S : (n : ℕ) → ContinuousLinearMap.SingularSystem (K n))
     (h_length : ∀ n, (S n).length = ⊤)
-    (R : ℕ → ℕ → F →L[ℝ] H) :
-    IsTsvdReconstructionFamily K S h_length R ↔
+    (R : ℕ → ℕ → F →L[ℝ] H),
+    _root_.TsvdEstimation.IsTsvdReconstructionFamily K S h_length R ↔
       ∀ n m g,
         R n m g =
           Finset.sum (Finset.range m) fun i ↦
             (((1 / (S n).singularValue ((S n).natIndex (h_length n) i)) *
                 inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) g) •
-              ((S n).rightBasis ((S n).natIndex (h_length n) i) : H)) := by
-  rfl
+              ((S n).rightBasis ((S n).natIndex (h_length n) i) : H)))
 
 end
 

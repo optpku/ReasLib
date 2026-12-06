@@ -1,0 +1,64 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "e86e82da1ba996e7b4a9f80ffc603e8b5e813547685f3446b220fccc0f2fcff2",
+      "before_sha256": "8e9010ccb978ba87d1bd54f0453ea141a9ef3bec2893b2a6b3f5567d5a679864",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_15/Reconstruction.lean"
+    },
+    {
+      "after_sha256": "9c5fdb5ff29e4079b53ae1ce3ef7fd556cf76a806f9d62e61fd3625d66eb0758",
+      "before_sha256": "5894550cf5675021221602e8f57660f8fcedadbc3533a4c214b4cf917d543878",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean"
+    },
+    {
+      "after_sha256": "ded42f814fb6ab166d76354490d6c877206ce9476014a47cf5ac7f4f996e3816",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/ReconstructionFamily.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.IsTsvdReconstructionFamily",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ReconstructionFamily.lean",
+      "source_name": "TsvdEstimation.IsTsvdReconstructionFamily"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.isTsvdReconstructionFamily_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ReconstructionFamily.lean",
+      "source_name": "TsvdEstimation.isTsvdReconstructionFamily_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.tsvdReconstructionStep_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.tsvdReconstructionStep_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.inner_stepMode_reconstructionPrev_eq_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.inner_stepMode_reconstructionPrev_eq_zero"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_15.Reconstruction",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "e86e82da1ba996e7b4a9f80ffc603e8b5e813547685f3446b220fccc0f2fcff2",
+  "source_digest_before": "8e9010ccb978ba87d1bd54f0453ea141a9ef3bec2893b2a6b3f5567d5a679864",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_15/Reconstruction.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_15/Reconstruction.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/ReconstructionFamily.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

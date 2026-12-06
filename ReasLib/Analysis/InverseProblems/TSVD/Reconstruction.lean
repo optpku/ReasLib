@@ -6,15 +6,11 @@ Authors: Yifan Bai, Wanli Ma, Zichen Wang
 
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-public import ReasLib.Analysis.InnerProductSpace.SingularSystem
+public import ReasLib.Analysis.InverseProblems.TSVD.ReconstructionFamily
 
 /-!
-# Truncated singular value reconstruction
+# Cutoff updates for truncated singular value reconstruction
 
-At cutoff `m`, the reconstruction sums the first `m` singular modes of the
-forward operator. Each term divides the left singular coefficient of the datum
-by the singular value and multiplies the corresponding right singular vector.
 Increasing a positive cutoff from `m - 1` to `m` adds one mode, whose right
 singular vector is orthogonal to the previous reconstruction.
 
@@ -38,37 +34,6 @@ section
 variable {H : Type u} {F : Type v}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-
-/-- A reconstruction family `R` is a truncated singular value decomposition (TSVD)
-family when `R n m` agrees pointwise with the partial sum over the first `m`
-modes of the infinite singular system `S n`. -/
-@[expose] def IsTsvdReconstructionFamily
-    (K : ℕ → H →L[ℝ] F)
-    (S : (n : ℕ) → ContinuousLinearMap.SingularSystem (K n))
-    (h_length : ∀ n, (S n).length = ⊤)
-    (R : ℕ → ℕ → F →L[ℝ] H) : Prop :=
-  ∀ n m g,
-    R n m g =
-      Finset.sum (Finset.range m) fun i ↦
-        (((1 / (S n).singularValue ((S n).natIndex (h_length n) i)) *
-            inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) g) •
-          ((S n).rightBasis ((S n).natIndex (h_length n) i) : H))
-
-/-- The TSVD reconstruction condition is equivalent to pointwise equality
-with the finite sum over the first `m` singular modes for every `n` and `m`. -/
-@[simp] theorem isTsvdReconstructionFamily_iff
-    (K : ℕ → H →L[ℝ] F)
-    (S : (n : ℕ) → ContinuousLinearMap.SingularSystem (K n))
-    (h_length : ∀ n, (S n).length = ⊤)
-    (R : ℕ → ℕ → F →L[ℝ] H) :
-    IsTsvdReconstructionFamily K S h_length R ↔
-      ∀ n m g,
-        R n m g =
-          Finset.sum (Finset.range m) fun i ↦
-            (((1 / (S n).singularValue ((S n).natIndex (h_length n) i)) *
-                inner ℝ ((S n).leftBasis ((S n).natIndex (h_length n) i) : F) g) •
-              ((S n).rightBasis ((S n).natIndex (h_length n) i) : H)) := by
-  rfl
 
 variable {K : ℕ → H →L[ℝ] F}
 variable {S : (n : ℕ) → ContinuousLinearMap.SingularSystem (K n)}
