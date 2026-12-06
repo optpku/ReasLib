@@ -1,0 +1,38 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "1a57e732717cf90594ecb942e996fc49f8ddcfdf8e1fa0b7d76b9d1e1298914b",
+      "before_sha256": "f3d0a0f576caaf1168e18860b2289ac0a1c462f323fd7a65bbd0be5db6ee91d3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Definition_2_32.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "_root_.gradient",
+      "owner_file": null,
+      "source_name": "gradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "_root_.inner_gradient_left",
+      "owner_file": null,
+      "source_name": "inner_gradient_left"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_32",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "1a57e732717cf90594ecb942e996fc49f8ddcfdf8e1fa0b7d76b9d1e1298914b",
+  "source_digest_before": "f3d0a0f576caaf1168e18860b2289ac0a1c462f323fd7a65bbd0be5db6ee91d3",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Definition_2_32.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Definition_2_32.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -10,7 +10,12 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 
 public section
 
-/- Definition 2.32.
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+variable (J : H → ℝ) (x h : H)
+
+/- vogel | Chap02.Definition_2_32 | ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_32
+
+Definition 2.32.
 
 For a real Hilbert space functional `J : H → ℝ`, mathlib already formalizes
 the source gradient `grad J(f)` as `gradient J f`, and its Riesz
@@ -18,6 +23,6 @@ representation formula is already the canonical theorem `inner_gradient_left`.
 That theorem states the same identity as the source display, with the two sides
 written in the opposite order.
 -/
+#check (_root_.gradient : (H → ℝ) → H → H)
 
-#check gradient
-#check inner_gradient_left
+#check (_root_.inner_gradient_left : inner ℝ (gradient J x) h = fderiv ℝ J x h)
