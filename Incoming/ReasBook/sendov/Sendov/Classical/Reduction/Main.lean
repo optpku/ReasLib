@@ -6,10 +6,10 @@ ReasBook module-path adaptation: Chengliang Tan.
 -/
 module
 
-public import HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Alpha17
-public import HigherDerivativeSendov_2026.Sendov.Classical.Main
-
-@[expose] public section
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.IntegralIncompatibility
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.OriginBounds
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.EndpointBounds
+public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.StatBound
 
 /-!
 # The polar and origin inequalities are incompatible
@@ -41,7 +41,7 @@ two real numbers.
           ▼                                                     ▼
         (1le) ───────────────────────────────────────────▶  1 ≤ R n α
                           stat_of_one_le                        │
-                                                                │ stat_lt_one
+                                                                │ stat_contradiction
                                                                 ▼
                                                               False
 ```
@@ -59,36 +59,16 @@ namespace Sendov.Classical
 
 open MeasureTheory
 
-/-- **The polar and origin inequalities are incompatible.**  For `n ≥ 5` there is no
-`0 < a < 1` and `|x| ≤ 1` satisfying both the raw polar inequality `(1Q)` and the raw origin
-inequality `(origin-exact)`. -/
-theorem polar_origin_incompatible {n : ℕ} (hn : 5 ≤ n) {a x α : ℝ}
-    (ha : 0 < a) (ha1 : a < 1) (hx : x ^ 2 ≤ 1)
-    (hα : α = M n * (1 - a ^ 2) / 2)
-    (hpolar : 1 ≤ ∫ t in (0 : ℝ)..1, Ppolar a x t ^ (((n : ℝ) - 1) / 2))
-    (horigin : 2 * α + a * x ≤ (1 - x ^ 2) / (2 * M n)
-      + a ^ 2 * n * M n * ∫ t in (0 : ℝ)..1, t * QQ (a * x) (a ^ 2) t ^ (((n : ℝ) - 2) / 2)) :
-    False := by
-  have hn2 : 2 ≤ n := by omega
-  have hα0 : 0 < α := alpha_pos hn2 ha1 ha.le hα
-  have h3 : (0 : ℝ) < 3 + α := by linarith
-  have hfeas : (a * x) ^ 2 ≤ a ^ 2 := by nlinarith [sq_nonneg a, sq_nonneg x]
-  have hB0 : 0 ≤ QQ (a * x) (a ^ 2) 1 := QQ_nonneg hfeas 1
-  -- `(1Q) ⟹ (lt) ⟹ (beta-bound)`, both halves
-  have hlt := polar_exp hn2 hx hα hpolar
-  have hbeta : QQ (a * x) (a ^ 2) 1 ≤ α / (3 + α) := beta_le hα0 hB0 hlt
-  have hB1lt : QQ (a * x) (a ^ 2) 1 < 1 := by
-    have : α / (3 + α) < 1 := by rw [div_lt_one h3]; linarith
-    linarith
-  have hlogb : Real.log α ≤ α * (1 - QQ (a * x) (a ^ 2) 1) :=
-    log_le_alpha_mul hα0 hB1lt.le hlt
-  -- `α ≤ 17`
-  have h17 : α ≤ 17 := alpha_le_seventeen hn ha ha1 hx hα hbeta hlogb horigin
-  -- `(origin-exact) ⟹ (1le) ⟹ stat`
-  have h1le := one_le_of_origin hn ha ha1 hx hα hα0 hB1lt horigin
-  have hstat : 1 ≤ R n α := stat_of_one_le hn hx hα hα0 hbeta h1le
-  -- but `stat` is false
-  exact absurd hstat
-    (not_le.2 (stat_lt_one hn hα0.le h17 (feasible_of_beta hn2 hx hα hα0 hbeta)))
+/- sendov | Sendov.Classical.Reduction | HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Main
+The raw polar inequality `(1Q)` and the raw origin inequality `(origin-exact)` are incompatible. -/
+#check (_root_.Sendov.Classical.polar_origin_incompatible :
+  ∀ {n : ℕ}, 5 ≤ n → ∀ {a x α : ℝ},
+    0 < a → a < 1 → x ^ 2 ≤ 1 →
+    α = M n * (1 - a ^ 2) / 2 →
+    (1 ≤ ∫ t in (0 : ℝ)..1, Ppolar a x t ^ (((n : ℝ) - 1) / 2)) →
+    (2 * α + a * x ≤ (1 - x ^ 2) / (2 * M n)
+      + a ^ 2 * n * M n * ∫ t in (0 : ℝ)..1,
+        t * Real.normalizedQuadratic (a * x) (a ^ 2) t ^ (((n : ℝ) - 2) / 2)) →
+    False)
 
 end Sendov.Classical
