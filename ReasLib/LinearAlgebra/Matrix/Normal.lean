@@ -131,30 +131,30 @@ variable {β : Type*} [Fintype β] [DecidableEq β]
 omit [Fintype β] [DecidableEq β] in
 private lemma isDiag_blockDiag_unit
     (lam : ℂ) {D : Matrix β β ℂ} (hD : D.IsDiag) :
-    (fromBlocks (fun _ _ : Unit => lam) 0 0 D :
+    (fromBlocks (Matrix.of fun _ _ : Unit => lam) 0 0 D :
       Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ).IsDiag := by
-  have hHead : (show Matrix Unit Unit ℂ from fun _ _ => lam).IsDiag :=
+  have hHead : (Matrix.of (fun _ _ : Unit ↦ lam)).IsDiag :=
     Matrix.isDiag_of_subsingleton _
-  simpa using Matrix.IsDiag.fromBlocks hHead hD
+  exact Matrix.IsDiag.fromBlocks hHead hD
 
 /-- Adjoining a scalar block to a unitarily diagonalizable matrix preserves unitary diagonalizability. -/
 lemma normalSpectral_blockDiag_unit
     (lam : ℂ) {A : Matrix β β ℂ} (hA : HasNormalSpectral A) :
     HasNormalSpectral
-      (fromBlocks (fun _ _ : Unit => lam) 0 0 A :
+      (fromBlocks (Matrix.of fun _ _ : Unit => lam) 0 0 A :
         Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ) := by
   rcases hA with ⟨U, D, hU, hD, hEq⟩
   let Ublk : Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ :=
     fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 U
   let Dblk : Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ :=
-    fromBlocks (fun _ _ : Unit => lam) 0 0 D
+    fromBlocks (Matrix.of fun _ _ : Unit => lam) 0 0 D
   refine ⟨Ublk, Dblk, ?_, ?_, ?_⟩
   · exact isUnitaryMatrix_blockDiag_one hU
   · exact isDiag_blockDiag_unit lam hD
   · calc
-      (fromBlocks (fun _ _ : Unit => lam) 0 0 A :
+      (fromBlocks (Matrix.of fun _ _ : Unit => lam) 0 0 A :
           Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ)
-          = fromBlocks (fun _ _ : Unit => lam) 0 0 (U * D * Uᴴ) := by
+          = fromBlocks (Matrix.of fun _ _ : Unit => lam) 0 0 (U * D * Uᴴ) := by
         rw [hEq]
       _ = Ublk * Dblk * Ublkᴴ := by
         simp [Ublk, Dblk, Matrix.fromBlocks_conjTranspose, fromBlocks_multiply,

@@ -121,13 +121,23 @@ instance instIsProbabilityMeasureRademacherRealMeasure :
   ⟨rademacherRealMeasure, inferInstance⟩
 
 /-- A real function has the Rademacher law exactly when its pushforward measure is the
-symmetric Rademacher measure. The pushforward equality also gives almost-everywhere
-measurability because the Rademacher measure is nonzero. -/
+symmetric Rademacher measure. The pushforward equality gives almost-everywhere
+measurability since the Rademacher measure is neither zero nor a Dirac mass. -/
 theorem hasLaw_rademacherRealMeasure_iff_map_eq {P : Measure Ω} {X : Ω → ℝ} :
     HasLaw X rademacherRealMeasure P ↔ P.map X = rademacherRealMeasure := by
-  refine ⟨HasLaw.map_eq, fun h ↦ ⟨AEMeasurable.of_map_ne_zero ?_, h⟩⟩
-  rw [h]
-  exact IsProbabilityMeasure.ne_zero rademacherRealMeasure
+  refine ⟨HasLaw.map_eq, fun h ↦ ⟨?_, h⟩⟩
+  have hP : P ≠ 0 := by
+    intro hP
+    rw [hP, Measure.map_zero] at h
+    exact IsProbabilityMeasure.ne_zero rademacherRealMeasure h.symm
+  by_contra hX
+  rw [Measure.map_of_not_aemeasurable_of_ne_zero hX hP] at h
+  have hmass := congrArg (fun μ : Measure ℝ ↦ μ ({1} : Set ℝ)) h
+  rw [rademacherRealMeasure_apply_singleton_one] at hmass
+  by_cases hc : (Classical.ofNonempty : ℝ) = 1 <;>
+    simp [Measure.dirac_apply', measurableSet_singleton, hc] at hmass <;>
+    have hreal := congrArg ENNReal.toReal hmass <;>
+    norm_num [ENNReal.toReal_inv] at hreal
 
 /-- A real random variable with the symmetric Rademacher law takes values in
 `{1, -1}` almost surely. -/

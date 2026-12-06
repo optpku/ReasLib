@@ -146,7 +146,6 @@ theorem isCompanionMatrix_adjoinRoot_leftMulMatrix_powerBasis
       ((Algebra.leftMulMatrix (AdjoinRoot.powerBasis' hmonic).basis)
         (AdjoinRoot.powerBasis' hmonic).gen) p := by
   refine ⟨Equiv.refl _, ?_⟩
-  rw [Matrix.reindex_refl_refl]
   exact (companionMatrixFin_eq_adjoinRoot_leftMulMatrix_powerBasis hmonic).symm
 
 /--
@@ -182,7 +181,7 @@ theorem singleCompanionBlockForm_adjoinRoot_leftMulMatrix_powerBasis_ulift
   · simpa using hcard
   · rcases hcomp with ⟨e, he⟩
     refine ⟨Equiv.ulift.trans e, ?_⟩
-    simpa [Matrix.reindex, Function.comp_def] using he
+    exact he
 
 /-- The standard companion matrix of a monic polynomial `p` has characteristic polynomial `p`. -/
 theorem companionMatrixFin_charpoly

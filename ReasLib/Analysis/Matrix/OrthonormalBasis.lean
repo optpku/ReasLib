@@ -187,6 +187,6 @@ lemma mulVec_of_toEuclideanLin_eigen
     (h : Matrix.toEuclideanLin M v = lam • v) :
     M *ᵥ ⇑v = lam • ⇑v := by
   have h' := congrArg (fun x : EuclideanSpace ℂ ι => (x : ι → ℂ)) h
-  simpa [Matrix.toEuclideanLin_apply] using h'
+  simpa [Matrix.toLpLin_apply] using h'
 
 end MatDecompFormal.Instances

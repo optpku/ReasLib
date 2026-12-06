@@ -222,7 +222,7 @@ noncomputable def rectangularDiagonalData_blockDiag_unit
     (σ : ℝ) (hσ : 0 ≤ σ) {S : Matrix m n ℂ}
     (data : RectangularDiagonalData S) :
     RectangularDiagonalData
-      (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 S :
+      (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 S :
         Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) where
   r := Unit ⊕ data.r
   fintype_r := @instFintypeSum Unit data.r inferInstance data.fintype_r
@@ -283,7 +283,7 @@ lemma isRectangularDiagonalNonnegative_blockDiag_unit
     (σ : ℝ) (hσ : 0 ≤ σ) {S : Matrix m n ℂ}
     (hS : IsRectangularDiagonalNonnegative S) :
     IsRectangularDiagonalNonnegative
-      (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 S :
+      (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 S :
         Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) := by
   rcases hS with ⟨data⟩
   exact ⟨rectangularDiagonalData_blockDiag_unit σ hσ data⟩
@@ -292,7 +292,7 @@ lemma isRectangularDiagonalNonnegative_blockDiag_unit
 theorem svd_blockDiag_unit
     (σ : ℝ) (hσ : 0 ≤ σ) {A : Matrix m n ℂ} (hA : HasSVD A) :
     HasSVD
-      (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 A :
+      (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 A :
         Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ) := by
   rcases hA with ⟨U, V, S, hU, hV, hS, hEq⟩
   let Ublk : Matrix (Unit ⊕ m) (Unit ⊕ m) ℂ :=
@@ -300,15 +300,15 @@ theorem svd_blockDiag_unit
   let Vblk : Matrix (Unit ⊕ n) (Unit ⊕ n) ℂ :=
     fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 V
   let Sblk : Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ :=
-    fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 S
+    fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 S
   refine ⟨Ublk, Vblk, Sblk, ?_, ?_, ?_, ?_⟩
   · exact isUnitaryMatrix_blockDiag_one hU
   · exact isUnitaryMatrix_blockDiag_one hV
   · exact isRectangularDiagonalNonnegative_blockDiag_unit σ hσ hS
   · calc
-      (fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 A :
+      (fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 A :
           Matrix (Unit ⊕ m) (Unit ⊕ n) ℂ)
-          = fromBlocks (fun _ _ : Unit => (σ : ℂ)) 0 0 (U * S * Vᴴ) := by
+          = fromBlocks (Matrix.of fun _ _ : Unit => (σ : ℂ)) 0 0 (U * S * Vᴴ) := by
         rw [hEq]
       _ = Ublk * Sblk * Vblkᴴ := by
         simp [Ublk, Vblk, Sblk, Matrix.fromBlocks_conjTranspose, fromBlocks_multiply,

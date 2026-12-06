@@ -447,7 +447,7 @@ noncomputable def smithNormalFormData_blockDiag
     (d : R) {D : Matrix m n R} (hdiv : ∀ i j, d ∣ D i j)
     (data : SmithNormalFormData D) :
     SmithNormalFormData
-      (fromBlocks (fun _ _ : Unit => d) 0 0 D :
+      (fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 D :
         Matrix (Unit ⊕ m) (Unit ⊕ n) R) where
   r := Option data.r
   fintype_r := @instFintypeOption data.r data.fintype_r
@@ -514,7 +514,7 @@ lemma isSmithNormalForm_blockDiag
     (d : R) {D : Matrix m n R} (hdiv : ∀ i j, d ∣ D i j)
     (hD : IsSmithNormalForm D) :
     IsSmithNormalForm
-      (fromBlocks (fun _ _ : Unit => d) 0 0 D :
+      (fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 D :
         Matrix (Unit ⊕ m) (Unit ⊕ n) R) := by
   rcases hD with ⟨data⟩
   exact ⟨smithNormalFormData_blockDiag d hdiv data⟩
@@ -524,7 +524,7 @@ theorem smith_blockDiag_pivot
     (d : R) {A : Matrix m n R} (hdivA : ∀ i j, d ∣ A i j)
     (hA : HasSmithNormalForm A) :
     HasSmithNormalForm
-      (fromBlocks (fun _ _ : Unit => d) 0 0 A :
+      (fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 A :
         Matrix (Unit ⊕ m) (Unit ⊕ n) R) := by
   rcases hA with ⟨P, Q, D, hP, hQ, hD, hEq⟩
   let Pblk : Matrix (Unit ⊕ m) (Unit ⊕ m) R :=
@@ -532,7 +532,7 @@ theorem smith_blockDiag_pivot
   let Qblk : Matrix (Unit ⊕ n) (Unit ⊕ n) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 Q
   let Dblk : Matrix (Unit ⊕ m) (Unit ⊕ n) R :=
-    fromBlocks (fun _ _ : Unit => d) 0 0 D
+    fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 D
   have hdivD : ∀ i j, d ∣ D i j := by
     rw [hEq]
     exact Matrix.dvd_mul_right_of_dvd_entries d Q (Matrix.dvd_mul_left_of_dvd_entries d P hdivA)
@@ -541,10 +541,10 @@ theorem smith_blockDiag_pivot
   · exact gaussInvertibleMatrix_blockDiag_one hQ
   · exact isSmithNormalForm_blockDiag d hdivD hD
   · calc
-      Dblk = fromBlocks (fun _ _ : Unit => d) 0 0 (P * A * Q) := by
+      Dblk = fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 (P * A * Q) := by
         simp [Dblk, hEq]
       _ = Pblk *
-            (fromBlocks (fun _ _ : Unit => d) 0 0 A :
+            (fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 A :
               Matrix (Unit ⊕ m) (Unit ⊕ n) R) * Qblk := by
         simp [Pblk, Qblk, fromBlocks_multiply, Matrix.mul_assoc]
 
@@ -559,7 +559,7 @@ theorem smith_of_blockReady_reindex
     HasSmithNormalForm A := by
   have hA :
       A =
-        fromBlocks (fun _ _ : Unit => d) 0 0 A.toBlocks₂₂ := by
+        fromBlocks (Matrix.of fun _ _ : Unit => d) 0 0 A.toBlocks₂₂ := by
     exact (Matrix.ext_iff_blocks).2 ⟨h₁₁, h₁₂, h₂₁, rfl⟩
   rw [hA]
   exact smith_blockDiag_pivot d hdiv hTail

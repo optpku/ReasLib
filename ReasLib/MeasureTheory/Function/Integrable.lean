@@ -120,7 +120,7 @@ lemma integrable_ciSup_of_fintype {Ω : Type*} [MeasurableSpace Ω]
         (le_trans
           (neg_le_of_abs_le
             (le_rfl : |Y (Classical.arbitrary ι) x| ≤ |Y (Classical.arbitrary ι) x|))
-          (le_ciSup (Finite.bddAbove_range fun i => Y i x) (Classical.arbitrary ι)))
+          (le_ciSup ((Set.finite_range (fun i => Y i x)).bddAbove) (Classical.arbitrary ι)))
     · convert ciSup_le fun i =>
         show Y i x ≤ ∑ i, |Y i x| from
           le_trans (le_abs_self _) (Finset.single_le_sum

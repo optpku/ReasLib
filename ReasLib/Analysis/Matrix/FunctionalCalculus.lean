@@ -49,9 +49,8 @@ functional-calculus theorem for logarithm.
 -/
 @[expose] def realMatrixToCStarMatrixStarAlgHom :
     Matrix n n ℝ →⋆ₐ[ℝ] CStarMatrix n n ℂ :=
-  (((CStarMatrix.ofMatrixStarAlgEquiv (n := n) (A := ℂ) :
-      Matrix n n ℂ →⋆ₐ[ℂ] CStarMatrix n n ℂ).restrictScalars ℝ).comp
-    (realMatrixToComplexMatrixStarAlgHom (n := n)))
+  ((CStarMatrix.ofMatrixStarAlgEquiv (n := n) (A := ℂ)).toStarAlgHom.restrictScalars ℝ).comp
+    (realMatrixToComplexMatrixStarAlgHom (n := n))
 
 /-- Positive semidefiniteness reflects from the complexification back to the real matrix. -/
 theorem realMatrix_posSemidef_of_complexification_posSemidef {A : Matrix n n ℝ}

@@ -21,7 +21,7 @@ scope supplies the order for the positivity hypotheses and conclusions.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Properties
 

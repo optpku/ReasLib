@@ -90,37 +90,24 @@ lemma lift_two_factor_from_zero_block21
       A_blk =
         (fromBlocks A₁₁ A₁₂ 0 (subF₁ * subF₂) :
           Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) := by
-    calc
-      A_blk
-          = (fromBlocks A₁₁ A₁₂ A₂₁ A₂₂ :
-              Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) := by
-                exact hA_fromBlocks.symm
-      _ = (fromBlocks A₁₁ A₁₂ 0 (subF₁ * subF₂) :
-            Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) := by
-            rw [hA21', hA22']
+    rw [← hA_fromBlocks, hA21', hA22']
   have h_blk' :
       (1 : Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) * A_blk =
         (fromBlocks (1 : Matrix ι₁ ι₁ R) 0 0 subF₁ :
           Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) *
         (fromBlocks A₁₁ A₁₂ 0 subF₂ :
           Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) := by
-    calc
-      (1 : Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) * A_blk = A_blk := by simp
-      _ = (fromBlocks A₁₁ A₁₂ 0 (subF₁ * subF₂) :
-            Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) := h_blk
-      _ =
-          (fromBlocks (1 : Matrix ι₁ ι₁ R) 0 0 subF₁ :
-            Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) *
-          (fromBlocks A₁₁ A₁₂ 0 subF₂ :
-            Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R) := by
-              symm
-              simpa using
-                (block_P_mul_A
-                  (A₁₁ := A₁₁)
-                  (A₁₂ := A₁₂)
-                  (A₂₁ := (0 : Matrix ι₂ ι₁ R))
-                  (A₂₂ := subF₂)
-                  (P' := subF₁))
+    rw [one_mul, h_blk]
+    symm
+    change (fromBlocks (1 : Matrix ι₁ ι₁ R) 0 0 subF₁ :
+      Matrix (ι₁ ⊕ ι₂) (ι₁ ⊕ ι₂) R) * fromBlocks A₁₁ A₁₂ 0 subF₂ = _
+    simpa only [Matrix.mul_zero] using
+      (block_P_mul_A
+        (A₁₁ := A₁₁)
+        (A₁₂ := A₁₂)
+        (A₂₁ := (0 : Matrix ι₂ ι₁ R))
+        (A₂₂ := subF₂)
+        (P' := subF₁))
   have h_transport :=
     schur_case_transport_back (A := A) (e := e)
       (P_blk := (1 : Matrix (ι₁ ⊕ₗ ι₂) (ι₁ ⊕ₗ ι₂) R))

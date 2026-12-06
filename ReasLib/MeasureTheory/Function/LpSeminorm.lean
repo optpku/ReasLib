@@ -108,12 +108,12 @@ variable {μ : Measure α}
 
 /-- Uniform convergence on a set of finite measure implies convergence in the extended
 `L²` seminorm when the differences are eventually supported in that set. -/
-theorem tendsto_eLpNorm_sub_of_tendstoUniformlyOn
+theorem tendsto_eLpNorm'_sub_of_tendstoUniformlyOn
     {ι F : Type*} [NormedAddCommGroup F] {l : Filter ι}
     {f : ι → α → F} {g : α → F} {s : Set α} (hμ : μ s < ⊤)
     (hfg : TendstoUniformlyOn f g l s)
     (hs : ∀ᶠ i in l, Function.support (f i - g) ⊆ s) :
-    Tendsto (fun i => eLpNorm (f i - g) 2 μ) l (𝓝 0) := by
+    Tendsto (fun i => eLpNorm' (f i - g) 2 μ) l (𝓝 0) := by
   let c : ℝ≥0∞ := μ s ^ ((2 : ℝ≥0∞).toReal⁻¹)
   have hc : c ≠ ⊤ := (ENNReal.rpow_lt_top_of_nonneg (by positivity) hμ.ne).ne
   have hη : Tendsto (fun η : ℝ => c * ENNReal.ofReal η) (𝓝 0) (𝓝 0) := by
@@ -133,10 +133,34 @@ theorem tendsto_eLpNorm_sub_of_tendstoUniformlyOn
     · have hzero : (f i - g) x = 0 :=
         Function.notMem_support.mp (fun h => hx (hi h))
       simpa only [hzero, norm_zero] using (half_pos hδ).le
-  rw [← eLpNorm_restrict_eq_of_support_subset hi]
-  have hLp := eLpNorm_le_of_ae_bound (p := 2) (μ := μ.restrict s) (ae_of_all _ hbound)
-  rw [Measure.restrict_apply_univ] at hLp
-  exact hLp.trans_lt (hball hhalf)
+  have hsupport : (fun x ↦ ‖(f i - g) x‖ₑ ^ (2 : ℝ)).support ⊆ s := by
+    intro x hx
+    apply hi
+    by_contra hx'
+    exact hx (by simp [Function.notMem_support.mp hx'])
+  have hrestrict : eLpNorm' (f i - g) 2 (μ.restrict s) = eLpNorm' (f i - g) 2 μ := by
+    simp only [eLpNorm'_eq_lintegral_enorm, setLIntegral_eq_of_support_subset hsupport]
+  rw [← hrestrict]
+  have hLp := eLpNorm'_mono_ae (μ := μ.restrict s) (q := 2) (f := f i - g)
+    (g := fun _ : α ↦ δ / 2) (by norm_num) (ae_of_all _ fun x ↦ by
+      simpa [Real.norm_eq_abs, abs_of_pos hδ, abs_of_pos (half_pos hδ)] using hbound x)
+  rw [eLpNorm'_const _ (by norm_num), Measure.restrict_apply_univ, ← ofReal_norm,
+    Real.norm_eq_abs, abs_of_pos (half_pos hδ)] at hLp
+  apply lt_of_le_of_lt _ (hball hhalf)
+  simpa [c, one_div, mul_comm] using hLp
+
+/-- For eventually a.e. strongly measurable differences, uniform convergence with support in
+a set of finite measure implies convergence in the extended L² norm. -/
+theorem tendsto_eLpNorm_sub_of_tendstoUniformlyOn
+    {ι F : Type*} [NormedAddCommGroup F] {l : Filter ι}
+    {f : ι → α → F} {g : α → F} {s : Set α} (hμ : μ s < ⊤)
+    (hfg : TendstoUniformlyOn f g l s)
+    (hs : ∀ᶠ i in l, Function.support (f i - g) ⊆ s)
+    (h_meas : ∀ᶠ i in l, AEStronglyMeasurable (f i - g) μ) :
+    Tendsto (fun i ↦ eLpNorm (f i - g) 2 μ) l (𝓝 0) := by
+  refine (tendsto_eLpNorm'_sub_of_tendstoUniformlyOn hμ hfg hs).congr' (h_meas.mono ?_)
+  intro i hi
+  simpa using (eLpNorm_eq_eLpNorm' (p := 2) (by norm_num) (by simp) hi).symm
 
 /-- At a positive finite exponent, the extended `Lᵖ` seminorm tends to zero along a
 countably generated filter if the functions converge to zero almost everywhere, are eventually
@@ -167,9 +191,13 @@ theorem tendsto_eLpNorm_zero_of_dominated
             simpa only [enorm_zero] using hx.enorm
           simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos hp_real] using
             (ENNReal.continuous_rpow_const (y := p.toReal)).continuousAt.tendsto.comp hx_norm))
-  simp_rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp.ne' hp_top]
-  simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.mpr hp_real)] using
-    (ENNReal.continuous_rpow_const (y := 1 / p.toReal)).continuousAt.tendsto.comp h_integral
+  have hpow : Tendsto (fun i ↦ (∫⁻ x, ‖F i x‖ₑ ^ p.toReal ∂μ) ^ (1 / p.toReal))
+      l (𝓝 0) := by
+    simpa only [Function.comp_def, ENNReal.zero_rpow_of_pos (one_div_pos.mpr hp_real)] using
+      (ENNReal.continuous_rpow_const (y := 1 / p.toReal)).continuousAt.tendsto.comp h_integral
+  refine hpow.congr' (h_meas.mono ?_)
+  intro i hi
+  exact (eLpNorm_eq_lintegral_rpow_enorm_toReal hp.ne' hp_top hi).symm
 
 /-- If a real threshold lies strictly below the extended `L^∞` seminorm, the set on which
 the pointwise extended norm exceeds that threshold has positive measure. -/

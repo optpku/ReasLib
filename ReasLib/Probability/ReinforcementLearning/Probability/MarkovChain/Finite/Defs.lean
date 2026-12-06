@@ -105,7 +105,8 @@ theorem instStochasticVecInit_vec (M : HomMarkovChainSpec S) : StochasticVec (in
 
 /-- The transition matrix of a finite Markov chain is row stochastic. -/
 theorem instRowStochasticKernel_mat (M : HomMarkovChainSpec S) : RowStochastic (kernel_mat M) :=
-  inferInstance
+  StochasticMatrix.instRowStochasticOfProbabilityRows
+    (fun s ↦ ⟨M.kernel s, M.markov_kernel.isProbabilityMeasure s⟩)
 
 /-- The real probability of reaching `s'` from `s` in `n` steps is the `(s, s')` entry of
 the nth power of the transition matrix. -/

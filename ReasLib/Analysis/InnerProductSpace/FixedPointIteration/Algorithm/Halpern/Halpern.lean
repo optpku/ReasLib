@@ -589,7 +589,7 @@ private lemma halpern_limsup_bound_from_prod [CompleteSpace H]
                 linarith [hM b]
             _ ≤ M := by
               nth_rewrite 2 [← mul_one M]; apply mul_le_mul_of_nonneg_left
-              · exact Finset.prod_le_one (fun i a ↦ h_nonneg_one_sub_α i) fun i a ↦ h_α_le_one i
+              · exact Finset.prod_le_one₀ (fun i a ↦ h_nonneg_one_sub_α i) fun i a ↦ h_α_le_one i
               · have h_norm_sq_nonneg : 0 ≤ ‖alg.x b - m‖ ^ 2 := by apply sq_nonneg
                 linarith [hM b]
     _ = limsup (fun n ↦ ‖alg.x k - m‖ ^ 2 * ∏ l ∈ Finset.Icc k n, (1 - alg.α l) + 3 * ε) atTop := by
@@ -604,7 +604,7 @@ private lemma halpern_limsup_bound_from_prod [CompleteSpace H]
         · apply eventually_atTop.2; use k; intro n hn; simp only [Pi.zero_apply]
           exact Finset.prod_nonneg fun i a ↦ h_nonneg_one_sub_α i
         · simp only [IsBoundedUnder, IsBounded, eventually_map, eventually_atTop, ge_iff_le]
-          use 1, k; intro n hn; apply Finset.prod_le_one
+          use 1, k; intro n hn; apply Finset.prod_le_one₀
           · intro i hi; exact h_nonneg_one_sub_α i
           · intro i hi; exact h_α_le_one i
       · simp only [IsBoundedUnder, IsBounded, eventually_map, eventually_atTop, ge_iff_le]
@@ -613,7 +613,7 @@ private lemma halpern_limsup_bound_from_prod [CompleteSpace H]
           have h_contradiction : ‖alg.x 1 - m‖ ^ 2 < 0 := by linarith
           linarith [sq_nonneg (‖alg.x 1 - m‖)]
         use M, k; intro n hn; rw [← mul_one M]; apply mul_le_mul (by convert hM k) ?_ ?_ h_M_nonneg
-        · apply Finset.prod_le_one
+        · apply Finset.prod_le_one₀
           · intro i hi; exact h_nonneg_one_sub_α i
           · intro i hi; exact h_α_le_one i
         · apply Finset.prod_nonneg; intro i hi; exact h_nonneg_one_sub_α i

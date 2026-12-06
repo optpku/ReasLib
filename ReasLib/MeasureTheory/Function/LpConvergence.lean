@@ -68,8 +68,10 @@ public theorem tendsto_eLpNorm_sq_sub_of_tendsto_L2
       refine Eventually.of_forall ?_
       intro x
       simp [norm_mul]
-    have h_holder' := (eLpNorm_le_eLpNorm_mul_eLpNorm_of_nnnorm (p := 2) (q := 2) (r := 1)
-        h_meas1 h_meas2 (fun a b => a * b) 1 h_bound)
+    have h_holder' := eLpNorm_le_eLpNorm_mul_eLpNorm (p := 2) (q := 2) (r := 1)
+      (fun a b : ℝ ↦ a * b) 1 (by fun_prop) h_meas1 h_meas2 (by
+        filter_upwards [h_bound] with x hx
+        exact_mod_cast hx)
     have h_eq : (fun x => (g k x)^2 - (f x)^2) =
         fun x => (g k x - f x) * (g k x + f x) := by
       ext x
@@ -99,7 +101,9 @@ public theorem tendsto_eLpNorm_sq_sub_of_tendsto_L2
       (hg_meas k).sub hf_mem.aestronglyMeasurable
     have h_meas2 : AEStronglyMeasurable (fun x => (2 : ℝ) * f x) μ :=
       hf_mem.aestronglyMeasurable.const_mul (2 : ℝ)
-    have h_tri := eLpNorm_add_le h_meas1 h_meas2 (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    have h_tri := eLpNorm_add_le (μ := μ)
+      (f := fun x ↦ g k x - f x) (g := fun x ↦ (2 : ℝ) * f x)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     have h_eq : (fun x => g k x + f x) = fun x => (g k x - f x) + (2 : ℝ) * f x := by
       funext x
       ring
@@ -240,7 +244,7 @@ public theorem exists_seq_tendsto_ae_of_tendsto_eLpNorm
     (hfg : Tendsto (fun n ↦ eLpNorm (f n - g) p μ) atTop (𝓝 0)) :
     ∃ ns : ℕ → ℕ, StrictMono ns ∧
       ∀ᵐ x ∂μ, Tendsto (fun i ↦ f (ns i) x) atTop (𝓝 (g x)) :=
-  (tendstoInMeasure_of_tendsto_eLpNorm hp hf hg hfg).exists_seq_tendsto_ae
+  (tendstoInMeasure_of_tendsto_eLpNorm hp hfg).exists_seq_tendsto_ae
 
 /-- For `1 ≤ p`, a sequence of real-valued `L^p(μ)` functions has a limit in `L^p(μ)` if and
 only if its associated sequence in the canonical space `Lp ℝ p μ` is Cauchy. Completeness of
