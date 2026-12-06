@@ -363,6 +363,19 @@ lemma critical {b c p q σ : ℝ} {α : ℕ → ℝ}
     (betaDiscrep_eventually_pos b c p σ hb hc hp hσ) hB
     (divided_noise_tendsto hc hp hα hαpos) (divided_balance hbal) hroot
 
+/-- For positive scales and noise amplitude, `p, q > 1`, and `p - q = -1`,
+the quotient of a balanced parameter sequence by the critical discrepancy
+benchmark tends to one as the data size tends to infinity. -/
+theorem critical_div_tendsto_one {b c p q σ : ℝ} {α : ℕ → ℝ}
+    (hb : 0 < b) (hc : 0 < c) (hp : 1 < p) (hq : 1 < q) (hσ : 0 < σ)
+    (hs : p - q = -1) (hbal : HasBalance b c p q σ α) :
+    Tendsto (fun n ↦ α n / betaDiscrep b c p σ n) atTop (𝓝 1) := by
+  rw [show (fun n ↦ α n / betaDiscrep b c p σ n) = α / betaDiscrep b c p σ from
+    (funext fun n ↦ Pi.div_apply α (betaDiscrep b c p σ) n).symm]
+  exact (Asymptotics.isEquivalent_iff_tendsto_one
+    (betaDiscrep_eventually_ne b c p σ hb hc hp hσ)).mp
+    (critical hb hc hp hq hσ hs hbal)
+
 /-- Source scalar for the saturated residual, which uses one inverse eigenvalue. -/
 @[expose] def source (b c p q : ℝ) : ℝ :=
   (b / c) * ∑' k : ℕ, ((k : ℝ) + 1) ^ (p - q)

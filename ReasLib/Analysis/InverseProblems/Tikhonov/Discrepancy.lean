@@ -84,6 +84,15 @@ theorem isTikhonovDiscrepancyParameterFamily_iff
   -- The family owner is definitionally pointwise.
   rfl
 
+/-- At a positive data size, a Tikhonov discrepancy parameter family gives a
+nonnegative parameter that solves the normalized squared residual equation. -/
+theorem IsTikhonovDiscrepancyParameterFamily.spec
+    {K : ℕ → H →L[ℝ] F} {d : ℕ → F} {Rtikh : ℕ → ℝ → F →L[ℝ] H}
+    {σ : ℝ} {α : ℕ → ℝ}
+    (h : IsTikhonovDiscrepancyParameterFamily K d Rtikh σ α) (n : ℕ+) :
+    0 ≤ α n ∧ IsTikhonovDiscrepancyParameter K d Rtikh σ n (α n) :=
+  (isTikhonovDiscrepancyParameterFamily_iff K d Rtikh σ α).mp h n
+
 /-- A discrepancy parameter family specified at each positive sample size
 is eventually nonnegative along the natural numbers. -/
 lemma discrepancyParameterFamily_eventually_nonneg

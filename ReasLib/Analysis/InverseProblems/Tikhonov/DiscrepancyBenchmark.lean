@@ -688,6 +688,14 @@ theorem betaDiscrep_eventually_pos
   exact (hN ⟨n, hn_pos⟩ (le_trans (Nat.le_max_left N 1) hbound)).1
 
 /-- For positive `b`, `c`, and `σ` and `p > 1`, the critical discrepancy benchmark
+is nonzero for all sufficiently large data sizes. -/
+theorem betaDiscrep_eventually_ne
+    (b c p σ : ℝ)
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_σ : 0 < σ) :
+    ∀ᶠ n : ℕ in Filter.atTop, betaDiscrep b c p σ n ≠ 0 :=
+  (betaDiscrep_eventually_pos b c p σ h_b h_c h_p h_σ).mono (fun _ hn ↦ ne_of_gt hn)
+
+/-- For positive `b`, `c`, and `σ` and `p > 1`, the critical discrepancy benchmark
 converges to zero as the data size tends to infinity. -/
 theorem betaDiscrep_tendsto_zero
     (b c p σ : ℝ)
