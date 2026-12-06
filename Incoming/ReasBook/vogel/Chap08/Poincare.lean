@@ -3,74 +3,69 @@ Authors: Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_19.Objective
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import ReasLib.Analysis.InverseProblems.VariationalObjective
+public import ReasLib.Analysis.Distribution.TotalVariation.Poincare
+public import ReasLib.Analysis.Normed.Operator.BoundedLinearMap
+public import ReasLib.MeasureTheory.Function.Lp
+
+/-!
+# Mean-value Poincaré inequality and the estimate for constants
+
+The shared Poincaré condition controls the part with zero mean. A bounded
+linear map that detects constants then gives an estimate for the whole function.
+-/
+
 public section
 noncomputable section
 namespace VariationalRegularization
 
-/-- The scalar average of an `Lᵖ` function, computed through its canonical
-`L¹` representative. -/
+/- vogel | Chap08.Poincare | ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Poincare
+Mean-value Poincaré inequality for the total variation seminorm in `Lᵖ`. -/
+#check (@_root_.VariationalRegularization.HasLpTVPoincare :
+  ∀ {d : ℕ} (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+    (p : ENNReal) [Fact ((1 : ENNReal) ≤ p)]
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)], Prop)
+
+#check (@_root_.MeasureTheory.Lp.mean :
+  ∀ {α : Type*} [MeasurableSpace α] {μ : MeasureTheory.Measure α}
+    [MeasureTheory.IsFiniteMeasure μ] {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)],
+    MeasureTheory.Lp ℝ p μ → ℝ)
+
+#check (@_root_.VariationalRegularization.HasLpTVPoincare.centered_norm_le :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
+    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)],
+    HasLpTVPoincare Ω p →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : MeasureTheory.Lp ℝ p (domainMeasure Ω)) (V : ℝ),
+      totalVariation (MeasureTheory.Lp.inclusion (domainMeasure Ω) (p' := 1)
+        (show (1 : ENNReal) ≤ p from Fact.out) f) ≤ (V : EReal) →
+      ‖f - MeasureTheory.Lp.mean f • MeasureTheory.Lp.const p (domainMeasure Ω) (1 : ℝ)‖ ≤ C * V)
+
+#check (@_root_.ContinuousLinearMap.norm_le_of_norm_sub_smul_le :
+  ∀ {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (K : X →L[ℝ] Y) (one f : X) (m P : ℝ),
+    K one ≠ 0 → ‖f - m • one‖ ≤ P →
+    ‖f‖ ≤ P + ((‖K f‖ + ‖K‖ * P) / ‖K one‖) * ‖one‖)
+
+/-- The scalar average of an `Lᵖ` function on the domain, computed through its
+canonical `L¹` representative. -/
 @[expose] def lpDomainMean {d : ℕ}
     {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
     {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
     [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
     (f : MeasureTheory.Lp ℝ p (domainMeasure Ω)) : ℝ :=
-  (∫ x, lpToL1 f x ∂domainMeasure Ω) / (domainMeasure Ω Set.univ).toReal
+  MeasureTheory.Lp.mean f
 
-/-- The mean-value Poincaré inequality for the TV seminorm in `Lᵖ`.
-It is an explicit domain regularity hypothesis, as available on connected
-bounded Lipschitz domains below the BV critical exponent. Boundedness of an
-arbitrary open domain alone is insufficient: TV vanishes on a separate
-constant on each connected component. The extended-real formulation also
-covers functions with infinite variation. -/
-@[expose] def HasLpTVPoincare {d : ℕ}
-    (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
-    (p : ENNReal) [Fact ((1 : ENNReal) ≤ p)]
-    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)] : Prop :=
-  ∃ C : ℝ, 0 ≤ C ∧ ∀ f : MeasureTheory.Lp ℝ p (domainMeasure Ω),
-    ((‖f - lpDomainMean f • MeasureTheory.Lp.const p (domainMeasure Ω) (1 : ℝ)‖ : ℝ) : EReal) ≤
-      (C : EReal) * totalVariation (lpToL1 f)
-
-/-- A TV bound controls the part with zero average through Poincaré. -/
-lemma HasLpTVPoincare.centered_norm_le {d : ℕ}
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    {p : ENNReal} [Fact ((1 : ENNReal) ≤ p)]
-    [MeasureTheory.IsFiniteMeasure (domainMeasure Ω)]
-    (h : HasLpTVPoincare Ω p) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : MeasureTheory.Lp ℝ p (domainMeasure Ω)) (V : ℝ),
-      totalVariation (lpToL1 f) ≤ (V : EReal) →
-        ‖f - lpDomainMean f • MeasureTheory.Lp.const p (domainMeasure Ω) (1 : ℝ)‖ ≤ C * V := by
-  obtain ⟨C, hC, hP⟩ := h
-  refine ⟨C, hC, ?_⟩
-  intro f V hV
-  have hmul := mul_le_mul_of_nonneg_left hV
-    (show (0 : EReal) ≤ (C : EReal) by exact_mod_cast hC)
-  have hbound := (hP f).trans hmul
-  exact_mod_cast hbound
-
-/-- A bounded zero-mean part and an operator that detects constants control
-the whole function. This is the algebraic constant-mode estimate; it does
-not assume a coercivity inequality. -/
-lemma norm_le_of_centered_norm_le
+/-- A bound on the zero-mean part and a linear operator that detects constants
+control the norm of the whole function. -/
+theorem norm_le_of_centered_norm_le
     {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (K : X →L[ℝ] Y) (one f : X) (m P : ℝ)
     (hKone : K one ≠ 0) (hcenter : ‖f - m • one‖ ≤ P) :
-    ‖f‖ ≤ P + ((‖K f‖ + ‖K‖ * P) / ‖K one‖) * ‖one‖ := by
-  have hk : 0 < ‖K one‖ := norm_pos_iff.2 hKone
-  have hKm : |m| * ‖K one‖ ≤ ‖K f‖ + ‖K‖ * P := by
-    calc
-      _ = ‖K (m • one)‖ := by rw [map_smul, norm_smul, Real.norm_eq_abs]
-      _ = ‖K f - K (f - m • one)‖ := by rw [map_sub]; congr 1; abel
-      _ ≤ ‖K f‖ + ‖K (f - m • one)‖ := norm_sub_le _ _
-      _ ≤ _ := add_le_add_right ((K.le_opNorm _).trans
-        (mul_le_mul_of_nonneg_left hcenter (norm_nonneg K))) _
-  have hm : |m| ≤ (‖K f‖ + ‖K‖ * P) / ‖K one‖ := (le_div_iff₀ hk).2 hKm
-  calc
-    ‖f‖ = ‖(f - m • one) + m • one‖ := by congr 1; abel
-    _ ≤ ‖f - m • one‖ + ‖m • one‖ := norm_add_le _ _
-    _ = ‖f - m • one‖ + |m| * ‖one‖ := by rw [norm_smul, Real.norm_eq_abs]
-    _ ≤ _ := add_le_add hcenter (mul_le_mul_of_nonneg_right hm (norm_nonneg _))
+    ‖f‖ ≤ P + ((‖K f‖ + ‖K‖ * P) / ‖K one‖) * ‖one‖ :=
+  ContinuousLinearMap.norm_le_of_norm_sub_smul_le K one f m P hKone hcenter
 
 end VariationalRegularization

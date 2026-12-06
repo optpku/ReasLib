@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Average
 import Mathlib.Analysis.PSeries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -629,6 +630,22 @@ theorem inclusion_ae_eq {α : Type u} [MeasurableSpace α] (μ : Measure α)
     [IsFiniteMeasure μ] {p' p : ℝ≥0∞} [Fact (1 ≤ p')] [Fact (1 ≤ p)] (hp'le : p' ≤ p)
     (f : Lp ℝ p μ) : inclusion μ hp'le f =ᵐ[μ] f := by
   simp [inclusion]
+
+/-- The scalar mean of a real `Lᵖ` class for a finite measure and `1 ≤ p` is the integral
+of its canonical `L¹` representative divided by the total mass. -/
+@[expose] noncomputable def mean {α : Type u} [MeasurableSpace α] {μ : Measure α}
+    [IsFiniteMeasure μ] {p : ENNReal} [Fact (1 ≤ p)] (f : Lp ℝ p μ) : ℝ :=
+  (∫ x, inclusion μ (p' := 1) (show (1 : ENNReal) ≤ p from Fact.out) f x ∂μ) /
+    (μ Set.univ).toReal
+
+/-- The mean of a real `Lᵖ` class for a finite measure and `1 ≤ p` agrees with
+the integral average of its representative. -/
+theorem mean_eq_average {α : Type u} [MeasurableSpace α] {μ : Measure α}
+    [IsFiniteMeasure μ] {p : ENNReal} [Fact (1 ≤ p)] (f : Lp ℝ p μ) :
+    mean f = average μ (⇑f) := by
+  rw [mean, average_eq, integral_congr_ae
+    (inclusion_ae_eq μ (p' := 1) (show (1 : ENNReal) ≤ p from Fact.out) f)]
+  rw [measureReal_def, smul_eq_mul, div_eq_mul_inv, mul_comm]
 
 /-- On a finite measure space with `1 ≤ p' ≤ p`, the inclusion of real-valued `L^p` into
 `L^{p'}` is the linear inclusion of the corresponding submodules of almost-everywhere classes. -/
