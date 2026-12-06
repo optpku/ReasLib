@@ -7,6 +7,7 @@ Authors: ReasLib, ReasBook, Terence Tao
 module
 
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
+public import ReasLib.Algebra.BigOperators.MultisetProducts
 import Mathlib.Algebra.BigOperators.Ring.Multiset
 import Mathlib.Data.Multiset.Powerset
 
@@ -38,5 +39,18 @@ public theorem esymm_card_cons (a : R) (t : Multiset R) (ht : t ≠ 0) :
   have htop : t.esymm t.card = t.prod := by
     simp [esymm, powersetCard_self]
   rw [h, htop]
+
+/-- In a nonempty multiset, the sum of the products obtained by omitting one
+occurrence is the elementary symmetric sum of degree one less than the cardinality.
+The two sums satisfy the same cons recurrence. -/
+public theorem sumEraseProd_eq_esymm (s : Multiset R) (hs : s ≠ 0) :
+    sumEraseProd s = s.esymm (s.card - 1) := by
+  induction s using Multiset.induction_on with
+  | empty => exact absurd rfl hs
+  | cons v t ih =>
+    simp only [sumEraseProd_cons, card_cons, Nat.add_sub_cancel]
+    rcases eq_or_ne t 0 with rfl | ht
+    · simp [Multiset.esymm]
+    · rw [ih ht, esymm_card_cons v t ht]
 
 end Multiset

@@ -11,6 +11,8 @@ public import Mathlib.Analysis.MeanInequalities
 public import ReasLib.RingTheory.ElementarySymmetric
 import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Multiset.Fintype
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -297,5 +299,48 @@ public theorem esymm_card_pred_le : ∀ (s : Multiset ℝ), (∀ x ∈ s, 0 ≤ 
           _ = u ^ t.card + (t.card : ℝ) * a * u ^ (t.card - 1) := by ring
           _ ≤ ((t.card : ℝ) + 1) * ((a + t.card * u) / (t.card + 1)) ^ t.card := hstep
           _ = ((t.card : ℝ) + 1) * ((a + t.sum) / ((t.card : ℝ) + 1)) ^ t.card := by rw [hsum]
+
+/-- For a nonempty multiset of nonnegative reals, the sum of the products
+omitting one occurrence is at most the cardinality times the mean square raised
+to the exponent `(N - 1) / 2`, where `N` is the cardinality. -/
+public theorem sumEraseProd_le_meanSquare (b : Multiset ℝ)
+    (hb : ∀ x ∈ b, 0 ≤ x) (hb0 : b ≠ 0) :
+    b.sumEraseProd ≤ (b.card : ℝ) *
+      ((b.map (fun x => x ^ 2)).sum / (b.card : ℝ)) ^ (((b.card : ℝ) - 1) / 2) := by
+  have hc : 0 < b.card := card_pos.mpr hb0
+  have hN : (0 : ℝ) < b.card := by exact_mod_cast hc
+  have hmean : 0 ≤ b.sum / (b.card : ℝ) := div_nonneg (sum_nonneg hb) hN.le
+  have hsq : 0 ≤ (b.map (fun x => x ^ 2)).sum / (b.card : ℝ) := by
+    refine div_nonneg (Multiset.sum_nonneg ?_) hN.le
+    intro x hx
+    obtain ⟨v, _, rfl⟩ := mem_map.mp hx
+    exact sq_nonneg v
+  have hsum : (∑ i ∈ b.toEnumFinset, i.1) = b.sum :=
+    congrArg Multiset.sum b.map_toEnumFinset_fst
+  have hsquares : (∑ i ∈ b.toEnumFinset, i.1 ^ 2) = (b.map (fun x => x ^ 2)).sum := by
+    change (b.toEnumFinset.val.map (fun i => i.1 ^ 2)).sum = _
+    simpa only [Multiset.map_map, Function.comp_def] using
+      congrArg (fun s : Multiset ℝ => (s.map (fun x => x ^ 2)).sum) b.map_toEnumFinset_fst
+  have hcs : b.sum ^ 2 ≤ (b.map (fun x => x ^ 2)).sum * (b.card : ℝ) := by
+    simpa only [mul_one, one_pow, hsum, hsquares, Finset.sum_const, nsmul_eq_mul,
+      card_toEnumFinset] using Finset.sum_mul_sq_le_sq_mul_sq b.toEnumFinset Prod.fst (fun _ => (1 : ℝ))
+  have hroot : b.sum / (b.card : ℝ) ≤ Real.sqrt ((b.map (fun x => x ^ 2)).sum / (b.card : ℝ)) := by
+    apply le_of_sq_le_sq _ (Real.sqrt_nonneg _)
+    rw [Real.sq_sqrt hsq, div_pow]
+    calc
+      _ ≤ ((b.map (fun x => x ^ 2)).sum * (b.card : ℝ)) / (b.card : ℝ) ^ 2 :=
+        div_le_div_of_nonneg_right hcs (sq_nonneg _)
+      _ = _ := by field_simp
+  have hexp : ((b.card - 1 : ℕ) : ℝ) = (b.card : ℝ) - 1 := by
+    rw [Nat.cast_sub (show 1 ≤ b.card from hc), Nat.cast_one]
+  rw [sumEraseProd_eq_esymm b hb0]
+  refine (esymm_card_pred_le b hb hb0).trans (mul_le_mul_of_nonneg_left ?_ hN.le)
+  calc
+    _ ≤ Real.sqrt ((b.map (fun x => x ^ 2)).sum / (b.card : ℝ)) ^ (b.card - 1) :=
+      pow_le_pow_left₀ hmean hroot _
+    _ = _ := by
+      rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hsq, hexp]
+      congr 1
+      ring
 
 end Multiset
