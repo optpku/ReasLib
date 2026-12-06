@@ -1,0 +1,70 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "72ea19bdacfa0536c8097298b82671fe67693a1bc5170bb51a8e81dff8d81118",
+      "before_sha256": "2ac6129520b7fc3b616fbf5783545c2809e1302a78963ca9dd579598d2b86f9f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Maclaurin.lean"
+    },
+    {
+      "after_sha256": "b2a66a1a300f2fe0c46bbbaf649a05b9e3d7e84d772f0f8543939a9977fe910b",
+      "before_sha256": "ae85a0b23ede6a4945f57f7b443831e8ccd126fb1ebbc89e310fae01aeb850e0",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/MeanInequalities.lean"
+    },
+    {
+      "after_sha256": "8ecc67948b7e9007f1623428c05a1721eb74c7fd47708cab6c38b169d098aae7",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/RingTheory/ElementarySymmetric.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Multiset.amgm_step",
+      "owner_file": "ReasLib/Analysis/MeanInequalities.lean",
+      "source_name": "Sendov.Classical.amgm_step"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Multiset.maclaurin_step",
+      "owner_file": "ReasLib/Analysis/MeanInequalities.lean",
+      "source_name": "Sendov.Classical.maclaurin_step"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.prod_le_mean_pow",
+      "owner_file": "ReasLib/Analysis/MeanInequalities.lean",
+      "source_name": "Sendov.Classical.Multiset.prod_le_mean_pow"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.esymm_card_cons",
+      "owner_file": "ReasLib/RingTheory/ElementarySymmetric.lean",
+      "source_name": "Sendov.Classical.esymm_card_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.esymm_card_pred_le",
+      "owner_file": "ReasLib/Analysis/MeanInequalities.lean",
+      "source_name": "Sendov.Classical.Multiset.esymm_card_pred_le"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Analytic.Maclaurin",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "72ea19bdacfa0536c8097298b82671fe67693a1bc5170bb51a8e81dff8d81118",
+  "source_digest_before": "2ac6129520b7fc3b616fbf5783545c2809e1302a78963ca9dd579598d2b86f9f",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Maclaurin.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Maclaurin.lean",
+      "ReasLib/Analysis/MeanInequalities.lean",
+      "ReasLib/RingTheory/ElementarySymmetric.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
