@@ -27,6 +27,24 @@ noncomputable section
 open Filter Asymptotics
 open scoped Topology
 
+namespace Asymptotics
+
+/-- If `R / (δ * α ^ (-r))` tends to a positive constant `C` along `l` and `α`
+is asymptotically equivalent to a nonnegative family `β`, then `R` is asymptotically
+equivalent to `C * δ * β ^ (-r)` along `l`. -/
+lemma isEquivalent_mul_rpow_of_div_tendsto {ι : Type*} {l : Filter ι}
+    {R α β δ : ι → ℝ} {r C : ℝ}
+    (hC : 0 < C) (hβ : ∀ n, 0 ≤ β n)
+    (hparam : α ~[l] β)
+    (hlim : Tendsto (fun n ↦ R n / (δ n * (α n) ^ (-r))) l (𝓝 C)) :
+    R ~[l] (fun n ↦ C * δ n * (β n) ^ (-r)) := by
+  have h₁ := isEquivalent_const_mul_of_div_tendsto hC.ne' hlim
+  have h₂ := (IsEquivalent.refl (u := fun n ↦ C * δ n) (l := l)).mul
+    (hparam.rpow (r := -r) hβ)
+  exact (h₁.congr_right (Eventually.of_forall fun n ↦ by dsimp; ring)).trans h₂
+
+end Asymptotics
+
 namespace Asymptotics.IsEquivalent
 
 /-- An asymptotic equivalent for a nonzero real power of an eventually positive family

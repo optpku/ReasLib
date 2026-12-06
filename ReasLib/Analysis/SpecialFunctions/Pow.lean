@@ -647,4 +647,18 @@ lemma rpow_bound_of_le_mul_rpow {I C p q : ℝ} (hI : 0 ≤ I) (hC : 0 ≤ C)
   have hp := Real.rpow_le_rpow (Real.rpow_nonneg hI _) hroot hpq.symm.pos.le
   rwa [← Real.rpow_mul hI, inv_mul_cancel₀ hpq.symm.ne_zero, Real.rpow_one] at hp
 
+/-- For positive scale `A` and base `δ`, multiplying the real power
+`-r` of `A * δ ^ k` by `C * δ` gives the noise exponent `1 - k * r` and factor
+`C * A ^ (-r)`. -/
+lemma mul_mul_scaled_rpow {C A δ k r : ℝ} (hA : 0 < A) (hδ : 0 < δ) :
+    C * δ * (A * δ ^ k) ^ (-r) = C * A ^ (-r) * δ ^ (1 - k * r) := by
+  rw [Real.mul_rpow hA.le (Real.rpow_nonneg hδ.le k), ← Real.rpow_mul hδ.le]
+  have hpw : δ * δ ^ (k * -r) = δ ^ (1 - k * r) := by
+    calc
+      _ = δ ^ (1 : ℝ) * δ ^ (k * -r) := by rw [Real.rpow_one]
+      _ = _ := by rw [← Real.rpow_add hδ]; congr 1; ring
+  calc
+    _ = C * A ^ (-r) * (δ * δ ^ (k * -r)) := by ring
+    _ = _ := by rw [hpw]
+
 end Real

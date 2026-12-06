@@ -9,6 +9,7 @@ module
 public import ReasLib.Analysis.InverseProblems.Tikhonov.PowerRisk
 public import ReasLib.Analysis.InverseProblems.Tikhonov.Benchmark
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment.Asymptotics
+import ReasLib.Analysis.SpecialFunctions.KernelMomentEvaluation
 import Mathlib.Analysis.PSeries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -58,6 +59,45 @@ numerator exponent `2 * p - q`, scaled by `b * c ^ (-(q - 1) / p)`. -/
 at numerator exponent `(j - 1) * p`, scaled by `c ^ (1 / p)`. -/
 @[expose] def varianceConstant (c p : ℝ) (j : ℕ) : ℝ :=
   c ^ (1 / p) * KernelMoment.integral p j (((j : ℝ) - 1) * p)
+
+/-- The order-two and order-three normalized bias coefficients are positive for
+positive scales `b` and `c`, exponents `p, q > 1`, and `2 * p - q > -1`. -/
+lemma biasConstant_pos {b c p q : ℝ} (hb : 0 < b) (hc : 0 < c)
+    (hp : 1 < p) (hq : 1 < q) (hs : -1 < 2 * p - q)
+    (j : ℕ) (hj : j = 2 ∨ j = 3) : 0 < biasConstant b c p q j := by
+  apply mul_pos (mul_pos hb (Real.rpow_pos_of_pos hc _))
+  apply KernelMoment.integral_pos
+  · linarith only [hs]
+  · rcases hj with rfl | rfl <;> norm_num <;> linarith
+
+/-- The order-two and order-three normalized variance coefficients are positive
+for spectral scale `c > 0` and exponent `p > 1`. -/
+lemma varianceConstant_pos {c p : ℝ} (hc : 0 < c) (hp : 1 < p)
+    (j : ℕ) (hj : j = 2 ∨ j = 3) : 0 < varianceConstant c p j := by
+  apply mul_pos (Real.rpow_pos_of_pos hc _)
+  apply KernelMoment.integral_pos
+  · rcases hj with rfl | rfl <;> norm_num <;> linarith
+  · nlinarith
+
+/-- For spectral scale `c > 0`, the ratio of the cubic variance coefficient to
+the cubic bias coefficient is the ratio of their kernel moments scaled by `c ^ (q / p) / b`. -/
+lemma varianceConstant_div_biasConstant {b c p q : ℝ} (hc : 0 < c) :
+    varianceConstant c p 3 / biasConstant b c p q 3 =
+      c ^ (q / p) * KernelMoment.integral p 3 (2 * p) /
+        (b * KernelMoment.integral p 3 (2 * p - q)) := by
+  have hpw : c ^ (1 / p) / c ^ (-(q - 1) / p) = c ^ (q / p) := by
+    rw [← Real.rpow_sub hc]
+    congr 1
+    ring
+  simp only [varianceConstant, biasConstant, Nat.cast_ofNat]
+  norm_num only
+  calc
+    _ = (c ^ (1 / p) / c ^ (-(q - 1) / p)) *
+        KernelMoment.integral p 3 (2 * p) /
+          (b * KernelMoment.integral p 3 (2 * p - q)) := by
+            simp only [div_eq_mul_inv, mul_inv_rev]
+            ring
+    _ = _ := by rw [hpw]
 
 private lemma variance_scale {c p : ℝ} (hc : 0 < c) (hp : 0 < p) (j : ℕ) :
     c / c ^ j * c ^ ((((j : ℝ) - 1) * p + 1) / p) = c ^ (1 / p) := by
