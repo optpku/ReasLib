@@ -1,0 +1,157 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "3bd5d16b9f534cac3856dad30996af4331f8e188dfec9072da6ff9d9bf4e597b",
+      "before_sha256": "c4e0c6978b48442db40a7633f418fa611abe341ab33a8b097158bc646043d262",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/Mollification.lean"
+    },
+    {
+      "after_sha256": "90e6b9ec6e9b9e5574ca903622b8f1214b0a64783e3983165c9998a15b2dc6ad",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Convolution/Euclidean.lean"
+    },
+    {
+      "after_sha256": "cf4940dce52b9f43ab33ff1ab028105d77d2ce370628fbcfe6ea013dd88abb33",
+      "before_sha256": "ead5d7939cc8dae91113e32d3200df964fcdfa99c692e83e7cf3525c7c2e4370",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/AdmissibleDivergence/Basic.lean"
+    },
+    {
+      "after_sha256": "de4bb6d0e75bf449b3f45374df5d35a4508cd1ed67c285eb574ca2809940471a",
+      "before_sha256": "9dbc82b3ef4ea0edecd9eeb21dcbdeeadc85e627f24a87053d03db8f6f3f380a",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean"
+    },
+    {
+      "after_sha256": "1693496ee49b2b2d95b58502cf1f1ba8e8fb1e019f5bfea148a58cd3a09a1b8c",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean"
+    },
+    {
+      "after_sha256": "f3cd98599f2e46f66c969b854b9a1daf2f808aaa807ef2899cbdac94a5bdb46b",
+      "before_sha256": "649dff9795f31b157351ad647ebc841ddaac6faa2182cbd640775ac363ce343f",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Measure/EuclideanDomain.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.domainMeasure_top_eq_volume",
+      "owner_file": "ReasLib/MeasureTheory/Measure/EuclideanDomain.lean",
+      "source_name": "VariationalRegularization.domainMeasure_top_eq_volume"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.Space"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.Ambient"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.AdmissibleTestField.translate",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.shiftField"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.AdmissibleTestField.translate_apply",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.shiftField_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.admissibleDivergence_translate",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence/Basic.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.divergence_shiftField"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.integral_convolution_mul_eq",
+      "owner_file": "ReasLib/Analysis/Convolution/Euclidean.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.integral_convolution_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.integrable_mul_integral_mul_add",
+      "owner_file": "ReasLib/Analysis/Convolution/Euclidean.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.integrable_convolution_test"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.toWholeSpaceL1",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.ambientLp"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.toWholeSpaceL1_ae",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.ambientLp_ae"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.integrable_toL1_top",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.ambient_integrable"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.totalVariation_convolution_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.totalVariation_convolution_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "HasCompactSupport.convolution_of_ae_eq_zero_off_compact",
+      "owner_file": "ReasLib/Analysis/Convolution/Euclidean.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.convolution_hasCompactSupport"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.integral_norm_fderiv_convolution_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.convolution_integral_norm_fderiv_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.integral_norm_translate_sub_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.integral_norm_translate_sub_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BV.integral_norm_sub_convolution_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "source_name": "VariationalRegularization.BVCompactness.Mollification.integral_norm_sub_convolution_le"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.Mollification",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "3bd5d16b9f534cac3856dad30996af4331f8e188dfec9072da6ff9d9bf4e597b",
+  "source_digest_before": "c4e0c6978b48442db40a7633f418fa611abe341ab33a8b097158bc646043d262",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/Mollification.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/Mollification.lean",
+      "ReasLib/Analysis/Convolution/Euclidean.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleDivergence/Basic.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Mollification.lean",
+      "ReasLib/MeasureTheory/Measure/EuclideanDomain.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

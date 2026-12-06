@@ -148,6 +148,23 @@ def negate
   exact AdmissibleTestField.ofTestFunction_toTestFunction
     (-v.toTestFunction) (admissibleTestField_negNormLeOne v)
 
+/-- Translation by `a` preserves admissibility of test fields on the whole Euclidean space. -/
+@[expose] def translate
+    (v : AdmissibleTestField (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))))
+    (a : EuclideanSpace ℝ (Fin d)) :
+    AdmissibleTestField (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))) where
+  toTestFunction := TestFunction.mk (fun x ↦ v.toTestFunction (x + a))
+    (v.toTestFunction.contDiff.comp (contDiff_id.add contDiff_const))
+    (v.toTestFunction.hasCompactSupport.comp_homeomorph (Homeomorph.addRight a))
+    (Set.subset_univ _)
+  norm_le_one x _ := v.norm_le_one (x + a) (Set.mem_univ _)
+
+/-- The translated test field at `x` is the original field at `x + a`. -/
+@[simp] lemma translate_apply
+    (v : AdmissibleTestField (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))))
+    (a x : EuclideanSpace ℝ (Fin d)) :
+    (translate v a).toTestFunction x = v.toTestFunction (x + a) := rfl
+
 end AdmissibleTestField
 
 end VariationalRegularization

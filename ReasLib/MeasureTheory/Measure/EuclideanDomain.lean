@@ -45,6 +45,11 @@ theorem domainMeasure_def (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 
           MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))).restrict
         (Ω : Set (EuclideanSpace ℝ (Fin d))) := rfl
 
+/-- The domain measure on the whole Euclidean space equals Euclidean volume. -/
+@[simp] lemma domainMeasure_top_eq_volume :
+    domainMeasure (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))) = MeasureTheory.volume := by
+  simp [domainMeasure_def, EuclideanSpace.euclideanHausdorffMeasure_eq_volume]
+
 /-- The restricted domain measure `domainMeasure Ω`
 is finite on compact sets because it is a restriction of the Euclidean
 Hausdorff measure. -/
