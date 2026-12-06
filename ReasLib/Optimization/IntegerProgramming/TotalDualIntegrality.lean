@@ -265,6 +265,13 @@ private lemma dual_coordinate_eq_zero_of_not_active
     exact hi (hsupport hpos)
   exact le_antisymm (le_of_not_gt hnot_pos) (hy_nonneg i)
 
+private lemma activeRows_real_vecMul_apply
+    (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ) (F : Set (Fin n → ℝ))
+    (y : RationalMatrixPolyhedron.activeRowIndices A b F → ℝ) (j : Fin n) :
+    (y ᵥ* Matrix.map (RationalMatrixPolyhedron.activeRows A b F) (Rat.castHom ℝ)) j =
+      ∑ i, y i * (RationalMatrixPolyhedron.activeRows A b F i j : ℝ) :=
+  rfl
+
 /-- After reindexing the active-row subtype by `Fin`, the real active-row
 vecMul becomes the canonical finite sum over that enumeration. -/
 private lemma active_rows_real_vecMul_coordinate_eq_equivFin_sum
@@ -283,7 +290,7 @@ private lemma active_rows_real_vecMul_coordinate_eq_equivFin_sum
     ((yF ᵥ* Matrix.map (RationalMatrixPolyhedron.activeRows A b F) (Rat.castHom ℝ)) j)
         = ∑ i : α, yF i *
             (((RationalMatrixPolyhedron.activeRows A b F) i j : ℚ) : ℝ) := by
-            simp [Matrix.vecMul, dotProduct]
+            exact activeRows_real_vecMul_apply A b F yF j
     _ = ∑ k : Fin (Fintype.card α), yF (e.symm k) *
           (((RationalMatrixPolyhedron.activeRows A b F) (e.symm k) j : ℚ) : ℝ) := by
           exact Fintype.sum_equiv e
@@ -310,7 +317,7 @@ private lemma full_dual_row_eq_active_rows_reindexed_of_zero_off_active
       ((y ᵥ* (A.map (Rat.castHom ℝ))) j) =
         ∑ i : Fin m, y i * (((A i j : ℚ) : ℝ)) := by
     -- Expand the full-row vecMul coordinate into a finite sum over all rows.
-    simp [Matrix.vecMul, dotProduct]
+    simp [Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
   have hfilter :
       Finset.sum (Finset.univ.filter (fun i : Fin m ↦ i ∈ α))
         (fun i ↦ y i * (((A i j : ℚ) : ℝ))) =
@@ -489,7 +496,7 @@ private lemma active_rows_real_vecMul_eq_of_nat_finsupp_sum
           RationalMatrixPolyhedron.activeRows A b F) j)
           = ∑ i : RationalMatrixPolyhedron.activeRowIndices A b F,
               (u i : ℚ) * RationalMatrixPolyhedron.activeRows A b F i j := by
-              simp [Matrix.vecMul, dotProduct]
+              simp [Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
       _ = u.sum
             (fun i k ↦ (k : ℚ) * RationalMatrixPolyhedron.activeRows A b F i j) := by
             symm
@@ -504,7 +511,8 @@ private lemma active_rows_real_vecMul_eq_of_nat_finsupp_sum
       ((((fun i : RationalMatrixPolyhedron.activeRowIndices A b F ↦ (u i : ℚ)) ᵥ*
           RationalMatrixPolyhedron.activeRows A b F) j : ℚ) : ℝ) = (c j : ℝ) := by
     exact_mod_cast hqj
-  simpa [Matrix.vecMul, dotProduct] using hqjR
+  exact (activeRows_real_vecMul_apply A b F _ j).trans (by
+    simpa [Matrix.vecMul, dotProduct] using hqjR)
 
 /-- A vector supported on the active rows has the same dual objective
 whether computed in the full row space or on the active-row subtype. -/
@@ -775,7 +783,8 @@ private lemma rational_primal_has_finite_optimum_of_active_rows_solution
     have hqjR :
         ((((q ᵥ* RationalMatrixPolyhedron.activeRows A b F) j : ℚ) : ℝ)) = (c j : ℝ) := by
       exact_mod_cast hqj
-    simpa [cR, Matrix.vecMul, dotProduct] using hqjR
+    exact (activeRows_real_vecMul_apply A b F _ j).trans (by
+      simpa [cR, Matrix.vecMul, dotProduct] using hqjR)
   have hy0_feasible : y0 ∈ rational_dual_feasible_region A c := by
     -- The zero extension satisfies the full dual row equation and preserves nonnegativity.
     refine (mem_rational_dual_feasible_region_iff).2 ?_
@@ -915,7 +924,9 @@ private lemma active_row_nat_finsupp_of_integral_dual_value_on_face
       ((((fun i : α ↦ (u i : ℚ)) ᵥ* RationalMatrixPolyhedron.activeRows A b F) j : ℚ) : ℝ)
           = (((fun i : α ↦ (u i : ℝ)) ᵥ*
               Matrix.map (RationalMatrixPolyhedron.activeRows A b F) (Rat.castHom ℝ)) j) := by
-                simp [Matrix.vecMul, dotProduct]
+                symm
+                exact (activeRows_real_vecMul_apply A b F _ j).trans
+                  (by simp [Matrix.vecMul, dotProduct, α] <;> rfl)
       _ = (c j : ℝ) := congrFun hu_row_real j
   have huj :
       ((fun i : α ↦ (u i : ℚ)) ᵥ* RationalMatrixPolyhedron.activeRows A b F) j = (c j : ℚ) := by
@@ -1037,7 +1048,8 @@ theorem totally_dual_integral_iff_active_rows_hilbert_basis
       have hqjR :
           ((((q ᵥ* RationalMatrixPolyhedron.activeRows A b F) j : ℚ) : ℝ)) = (c j : ℝ) := by
         exact_mod_cast hqj
-      simpa [cR, Matrix.vecMul, dotProduct] using hqjR
+      exact (activeRows_real_vecMul_apply A b F _ j).trans (by
+        simpa [cR, Matrix.vecMul, dotProduct] using hqjR)
     have hy0_feasible : y0 ∈ rational_dual_feasible_region A c := by
       -- The cone witness becomes a full dual-feasible vector by zero extension off the face.
       refine (mem_rational_dual_feasible_region_iff).2 ?_
@@ -1220,7 +1232,7 @@ private lemma integralObjective_mem_activeRowConeOfIsGreatest
     exact le_antisymm (le_of_not_gt hnotPos) (hyNonneg i)
   let e : Fin S.card ≃ S := (Finset.equivFin S).symm
   let M : Matrix (Fin S.card) (Fin n) ℚ :=
-    fun k j ↦ (A ((e k : S) : Fin m) j : ℚ)
+    Matrix.of fun k j ↦ (A ((e k : S) : Fin m) j : ℚ)
   let yS : Fin S.card → ℝ := fun k ↦ y ((e k : S) : Fin m)
   have hySRow : yS ᵥ* M.map (Rat.castHom ℝ) = cR := by
     ext j
@@ -1232,7 +1244,7 @@ private lemma integralObjective_mem_activeRowConeOfIsGreatest
     calc
       (yS ᵥ* M.map (Rat.castHom ℝ)) j =
           ∑ k : Fin S.card, y ((e k : S) : Fin m) * AR ((e k : S) : Fin m) j := by
-            simp [yS, M, AR, AQ, Matrix.vecMul, dotProduct]
+            simp [yS, M, AR, AQ, Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
       _ = ∑ i : S, y i.1 * AR i.1 j := by
             exact Fintype.sum_equiv e
               (fun k : Fin S.card ↦ y ((e k : S) : Fin m) * AR ((e k : S) : Fin m) j)
@@ -1420,7 +1432,7 @@ private lemma existsIntegralHilbertAugmentationWithOptimalCertificates
   let Row := Sum (Fin m) (Sigma fun S : Finset (Fin m) ↦ Fin (t S))
   let k : ℕ := Fintype.card Row
   let e : Fin k ≃ Row := (Fintype.equivFin Row).symm
-  let C : Matrix (Fin k) (Fin n) ℤ := fun r u ↦
+  let C : Matrix (Fin k) (Fin n) ℤ := Matrix.of fun r u ↦
     match e r with
     | Sum.inl i => A i u
     | Sum.inr p => h p.1 p.2 u
@@ -1441,17 +1453,17 @@ private lemma existsIntegralHilbertAugmentationWithOptimalCertificates
       cases row with
       | inl i =>
           -- The original rows occur unchanged in the left summand.
-          simpa [C, d, her, Matrix.mulVec, dotProduct] using hx i
+          simpa [C, d, her, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hx i
       | inr p =>
           rcases p with ⟨S, j⟩
           have hvalid := nonnegativeIntegralRowCombination_valid A b
             (fun l : Fin S.card ↦ ((Finset.equivFin S).symm l : S))
             (qCoeff S j) (h S j) (hqNonneg S j) (hqRow S j) hx
-          simpa [C, d, her, Matrix.mulVec, dotProduct] using hvalid
+          simpa [C, d, her, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hvalid
     · intro hx i
       -- Pull the original inequality back along the left-summand row embedding.
       have hi := hx (e.symm (Sum.inl i))
-      simpa [C, d, Matrix.mulVec, dotProduct] using hi
+      simpa [C, d, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hi
   refine ⟨k, C, d, hPolyhedron, ?_⟩
   intro c xStar hxStar hopt
   obtain ⟨S, hactive, hcCone⟩ :=
@@ -1498,7 +1510,7 @@ private lemma existsIntegralHilbertAugmentationWithOptimalCertificates
     calc
       (y ᵥ* ((C.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ))) u =
           ∑ r : Fin k, y r * (C r u : ℝ) := by
-            simp [Matrix.vecMul, dotProduct]
+            simp [Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
       _ = ∑ j : Fin (t S), (μ j : ℝ) * (C (inj j) u : ℝ) :=
         hyAggregate (fun r ↦ (C r u : ℝ))
       _ = ∑ j : Fin (t S), (μ j : ℝ) * (h S j u : ℝ) := by

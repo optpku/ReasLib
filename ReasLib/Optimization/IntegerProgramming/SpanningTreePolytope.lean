@@ -775,7 +775,7 @@ private theorem spanningTreeConstraintSet_isIntegral_of_presentation_isIntegral
   have hImage :
       is_integral (graphEdgeCoordinateReindex G '' spanningTreeConstraintPresentation G) := by
     -- Apply the generic transport lemma to the canonical enumeration of `G.edgeSet`.
-    simpa [graphEdgeCoordinateReindex] using
+    simpa only [graphEdgeCoordinateReindex, Equiv.symm_symm] using
       (ReasLib.Optimization.IntegerProgramming.is_integral.image_funCongrLeft
         (Finite.equivFin G.edgeSet).symm
         hPresentation)
@@ -1727,7 +1727,11 @@ private theorem integralSupportSubgraph_isSpanningTree
                 calc
                   Finset.sum (T.spanningCoe.inducedEdgeCoordFinset (S : Set V)) (fun e ↦ y e) =
                       Fintype.card (((⊤ : T.spanningCoe.Subgraph).induce (S : Set V)).edgeSet) := by
-                        simpa [y, SimpleGraph.Subgraph.edgeIncidenceVector_apply] using
+                        have hTop (e : T.spanningCoe.edgeSet) :
+                            (⊤ : T.spanningCoe.Subgraph).edgeIncidenceVector ℝ e = 1 := by
+                          rw [SimpleGraph.Subgraph.edgeIncidenceVector_apply]
+                          exact if_pos (show e.1 ∈ (⊤ : T.spanningCoe.Subgraph).edgeSet from e.2)
+                        simpa only [y, hTop] using
                           (⊤ : T.spanningCoe.Subgraph).sum_edgeIncidenceVector_induced S
                   _ = Fintype.card ((T.induce (S : Set V)).edgeSet) := by
                         rw [topSpanningCoe_induce_edgeSet_eq G T (S : Set V)]
@@ -2176,8 +2180,7 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
         have hdelete_connected :
             (Tplus.spanningCoe.deleteEdges {f}).Connected := by
           simpa [f.out_eq] using
-            hTplus_connected.connected_delete_edge_of_not_isBridge
-              (x := f.out.1) (y := f.out.2) hf_not_bridge
+            hTplus_connected.preconnected.connected_deleteEdges_of_not_isBridge hf_not_bridge
         have hne_sf : s(u.1, v.1) ≠ f := by
           simpa [e] using hef_ne
         have hkeep :
@@ -2531,7 +2534,7 @@ private theorem treePresentation_integralMaximizer_of_isGreatest
       -- Reindex the native integer witness along the canonical edge enumeration.
       funext j
       have hzj := congrFun hz ((Finite.equivFin G.edgeSet).symm j)
-      simpa [graphEdgeCoordinates] using hzj.symm
+      exact hzj.symm
   · -- Reindex the native objective equality back to the `Fin`-indexed dot product.
     calc
       c ⬝ᵥ graphEdgeCoordinates G (T.edgeIncidenceVector ℝ) =

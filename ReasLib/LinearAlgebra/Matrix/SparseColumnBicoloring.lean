@@ -64,7 +64,7 @@ theorem submatrix
   -- Count the restricted support by embedding it into the original support.
   calc
     (Finset.univ.filter fun i ↦ (A.submatrix row id) i j ≠ 0).card = s.card := by
-      simp [s]
+      rfl
     _ = (s.image row).card := by
       symm
       exact Finset.card_image_of_injective s row.injective
@@ -126,7 +126,7 @@ private lemma restrictedRowBicoloring_balance
   intro j
   let support : Finset ι := Finset.univ.filter fun i ↦ A (row i) j ≠ 0
   have hsupportCard : support.card ≤ 2 := by
-    simpa [support] using (HasAtMostTwoNonzeroEntriesPerColumn.submatrix hcol row) j
+    exact (HasAtMostTwoNonzeroEntriesPerColumn.submatrix hcol row) j
   have hcases : support.card = 0 ∨ support.card = 1 ∨ support.card = 2 := by
     omega
   rcases hcases with hzero | hone | htwo

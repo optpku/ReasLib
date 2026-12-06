@@ -415,9 +415,9 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
           Q ∩ firstBlockFiber z = rational_matrix_polyhedron A b := by
   rcases rationalPolytope_eq_rationalMatrixPolyhedron hQ with ⟨m, A, b, hQeq⟩
   let A' : Matrix (Fin (m + (n + n))) (Fin (n + p)) ℚ :=
-    fun i ↦
+    Matrix.of fun i ↦
       Fin.addCases
-        A
+        (fun i j ↦ A i j)
         (Fin.addCases
           (fun i' ↦ Fin.append (fun j ↦ if j = i' then 1 else 0) (fun _ ↦ 0))
           (fun i' ↦ Fin.append (fun j ↦ if j = i' then -1 else 0) (fun _ ↦ 0)))
@@ -443,7 +443,7 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
       have hrow :
           (((A'.map (Rat.castHom ℝ)) *ᵥ u) (Fin.castAdd (n + n) s)) =
             (((A.map (Rat.castHom ℝ)) *ᵥ u) s) := by
-        simp [A', Matrix.mulVec, dotProduct]
+        simp [A', Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply]
       rw [hrow]
       simpa [hQeq, b'] using huQ s
     · intro row'
@@ -454,7 +454,7 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
         have hrow :
             (((A'.map (Rat.castHom ℝ)) *ᵥ u) (Fin.natAdd m (Fin.castAdd n i))) =
               u (Fin.castAdd p i) := by
-          simpa [A', Matrix.mulVec, dotProduct, Fin.sum_univ_add] using
+          simpa [A', Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, Fin.sum_univ_add] using
             sumFirstBlockSelectorRow_eq_active u i 1
         rw [hrow]
         simpa [b', hi]
@@ -469,23 +469,15 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
                 (((A'.map (Rat.castHom ℝ)) (Fin.natAdd m (Fin.natAdd n i)) (Fin.castAdd p j)) : ℝ) =
                   if j = i then (-1 : ℝ) else 0 := by
             intro j
-            have hnat : i.addNat n = Fin.natAdd n i := by
-              apply Fin.ext
-              simpa [Nat.add_comm] using rfl
-            simp [A']
-            rw [hnat, Fin.addCases_right]
-            by_cases h : j = i <;> simp [h]
+            by_cases h : j = i <;> simp only [A', Matrix.map_apply, Matrix.of_apply,
+              Fin.addCases_right, Fin.append_left, Fin.append_right] <;> simp [h]
           have hcoeffRight :
               ∀ j : Fin p,
                 (((A'.map (Rat.castHom ℝ)) (Fin.natAdd m (Fin.natAdd n i)) (Fin.natAdd n j)) : ℝ) =
                   0 := by
             intro j
-            have hnat : i.addNat n = Fin.natAdd n i := by
-              apply Fin.ext
-              simpa [Nat.add_comm] using rfl
-            simp [A']
-            rw [hnat, Fin.addCases_right]
-            simp
+            simp only [A', Matrix.map_apply, Matrix.of_apply,
+              Fin.addCases_right, Fin.append_left, Fin.append_right] <;> simp
           rw [Matrix.mulVec, dotProduct, Fin.sum_univ_add]
           simp_rw [hcoeffLeft, hcoeffRight]
           simpa using sumCastIteMul_eq_active (fun l : Fin n ↦ u (Fin.castAdd p l)) i (-1)
@@ -504,7 +496,7 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
       have hrow :
           (((A'.map (Rat.castHom ℝ)) *ᵥ u) (Fin.castAdd (n + n) s)) =
             (((A.map (Rat.castHom ℝ)) *ᵥ u) s) := by
-        simp [A', Matrix.mulVec, dotProduct]
+        simp [A', Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply]
       rw [← hrow]
       simpa [b'] using hu (Fin.castAdd (n + n) s)
     · ext i
@@ -514,7 +506,7 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
         have hrow :
             (((A'.map (Rat.castHom ℝ)) *ᵥ u) (Fin.natAdd m (Fin.castAdd n i))) =
               u (Fin.castAdd p i) := by
-          simpa [A', Matrix.mulVec, dotProduct, Fin.sum_univ_add] using
+          simpa [A', Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, Fin.sum_univ_add] using
             sumFirstBlockSelectorRow_eq_active u i 1
         rw [hrow] at hupper
         simpa [b'] using hupper
@@ -527,23 +519,15 @@ private lemma firstBlockFiber_eq_rationalMatrixPolyhedron
                 (((A'.map (Rat.castHom ℝ)) (Fin.natAdd m (Fin.natAdd n i)) (Fin.castAdd p j)) : ℝ) =
                   if j = i then (-1 : ℝ) else 0 := by
             intro j
-            have hnat : i.addNat n = Fin.natAdd n i := by
-              apply Fin.ext
-              simpa [Nat.add_comm] using rfl
-            simp [A']
-            rw [hnat, Fin.addCases_right]
-            by_cases h : j = i <;> simp [h]
+            by_cases h : j = i <;> simp only [A', Matrix.map_apply, Matrix.of_apply,
+              Fin.addCases_right, Fin.append_left, Fin.append_right] <;> simp [h]
           have hcoeffRight :
               ∀ j : Fin p,
                 (((A'.map (Rat.castHom ℝ)) (Fin.natAdd m (Fin.natAdd n i)) (Fin.natAdd n j)) : ℝ) =
                   0 := by
             intro j
-            have hnat : i.addNat n = Fin.natAdd n i := by
-              apply Fin.ext
-              simpa [Nat.add_comm] using rfl
-            simp [A']
-            rw [hnat, Fin.addCases_right]
-            simp
+            simp only [A', Matrix.map_apply, Matrix.of_apply,
+              Fin.addCases_right, Fin.append_left, Fin.append_right] <;> simp
           rw [Matrix.mulVec, dotProduct, Fin.sum_univ_add]
           simp_rw [hcoeffLeft, hcoeffRight]
           simpa using sumCastIteMul_eq_active (fun l : Fin n ↦ u (Fin.castAdd p l)) i (-1)
@@ -710,7 +694,7 @@ flattened block and has zero ambient contribution on the original inequalities. 
 private def flatMixedIntegerWitnessIntMatrix
     {n m : ℕ} :
     Matrix (Fin (m + (n + n))) (Fin n) ℚ :=
-  fun i ↦
+  Matrix.of fun i ↦
     Fin.addCases
       (fun _ _ ↦ 0)
       (Fin.addCases
@@ -724,9 +708,9 @@ private def flatMixedIntegerWitnessRealMatrix
     {n p m : ℕ}
     (A : Matrix (Fin m) (Fin (n + p)) ℚ) :
     Matrix (Fin (m + (n + n))) (Fin (n + p)) ℚ :=
-  fun i ↦
+  Matrix.of fun i ↦
     Fin.addCases
-      A
+      (fun i' j ↦ A i' j)
       (Fin.addCases
         (fun i' ↦ Fin.append (fun j ↦ if j = i' then -1 else 0) (fun _ ↦ 0))
         (fun i' ↦ Fin.append (fun j ↦ if j = i' then 1 else 0) (fun _ ↦ 0)))
@@ -801,10 +785,10 @@ private lemma flatMixedIntegerWitnessRealFirstRow
   classical
   -- Split the flattened coordinates into the first `n` block and the trailing `p` block.
   rw [Matrix.mulVec, dotProduct, Fin.sum_univ_add, Finset.sum_eq_single i]
-  · simp [flatMixedIntegerWitnessRealMatrix, Fin.addCases_right]
+  · simp [flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right]
   · intro j _ hj
-    simp [flatMixedIntegerWitnessRealMatrix, Fin.addCases_right, hj]
-  · simp [flatMixedIntegerWitnessRealMatrix, Fin.addCases_right]
+    simp [flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right, hj]
+  · simp [flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right]
 
 /-- The second equality-row block of the real witness matrix records the
 first-block coordinate of the ambient point. -/
@@ -824,24 +808,16 @@ private lemma flatMixedIntegerWitnessRealSecondRow
             (Fin.natAdd m (Fin.natAdd n i)) (Fin.castAdd p j)) =
           if j = i then (1 : ℝ) else 0 := by
     intro j
-    have hnat : i.addNat n = Fin.natAdd n i := by
-      apply Fin.ext
-      simpa [Nat.add_comm] using rfl
-    simp [flatMixedIntegerWitnessRealMatrix]
-    rw [hnat, Fin.addCases_right]
-    by_cases h : j = i <;> simp [h]
+    by_cases h : j = i <;> simp only [flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply,
+      Fin.addCases_right, Fin.append_left, Fin.append_right] <;> simp [h]
   have hcoeffRight :
       ∀ j : Fin p,
         (((flatMixedIntegerWitnessRealMatrix A).map (Rat.castHom ℝ))
             (Fin.natAdd m (Fin.natAdd n i)) (Fin.natAdd n j)) =
           0 := by
     intro j
-    have hnat : i.addNat n = Fin.natAdd n i := by
-      apply Fin.ext
-      simpa [Nat.add_comm] using rfl
-    simp [flatMixedIntegerWitnessRealMatrix]
-    rw [hnat, Fin.addCases_right]
-    simp
+    simp only [flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply,
+      Fin.addCases_right, Fin.append_left, Fin.append_right] <;> simp
   rw [Matrix.mulVec, dotProduct, Fin.sum_univ_add]
   simp_rw [hcoeffLeft, hcoeffRight]
   rw [Finset.sum_eq_single i]
@@ -885,7 +861,7 @@ private lemma memFlatMixedIntegerWitnessPolyhedron_iff
     · -- The leading `m` rows are exactly the original ambient inequalities.
       intro i
       have hi := h (Fin.castAdd (n + n) i)
-      simpa [flatMixedIntegerWitnessIntMatrix, flatMixedIntegerWitnessRealMatrix,
+      simpa [flatMixedIntegerWitnessIntMatrix, flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply,
         flatMixedIntegerWitnessRhs, Matrix.mulVec, dotProduct, Fin.sum_univ_add] using hi
     · -- The two `±Id` row blocks force equality between `z` and the first `n` coordinates.
       funext i
@@ -921,7 +897,7 @@ private lemma memFlatMixedIntegerWitnessPolyhedron_iff
     refine Fin.addCases ?_ ?_ i
     · intro j
       have hj := hu j
-      simpa [flatMixedIntegerWitnessIntMatrix, flatMixedIntegerWitnessRealMatrix,
+      simpa [flatMixedIntegerWitnessIntMatrix, flatMixedIntegerWitnessRealMatrix, Matrix.map_apply, Matrix.of_apply,
         flatMixedIntegerWitnessRhs, Matrix.mulVec, dotProduct, Fin.sum_univ_add] using hj
     · intro j
       refine Fin.addCases ?_ ?_ j
@@ -1018,15 +994,15 @@ lemma empty_is_mixed_integer_linear_representable
   rw [is_mixed_integer_linear_representable_iff]
   let P : Set (MixedRealPoint 0 (n + 0)) :=
     rational_mixed_polyhedron
-      (fun _ _ ↦ (0 : ℚ))
-      (fun _ _ ↦ (0 : ℚ))
+      (Matrix.of fun _ _ ↦ (0 : ℚ))
+      (Matrix.of fun _ _ ↦ (0 : ℚ))
       (fun _ : Fin 1 ↦ (-1 : ℚ))
   refine ⟨0, 0, P, ?_, ?_⟩
   · -- The witness set is rational because it is already given by a rational mixed system.
     exact (is_rational_mixed_polyhedron_iff).2
       ⟨1,
-        (fun _ _ ↦ (0 : ℚ)),
-        (fun _ _ ↦ (0 : ℚ)),
+        (Matrix.of fun _ _ ↦ (0 : ℚ)),
+        (Matrix.of fun _ _ ↦ (0 : ℚ)),
         (fun _ : Fin 1 ↦ (-1 : ℚ)),
         rfl⟩
   · -- The unique inequality row reduces every would-be witness to the contradiction `0 ≤ -1`.
@@ -1039,7 +1015,7 @@ lemma empty_is_mixed_integer_linear_representable
       have hzero_le :
           (0 : ℝ) ≤ -1 := by
         have hrow := ((mem_rational_mixed_polyhedron_iff).1 hzP) 0
-        simpa [P, Matrix.mulVec, dotProduct] using hrow
+        simpa [P, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply] using hrow
       have : False := by
         linarith
       exact this.elim
@@ -1100,7 +1076,7 @@ private lemma fractionalRayBox_isRationalPolytope
     {k q : ℕ}
     (rays : Fin q → Fin k → ℤ) :
     (integral_intcone.fractionalRayBox rays).IsRationalPolytope := by
-  let A : Matrix (Fin k) (Fin q) ℚ := fun i j ↦ (rays j i : ℚ)
+  let A : Matrix (Fin k) (Fin q) ℚ := Matrix.of fun i j ↦ (rays j i : ℚ)
   have himage :
       integral_intcone.fractionalRayBox rays =
         (fun μ : Fin q → ℝ ↦ (A.map (Rat.castHom ℝ)) *ᵥ μ) ''
@@ -1110,11 +1086,11 @@ private lemma fractionalRayBox_isRationalPolytope
     · rintro ⟨μ, hμ, rfl⟩
       refine ⟨μ, hμ, ?_⟩
       ext i
-      simp [A, Matrix.mulVec, dotProduct, mul_comm]
+      simp [A, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, mul_comm]
     · rintro ⟨μ, hμ, rfl⟩
       refine ⟨μ, hμ, ?_⟩
       ext i
-      simp [A, Matrix.mulVec, dotProduct, mul_comm]
+      simp [A, Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.of_apply, mul_comm]
   rw [himage]
   exact Set.IsRationalPolytope.image_rat_mulVec
     (coefficientUnitBox_isRationalPolytope q) A

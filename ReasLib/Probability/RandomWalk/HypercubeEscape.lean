@@ -84,8 +84,8 @@ private theorem hammingWeightFour_fromCoords
       Finset.univ.filter (fun i : Fin 4 ↦
         (match (i : ℕ) with | 0 => b0 | 1 => b1 | 2 => b2 | _ => b3) = true) by
     ext i
-    simp only [Finset.mem_filter, zeroVertex, Finset.mem_univ, true_and]
-    cases (match (i : ℕ) with | 0 => b0 | 1 => b1 | 2 => b2 | _ => b3) <;> simp]
+    rw [Finset.mem_filter, Finset.mem_filter]
+    exact and_congr_right fun _ ↦ Bool.ne_false_iff]
   cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> decide
 
 /-- Flipping coordinate `0` of an explicit four-bit state only

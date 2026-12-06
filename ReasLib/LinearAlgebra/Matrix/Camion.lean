@@ -2361,8 +2361,7 @@ private lemma deletedRow_nonzero_of_commonCore_eq_one_or_negOne
               ((B.submatrix (Function.Embedding.subtype fun i : ι ↦ i ∈ A) id) i j)) +
           ((if s ⟨rKeep, hNe⟩ then (1 : ℤ) else -1) * B rKeep j)) := by
     -- Rewrite the deleted-row sum through the exact common core plus the kept-row term.
-    simpa [A, sA, doubleErasedRowsEquiv] using
-      sharedCriticalWitnessCoreSplit B (Ne.symm hNe) s j
+    exact sharedCriticalWitnessCoreSplit B (Ne.symm hNe) s j
   have hDeletedEq :
       (∑ i, (if s i then (1 : ℤ) else -1) *
           ((B.submatrix (Function.Embedding.subtype fun i : ι ↦ i ≠ rDel) id) i j)) = 1 ∨
@@ -2761,7 +2760,10 @@ lemma even_support_of_sign_weighted_sum_even
         (((Finset.univ.filter fun i ↦ f i ≠ 0).card : ℕ) : ZMod 2) := by
           congr 1
           rw [Set.ncard_eq_toFinset_card']
-          simp [Function.support, Set.toFinset_setOf]
+          congr 1
+          ext i
+          rw [Set.mem_toFinset, Finset.mem_filter]
+          simp [Function.mem_support]
     _ = ∑ i, if f i ≠ 0 then (1 : ZMod 2) else 0 := by
           rw [← Finset.sum_filter]
           rw [Finset.card_eq_sum_ones]

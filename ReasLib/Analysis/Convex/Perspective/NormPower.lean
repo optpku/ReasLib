@@ -157,7 +157,8 @@ private theorem recessionFunction_normPower_toEReal_eq_origin_indicator
     subst hy
     simpa using recession_zero _ (normPower_toEReal_nonempty (H := H) p)
   · -- Evaluate the translated increments directly along the ray `x = t • y`.
-    rw [recession_apply]
+    refine (recession_apply ((fun x : H ↦ ‖x‖ ^ p).toERealIoi)
+      (normPower_toEReal_nonempty (H := H) p) y).trans ?_
     have hsSup :
         sSup
             ((fun x : H ↦

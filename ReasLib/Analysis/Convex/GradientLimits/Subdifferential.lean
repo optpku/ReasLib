@@ -243,7 +243,7 @@ private theorem bounded_subgradientPreimages {n : ℕ} {f : (Fin n → ℝ) → 
     (f := f) (X := K) (fun x _ ↦ hf.1.1 x)
     ((convexFunctionOn_univ_iff_is_convex_function f).mp
       (properConvexFunctionOn_univ_of_jensen f hf).1) hK hKU
-  apply ((coordinateDual n).symm.lipschitz.isBounded_image hb).subset
+  apply ((coordinateDual n).symm.lipschitzWith.isBounded_image hb).subset
   intro g hg
   obtain ⟨x, hx, hg⟩ := Set.mem_iUnion₂.mp hg
   exact ⟨coordinateDual n g, Set.mem_iUnion₂.mpr ⟨x, hx, (coordinateDual_mem hf).mpr hg⟩,

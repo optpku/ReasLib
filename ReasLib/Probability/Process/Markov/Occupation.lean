@@ -228,7 +228,7 @@ theorem occupationFrequency_tendsto_ae
   let T : Ω → ℕ → E := fun ω n ↦ X n ω
   let Q : Measure (ℕ → E) := stationaryProcessPathLaw (p := p) P X π
   let g : (ℕ → E) → ℝ := fun s ↦ ({x} : Set E).indicator (fun _ ↦ (1 : ℝ)) (s 0)
-  have hT : Measurable T := measurable_pi_lambda _
+  have hT : Measurable T := measurable_pi_iff.2
     (inferInstance : IsMarkovProcessRealization
       (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X).measurable_process
   have hA : MeasurableSet ((fun s : ℕ → E ↦ s 0) ⁻¹' ({x} : Set E)) :=

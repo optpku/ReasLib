@@ -43,7 +43,7 @@ lemma IsPolyhedralConvexSet.finitelyGenerated_image
     (hCpoly : IsPolyhedralConvexSet n C) (A : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) :
     IsFinitelyGeneratedConvexSet m (A '' C) := by
   have h := polyhedral_closed_finiteFaces_finitelyGenerated_equiv hCpoly.convex
-  have hCfg : IsFinitelyGeneratedConvexSet n C := (h.out 0 2).1 hCpoly
+  have hCfg : IsFinitelyGeneratedConvexSet n C := (h.out 1 3).1 hCpoly
   exact hCfg.linear_image A
 
 /-- Translating the carrier of a polyhedral convex set preserves polyhedrality. -/

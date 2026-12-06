@@ -409,7 +409,7 @@ private lemma Split.floor_halfspace_is_rational_polyhedron
     (s : Split I)
     (δ : ℝ) :
     is_rational_polyhedron {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
-  let A : Matrix (Fin 1) (Fin n) ℚ := fun _ j ↦ s.π j
+  let A : Matrix (Fin 1) (Fin n) ℚ := Matrix.of fun _ j ↦ s.π j
   let b : Fin 1 → ℚ := fun _ ↦ Int.floor δ
   refine is_rational_polyhedron_iff.mpr ⟨1, A, b, ?_⟩
   ext x

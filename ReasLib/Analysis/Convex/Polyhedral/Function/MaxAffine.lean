@@ -34,7 +34,7 @@ open Topology
 
 namespace PolyhedralConvexFunction
 
-local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => setOf (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
+local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => Set.ofPred (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
 
 private lemma coordinatePolyhedral_convex (n : ℕ) (C : Set (Fin n → ℝ))
     (h : IsPolyhedralConvexSet n C) : Convex ℝ C := h.convex
@@ -188,7 +188,7 @@ private lemma constBot_isPolyhedralConvexFunction
     have hPolyUniv : IsPolyhedralConvexSet (n + 1) (Set.univ : Set (Fin (n + 1) → ℝ)) := by
       refine ⟨ι, inferInstance, b, β, ?_⟩
       ext x
-      simp [Set.mem_setOf_eq, b, β]
+      simp [Set.mem_ofPred_eq, b, β]
     have hEpiUniv :
         epigraph (Set.univ : Set (Fin n → ℝ)) (fun _ : Fin n → ℝ => (⊥ : EReal)) =
           Set.univ := by
@@ -465,14 +465,14 @@ private lemma affineConstraintSet_polyhedral
     intro i
     by_cases hik : (i : ℕ) < k
     · have hineq : dotProduct z (Fin.cases (-1 : ℝ) (b i)) ≤ β i := hz i hik
-      simpa [bAff, βAff, hik, Set.mem_setOf_eq] using hineq
+      simpa [bAff, βAff, hik, Set.mem_ofPred_eq] using hineq
     · have htriv : dotProduct z (0 : Fin (n + 1) → ℝ) ≤ (0 : ℝ) := by
         simp
-      simp [bAff, βAff, hik, Set.mem_setOf_eq] at htriv ⊢
+      simp [bAff, βAff, hik, Set.mem_ofPred_eq] at htriv ⊢
   · intro hz i hik
     have hzi : z ∈ dotSublevel (n + 1) (bAff i) (βAff i) :=
       Set.mem_iInter.1 hz i
-    simpa [bAff, βAff, hik, Set.mem_setOf_eq] using hzi
+    simpa [bAff, βAff, hik, Set.mem_ofPred_eq] using hzi
 
 /-- the finite family of domain inequalities
 with normals `(b_i, 0)` defines a polyhedral set in `ℝ^(n+1)`. -/
@@ -495,14 +495,14 @@ private lemma liftedIndicatorConstraintSet_polyhedral
     intro i
     by_cases hki : k ≤ (i : ℕ)
     · have hineq : dotProduct z (Fin.cases (0 : ℝ) (b i)) ≤ β i := hz i hki
-      simpa [bDom, βDom, hki, Set.mem_setOf_eq] using hineq
+      simpa [bDom, βDom, hki, Set.mem_ofPred_eq] using hineq
     · have htriv : dotProduct z (0 : Fin (n + 1) → ℝ) ≤ (0 : ℝ) := by
         simp
-      simp [bDom, βDom, hki, Set.mem_setOf_eq] at htriv ⊢
+      simp [bDom, βDom, hki, Set.mem_ofPred_eq] at htriv ⊢
   · intro hz i hki
     have hzi : z ∈ dotSublevel (n + 1) (bDom i) (βDom i) :=
       Set.mem_iInter.1 hz i
-    simpa [bDom, βDom, hki, Set.mem_setOf_eq] using hzi
+    simpa [bDom, βDom, hki, Set.mem_ofPred_eq] using hzi
 
 /-- intersecting the affine-epigraph and lifted-domain
 constraint families yields a polyhedral set in `ℝ^(n+1)`. -/
@@ -1019,7 +1019,7 @@ private lemma lastCoordGuard_polyhedral
       have hneg : -((prodLinearEquiv_append_coord (n := n)).symm z).2 ≤ 0 :=
         neg_nonpos.mpr hz
       simpa [β, hdot] using hneg
-    simpa [Set.mem_setOf_eq, b, β] using hle
+    simpa [Set.mem_ofPred_eq, b, β] using hle
   · intro hz
     have hz0 : z ∈ dotSublevel (n + 1) (b 0) (β 0) :=
       Set.mem_iInter.1 hz 0
@@ -1033,7 +1033,7 @@ private lemma lastCoordGuard_polyhedral
           0 z
       simpa [b, dotProduct] using hdotRaw
     have hle : -((prodLinearEquiv_append_coord (n := n)).symm z).2 ≤ 0 := by
-      simpa [Set.mem_setOf_eq, b, β, hdot] using hz0
+      simpa [Set.mem_ofPred_eq, b, β, hdot] using hz0
     exact neg_nonpos.mp hle
 
 /-- the guarded packed-normal constraint form is polyhedral. -/
@@ -1072,11 +1072,11 @@ private lemma guardedSplitConstraintSet_polyhedral
       have hz_i : dotProduct z
           (prodLinearEquiv_append_coord (n := n) (b i.1, (-1 : ℝ))) ≤ β i.1 :=
         hz i.1 i.2
-      simpa [Set.mem_setOf_eq, a, α] using hz_i
+      simpa [Set.mem_ofPred_eq, a, α] using hz_i
     · intro hz i hi
       have hz_i : z ∈ dotSublevel (n + 1) (a ⟨i, hi⟩) (α ⟨i, hi⟩) :=
         Set.mem_iInter.1 hz ⟨i, hi⟩
-      simpa [Set.mem_setOf_eq, a, α] using hz_i
+      simpa [Set.mem_ofPred_eq, a, α] using hz_i
   have hdomain :
       IsPolyhedralConvexSet (n + 1)
         {z : Fin (n + 1) → ℝ |
@@ -1097,11 +1097,11 @@ private lemma guardedSplitConstraintSet_polyhedral
       have hz_i : dotProduct z
           (prodLinearEquiv_append_coord (n := n) (b i.1, (0 : ℝ))) ≤ β i.1 :=
         hz i.1 i.2
-      simpa [Set.mem_setOf_eq, a, α] using hz_i
+      simpa [Set.mem_ofPred_eq, a, α] using hz_i
     · intro hz i hi
       have hz_i : z ∈ dotSublevel (n + 1) (a ⟨i, hi⟩) (α ⟨i, hi⟩) :=
         Set.mem_iInter.1 hz ⟨i, hi⟩
-      simpa [Set.mem_setOf_eq, a, α] using hz_i
+      simpa [Set.mem_ofPred_eq, a, α] using hz_i
   have hsplit :
       IsPolyhedralConvexSet (n + 1)
         ({z : Fin (n + 1) → ℝ |
@@ -1694,7 +1694,7 @@ private lemma rawHalfspaces_lastCoord_nonpos
         prodLinearEquiv_append_coord (n := n) (x0, μ0) ∈
           dotSublevel (n + 1) (a i) (α i) :=
       Set.mem_iInter.1 hz0Inter i
-    simpa [Set.mem_setOf_eq] using hz0i
+    simpa [Set.mem_ofPred_eq] using hz0i
   have hnum_nonneg : 0 ≤ α i - d := by
     have hd_le : d ≤ α i := by
       simpa [d] using hz0Ineq
@@ -1729,7 +1729,7 @@ private lemma rawHalfspaces_lastCoord_nonpos
         prodLinearEquiv_append_coord (n := n) (x0, μ0 + t) ∈
           dotSublevel (n + 1) (a i) (α i) :=
       Set.mem_iInter.1 hz_tInter i
-    simpa [Set.mem_setOf_eq] using hz_ti
+    simpa [Set.mem_ofPred_eq] using hz_ti
   let q : (Fin n → ℝ) × ℝ := (prodLinearEquiv_append_coord (n := n)).symm (a i)
   have hdot_t_coord :
       dotProduct (prodLinearEquiv_append_coord (n := n) (x0, μ0 + t)) (a i) =
@@ -1859,7 +1859,7 @@ private lemma nonempty_nonbot_forces_negative_lastCoeff_constraint
         Set.mem_iInter.1 hz0Inter i
       have hz0ineq :
           dotProduct (prodLinearEquiv_append_coord (n := n) (x0, μ0)) (a i) ≤ α i := by
-        simpa [Set.mem_setOf_eq] using hz0i
+        simpa [Set.mem_ofPred_eq] using hz0i
       let q : (Fin n → ℝ) × ℝ := (prodLinearEquiv_append_coord (n := n)).symm (a i)
       have hdotμ :
           dotProduct (prodLinearEquiv_append_coord (n := n) (x0, μ)) (a i) =
@@ -1916,7 +1916,7 @@ private lemma nonempty_nonbot_forces_negative_lastCoeff_constraint
       have hzμineq :
           dotProduct (prodLinearEquiv_append_coord (n := n) (x0, μ)) (a i) ≤ α i := by
         simpa [hdot_eq] using hz0ineq
-      simpa [Set.mem_setOf_eq] using hzμineq
+      simpa [Set.mem_ofPred_eq] using hzμineq
     have hzμCoord :
         prodLinearEquiv_append_coord (n := n) (x0, μ) ∈
           (((fun p => prodLinearEquiv_append_coord (n := n) p) ''
@@ -2190,7 +2190,7 @@ private lemma rawHalfspaces_to_finBlockPackedRepresentationData
         intro i
         have hzi : z ∈ dotSublevel (n + 1) (a i) (α i) :=
           Set.mem_iInter.1 hzRaw i
-        simpa [Set.mem_setOf_eq] using hzi
+        simpa [Set.mem_ofPred_eq] using hzi
       have hzActiveCast :
           ∀ j : Fin k,
             dotProduct z
@@ -2267,7 +2267,7 @@ private lemma rawHalfspaces_to_finBlockPackedRepresentationData
               dsimp [j]
               exact Equiv.apply_symm_apply eZero ii
             simpa [ii, hej] using hrawj
-      simpa [Set.mem_setOf_eq] using hineq
+      simpa [Set.mem_ofPred_eq] using hineq
   have hGuardUniv :
       (if k = 0 then
         {z : Fin (n + 1) → ℝ |

@@ -419,7 +419,7 @@ private lemma halfPoint_not_mem_thetaBody :
       ring
     exact
       ((goemans_williamson_feasible.posSemidef hX).dotProduct_mulVec_zero_iff
-        (Pi.single u (1 : ℝ) + Pi.single v 1)).1 <| by
+        (x := Pi.single u (1 : ℝ) + Pi.single v 1)).1 <| by
           simpa using hquad
   have hrow {u v : Fin 5} (huv : (cycleGraph 5).Adj u v) :
       X 0 u + X 0 v = 0 := by

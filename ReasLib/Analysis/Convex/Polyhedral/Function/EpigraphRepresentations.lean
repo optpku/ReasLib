@@ -99,9 +99,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
                 (fun j : Fin (k + (m - k)) => lam0 (castKM j))
                   (Fin.castAdd (m - k) i) := by
           let emb : Fin k ↪ Fin (k + (m - k)) :=
-            ⟨Fin.castAdd (m - k), by
-              intro i j hij
-              simpa using hij⟩
+            Fin.castAddEmb (m - k)
           have hfilter :
               (Finset.univ.filter (fun i : Fin (k + (m - k)) => (i : ℕ) < k)) =
                 Finset.univ.map emb := by
@@ -126,7 +124,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
                 ∑ i : Fin k,
                   (fun j : Fin (k + (m - k)) => lam0 (castKM j))
                     (Fin.castAdd (m - k) i) := by
-                    simp [emb]
+                    simp [emb, Fin.castAddEmb_apply]
         calc
           (∑ i : Fin k, lam0 (leftIdx i))
               = ∑ i : Fin k, (fun j : Fin (k + (m - k)) => lam0 (castKM j))
@@ -1321,7 +1319,7 @@ lemma IsPolyhedralConvexFunction.finitelyGenerated
         IsFinitelyGeneratedConvexSet (n + 1) C].TFAE :=
     polyhedral_closed_finiteFaces_finitelyGenerated_equiv (n := n + 1) (C := C) hconvC
   have hfgC : IsFinitelyGeneratedConvexSet (n + 1) C :=
-    (hTFAE.out 0 2).1 hpolyC
+    (hTFAE.out 1 3).1 hpolyC
   exact
     isFinitelyGeneratedConvexFunction_of_epigraph_finitelyGenerated
       (n := n) (f := f) hfpoly.1 (by simpa [C] using hfgC)
