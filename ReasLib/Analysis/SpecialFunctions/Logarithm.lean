@@ -138,6 +138,15 @@ theorem exists_unique_log_function :
 
 namespace Real
 
+open scoped Topology in
+/-- If `f` tends to zero along `l` and is eventually positive, its negative
+logarithm tends to positive infinity along `l`. -/
+lemma tendsto_neg_log_of_pos {ι : Type*} {l : Filter ι} {f : ι → ℝ}
+    (hf : Tendsto f l (𝓝 0)) (hfpos : ∀ᶠ i in l, 0 < f i) :
+    Tendsto (fun i ↦ -Real.log (f i)) l atTop := by
+  exact tendsto_neg_atBot_atTop.comp
+    (Real.tendsto_log_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.2 ⟨hf, hfpos⟩))
+
 /-- For `a > 0`, the scalar objective `v ↦ log v + a / v` on positive `v` is minimized at `v = a`. -/
 lemma log_add_one_le_log_add_div (a v : ℝ) (ha : 0 < a) (hv : 0 < v) :
     Real.log a + 1 ≤ Real.log v + a / v := by
