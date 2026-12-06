@@ -13,7 +13,8 @@ public import Mathlib.Algebra.Field.Defs
 # Multiset product identities
 
 The erasure sum adds the products obtained by omitting one occurrence at a time.
-We also give product formulas for extracting a constant and clearing inverses.
+We also give formulas for extracting a constant from a product and clearing
+denominators in products and sums of reciprocals.
 -/
 
 public section
@@ -48,6 +49,22 @@ theorem sumEraseProd_cons (v : R) (t : Multiset R) :
   rw [Multiset.erase_cons_tail_of_mem hj, Multiset.prod_cons]
 
 end CommSemiring
+
+/-- For a multiset of nonzero field elements, multiplying the sum of their
+reciprocals by their product gives the sum of products omitting one occurrence. -/
+theorem prod_mul_sum_inv {K : Type*} [Field K] (s : Multiset K)
+    (hs : ∀ w ∈ s, w ≠ 0) : s.prod * (s.map (fun w => w⁻¹)).sum = sumEraseProd s := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons v t ih =>
+    have hv := hs v (Multiset.mem_cons_self v t)
+    have ht : ∀ u ∈ t, u ≠ 0 := fun u hu => hs u (Multiset.mem_cons_of_mem hu)
+    rw [Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons, sumEraseProd_cons,
+      ← ih ht, mul_add]
+    calc
+      (v * t.prod) * v⁻¹ + (v * t.prod) * (t.map (fun w => w⁻¹)).sum =
+          (v * v⁻¹) * t.prod + v * (t.prod * (t.map (fun w => w⁻¹)).sum) := by ac_rfl
+      _ = _ := by rw [mul_inv_cancel₀ hv, one_mul]
 
 /-- Multiplying every mapped entry by a constant multiplies the product by that
 constant to the power of the multiset cardinality. -/
