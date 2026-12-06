@@ -241,4 +241,57 @@ theorem adjoint_mem_range_iff_weightedSourceSeriesSummable
     -- The constructed closure witness has exactly the right adjoint image.
     exact adjoint_eq_of_leftBasisCoefficients S h_length fTrue h_mem_kerOrth y hy
 
+/-- A vector orthogonal to the kernel belongs to the range of the normal operator
+if its squared right singular coefficients weighted by the inverse fourth powers
+of the singular values are summable. -/
+theorem mem_adjointComp_range_of_sourceSeries_summable
+    (S : SingularSystem K) (h_length : S.length = ⊤) (fTrue : H₁)
+    (h_mem_kerOrth : fTrue ∈ K.kerᗮ)
+    (h_summable : Summable fun i : ℕ+ ↦
+      S.generalizedFourierCoefficientSequence h_length fTrue i ^ 2 /
+        S.singularValueSequence h_length i ^ 4) :
+    fTrue ∈ (K.adjoint.comp K).range := by
+  let e : ℕ+ ≃ S.Index := positiveIndexEquiv S h_length
+  let coeff : S.Index → ℝ := fun j ↦
+    inner ℝ (S.rightBasis j : H₁) fTrue / S.singularValue j ^ 2
+  have hcoeffSq : Summable fun j : S.Index ↦ (coeff j) ^ 2 := by
+    refine (e.symm.summable_iff.mpr h_summable).congr ?_
+    intro j
+    have hindex : S.natIndex h_length (e.symm j).natPred = j := by
+      rw [← positiveIndex_apply]
+      exact e.apply_symm_apply j
+    rw [Function.comp_apply, generalizedFourierCoefficientSequence_apply,
+      singularValueSequence_apply, hindex]
+    dsimp [coeff]
+    rw [div_pow, ← pow_mul]
+  have hcoeffMem : Memℓp coeff (2 : ENNReal) := by
+    have hcoeffNorm : Summable fun j : S.Index ↦ ‖coeff j‖ ^ (2 : ℝ) := by
+      simpa [sq_abs] using hcoeffSq
+    rw [memℓp_gen_iff (p := (2 : ENNReal)) (by norm_num : 0 < ((2 : ENNReal).toReal))]
+    simpa using hcoeffNorm
+  let coeffVec : lp (fun _ : S.Index ↦ ℝ) 2 := ⟨coeff, hcoeffMem⟩
+  let x := S.rightBasis.repr.symm coeffVec
+  have hx (j : S.Index) : inner ℝ (S.rightBasis j : H₁) (x : H₁) = coeff j := by
+    calc
+      _ = S.rightBasis.repr x j := (HilbertBasis.repr_apply_apply S.rightBasis x j).symm
+      _ = coeffVec j := congrArg (fun f : lp (fun _ : S.Index ↦ ℝ) 2 ↦ f j)
+        (S.rightBasis.repr.apply_symm_apply coeffVec)
+      _ = coeff j := rfl
+  have adjoint_mem (v : H₂) : K.adjoint v ∈ K.kerᗮ := by
+    rw [K.orthogonal_ker]
+    exact subset_closure ⟨v, rfl⟩
+  let y : K.kerᗮ := ⟨K.adjoint (K (x : H₁)), adjoint_mem _⟩
+  let z : K.kerᗮ := ⟨fTrue, h_mem_kerOrth⟩
+  refine ⟨(x : H₁), ?_⟩
+  suffices hyz : y = z from congrArg (fun v : K.kerᗮ ↦ (v : H₁)) hyz
+  apply S.rightBasis.repr.injective
+  ext j
+  simp only [HilbertBasis.repr_apply_apply]
+  change inner ℝ (S.rightBasis j : H₁) (K.adjoint (K (x : H₁))) =
+    inner ℝ (S.rightBasis j : H₁) fTrue
+  rw [K.adjoint_inner_right, S.map_right, real_inner_smul_left,
+    ← K.adjoint_inner_left, S.adjoint_map_left, real_inner_smul_left, hx]
+  dsimp [coeff]
+  field_simp [ne_of_gt (S.singularValue_pos j)]
+
 end ContinuousLinearMap.SingularSystem

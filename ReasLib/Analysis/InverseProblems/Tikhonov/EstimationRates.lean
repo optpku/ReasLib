@@ -107,6 +107,51 @@ to the nonsaturated, critical, or saturated error benchmark. -/
           nullspaceErrorFloor K fTrue n +
             saturatedErrorBenchmark b c p q σ n))
 
+omit [CompleteSpace F] in
+/-- In the strict nonsaturated regime of the exact power-risk model, an eventually
+positive expected squared error minimizer is equivalent to the normalized noise
+variance to the power `p / (p + q)` times the positive constant `parameterConstantC1 b c p q`. -/
+theorem optimalParameter_nonsaturated_isOrderOptimalWith
+    (h_model : PowerRisk.HasPowerRiskModel
+      (expectedObjective μ K Rtikh fTrue η) (nullspaceErrorFloor K fTrue) b c p q σ)
+    (h_alphaE : ParameterChoice.IsOptimalParameterFamily
+      (expectedObjective μ K Rtikh fTrue η) admissibleParameters alphaE)
+    (h_alphaE_pos : ∀ᶠ n in Filter.atTop, 0 < alphaE n)
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q) (h_σ : 0 < σ)
+    (h_nonsaturated : -1 < 2 * p - q) :
+    ParameterChoice.IsOrderOptimalWith (parameterConstantC1 b c p q) alphaE
+      (fun n ↦ ((σ ^ 2) / (n : ℝ)) ^ (p / (p + q))) := by
+  refine (ParameterChoice.IsOrderOptimalWith_iff _ _ _).2
+    ⟨parameterConstantC1_pos (b := b) (c := c) (p := p) (q := q)
+      h_b h_c h_p h_q h_nonsaturated, ?_⟩
+  exact (PowerRisk.parameter_nonsaturated
+    h_b h_c h_p h_q h_σ h_model h_alphaE h_alphaE_pos h_nonsaturated).congr_right
+      (Filter.Eventually.of_forall (nonsaturatedParameterBenchmark_apply b c p q σ))
+
+omit [CompleteSpace F] in
+/-- In the strict saturated regime of the exact power-risk model, an eventually
+positive expected squared error minimizer is equivalent to the normalized noise
+variance to the power `p / (3 * p + 1)` times a fixed positive constant determined
+by the scalar squared source norm. -/
+theorem optimalParameter_saturated_isOrderOptimalWith
+    (h_model : PowerRisk.HasPowerRiskModel
+      (expectedObjective μ K Rtikh fTrue η) (nullspaceErrorFloor K fTrue) b c p q σ)
+    (h_alphaE : ParameterChoice.IsOptimalParameterFamily
+      (expectedObjective μ K Rtikh fTrue η) admissibleParameters alphaE)
+    (h_alphaE_pos : ∀ᶠ n in Filter.atTop, 0 < alphaE n)
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q) (h_σ : 0 < σ)
+    (h_saturated : 2 * p - q < -1) :
+    ParameterChoice.IsOrderOptimalWith
+      (parameterConstantC2 c p (scalarSourceNormSq b c p q)) alphaE
+      (fun n ↦ ((σ ^ 2) / (n : ℝ)) ^ (p / (3 * p + 1))) := by
+  refine (ParameterChoice.IsOrderOptimalWith_iff _ _ _).2
+    ⟨parameterConstantC2_pos (c := c) (p := p) h_c h_p
+      (PowerRisk.source_pos h_b h_c h_saturated), ?_⟩
+  exact (PowerRisk.parameter_saturated
+    h_b h_c h_p h_q h_σ h_model h_alphaE h_alphaE_pos h_saturated).congr_right
+      (Filter.Eventually.of_forall
+        (saturatedParameterBenchmark_apply c p σ (scalarSourceNormSq b c p q)))
+
 /-- In the saturated regime, an eventually positive minimizing family is
 asymptotically equivalent to the benchmark using the pointwise squared adjoint source norm. -/
 theorem optimalParameter_saturated
