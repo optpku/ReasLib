@@ -687,7 +687,7 @@ theorem exists_rationalMixedPolyhedron_eq_image_relaxation
               rational_mixed_polyhedron A G b := by
   let m := Fintype.card I + (Fintype.card I + Fintype.card N)
   let A : Matrix (Fin m) (Fin (Fintype.card I)) ℚ :=
-    fun r c =>
+    Matrix.of fun r c =>
       match finSumFinEquiv.symm r with
       | Sum.inl i => if i = c then 1 else 0
       | Sum.inr s =>
@@ -695,7 +695,7 @@ theorem exists_rationalMixedPolyhedron_eq_image_relaxation
           | Sum.inl i => if i = c then -1 else 0
           | Sum.inr _ => 0
   let G : Matrix (Fin m) (Fin (Fintype.card N)) ℚ :=
-    fun r c =>
+    Matrix.of fun r c =>
       match finSumFinEquiv.symm r with
       | Sum.inl i => abar ((Fintype.equivFin I).symm i) ((Fintype.equivFin N).symm c)
       | Sum.inr s =>
@@ -975,7 +975,9 @@ theorem is_polyhedron_finCoordinateSet_corner
     ext t
     rw [appendEquiv_toMixedPointEquiv (I := I) (N := N) x]
     simp [e, coordinateEquiv, LinearEquiv.funCongrLeft, LinearMap.funLeft]
-  simpa [ReasLib.finCoordinateSet, Set.image_image, hCompose] using hReindexed
+  change is_polyhedron ((fun x : Sum I N → ℝ ↦
+    (LinearMap.funLeft ℝ ℝ ⇑(Fintype.equivFin (I ⊕ N)).symm) x) '' corner abar bbar)
+  simpa [Set.image_image, hCompose] using hReindexed
 
 end Polyhedrality
 

@@ -201,7 +201,7 @@ private theorem exists_integral_system_of_hull_nonempty
           (fun j : Fin n ↦ (Aint i j : ℝ)) ⬝ᵥ y ≠ 0}
   let e : Fin (Fintype.card keptRows) ≃ keptRows := (Fintype.equivFin keptRows).symm
   let A : Matrix (Fin (Fintype.card keptRows)) (Fin n) ℤ :=
-    fun i j ↦ Aint (e i).1 j
+    Matrix.of fun i j ↦ Aint (e i).1 j
   let b : Fin (Fintype.card keptRows) → ℤ :=
     fun i ↦ bint (e i).1
   refine ⟨Fintype.card keptRows, A, b, ?_⟩
@@ -343,7 +343,7 @@ private theorem affineSpan_subset_span_of_zero_mem
     (S : Set (Fin n → ℝ))
     (h0S : (0 : Fin n → ℝ) ∈ S) :
     (affineSpan ℝ S : Set (Fin n → ℝ)) ⊆ Submodule.span ℝ S :=
-  (affineSpan_eq_span_of_zero_mem (𝕜 := ℝ) h0S).subset
+  affineSpan_subset_span (k := ℝ) (s := S)
 
 /-- A point outside the span of a homogeneous rational polyhedron violates
 some implicit-equality row of its defining system. -/
@@ -460,7 +460,7 @@ private theorem exists_integral_system_of_hull_eq_empty
   let a : Fin n → ℤ := common_denominator_scaled_vector aQ
   let aReal : Fin n → ℝ := fun i ↦ (a i : ℝ)
   let A : Matrix (Fin 2) (Fin n) ℤ :=
-    fun i j ↦ if i = 0 then a j else -a j
+    Matrix.of fun i j ↦ if i = 0 then a j else -a j
   let b : Fin 2 → ℤ :=
     fun i ↦ if i = 0 then a ⬝ᵥ zInt - 1 else -(a ⬝ᵥ zInt)
   have hd_ne_zero : d ≠ 0 :=
@@ -512,7 +512,7 @@ private theorem exists_integral_system_of_hull_eq_empty
         simpa [A, b, aReal, Matrix.mulVec, dotProduct] using hx0
       have hx1' : ((a ⬝ᵥ zInt : ℤ) : ℝ) ≤ aReal ⬝ᵥ x := by
         have hx1'' := hx1
-        simp [A, b, Matrix.mulVec, dotProduct] at hx1''
+        simp [A, b, Matrix.mulVec, dotProduct, neg_mul, ← Finset.sum_neg_distrib] at hx1''
         simpa [aReal, dotProduct] using hx1''
       exfalso
       have hx0'' : aReal ⬝ᵥ x < ((a ⬝ᵥ zInt : ℤ) : ℝ) := by

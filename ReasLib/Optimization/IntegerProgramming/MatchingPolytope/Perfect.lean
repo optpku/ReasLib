@@ -1157,7 +1157,9 @@ private lemma shorePushforward_sum_preimage (S : Finset V) (x : G.edgeSet → �
       (shorePreimageEdgeFinset G S A).sum x := by
   classical
   -- Swap the two finite sums, then use uniqueness of a contracted edge with a fixed value.
-  simp only [shorePushforward]
+  change (∑ f ∈ A, ∑ e : G.edgeSet,
+    if Sym2.map (shoreProjection S) e.1 = f.1 then x e else 0) =
+    (shorePreimageEdgeFinset G S A).sum x
   rw [shorePreimageEdgeFinset, Finset.sum_filter, Finset.sum_comm]
   refine Finset.sum_congr rfl ?_
   intro e he

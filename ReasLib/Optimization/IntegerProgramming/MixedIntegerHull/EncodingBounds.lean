@@ -358,12 +358,10 @@ private def fixedIntegerBlockFlatMatrix
     (A : Matrix (Fin m) (Fin n) ℚ)
     (G : Matrix (Fin m) (Fin p) ℚ) :
     Matrix (Fin ((m + (n + p)) + (n + n))) (Fin (n + p)) ℚ :=
-  fun i ↦ Fin.addCases
-    (nonnegativeMixedFlatMatrix A G)
-    (Fin.addCases
+  Matrix.of (Fin.append (fun i j ↦ nonnegativeMixedFlatMatrix A G i j)
+    (Fin.append
       (fun i' ↦ Fin.append (fun j ↦ if j = i' then 1 else 0) (fun _ ↦ 0))
-      (fun i' ↦ Fin.append (fun j ↦ if j = i' then -1 else 0) (fun _ ↦ 0)))
-    i
+      (fun i' ↦ Fin.append (fun j ↦ if j = i' then -1 else 0) (fun _ ↦ 0))))
 
 /-- The right-hand side of the flattened system whose first block is fixed to `x`. -/
 private def fixedIntegerBlockFlatRhs
@@ -382,7 +380,7 @@ private lemma fixedIntegerBlockFlatMatrix_lowerRow
         (Fin.natAdd (m + (n + p)) (Fin.natAdd n i)) =
       Fin.append (fun j ↦ if j = i then -1 else 0) (fun _ ↦ 0) := by
   funext j
-  rw [fixedIntegerBlockFlatMatrix, Fin.addCases_right, Fin.addCases_right]
+  simp only [fixedIntegerBlockFlatMatrix, Matrix.of_apply, Fin.append_right]
 
 /-- The lower selector row evaluates to the negative selected coordinate. -/
 private lemma fixedIntegerBlockFlatMatrix_lowerRow_mulVec
@@ -444,7 +442,8 @@ private lemma mem_fixedIntegerBlockFlatPolyhedron_iff
             (((fixedIntegerBlockFlatMatrix A G).map (Rat.castHom ℝ)) *ᵥ u)
                 (Fin.natAdd (m + (n + p)) (Fin.castAdd n i)) =
               u (Fin.castAdd p i) := by
-          simpa [fixedIntegerBlockFlatMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add]
+          simpa [fixedIntegerBlockFlatMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add,
+             -Fin.natAdd_eq_addNat]
             using sumFirstBlockSelectorRow_eq_active u i 1
         simpa only [hrow, (fixedIntegerBlockFlatRhs_selectorRows (p := p) b x i).1,
           Rat.cast_intCast] using hupper
@@ -472,7 +471,8 @@ private lemma mem_fixedIntegerBlockFlatPolyhedron_iff
             (((fixedIntegerBlockFlatMatrix A G).map (Rat.castHom ℝ)) *ᵥ u)
                 (Fin.natAdd (m + (n + p)) (Fin.castAdd n i)) =
               u (Fin.castAdd p i) := by
-          simpa [fixedIntegerBlockFlatMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add]
+          simpa [fixedIntegerBlockFlatMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add,
+             -Fin.natAdd_eq_addNat]
             using sumFirstBlockSelectorRow_eq_active u i 1
         simp only [hrow, hfixed i,
           (fixedIntegerBlockFlatRhs_selectorRows (p := p) b x i).1, Rat.cast_intCast]
@@ -526,10 +526,10 @@ private lemma fixedIntegerBlockFlatSystem_encoding_le
         refine Fin.addCases ?_ ?_ j
         · intro l
           by_cases h : l = k
-          · simp [fixedIntegerBlockFlatMatrix, h, EncodingSize.rational_eq]
-          · simp [fixedIntegerBlockFlatMatrix, h, EncodingSize.rational_eq]
+          · simp [fixedIntegerBlockFlatMatrix, h, EncodingSize.rational_eq, -Fin.natAdd_eq_addNat]
+          · simp [fixedIntegerBlockFlatMatrix, h, EncodingSize.rational_eq, -Fin.natAdd_eq_addNat]
         · intro l
-          simp [fixedIntegerBlockFlatMatrix, EncodingSize.rational_eq]
+          simp [fixedIntegerBlockFlatMatrix, EncodingSize.rational_eq, -Fin.natAdd_eq_addNat]
       · intro k
         refine Fin.addCases ?_ ?_ j
         · intro l
@@ -1104,8 +1104,7 @@ private lemma nonnegativeMixedIntegerHull_extremePoints_nonempty
   let H := convexHull ℝ (mixed_integer_points (nonnegative_rational_mixed_polyhedron A G b))
   let e := Fin.appendLinearEquiv n p
   have hflatRational : is_rational_polyhedron (e '' H) := by
-    simpa only [H, e, is_rational_mixed_polyhedron, Fin.appendLinearEquiv_apply] using
-      (nonnegative_rational_mixed_integer_hull_is_rational_mixed_polyhedron A G b)
+    exact nonnegative_rational_mixed_integer_hull_is_rational_mixed_polyhedron A G b
   have hflatPolyhedron : is_polyhedron (e '' H) := by
     rcases hflatRational with ⟨q, M, c, hpresentation⟩
     exact ⟨q, M.map (Rat.castHom ℝ), fun i ↦ (c i : ℝ), hpresentation⟩
@@ -1707,7 +1706,7 @@ theorem mixed_integer_hull_facet_encoding_bound :
     have h := nonnegative_rational_mixed_integer_hull_is_rational_mixed_polyhedron A G b
     rw [← rationalMixedIntegerLinearSet_eq_mixed_integer_points] at h
     have hQrat : is_rational_polyhedron Q := by
-      simpa only [Q, P, e, is_rational_mixed_polyhedron, Fin.appendLinearEquiv_apply] using h
+      exact h
     rcases hQrat with ⟨k, M, rhs, hQ⟩
     exact ⟨k, M.map (Rat.castHom ℝ), fun i ↦ (rhs i : ℝ), hQ⟩
   have hQpointed : _root_.is_pointed ℝ Q := by
@@ -2031,7 +2030,9 @@ theorem mixed_integer_hull_facet_encoding_bound :
     rcases hv with (rfl | hv)
     · exact Submodule.subset_span ⟨Fin.last k, by
         funext j
-        simp [M, castRow, Matrix.row, Matrix.map_apply, Fin.snoc_last]⟩
+        change ((Fin.snoc (α := fun _ : Fin (k + 1) ↦ Fin (d + 1) → ℚ)
+          rationalRow v₁ (Fin.last k) j : ℚ) : ℝ) = _
+        rw [Fin.snoc_last]⟩
     · have hspanBasis : v ∈ Submodule.span ℝ basisRows := by
         rw [hbspan]
         exact Submodule.subset_span hv
@@ -2044,7 +2045,9 @@ theorem mixed_integer_hull_facet_encoding_bound :
       exact Submodule.subset_span ⟨i.castSucc, by
         rw [← hi]
         funext j
-        simp [M, castRow, Matrix.row, Matrix.map_apply, Fin.snoc_castSucc]⟩
+        change ((Fin.snoc (α := fun _ : Fin (k + 1) ↦ Fin (d + 1) → ℚ)
+          rationalRow v₁ i.castSucc j : ℚ) : ℝ) = _
+        rw [Fin.snoc_castSucc]⟩
   have hsystem : (M.map (Rat.castHom ℝ)).mulVec u = fun i ↦ (rhs i : ℝ) := by
     funext i
     refine Fin.lastCases ?_ (fun j ↦ ?_) i
