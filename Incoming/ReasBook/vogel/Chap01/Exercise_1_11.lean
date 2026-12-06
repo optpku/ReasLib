@@ -6,20 +6,16 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11.Operator
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11.Regularity
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11.SourceCondition
+public import ReasLib.Analysis.InverseProblems.Fredholm.Regularity
 
-public section
-
-/-
-Exercise 1.11 (source-faithful form).
+/-!
+# Vogel's Exercise 1.11
 
 Vogel, *Computational Methods for Inverse Problems*: for the continuous Gaussian Fredholm
 operator `(1.1)`, the source condition `f_true = K^* z` with `z ∈ L²(0, 1)` implies that
-`f_true` is smooth.
+`f_true` admits a globally smooth representative.
 
-The item is organized as follows.
+The original source groups the results as follows.
 
 * `Operator.lean` bundles `(1.1)` with the Gaussian kernel as the continuous linear operator
   `Fredholm1D.gaussianBlurL2` on `L²(0, 1)`, shows it realizes the pointwise source operator
@@ -31,7 +27,25 @@ The item is organized as follows.
   true solution to be smooth (`sourceCondition_hasSmoothRepresentative`).
 -/
 
-#check Fredholm1D.gaussianBlurL2_realizesOperator
-#check Fredholm1D.gaussianBlurL2_adjoint_eq
-#check Fredholm1D.gaussianBlurL2_hasSmoothRepresentative
-#check Fredholm1D.sourceCondition_hasSmoothRepresentative
+#check (_root_.Fredholm1D.gaussianBlurL2_realizesOperator :
+  ∀ (C γ : ℝ) (f : MeasureTheory.Lp ℝ 2 Fredholm1D.unitIntervalMeasure),
+    Fredholm1D.gaussianBlurFunction C γ f =
+      Fredholm1D.operator (Fredholm1D.gaussianKernel C γ) f)
+
+#check (_root_.Fredholm1D.gaussianBlurL2_adjoint_eq :
+  ∀ C γ : ℝ,
+    ContinuousLinearMap.adjoint (Fredholm1D.gaussianBlurL2 C γ) = Fredholm1D.gaussianBlurL2 C γ)
+
+#check (_root_.Fredholm1D.gaussianBlurL2_hasSmoothRepresentative :
+  ∀ (C γ : ℝ) (z : MeasureTheory.Lp ℝ 2 Fredholm1D.unitIntervalMeasure),
+    MeasureTheory.Lp.HasContDiffRepresentativeOn Fredholm1D.unitIntervalMeasure Set.univ
+      (Fredholm1D.gaussianBlurL2 C γ z))
+
+/- vogel | Chap01.Exercise_1_11 | ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11
+The adjoint source condition for the Gaussian Fredholm operator in formula (1.1) gives a
+globally smooth representative of the true solution.
+-/
+#check (_root_.Fredholm1D.sourceCondition_hasSmoothRepresentative :
+  ∀ (C γ : ℝ) (fTrue z : MeasureTheory.Lp ℝ 2 Fredholm1D.unitIntervalMeasure),
+    fTrue = ContinuousLinearMap.adjoint (Fredholm1D.gaussianBlurL2 C γ) z →
+      MeasureTheory.Lp.HasContDiffRepresentativeOn Fredholm1D.unitIntervalMeasure Set.univ fTrue)
