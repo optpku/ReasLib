@@ -5,14 +5,23 @@ Formalization tool: Quokka.
 -/
 module
 
-public import HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.FourPointRadius
+public import ReasLib.Analysis.Complex.FourPointRadius
+
+/-!
+# Four-point enclosing radius
+
+Theorem 1.4 gives the sharp lower bound and equality criterion for the enclosing
+radius of four complex points under the prescribed symmetric-sum conditions.
+The proof is due to Terence Tao.
+-/
 
 @[expose] public section
 
-/- Theorem 1.4 (bound). The norm bound on `λ` and the two symmetric-sum identities
+/- sendov | Sendov.Section4 | HigherDerivativeSendov_2026.Sendov.Section4.Conclusions
+Theorem 1.4 (bound). The norm bound on `λ` and the two symmetric-sum identities
 force the enclosing radius of `{0, w2, w3, w4}` to be at least `Real.sqrt 3 / 2`.
 The points may repeat. -/
-#check (Complex.enclosingRadius_ge_sqrt_three_div_two :
+#check (_root_.Complex.enclosingRadius_ge_sqrt_three_div_two :
   ∀ (lam w2 w3 w4 : ℂ)
     (hnorm : 1 ≤ ‖lam‖) (hsum : w2 + w3 + w4 = 2 * (1 + lam))
     (hpair : w2 * w3 + w2 * w4 + w3 * w4 = 6 * lam),
@@ -21,7 +30,7 @@ The points may repeat. -/
 /- Theorem 1.4 (equality). Under the same hypotheses, the enclosing radius equals
 `Real.sqrt 3 / 2` exactly when `λ = 1` and the triple product has one of the
 two specified complex values. The points may repeat. -/
-#check (Complex.enclosingRadius_eq_sqrt_three_div_two_iff :
+#check (_root_.Complex.enclosingRadius_eq_sqrt_three_div_two_iff :
   ∀ (lam w2 w3 w4 : ℂ)
     (hnorm : 1 ≤ ‖lam‖) (hsum : w2 + w3 + w4 = 2 * (1 + lam))
     (hpair : w2 * w3 + w2 * w4 + w3 * w4 = 6 * lam),
