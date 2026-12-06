@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "283fe1e69b1456ffedd5e08429db46967d0f4d9f5efbf9632ece811014b2857a",
+      "before_sha256": "8b17d44aff0a27dfceeac01dde24391d141849483f53f6f3822bf5a09e576c82",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/ConvexHull.lean"
+    },
+    {
+      "after_sha256": "d8ed60dadac49bf15c5e16647a5a3eea7b8d8711f7019d578cbf59680d14783c",
+      "before_sha256": "321fb01d61850473134a2608c5edaf99a6056e1aadbb9b98625b5371a4c47dd9",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Polynomial.rootConvexHullExcess_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean",
+      "source_name": "rootConvexHullExcess_le"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.ConvexHull",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "283fe1e69b1456ffedd5e08429db46967d0f4d9f5efbf9632ece811014b2857a",
+  "source_digest_before": "8b17d44aff0a27dfceeac01dde24391d141849483f53f6f3822bf5a09e576c82",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/ConvexHull.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/ConvexHull.lean",
+      "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

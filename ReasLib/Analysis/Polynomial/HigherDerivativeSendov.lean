@@ -9,6 +9,8 @@ module
 public import ReasLib.Algebra.Polynomial.DerivativeRoots
 public import ReasLib.Topology.MetricSpace.Excess
 public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.LinearAlgebra.Complex.Module
 import ReasLib.Analysis.Polynomial.Sendov
 import ReasLib.Analysis.Polynomial.WeightedDerivative
 import Mathlib.Analysis.Complex.Polynomial.GaussLucas
@@ -21,8 +23,9 @@ import Mathlib.Tactic.Ring
 # Higher-derivative Sendov bound
 
 For a complex polynomial with all zeros in the closed unit disk, this module
-bounds the distance from each zero to a zero of the iterated derivative and
-gives the corresponding directed excess bound for the two root sets.
+bounds the distance from each zero to a zero of the iterated derivative. It also
+bounds the directed excess from the original root set to the derivative root set
+and to its real convex hull.
 -/
 
 public section
@@ -127,5 +130,30 @@ theorem rootExcess_le (p : ℂ[X]) (s : ℕ) (hdegree : 2 ≤ p.natDegree)
       omega)
   exact ⟨ζ, by simpa only [mem_rootSet_of_ne hder, coe_aeval_eq_eval, IsRoot] using hζ,
     by simpa only [dist_eq_norm] using hd⟩
+
+/-- For a complex polynomial of degree at least two whose zeros lie in the closed unit
+disk, the directed distance from its distinct zeros to the real convex hull of the
+distinct zeros of its `s`-fold ordinary derivative is at most `2 * s / (s + 1)`,
+for `1 ≤ s < p.natDegree`. -/
+theorem rootConvexHullExcess_le (p : ℂ[X]) (s : ℕ) (hdegree : 2 ≤ p.natDegree)
+    (hroots : p.rootSet ℂ ⊆ Metric.closedBall (0 : ℂ) 1)
+    (hs : 1 ≤ s) (hsdegree : s < p.natDegree) :
+    Metric.excess (p.rootSet ℂ) (convexHull ℝ ((derivative^[s] p).rootSet ℂ)) ≤
+      2 * (s : ℝ) / ((s : ℝ) + 1) := by
+  let F := ((derivative^[s] p).rootSet ℂ)
+  have hupper := Polynomial.rootExcess_le p s hdegree hroots hs hsdegree
+  change Metric.excess (p.rootSet ℂ) F ≤ _ at hupper
+  change Metric.excess (p.rootSet ℂ) (convexHull ℝ F) ≤ _
+  rcases Set.eq_empty_or_nonempty F with hF | hF
+  · simpa [hF] using hupper
+  by_cases hE : (p.rootSet ℂ).Nonempty
+  · apply csSup_le (hE.image _)
+    rintro _ ⟨a, ha, rfl⟩
+    exact (Metric.infDist_le_infDist_of_subset (subset_convexHull ℝ F) hF).trans
+      ((le_csSup ((p.rootSet_finite ℂ).image _).bddAbove
+        (Set.mem_image_of_mem (fun z => Metric.infDist z F) ha)).trans hupper)
+  · rw [Set.not_nonempty_iff_eq_empty.mp hE]
+    simp [Metric.excess]
+    positivity
 
 end Polynomial
