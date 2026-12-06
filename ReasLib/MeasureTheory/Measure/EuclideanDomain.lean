@@ -117,4 +117,69 @@ lemma exists_compact_tail_integral_lt
     simpa [h_tail_eq, ν] using hK_tail
   exact (ENNReal.ofReal_lt_ofReal_iff hε).mp h_tail_lt_ennreal
 
+open MeasureTheory Set Filter
+
+/-- The restricted measure on an open Euclidean domain is dominated by ambient volume. -/
+lemma domainMeasure_le_volume (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))) :
+    domainMeasure Ω ≤ volume := by
+  simpa only [domainMeasure_def, EuclideanSpace.euclideanHausdorffMeasure_eq_volume] using
+    (Measure.restrict_le_self (μ := (volume : Measure (EuclideanSpace ℝ (Fin d))))
+      (s := (Ω : Set (EuclideanSpace ℝ (Fin d)))))
+
+/-- An ambient volume-integrable real function determines an `L¹` class on the open
+Euclidean domain `Ω` by restricting the measure to `Ω`. -/
+@[expose]
+def restrictL1 (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+    (f : EuclideanSpace ℝ (Fin d) → ℝ) (hf : Integrable f) :
+    Lp ℝ 1 (domainMeasure Ω) :=
+  (memLp_one_iff_integrable.2 (hf.mono_measure (domainMeasure_le_volume Ω))).toLp f
+
+/-- The restricted `L¹` class agrees with the original function almost everywhere for
+the domain measure. -/
+lemma restrictL1_ae (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+    (f : EuclideanSpace ℝ (Fin d) → ℝ) (hf : Integrable f) : restrictL1 Ω f hf =ᵐ[domainMeasure Ω] f := by
+  simpa only [restrictL1] using
+    (memLp_one_iff_integrable.2 (hf.mono_measure (domainMeasure_le_volume Ω))).coeFn_toLp
+
+/-- The distance from a domain `L¹` class to the restriction of an ambient integrable
+function is the domain integral of their pointwise difference in norm, using any
+almost-everywhere representative of the first class. -/
+lemma dist_restrictL1_eq_integral (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+    (u : Lp ℝ 1 (domainMeasure Ω)) {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hg : Integrable g)
+    (hu : u =ᵐ[domainMeasure Ω] f) :
+    dist u (restrictL1 Ω g hg) = ∫ x, ‖f x - g x‖ ∂domainMeasure Ω := by
+  rw [dist_eq_norm, L1.norm_eq_integral_norm]
+  apply integral_congr_ae
+  filter_upwards [Lp.coeFn_sub u (restrictL1 Ω g hg), hu, restrictL1_ae Ω g hg]
+    with x hx huf hgf
+  simp only [hx, Pi.sub_apply, huf, hgf]
+
+/-- For two ambient integrable functions, the distance from a domain `L¹` class represented
+by the first to the restriction of the second is bounded by their ambient integral error. -/
+lemma dist_restrictL1_le_integral (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+    (u : Lp ℝ 1 (domainMeasure Ω)) {f g : EuclideanSpace ℝ (Fin d) → ℝ} (hf : Integrable f) (hg : Integrable g)
+    (hu : u =ᵐ[domainMeasure Ω] f) :
+    dist u (restrictL1 Ω g hg) ≤ ∫ x, ‖f x - g x‖ := by
+  rw [dist_restrictL1_eq_integral Ω u hg hu]
+  exact integral_mono_measure (domainMeasure_le_volume Ω)
+    (.of_forall fun x ↦ norm_nonneg _) (hf.sub hg).norm
+
+/-- On an open domain of finite measure, a pointwise bound on the norm of the difference
+of two ambient integrable functions bounds the distance of their restricted `L¹` classes
+by that bound times the domain mass. -/
+lemma dist_restrictL1_le_uniform (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)))
+    [IsFiniteMeasure (domainMeasure Ω)] {f g : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf : Integrable f) (hg : Integrable g)
+    {B : ℝ} (hB : ∀ x ∈ (Ω : Set (EuclideanSpace ℝ (Fin d))), ‖f x - g x‖ ≤ B) :
+    dist (restrictL1 Ω f hf) (restrictL1 Ω g hg) ≤ (domainMeasure Ω univ).toReal * B := by
+  rw [dist_restrictL1_eq_integral Ω _ hg (restrictL1_ae Ω f hf)]
+  have ha : ∀ᵐ x ∂domainMeasure Ω, x ∈ (Ω : Set (EuclideanSpace ℝ (Fin d))) := by
+    simpa only [domainMeasure_def, EuclideanSpace.euclideanHausdorffMeasure_eq_volume] using
+      (ae_restrict_mem Ω.2.measurableSet :
+        ∀ᵐ x ∂volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))),
+          x ∈ (Ω : Set (EuclideanSpace ℝ (Fin d))))
+  have hb := integral_mono_ae ((hf.sub hg).norm.mono_measure (domainMeasure_le_volume Ω))
+    (integrable_const B) (ha.mono fun x hx ↦ hB x hx)
+  simpa [measureReal_def] using hb
+
 end VariationalRegularization
