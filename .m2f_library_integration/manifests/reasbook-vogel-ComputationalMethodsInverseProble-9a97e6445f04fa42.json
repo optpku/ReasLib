@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d08b394ee7cfbb44aa4b9f9bed1cfb6a3ef7061eca50fa3515c5fef0c5e95e71",
+      "before_sha256": "dbf8985e3be59f368e5bf01d13a93dd4791ba83ceb65888bf4eb0f80dca82664",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_6/WhiteNoise.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel",
+      "owner_file": "ReasLib/Probability/Moments/WhiteNoise.lean",
+      "source_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.ofAssumptions",
+      "owner_file": "ReasLib/Probability/Moments/WhiteNoise.lean",
+      "source_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.ofAssumptions"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.expected_sqNorm_eq_trace_secondMoment",
+      "owner_file": "ReasLib/Probability/Moments/WhiteNoise.lean",
+      "source_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.expected_sqNorm_eq_trace_secondMoment"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.expected_sqNorm_eq_trace_isotropic",
+      "owner_file": "ReasLib/Probability/Moments/WhiteNoise.lean",
+      "source_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.expected_sqNorm_eq_trace_isotropic"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_6.WhiteNoise",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d08b394ee7cfbb44aa4b9f9bed1cfb6a3ef7061eca50fa3515c5fef0c5e95e71",
+  "source_digest_before": "dbf8985e3be59f368e5bf01d13a93dd4791ba83ceb65888bf4eb0f80dca82664",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_6/WhiteNoise.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_6/WhiteNoise.lean",
+      "ReasLib/Probability/Moments/WhiteNoise.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
