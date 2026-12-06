@@ -11,66 +11,46 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Filter.Extr
+public import ReasLib.Analysis.InverseProblems.LCurve
 
-public section
+/-!
+# L-curve coordinates, curvature, and corners
 
-noncomputable section
+The L-curve has logarithmic residual and solution coordinates
+`α ↦ Real.log (R α)` and `α ↦ Real.log (S α)`, obtained by applying
+`LCurve.logEnergy` to the residual energy `R` and the solution energy `S`.
+Its signed curvature can be written in terms of derivatives of the logarithmic
+coordinates or directly in terms of the energies and the derivative of `S`,
+as in equation (7.32).
+-/
 
-namespace LCurve
+#check (_root_.LCurve.logEnergy : (ℝ → ℝ) → ℝ → ℝ)
 
-/-- The logarithmic residual-energy coordinate `α ↦ log (R α)` for an L-curve. -/
-def logResidualSq (R : ℝ → ℝ) : ℝ → ℝ :=
-  fun α ↦ Real.log (R α)
+#check (_root_.LCurve.logEnergy_apply :
+  ∀ (E : ℝ → ℝ) (α : ℝ), _root_.LCurve.logEnergy E α = Real.log (E α))
 
-/-- The defining formula for `LCurve.logResidualSq`. -/
-theorem logResidualSq_def (R : ℝ → ℝ) (α : ℝ) :
-    logResidualSq R α = Real.log (R α) := by
-  simp [logResidualSq]
+/- vogel | Chap07.Definition_7_4 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Definition_7_4.Curve -/
+#check (_root_.LCurve.curvatureOfLogs : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ)
 
-/-- The logarithmic solution-energy coordinate `α ↦ log (S α)` for an L-curve. -/
-def logSolutionSq (S : ℝ → ℝ) : ℝ → ℝ :=
-  fun α ↦ Real.log (S α)
-
-/-- The defining formula for `LCurve.logSolutionSq`. -/
-theorem logSolutionSq_def (S : ℝ → ℝ) (α : ℝ) :
-    logSolutionSq S α = Real.log (S α) := by
-  simp [logSolutionSq]
-
-/-- The curvature formula `(X'' Y' - X' Y'') / (X'^2 + Y'^2)^(3/2)` for a
-smooth logarithmic L-curve parametrization `(X, Y)`. -/
-def curvatureOfLogs (X Y : ℝ → ℝ) : ℝ → ℝ :=
-  fun α ↦
-    (iteratedDeriv 2 X α * deriv Y α - deriv X α * iteratedDeriv 2 Y α) /
-      Real.rpow (deriv X α ^ 2 + deriv Y α ^ 2) (3 / 2 : ℝ)
-
-/-- The defining formula for `LCurve.curvatureOfLogs`. -/
-theorem curvatureOfLogs_def (X Y : ℝ → ℝ) (α : ℝ) :
-    curvatureOfLogs X Y α =
+#check (_root_.LCurve.curvatureOfLogs_def :
+  ∀ (X Y : ℝ → ℝ) (α : ℝ),
+    _root_.LCurve.curvatureOfLogs X Y α =
       (iteratedDeriv 2 X α * deriv Y α - deriv X α * iteratedDeriv 2 Y α) /
-        Real.rpow (deriv X α ^ 2 + deriv Y α ^ 2) (3 / 2 : ℝ) := by
-  simp [curvatureOfLogs]
+        Real.rpow (deriv X α ^ 2 + deriv Y α ^ 2) (3 / 2 : ℝ))
 
-/-- The energy-only curvature formula `(7.32)` written directly in terms of the
-residual and solution energies `R`, `S`, and `deriv S`. -/
-def curvatureFromEnergies (R S : ℝ → ℝ) : ℝ → ℝ :=
-  fun α ↦
-    -(R α * S α * (α * R α + α ^ 2 * S α) + (R α * S α) ^ 2 / deriv S α) /
-      Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ)
+#check (_root_.LCurve.curvatureFromEnergies : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ)
 
-/-- The defining formula for `LCurve.curvatureFromEnergies`. -/
-theorem curvatureFromEnergies_def (R S : ℝ → ℝ) (α : ℝ) :
-    curvatureFromEnergies R S α =
+#check (_root_.LCurve.curvatureFromEnergies_def :
+  ∀ (R S : ℝ → ℝ) (α : ℝ),
+    _root_.LCurve.curvatureFromEnergies R S α =
       -(R α * S α * (α * R α + α ^ 2 * S α) + (R α * S α) ^ 2 / deriv S α) /
-        Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ) := by
-  simp [curvatureFromEnergies]
+        Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ))
 
-/-- A corner parameter is a positive parameter where the curvature function
-achieves a maximum. -/
-def IsCornerParameter (κ : ℝ → ℝ) (α : ℝ) : Prop :=
-  IsMaxOn κ (Set.Ioi (0 : ℝ)) α
+/- The corner criterion compares `κ α` against `κ β` for every positive `β`.
+When `α` is itself positive, the criterion says that `κ` attains a maximum at
+`α` on the positive domain. -/
+#check (_root_.LCurve.IsCornerParameter : (ℝ → ℝ) → ℝ → Prop)
 
-/-- The defining characterization of `LCurve.IsCornerParameter`. -/
-theorem IsCornerParameter_iff (κ : ℝ → ℝ) (α : ℝ) :
-    IsCornerParameter κ α ↔ IsMaxOn κ (Set.Ioi (0 : ℝ)) α := Iff.rfl
-
-end LCurve
+#check (_root_.LCurve.IsCornerParameter_iff :
+  ∀ (κ : ℝ → ℝ) (α : ℝ),
+    _root_.LCurve.IsCornerParameter κ α ↔ IsMaxOn κ (Set.Ioi (0 : ℝ)) α)
