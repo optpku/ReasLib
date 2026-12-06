@@ -1,27 +1,35 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasLib, ReasBook, ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
 
 public import ReasLib.Analysis.InverseProblems.Fredholm.L2
 public import ReasLib.MeasureTheory.Function.AnalyticRepresentative
+public import ReasLib.MeasureTheory.Function.ContDiffRepresentative
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
-# Analytic regularity of Gaussian Fredholm blur
+# Smooth and analytic regularity of Gaussian Fredholm blur
 
 The Gaussian blur of a real square-integrable input on the unit interval
 has a representative that is real analytic on the entire real line. The
 proof extends the Gaussian kernel to a complex evaluation variable and
 differentiates the integral under a local integrable bound. The result
 covers every real amplitude and width using Lean's total real division.
+
+The Gaussian kernel and the pointwise blur are globally infinitely
+differentiable, so the pointwise blur also gives a globally smooth
+representative of the output class.
 
 ## References
 
@@ -31,7 +39,7 @@ covers every real amplitude and width using Lean's total real division.
 public section
 
 open MeasureTheory
-open scoped ENNReal
+open scoped ContDiff ENNReal Topology
 
 namespace Fredholm1D
 
@@ -121,5 +129,85 @@ theorem gaussianBlurL2_hasAnalyticRepresentative (C γ : ℝ)
   have hRe : AnalyticAt ℝ (Complex.reCLM ∘ F) (Complex.ofRealCLM x) :=
     (Complex.reCLM.analyticAt (F (Complex.ofRealCLM x))).comp ha
   exact (hRe.compContinuousLinearMap (u := Complex.ofRealCLM)).contDiffAt.contDiffWithinAt
+
+/-- The Gaussian kernel is infinitely differentiable. -/
+theorem gaussianKernel_contDiff (C γ : ℝ) : ContDiff ℝ ∞ (gaussianKernel C γ) := by
+  show ContDiff ℝ ∞ (fun x : ℝ => C * Real.exp (-(x ^ 2) / (2 * γ ^ 2)))
+  refine (contDiff_const.mul (Real.contDiff_exp.comp ?_)).of_le (le_top)
+  fun_prop
+
+set_option maxHeartbeats 1000000 in
+/-- The Gaussian blur of an `L²(0, 1)` datum is infinitely differentiable. -/
+theorem gaussianBlurFunction_contDiff (C γ : ℝ)
+    (z : MeasureTheory.Lp ℝ 2 unitIntervalMeasure) :
+    ContDiff ℝ ∞ (gaussianBlurFunction C γ z) := by
+  have hK : ContDiff ℝ ∞ (gaussianKernel C γ) := gaussianKernel_contDiff C γ
+  rw [contDiff_iff_contDiffAt]
+  intro x₀
+  -- Cut the Gaussian kernel off smoothly on a window that contains `x - t` for `x` near `x₀`
+  -- and `t ∈ (0, 1)`; the blur then agrees with a compactly supported convolution.
+  let R : ℝ := |x₀| + 2
+  let ψ₀ : ContDiffBump (0 : ℝ) :=
+    { rIn := R
+      rOut := R + 1
+      rIn_pos := by positivity
+      rIn_lt_rOut := by linarith }
+  let ψ : ℝ → ℝ := ⇑ψ₀
+  let g : ℝ → ℝ := fun s => gaussianKernel C γ s * ψ s
+  have hψc : ContDiff ℝ ∞ ψ := ψ₀.contDiff (n := (⊤ : ℕ∞))
+  have hg : ContDiff ℝ ∞ g := hK.mul hψc
+  have hgsupp : HasCompactSupport g := ψ₀.hasCompactSupport.mul_left
+  have hf : MeasureTheory.LocallyIntegrable (z : ℝ → ℝ) unitIntervalMeasure :=
+    (MeasureTheory.MemLp.integrable (q := 2) (by norm_num)
+      (MeasureTheory.Lp.memLp z)).locallyIntegrable
+  have hconv : ContDiff ℝ ∞ (MeasureTheory.convolution (z : ℝ → ℝ) g
+      (ContinuousLinearMap.mul ℝ ℝ) unitIntervalMeasure) :=
+    HasCompactSupport.contDiff_convolution_right (L := ContinuousLinearMap.mul ℝ ℝ)
+      (μ := unitIntervalMeasure) hgsupp hf hg
+  have hae : ∀ᵐ t ∂unitIntervalMeasure, t ∈ Set.Ioo (0 : ℝ) 1 := by
+    rw [unitIntervalMeasure]
+    exact MeasureTheory.ae_restrict_mem measurableSet_Ioo
+  have heq : gaussianBlurFunction C γ z
+      =ᶠ[𝓝 x₀] MeasureTheory.convolution (z : ℝ → ℝ) g
+        (ContinuousLinearMap.mul ℝ ℝ) unitIntervalMeasure := by
+    filter_upwards [Metric.ball_mem_nhds x₀ (by norm_num : (0 : ℝ) < 1)] with x hx
+    rw [gaussianBlurFunction_apply, MeasureTheory.convolution_def]
+    refine MeasureTheory.integral_congr_ae ?_
+    filter_upwards [hae] with t ht
+    -- On the window the bump equals `1`, so the cutoff is invisible.
+    have ht1 : |t| < 1 := by
+      rw [abs_lt]
+      exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have hx1 : |x - x₀| < 1 := by
+      rw [← Real.dist_eq]
+      exact hx
+    have hψ1 : ψ (x - t) = 1 := by
+      show ψ₀ (x - t) = 1
+      apply ContDiffBump.one_of_mem_closedBall
+      rw [Metric.mem_closedBall, Real.dist_eq, sub_zero]
+      have h2 : |x₀ - t| ≤ |x₀| + |t| := by
+        have hsplit : x₀ - t = x₀ + -t := by ring
+        rw [hsplit]
+        calc |x₀ + -t| ≤ |x₀| + |-t| := abs_add_le _ _
+          _ = |x₀| + |t| := by rw [abs_neg]
+      have hsplit : x - t = (x - x₀) + (x₀ - t) := by ring
+      rw [hsplit]
+      have h1 : |(x - x₀) + (x₀ - t)| ≤ |x - x₀| + |x₀ - t| := abs_add_le _ _
+      have h3 : (0 : ℝ) ≤ |x₀| := abs_nonneg x₀
+      change |(x - x₀) + (x₀ - t)| ≤ |x₀| + 2
+      linarith
+    show gaussianKernel C γ (x - t) * (z : ℝ → ℝ) t
+        = (z : ℝ → ℝ) t * (gaussianKernel C γ (x - t) * ψ (x - t))
+    rw [hψ1, mul_one]
+    ring
+  exact hconv.contDiffAt.congr_of_eventuallyEq heq
+
+/-- The Gaussian `L²(0, 1)` blur has a globally smooth representative. -/
+theorem gaussianBlurL2_hasSmoothRepresentative (C γ : ℝ)
+    (z : MeasureTheory.Lp ℝ 2 unitIntervalMeasure) :
+    MeasureTheory.Lp.HasContDiffRepresentativeOn unitIntervalMeasure Set.univ (gaussianBlurL2 C γ z) := by
+  refine ⟨gaussianBlurFunction C γ z, gaussianBlurFunction_memLp C γ z, ?_, ?_⟩
+  · exact (gaussianBlurL2_apply C γ z).symm
+  · exact (gaussianBlurFunction_contDiff C γ z).contDiffOn
 
 end Fredholm1D

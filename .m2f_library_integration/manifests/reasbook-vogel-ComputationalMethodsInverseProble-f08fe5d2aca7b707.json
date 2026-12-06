@@ -1,0 +1,70 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "f7af328d0f24c6561dc46235aee2790abd893f92c499f8b5f6a0bf7dca151a16",
+      "before_sha256": "efd43495c8e8b6f785886c0e60050631b7e29f6a6077b95554f27ce7b1a9e616",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/Regularity.lean"
+    },
+    {
+      "after_sha256": "1316bff9ad76b70592003554be9ecbcc1605c2e777151513eda5201ed39495d2",
+      "before_sha256": "edbfe02f4b3b0197784ff5ead2a3a90d6d4e03053c537756347cad9c9856ac44",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean"
+    },
+    {
+      "after_sha256": "81349cd44fad0d29082a36ba727cdeadbe2e076db90d2e0c138b189e3fcc6fb8",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/MeasureTheory/Function/ContDiffRepresentative.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.HasContDiffRepresentativeOn",
+      "owner_file": "ReasLib/MeasureTheory/Function/ContDiffRepresentative.lean",
+      "source_name": "Fredholm1D.HasContDiffRepresentativeOn"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.hasContDiffRepresentativeOn_iff",
+      "owner_file": "ReasLib/MeasureTheory/Function/ContDiffRepresentative.lean",
+      "source_name": "Fredholm1D.hasContDiffRepresentativeOn_iff"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.gaussianKernel_contDiff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean",
+      "source_name": "Fredholm1D.gaussianKernel_contDiff"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.gaussianBlurFunction_contDiff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean",
+      "source_name": "Fredholm1D.gaussianBlurFunction_contDiff"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.gaussianBlurL2_hasSmoothRepresentative",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_hasSmoothRepresentative"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11.Regularity",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "f7af328d0f24c6561dc46235aee2790abd893f92c499f8b5f6a0bf7dca151a16",
+  "source_digest_before": "efd43495c8e8b6f785886c0e60050631b7e29f6a6077b95554f27ce7b1a9e616",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/Regularity.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/Regularity.lean",
+      "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean",
+      "ReasLib/MeasureTheory/Function/ContDiffRepresentative.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
