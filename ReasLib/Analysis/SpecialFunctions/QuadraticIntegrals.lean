@@ -14,13 +14,15 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Weighted integrals of normalized quadratics
 
 Splitting at the vertex bounds each weighted moment by a chord integral and an endpoint term.
 The linear and cubic bounds evaluate the chord integral, and a separate comparison shows
-antitonicity in the linear coefficient parameter.
+antitonicity in the linear coefficient parameter. The completed-square bound instead
+controls the linear moment by a Beta integral and a cubic-weighted remainder.
 -/
 
 public section
@@ -159,5 +161,60 @@ theorem integral_cube_mul_normalizedQuadratic_le_tail {c A : ℝ} (hfeas : c ^ 2
   rw [intervalIntegral.integral_cube_mul_rpow_one_sub_mul hr hc,
     show ((3 : ℕ) : ℝ) + 1 = 4 by norm_num] at h
   exact h
+
+/-- For `c² ≤ A`, `0 < c ≤ 1`, and `1 ≤ r`, the linear moment of the normalized
+quadratic to the power `r` on `[0, 1]` is bounded by the chord Beta integral
+with exponent `2 * r` on `[0, 1/c]` plus `r * (A - c²)` times the cubic
+moment with exponent `r - 1` on `[0, 1]`. -/
+theorem integral_mul_normalizedQuadratic_le_chord_add {c A r : ℝ}
+    (hfeas : c ^ 2 ≤ A) (hc : 0 < c) (hc1 : c ≤ 1) (hr : 1 ≤ r) :
+    (∫ t in (0 : ℝ)..1, t * normalizedQuadratic c A t ^ r)
+      ≤ 1 / (c ^ 2 * ((2 * r + 1) * (2 * r + 2)))
+        + r * (A - c ^ 2) * ∫ t in (0 : ℝ)..1, t ^ 3 * normalizedQuadratic c A t ^ (r - 1) := by
+  have hrpos : 0 < r := by linarith
+  have htwo : 0 < 2 * r := mul_pos (by norm_num) hrpos
+  have hlinear : Continuous fun t : ℝ => t * normalizedQuadratic c A t ^ r := by
+    simpa only [pow_one] using continuous_pow_mul_normalizedQuadratic_rpow c A 1 hrpos.le
+  have hchord : Continuous fun t : ℝ => t * (1 - c * t) ^ (2 * r) :=
+    continuous_id.mul ((continuous_rpow_const htwo.le).comp (by fun_prop))
+  have hcubic : Continuous fun t : ℝ =>
+      r * (A - c ^ 2) * (t ^ 3 * normalizedQuadratic c A t ^ (r - 1)) :=
+    continuous_const.mul (continuous_pow_mul_normalizedQuadratic_rpow c A 3 (sub_nonneg.mpr hr))
+  have hsplit : (∫ t in (0 : ℝ)..1, t * normalizedQuadratic c A t ^ r)
+      ≤ (∫ t in (0 : ℝ)..1, t * (1 - c * t) ^ (2 * r))
+        + ∫ t in (0 : ℝ)..1, r * (A - c ^ 2) * (t ^ 3 * normalizedQuadratic c A t ^ (r - 1)) := by
+    rw [← intervalIntegral.integral_add (hchord.intervalIntegrable _ _)
+      (hcubic.intervalIntegrable _ _)]
+    refine intervalIntegral.integral_mono_on (by norm_num) (hlinear.intervalIntegrable _ _)
+      ((hchord.add hcubic).intervalIntegrable _ _) ?_
+    intro t ht
+    have htChord : 0 ≤ 1 - c * t :=
+      sub_nonneg.mpr ((mul_le_of_le_one_right hc.le ht.2).trans hc1)
+    calc
+      t * normalizedQuadratic c A t ^ r ≤
+          t * ((1 - c * t) ^ (2 * r) +
+            r * ((A - c ^ 2) * t ^ 2) * normalizedQuadratic c A t ^ (r - 1)) :=
+        mul_le_mul_of_nonneg_left (normalizedQuadratic_rpow_le_chord_add hfeas htChord hr) ht.1
+      _ = t * (1 - c * t) ^ (2 * r) +
+            r * (A - c ^ 2) * (t ^ 3 * normalizedQuadratic c A t ^ (r - 1)) := by ring
+  -- Enlarge the nonnegative chord integral to the endpoint where the chord vanishes.
+  have hone : (1 : ℝ) ≤ 1 / c := by
+    rw [le_div_iff₀ hc, one_mul]
+    exact hc1
+  have hrest : 0 ≤ ∫ t in (1 : ℝ)..1 / c, t * (1 - c * t) ^ (2 * r) := by
+    refine intervalIntegral.integral_nonneg hone ?_
+    intro t ht
+    have htChord : 0 ≤ 1 - c * t := by
+      have h := (le_div_iff₀ hc).mp ht.2
+      linarith only [h]
+    exact mul_nonneg (zero_le_one.trans ht.1) (Real.rpow_nonneg htChord _)
+  have hchord_le : (∫ t in (0 : ℝ)..1, t * (1 - c * t) ^ (2 * r))
+      ≤ 1 / (c ^ 2 * ((2 * r + 1) * (2 * r + 2))) := by
+    rw [← intervalIntegral.integral_mul_rpow_one_sub_mul htwo hc,
+      ← intervalIntegral.integral_add_adjacent_intervals
+        (hchord.intervalIntegrable 0 1) (hchord.intervalIntegrable 1 (1 / c))]
+    linarith only [hrest]
+  rw [intervalIntegral.integral_const_mul] at hsplit
+  exact hsplit.trans (add_le_add hchord_le le_rfl)
 
 end Real

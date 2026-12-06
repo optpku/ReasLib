@@ -28,6 +28,7 @@ public import Mathlib.Data.Real.Sign
 import Mathlib.Tactic.GRewrite
 import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # Real powers, roots, and the absolute cube
@@ -41,7 +42,8 @@ second derivative fails to be differentiable at zero.
 
 Further lemmas give limits of powers and roots, identities for powers of cubes,
 a logarithmic criterion for bounding a geometric term, and a bound on a
-truncated square by a higher absolute power.
+truncated square by a higher absolute power. Bernoulli's inequality also gives
+a tangent bound for the real power of a sum.
 
 ## References
 
@@ -56,6 +58,30 @@ public section
 open scoped Topology
 
 open Filter
+
+/-- For `0 ≤ P`, `0 < P + Q`, and `1 ≤ p`, the tangent bound at `P + Q` gives
+`(P + Q)^p ≤ P^p + p * Q * (P + Q)^(p - 1)`. Dividing by the positive
+power `(P + Q)^p` reduces the estimate to Bernoulli's inequality. -/
+lemma Real.rpow_add_le_of_one_le {P Q p : ℝ} (hP : 0 ≤ P) (hPQ : 0 < P + Q) (hp : 1 ≤ p) :
+    (P + Q) ^ p ≤ P ^ p + p * Q * (P + Q) ^ (p - 1) := by
+  have hθ : 0 ≤ P / (P + Q) := div_nonneg hP hPQ.le
+  have hb := one_add_mul_self_le_rpow_one_add (s := P / (P + Q) - 1) (by linarith) hp
+  rw [show (1 : ℝ) + (P / (P + Q) - 1) = P / (P + Q) by ring] at hb
+  have hpow : 0 < (P + Q) ^ p := Real.rpow_pos_of_pos hPQ p
+  have hfrac : (P / (P + Q)) ^ p * (P + Q) ^ p = P ^ p := by
+    rw [← Real.mul_rpow hθ hPQ.le, div_mul_cancel₀ _ hPQ.ne']
+  have hsub : (P + Q) ^ (p - 1) = (P + Q) ^ p / (P + Q) := by
+    rw [Real.rpow_sub hPQ, Real.rpow_one]
+  have hbound : (P + Q) ^ p - p * Q * ((P + Q) ^ p / (P + Q)) ≤ P ^ p := by
+    calc
+      (P + Q) ^ p - p * Q * ((P + Q) ^ p / (P + Q)) =
+          (1 + p * (P / (P + Q) - 1)) * (P + Q) ^ p := by
+        field_simp [hPQ.ne']
+        ring
+      _ ≤ (P / (P + Q)) ^ p * (P + Q) ^ p := mul_le_mul_of_nonneg_right hb hpow.le
+      _ = P ^ p := hfrac
+  rw [hsub]
+  linarith
 
 /-- For a positive real base `x`, a real exponent `s`, and a natural exponent `m`,
 the real power `x ^ (s + (m : ℝ))` splits as `x ^ s * x ^ m`. -/
