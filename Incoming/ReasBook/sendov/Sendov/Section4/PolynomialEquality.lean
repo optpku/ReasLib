@@ -5,20 +5,25 @@ Formalization tool: Quokka.
 -/
 module
 
-public import HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.Quartic
-public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Real.Sqrt
+public import ReasLib.Analysis.Complex.Polynomial.Quartic
+
+/-!
+# Directed root excess of complex quartics
+
+This module records the sharp bound on the directed excess from the zeros of a
+complex quartic in the closed unit disk to those of its second derivative, along
+with the equality criterion.
+-/
 
 @[expose] public section
 
 open Polynomial
 
-/- Theorem B (bound). For a complex quartic with all zeros in the closed unit disk,
+/- sendov | Sendov.Section4 | HigherDerivativeSendov_2026.Sendov.Section4.PolynomialEquality
+Theorem B (bound). For a complex quartic with all zeros in the closed unit disk,
 the directed distance from its zeros to those of its second ordinary derivative is at most
 `2 / Real.sqrt 3`. -/
-#check (Polynomial.rootExcess_le_two_div_sqrt_three :
+#check (_root_.Polynomial.rootExcess_le_two_div_sqrt_three :
   ∀ (f : ℂ[X]), f.natDegree = 4 →
     f.rootSet ℂ ⊆ Metric.closedBall (0 : ℂ) 1 →
     Metric.excess (f.rootSet ℂ) ((derivative (derivative f)).rootSet ℂ) ≤
@@ -27,7 +32,7 @@ the directed distance from its zeros to those of its second ordinary derivative 
 /- Theorem B (equality). A complex quartic with all zeros in the closed unit disk attains
 directed distance `2 / Real.sqrt 3` to the zeros of its second ordinary derivative
 exactly when it is a nonzero scalar multiple of a rotation of the extremal polynomial. -/
-#check (Polynomial.rootExcess_eq_two_div_sqrt_three_iff :
+#check (_root_.Polynomial.rootExcess_eq_two_div_sqrt_three_iff :
   ∀ (f : ℂ[X]), f.natDegree = 4 →
     f.rootSet ℂ ⊆ Metric.closedBall (0 : ℂ) 1 →
     (Metric.excess (f.rootSet ℂ) ((derivative (derivative f)).rootSet ℂ) =
