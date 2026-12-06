@@ -112,6 +112,15 @@ theorem inner_toEuclideanLin_nonneg_of_posSemidef
   -- Reuse the positive-operator characterization of positive semidefinite matrices.
   exact (Matrix.isPositive_toEuclideanLin_iff.mpr hA).inner_nonneg_left f
 
+/-- A positive-definite real matrix has strictly positive Euclidean quadratic form
+on every nonzero vector. -/
+theorem PosDef.inner_toEuclideanLin_self_pos {A : Matrix n n ℝ} (hA : A.PosDef)
+    {x : EuclideanSpace ℝ n} (hx : x ≠ 0) :
+    0 < inner ℝ (A.toEuclideanLin x) x := by
+  rw [real_inner_comm x (A.toEuclideanLin x), inner_toEuclideanLin_eq_dotProduct_mulVec]
+  have hx' : x.ofLp ≠ 0 := by simpa using hx
+  simpa using hA.dotProduct_mulVec_pos hx'
+
 /-- If `A - c • 1` is positive semidefinite, the quadratic form of `A` is bounded below
 by `c * ‖f‖ ^ 2` at each Euclidean vector `f`. -/
 theorem inner_toEuclideanLin_ge_normSq_of_sub_posSemidef
