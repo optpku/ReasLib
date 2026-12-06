@@ -6,31 +6,34 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_6.EstimationError
+public import ReasLib.Analysis.InverseProblems.NullspaceConvergence
+public import ReasLib.Analysis.InverseProblems.ExpectedEstimationError
+public import ReasLib.Analysis.InverseProblems.NoiseAmplification
 
-public section
+/-!
+# Vanishing nullspace components in Chapter 7
 
-namespace FilterRegularization
-
-universe u v
+The nullspace component of a fixed input along the operator family `K n`
+vanishes asymptotically when its orthogonal projections onto the kernels of
+`K n` converge to zero.
+-/
 
 section Nullspace
+
+universe u v
 
 variable {H : Type u} {F : Type v}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The Chapter 7 nullspace component vanishes asymptotically along the
-operator family `K n`. -/
-abbrev HasVanishingNullspaceComponent (K : ℕ → H →L[ℝ] F) (fTrue : H) : Prop :=
-  Filter.Tendsto (fun n ↦ nullspaceComponent (K n) fTrue) Filter.atTop (nhds 0)
+/- vogel | Chap07.Remark_7_12 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_12.Nullspace -/
+#check (_root_.FilterRegularization.HasVanishingNullspaceComponent :
+  (K : ℕ → H →L[ℝ] F) → (fTrue : H) → Prop)
 
-@[simp] theorem hasVanishingNullspaceComponent_iff
-    (K : ℕ → H →L[ℝ] F) (fTrue : H) :
-    HasVanishingNullspaceComponent K fTrue ↔
-      Filter.Tendsto (fun n ↦ nullspaceComponent (K n) fTrue) Filter.atTop (nhds 0) :=
-  Iff.rfl
+#check (_root_.FilterRegularization.hasVanishingNullspaceComponent_iff :
+  ∀ (K : ℕ → H →L[ℝ] F) (fTrue : H),
+    _root_.FilterRegularization.HasVanishingNullspaceComponent K fTrue ↔
+      Filter.Tendsto (fun n ↦ _root_.FilterRegularization.nullspaceComponent (K n) fTrue)
+        Filter.atTop (nhds 0))
 
 end Nullspace
-
-end FilterRegularization
