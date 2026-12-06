@@ -1,0 +1,76 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0793370b8e4cf221973948550278b642a897fa7ad6922e0a2dbe773ed75a78a3",
+      "before_sha256": "c85dca207760b72d8e82345ef9606b45e543f2a55d88f0b8229bc2ba64779161",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/BetaBound.lean"
+    },
+    {
+      "after_sha256": "9845215954e48a0a434a8e45253a8438a8480ab66e01f3a4526a0278881a8aa8",
+      "before_sha256": "070261447eb080c6b965ec5af10baef7bdb28c634ff574d9bca86c90f5642f46",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean"
+    },
+    {
+      "after_sha256": "6fd9416f8827a3e630af1ed469c809fc3beb207881c27aee42c284c312da5b41",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/SpecialFunctions/ExponentialIntegrals.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "intervalIntegral.integral_exp_mul",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ExponentialIntegrals.lean",
+      "source_name": "Sendov.Classical.integral_exp_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.integral_polar_exp_eq_sinh",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.integral_exp_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.integral_polar_exp_eq_sub",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.integral_exp_eq'"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.beta_lt_two",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.beta_lt_two"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.beta_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.beta_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.log_le_alpha_mul",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.log_le_alpha_mul"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Reduction.BetaBound",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0793370b8e4cf221973948550278b642a897fa7ad6922e0a2dbe773ed75a78a3",
+  "source_digest_before": "c85dca207760b72d8e82345ef9606b45e543f2a55d88f0b8229bc2ba64779161",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/BetaBound.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/BetaBound.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "ReasLib/Analysis/SpecialFunctions/ExponentialIntegrals.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
