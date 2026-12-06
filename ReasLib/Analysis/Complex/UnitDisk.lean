@@ -65,4 +65,25 @@ lemma sum_norm_sq_le_card (q : Multiset ℂ) (hq1 : ∀ v ∈ q, ‖v‖ ≤ 1) 
     rw [add_comm (t.card : ℝ) 1]
     exact add_le_add hv_sq (ih ht)
 
+/-- **The disk inequality.**  `Re 1/(1-z) ≥ 1/2` for `‖z‖ ≤ 1`, `z ≠ 1`; after clearing the
+positive denominator this is exactly `1 - ‖z‖² ≥ 0`. -/
+lemma half_le_re_inv_one_sub {z : ℂ} (hz : ‖z‖ ≤ 1) (hz1 : z ≠ 1) :
+    (1 : ℝ) / 2 ≤ (((1 : ℂ) - z)⁻¹).re := by
+  have hne : (1 : ℂ) - z ≠ 0 := sub_ne_zero.2 (Ne.symm hz1)
+  have hd : 0 < Complex.normSq ((1 : ℂ) - z) := Complex.normSq_pos.2 hne
+  have hsq : z.re ^ 2 + z.im ^ 2 ≤ 1 := by
+    have h := Complex.normSq_eq_norm_sq z
+    rw [Complex.normSq_apply] at h
+    nlinarith [hz, norm_nonneg z, h]
+  rw [Complex.inv_re, le_div_iff₀ hd, Complex.normSq_apply]
+  simp only [Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im]
+  nlinarith [hsq]
+
+/-- A point of the closed unit disk with real part `1` is `1`. -/
+lemma eq_one_of_re_eq_one_of_norm_le_one {v : ℂ} (hre : v.re = 1) (hv : ‖v‖ ≤ 1) :
+    v = 1 := by
+  have hnorm : ‖v‖ = 1 := le_antisymm hv (by simpa only [hre] using Complex.re_le_norm v)
+  have him : v.im = 0 := Complex.abs_re_eq_norm.mp (by rw [hre, hnorm, abs_one])
+  apply Complex.ext <;> simp [hre, him]
+
 end Complex

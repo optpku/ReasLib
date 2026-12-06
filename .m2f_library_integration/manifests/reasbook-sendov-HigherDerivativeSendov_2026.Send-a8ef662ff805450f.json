@@ -1,0 +1,133 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "fa331420a738f42a42a732b80d918978840491294e55fda04ac6a32096351a5c",
+      "before_sha256": "53c300d5c90977661628565f318a7597d14af5be4703cc4760c353cef0d6114e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Boundary.lean"
+    },
+    {
+      "after_sha256": "8e42654ca11d9191de89c58e743fc821a977da22007ffea4219b0d795f3c5148",
+      "before_sha256": "722a95573ba7891411c78e56f23037a606303c4bd5f4a94df865c1d3bb4bdcb0",
+      "operation": "edit",
+      "path": "ReasLib/Algebra/BigOperators/MultisetProducts.lean"
+    },
+    {
+      "after_sha256": "30a3a9fd56f3c583c2df1b8d60758d36c041a26431ae61318002a154f6fd4818",
+      "before_sha256": "8cf21bb1ec378f7b2a565a24b43912bccdc2b07ff7ea4cd93f949c44238850b9",
+      "operation": "edit",
+      "path": "ReasLib/Algebra/Polynomial/FactorIdentities.lean"
+    },
+    {
+      "after_sha256": "c5b1ec5ce9348571c230fa34f87f72cf90d45e5209464419226c6cee960f091f",
+      "before_sha256": "a2ad64fc26a2e432ecaa6a072ae23d6b32ed21d1c3b0ed05a493ad8f6a00dcac",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Complex/ReciprocalSums.lean"
+    },
+    {
+      "after_sha256": "44b6d95fd469427ac1648dc2059d0a578f243645f0922995bc1b7815838303d2",
+      "before_sha256": "0c896ebc66f24ac723f7c2f93094291843a1b0b360b678bf3b76bfc3f0a35ce0",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Complex/UnitDisk.lean"
+    },
+    {
+      "after_sha256": "bb9d7dd1ac766c00826346e03e1ecf73854536bd286310d43605cf62e03980bf",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/SendovBoundary.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Polynomial.eval_prod_X_sub_C",
+      "owner_file": "ReasLib/Algebra/Polynomial/FactorIdentities.lean",
+      "source_name": "Sendov.Classical.eval_prod_at"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.eval_derivative_prod_X_sub_C",
+      "owner_file": "ReasLib/Algebra/Polynomial/FactorIdentities.lean",
+      "source_name": "Sendov.Classical.eval_deriv_prod_at"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.half_le_re_inv_one_sub",
+      "owner_file": "ReasLib/Analysis/Complex/UnitDisk.lean",
+      "source_name": "Sendov.Classical.half_le_re_inv_one_sub"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.eq_one_of_re_eq_one_of_norm_le_one",
+      "owner_file": "ReasLib/Analysis/Complex/UnitDisk.lean",
+      "source_name": "Sendov.Classical.eq_one_of_re_eq_one_of_norm_le_one"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.all_zero_of_le_zero_le_of_sum_eq_zero",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.eq_zero_of_sum_eq_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.sum_le_card_nsmul",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.sum_le_card_mul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.card_nsmul_le_sum",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.card_mul_le_sum"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "Sendov.Classical.sum_map_one_sub_re"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.sum_inv_eq_two_mul_of_prod_eq_natCast",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.boundary_reciprocal"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.eq_one_of_mem_of_sum_eq_two_mul_reciprocal",
+      "owner_file": "ReasLib/Analysis/Complex/ReciprocalSums.lean",
+      "source_name": "Sendov.Classical.all_q_eq_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.rubinstein_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/SendovBoundary.lean",
+      "source_name": "Sendov.Classical.rubinstein_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sendov_boundary_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/SendovBoundary.lean",
+      "source_name": "Sendov.Classical.sendov_boundary_one"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Boundary",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "fa331420a738f42a42a732b80d918978840491294e55fda04ac6a32096351a5c",
+  "source_digest_before": "53c300d5c90977661628565f318a7597d14af5be4703cc4760c353cef0d6114e",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Boundary.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Boundary.lean",
+      "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "ReasLib/Algebra/Polynomial/FactorIdentities.lean",
+      "ReasLib/Analysis/Complex/ReciprocalSums.lean",
+      "ReasLib/Analysis/Complex/UnitDisk.lean",
+      "ReasLib/Analysis/Polynomial/SendovBoundary.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

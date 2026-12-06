@@ -31,6 +31,13 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
+/-- Evaluating a product of linear factors `X - C w` at `u` gives the product
+of the differences `u - w`, with multiplicities. -/
+lemma eval_prod_X_sub_C (u : R) (s : Multiset R) :
+    ((s.map (fun w => X - C w)).prod).eval u = (s.map (fun w => u - w)).prod := by
+  rw [eval_multiset_prod, Multiset.map_map]
+  exact congrArg Multiset.prod (Multiset.map_congr rfl fun w _ => by simp)
+
 /-- At zero, a product of linear factors equals the product of their roots
 multiplied by `(-1)` to the number of factors. -/
 lemma eval_prod_X_sub_C_zero (z : Multiset R) :
@@ -52,8 +59,7 @@ theorem eval_derivative_prod_X_sub_C (u : R) (s : Multiset R) :
     simp only [Multiset.map_cons, Multiset.prod_cons, derivative_mul, derivative_sub,
       derivative_X, derivative_C, sub_zero, one_mul, eval_add, eval_mul, eval_sub, eval_X,
       eval_C]
-    rw [ih, sumEraseProd_cons, eval_multiset_prod, Multiset.map_map]
-    simp
+    rw [ih, eval_prod_X_sub_C, sumEraseProd_cons]
 
 /-- At zero, the derivative of a product of linear factors is the erasure sum of the
 root multiset times `-((-1) ^ z.card)`. This includes zero and repeated roots and the empty product. -/

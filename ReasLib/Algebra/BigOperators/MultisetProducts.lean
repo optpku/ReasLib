@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Multiset
 public import Mathlib.Algebra.Field.Defs
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Multiset product identities
@@ -65,6 +66,25 @@ theorem prod_mul_sum_inv {K : Type*} [Field K] (s : Multiset K)
       (v * t.prod) * v⁻¹ + (v * t.prod) * (t.map (fun w => w⁻¹)).sum =
           (v * v⁻¹) * t.prod + v * (t.prod * (t.map (fun w => w⁻¹)).sum) := by ac_rfl
       _ = _ := by rw [mul_inv_cancel₀ hv, one_mul]
+
+/-- Let `Zs` and `Qi` be multisets of nonzero field elements and let the cast of `n`
+be nonzero. If the product of `Zs` equals `n` times the product of `Qi` and twice the
+erasure sum of `Zs` equals `n` times the erasure sum of `Qi`, the reciprocal sum of
+`Qi` equals twice that of `Zs`. -/
+theorem sum_inv_eq_two_mul_of_prod_eq_natCast {K : Type*} [Field K]
+    {n : ℕ} {Zs Qi : Multiset K} (hn0 : (n : K) ≠ 0)
+    (hZ : ∀ u ∈ Zs, u ≠ 0) (hQ : ∀ u ∈ Qi, u ≠ 0)
+    (hI : Zs.prod = (n : K) * Qi.prod)
+    (hII : 2 * sumEraseProd Zs = (n : K) * sumEraseProd Qi) :
+    (Qi.map (fun u => u⁻¹)).sum = 2 * (Zs.map (fun u => u⁻¹)).sum := by
+  have hQ0 : Qi.prod ≠ 0 := Multiset.prod_ne_zero fun h => hQ 0 h rfl
+  have h1 := prod_mul_sum_inv Zs hZ
+  have h2 := prod_mul_sum_inv Qi hQ
+  have h : (n : K) * Qi.prod * (2 * (Zs.map (fun u => u⁻¹)).sum)
+      = (n : K) * Qi.prod * (Qi.map (fun u => u⁻¹)).sum := by
+    linear_combination (-2 * (Zs.map (fun u => u⁻¹)).sum) * hI
+      + 2 * h1 + hII - (n : K) * h2
+  exact (mul_left_cancel₀ (mul_ne_zero hn0 hQ0) h).symm
 
 /-- Multiplying every mapped entry by a constant multiplies the product by that
 constant to the power of the multiset cardinality. -/

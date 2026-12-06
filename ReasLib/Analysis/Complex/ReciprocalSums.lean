@@ -8,7 +8,9 @@ module
 
 public import ReasLib.Algebra.BigOperators.MultisetProducts
 public import ReasLib.Analysis.Complex.InverseConjugate
+import ReasLib.Analysis.Complex.UnitDisk
 public import ReasLib.Analysis.Normed.MultisetProducts
+import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -172,5 +174,56 @@ theorem norm_mul_sumEraseProd_sub_le_of_centroid {n : ℕ} (hn : 2 ≤ n) {a x y
         _ = (n : ℝ) * (1 - (‖q.prod‖ * ‖z.prod‖) ^ 2) := by ring
     rw [div_mul_eq_mul_div, le_div_iff₀ hn1]
     linarith [hstep]
+
+
+/-- Suppose `qs` and `zs` are multisets in the closed unit disk of the same size,
+`1` is absent from `zs`, and the sum of `qs` is twice the sum of the reciprocals
+of `1 - w` for `w` in `zs`. The real part of the common sum is both at most and
+at least the common cardinality, so every member of `qs` equals `1`. -/
+theorem eq_one_of_mem_of_sum_eq_two_mul_reciprocal {N : ℕ} {qs zs : Multiset ℂ}
+    (hqcard : qs.card = N) (hzcard : zs.card = N)
+    (hq1 : ∀ v ∈ qs, ‖v‖ ≤ 1) (hz1 : ∀ w ∈ zs, ‖w‖ ≤ 1) (hzne : ∀ w ∈ zs, w ≠ 1)
+    (hBR : qs.sum = 2 * (zs.map (fun w => ((1 : ℂ) - w)⁻¹)).sum) :
+    ∀ v ∈ qs, v = 1 := by
+  have hre_le : ∀ v ∈ qs, v.re ≤ 1 := fun v hv => (Complex.re_le_norm v).trans (hq1 v hv)
+  have hupper : (qs.map (fun v => v.re)).sum ≤ (N : ℝ) := by
+    have h := Multiset.sum_le_card_nsmul (qs.map (fun v => v.re)) 1 (by
+      intro r hr
+      obtain ⟨v, hv, rfl⟩ := Multiset.mem_map.1 hr
+      exact hre_le v hv)
+    simpa only [Multiset.card_map, hqcard, nsmul_eq_mul, mul_one] using h
+  have hlower : (N : ℝ) ≤ (qs.map (fun v => v.re)).sum := by
+    have h := Multiset.card_nsmul_le_sum (a := (1 : ℝ) / 2)
+      (s := zs.map (fun w => (((1 : ℂ) - w)⁻¹).re)) (by
+        intro r hr
+        obtain ⟨w, hw, rfl⟩ := Multiset.mem_map.1 hr
+        exact half_le_re_inv_one_sub (hz1 w hw) (hzne w hw))
+    rw [Multiset.card_map, hzcard, nsmul_eq_mul] at h
+    have hre : (qs.map (fun v => v.re)).sum
+        = 2 * (zs.map (fun w => (((1 : ℂ) - w)⁻¹).re)).sum := by
+      calc
+        (qs.map (fun v => v.re)).sum = qs.sum.re :=
+          (map_multiset_sum Complex.reAddGroupHom qs).symm
+        _ = 2 * (zs.map (fun w => ((1 : ℂ) - w)⁻¹)).sum.re := by
+          rw [hBR]
+          simp [Complex.mul_re]
+        _ = _ := by
+          congr 1
+          simpa only [Complex.coe_reAddGroupHom, Multiset.map_map, Function.comp_def] using
+            map_multiset_sum Complex.reAddGroupHom (zs.map (fun w => ((1 : ℂ) - w)⁻¹))
+    rw [hre]
+    linarith
+  have heq : (qs.map (fun v => 1 - v.re)).sum = 0 := by
+    rw [Multiset.sum_map_sub, Multiset.map_const', Multiset.sum_replicate, nsmul_eq_mul,
+      hqcard, mul_one]
+    linarith
+  intro v hv
+  refine eq_one_of_re_eq_one_of_norm_le_one ?_ (hq1 v hv)
+  have hzero := Multiset.all_zero_of_le_zero_le_of_sum_eq_zero
+    (s := qs.map (fun v => 1 - v.re)) (by
+      intro r hr
+      obtain ⟨u, hu, rfl⟩ := Multiset.mem_map.1 hr
+      exact sub_nonneg.mpr (hre_le u hu)) heq (1 - v.re) (Multiset.mem_map_of_mem _ hv)
+  linarith
 
 end Complex
