@@ -1,7 +1,9 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, Terence Tao, sendov
+ReasBook module-path adaptation: Chengliang Tan.
 -/
 
 module
@@ -18,6 +20,10 @@ Completing the square bounds `r * a - r² / (2 * L)` above by
 `L * a² / 2` when `L > 0`. If `t * A + t² * B` is nonnegative for
 all sufficiently small positive `t` and `B ≥ 0`, then the linear
 coefficient `A` is nonnegative.
+
+For the normalized quadratic `1 - 2ct + At²`, completing the square gives
+nonnegativity under `c² ≤ A`. Its endpoint values and coefficient inequalities
+also give bounds by one, by a line, and by its value at one.
 -/
 
 public section
@@ -85,5 +91,62 @@ lemma nonneg_of_nonneg_small_mul_add_sq_mul {A B t0 : ℝ}
       simpa [hrewrite] using this
     exact lt_of_le_of_lt hle hlt'
   exact (not_le_of_gt hlt) hineq_t
+
+/-- The normalized real quadratic `1 - 2ct + At²`. -/
+@[expose] noncomputable def normalizedQuadratic (c A t : ℝ) : ℝ :=
+  1 - 2 * c * t + A * t ^ 2
+
+/-- Completing the square writes the normalized quadratic as `(1 - ct)² + (A - c²)t²`. -/
+lemma normalizedQuadratic_eq_sq_add (c A t : ℝ) :
+    normalizedQuadratic c A t = (1 - c * t) ^ 2 + (A - c ^ 2) * t ^ 2 := by
+  simp only [normalizedQuadratic]
+  ring
+
+/-- The normalized quadratic has value one at zero for any coefficients. -/
+lemma normalizedQuadratic_zero (c A : ℝ) : normalizedQuadratic c A 0 = 1 := by
+  simp [normalizedQuadratic]
+
+/-- The normalized quadratic has value `1 - 2c + A` at one for any coefficients. -/
+lemma normalizedQuadratic_one (c A : ℝ) : normalizedQuadratic c A 1 = 1 - 2 * c + A := by
+  simp [normalizedQuadratic]
+
+variable {c A t : ℝ}
+
+/-- If `c² ≤ A`, the completed-square expression is nonnegative at every real `t`. -/
+lemma normalizedQuadratic_nonneg (hfeas : c ^ 2 ≤ A) (t : ℝ) :
+    0 ≤ normalizedQuadratic c A t := by
+  rw [normalizedQuadratic_eq_sq_add]
+  exact add_nonneg (sq_nonneg _) (mul_nonneg (sub_nonneg.mpr hfeas) (sq_nonneg _))
+
+/-- If `c ≥ 0` and the value at one is at most one, the normalized quadratic is at most one
+on `[0, 1]`. The endpoint bound gives `A ≤ 2c`. On this interval `At` is at most `A` for
+`A ≥ 0` and at most zero for `A ≤ 0`. -/
+lemma normalizedQuadratic_le_one (hc : 0 ≤ c) (hB : normalizedQuadratic c A 1 ≤ 1)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : normalizedQuadratic c A t ≤ 1 := by
+  have hAc : A - 2 * c ≤ 0 := by
+    rw [normalizedQuadratic_one] at hB
+    linarith
+  have hAt : A * t - 2 * c ≤ 0 := by
+    rcases le_total 0 A with h | h
+    · nlinarith [mul_le_of_le_one_right h ht1]
+    · nlinarith [mul_nonneg ht0 (neg_nonneg.2 h)]
+  simp only [normalizedQuadratic]
+  nlinarith [mul_nonneg ht0 (neg_nonneg.2 hAt)]
+
+/-- If `t ≥ 0` and `At ≤ c`, the normalized quadratic lies below the line `1 - ct`.
+For `A > 0`, the coefficient inequality places `t` at or to the left of the vertex. -/
+lemma normalizedQuadratic_le_chord (ht0 : 0 ≤ t) (ht : A * t ≤ c) :
+    normalizedQuadratic c A t ≤ 1 - c * t := by
+  simp only [normalizedQuadratic]
+  nlinarith [mul_nonneg ht0 (sub_nonneg.2 ht)]
+
+/-- If `A ≥ 0`, `c ≤ At`, and `t ≤ 1`, the normalized quadratic at `t` is at most
+its value at one. For `A > 0`, the coefficient inequality places `t` on the increasing
+side of the vertex, including the vertex itself. -/
+lemma normalizedQuadratic_le_at_one (hA : 0 ≤ A) (ht : c ≤ A * t) (ht1 : t ≤ 1) :
+    normalizedQuadratic c A t ≤ normalizedQuadratic c A 1 := by
+  have hkey : 0 ≤ A * (1 + t) - 2 * c := by nlinarith [ht, hA, ht1]
+  simp only [normalizedQuadratic]
+  nlinarith [mul_nonneg (sub_nonneg.2 ht1) hkey]
 
 end Real

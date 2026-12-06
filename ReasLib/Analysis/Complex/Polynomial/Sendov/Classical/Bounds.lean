@@ -8,12 +8,14 @@ ReasBook module-path adaptation: Chengliang Tan.
 module
 
 public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Defs
+public import ReasLib.Algebra.Order.Ring.Quadratic
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.SpecialFunctions.QuadraticPowers
 
 /-!
 # Bounds for the classical Sendov reduction
@@ -38,12 +40,17 @@ lemma M_pos (hn : 2 ≤ n) : 0 < M n := by
 /-- The denominator `3 + α` is positive for nonnegative real `α`. -/
 lemma three_add_pos (hα : 0 ≤ α) : (0 : ℝ) < 3 + α := by linarith
 
+/-- The quadratic `Q n α` uses `c n α` and `A n α` as the coefficients of the
+normalized quadratic. -/
+lemma Q_eq_normalizedQuadratic (n : ℕ) (α t : ℝ) :
+    Q n α t = Real.normalizedQuadratic (c n α) (A n α) t := rfl
+
 /-- The quadratic `Q n α t` is the square of `1 - c n α * t` plus
 `t ^ 2` weighted by the feasibility gap `A n α - c n α ^ 2`. -/
 lemma Q_eq (n : ℕ) (α t : ℝ) :
     Q n α t = (1 - c n α * t) ^ 2 + (A n α - c n α ^ 2) * t ^ 2 := by
-  simp only [Q]
-  ring
+  rw [Q_eq_normalizedQuadratic]
+  exact Real.normalizedQuadratic_eq_sq_add (c n α) (A n α) t
 
 /-- The feasibility inequality `c n α ^ 2 ≤ A n α` forces the squared-radius
 coefficient `A n α` to be nonnegative. -/
@@ -63,8 +70,8 @@ lemma alpha_le_half_M (hn : 2 ≤ n) (hfeas : c n α ^ 2 ≤ A n α) : α ≤ M 
 /-- Under the feasibility inequality `c n α ^ 2 ≤ A n α`, the completed-square
 expression for `Q n α t` is nonnegative for every real `t`. -/
 lemma Q_nonneg (hfeas : c n α ^ 2 ≤ A n α) (t : ℝ) : 0 ≤ Q n α t := by
-  rw [Q_eq]
-  exact add_nonneg (sq_nonneg _) (mul_nonneg (by linarith) (sq_nonneg _))
+  rw [Q_eq_normalizedQuadratic]
+  exact Real.normalizedQuadratic_nonneg hfeas t
 
 /-- For `2 ≤ n` and `0 ≤ α`, the normalized quadratic at `t = 1` equals
 `α / (3 + α)`. -/
@@ -84,15 +91,8 @@ lemma Q_le_one (hn : 2 ≤ n) (hα : 0 ≤ α) (hc : 0 ≤ c n α)
   have hB : Q n α 1 ≤ 1 := by
     rw [Q_one hn hα, div_le_one (three_add_pos hα)]
     linarith
-  have hAc : A n α - 2 * c n α ≤ 0 := by
-    simp only [Q] at hB
-    linarith
-  have h5 : A n α * t - 2 * c n α ≤ 0 := by
-    rcases le_total 0 (A n α) with h | h
-    · nlinarith [mul_le_of_le_one_right h ht1]
-    · nlinarith [mul_nonneg ht0 (neg_nonneg.2 h)]
-  simp only [Q]
-  nlinarith [mul_nonneg ht0 (neg_nonneg.2 h5)]
+  rw [Q_eq_normalizedQuadratic] at hB ⊢
+  exact Real.normalizedQuadratic_le_one hc hB ht0 ht1
 
 /-- If `2 ≤ n` and `0 ≤ α ≤ M n / 2`, then `c n α` is positive. The
 half-degree bound gives `c n α ≥ (1 - α / (3 + α)) / 2 > 0`. -/
@@ -112,11 +112,8 @@ lemma c_pos_of_le_half_M (hn : 2 ≤ n) (hα : 0 ≤ α) (hhalf : α ≤ M n / 2
 is continuous on ℝ when `e` is nonnegative, hence interval integrable. -/
 lemma continuous_rpow_integrand (n : ℕ) (α : ℝ) {e : ℝ} (he : 0 ≤ e) :
     Continuous fun t : ℝ => t ^ 3 * Q n α t ^ e := by
-  have hQ : Continuous fun t : ℝ => Q n α t := by
-    simp only [Q]
-    fun_prop
-  have h3 : Continuous fun t : ℝ => t ^ 3 := by fun_prop
-  exact h3.mul ((Real.continuous_rpow_const he).comp hQ)
+  simpa only [Q_eq_normalizedQuadratic] using
+    Real.continuous_pow_mul_normalizedQuadratic_rpow (c n α) (A n α) 3 he
 
 /-- For `2 ≤ n` and `0 ≤ α`, an upper bound `J` on the interval integral
 in `R n α` gives the corresponding upper bound on `R n α` by multiplication with
