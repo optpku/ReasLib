@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "63886b153dbcaf61ca193c1d55ea91856c9ddef5d92c16fa720fe64c25d61e2e",
+      "before_sha256": "c5276a0eb2f8a877ce75d67ab59d09fa34d5837653ffe15dd899ce5892338b93",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Counterexample/Factor.lean"
+    },
+    {
+      "after_sha256": "944271cebde8546c404820b8e596f25ee6f102d5a321cf43b4e684563e4c327a",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/RootFactorization.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Polynomial.exists_unitDisk_root_factorization",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootFactorization.lean",
+      "source_name": "Sendov.Classical.exists_root_multiset"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.exists_reciprocal_derivative_factorization",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootFactorization.lean",
+      "source_name": "Sendov.Classical.exists_crit_multiset"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Counterexample.Factor",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "63886b153dbcaf61ca193c1d55ea91856c9ddef5d92c16fa720fe64c25d61e2e",
+  "source_digest_before": "c5276a0eb2f8a877ce75d67ab59d09fa34d5837653ffe15dd899ce5892338b93",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Counterexample/Factor.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Counterexample/Factor.lean",
+      "ReasLib/Analysis/Polynomial/RootFactorization.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
