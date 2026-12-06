@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Zichen Wang
+Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -141,5 +141,58 @@ theorem exists_contDiff_one_on_tsupport {d : ℕ}
   -- Equality on a neighborhood of the support restricts to equality on the support.
   intro x hx
   exact Filter.Eventually.self_of_nhdsSet hη_one x hx
+
+/-- For a compact subset `K` of an open Euclidean domain `Ω`, there is a smooth scalar
+cutoff valued in `[0, 1]` that equals `1` on `K` and has compact topological support
+contained in `Ω`. -/
+theorem exists_compact_contDiff_one_on {d : ℕ}
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {K : Set (EuclideanSpace ℝ (Fin d))}
+    (hK_compact : IsCompact K)
+    (hsub : K ⊆ (Ω : Set (EuclideanSpace ℝ (Fin d)))) :
+    ∃ η : EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ ∞ η ∧
+      HasCompactSupport η ∧
+      tsupport η ⊆ (Ω : Set (EuclideanSpace ℝ (Fin d))) ∧
+      Set.EqOn η 1 K ∧
+      (∀ x, η x ∈ Set.Icc (0 : ℝ) 1) := by
+  obtain ⟨L, hL_compact, hKL, hL_subset⟩ :=
+    exists_compact_between hK_compact Ω.2 hsub
+  obtain ⟨U, hU_open, hKU, hUclosure_subset⟩ :=
+    normal_exists_closure_subset hK_compact.isClosed isOpen_interior hKL
+  obtain ⟨η, hη_smooth, hη_range, hη_support, hη_one⟩ :=
+    exists_contMDiff_support_eq_eq_one_iff
+      (I := modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin d)))
+      hU_open hK_compact.isClosed hKU
+  refine ⟨η, hη_smooth.contDiff, ?_, ?_, ?_, fun x ↦ hη_range ⟨x, rfl⟩⟩
+  · -- The refined open neighborhood has compact closure inside `Ω`.
+    have hclosure_compact : IsCompact (closure U) := by
+      refine hL_compact.of_isClosed_subset isClosed_closure ?_
+      exact hUclosure_subset.trans interior_subset
+    have htsupport_compact : IsCompact (tsupport η) := by
+      simpa [tsupport, hη_support] using hclosure_compact
+    exact HasCompactSupport.intro htsupport_compact fun x hx ↦ image_eq_zero_of_notMem_tsupport hx
+  · -- The cutoff support sits in the compact neighborhood chosen inside `Ω`.
+    simpa [tsupport, hη_support] using
+      hUclosure_subset.trans (interior_subset.trans hL_subset)
+  · -- On `K`, the support-equals-one theorem gives the desired identity.
+    intro x hx
+    exact (hη_one x).1 hx
+
+/-- A compactly supported function supported in `Ω`
+admits a smooth scalar cutoff that is identically `1` on its topological support
+and whose own topological support is compactly contained in `Ω`. -/
+theorem exists_compact_contDiff_one_on_tsupport {d : ℕ}
+    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    {u : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+    (hu_compact : HasCompactSupport u)
+    (hsub : tsupport u ⊆ (Ω : Set (EuclideanSpace ℝ (Fin d)))) :
+    ∃ η : EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ ∞ η ∧
+      HasCompactSupport η ∧
+      tsupport η ⊆ (Ω : Set (EuclideanSpace ℝ (Fin d))) ∧
+      Set.EqOn η 1 (tsupport u) ∧
+      (∀ x, η x ∈ Set.Icc (0 : ℝ) 1) := by
+  exact exists_compact_contDiff_one_on hu_compact.isCompact hsub
 
 end SmoothCutoff

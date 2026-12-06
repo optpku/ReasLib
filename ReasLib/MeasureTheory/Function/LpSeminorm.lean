@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang, ReasBook Team
 -/
 
 module
@@ -61,6 +61,29 @@ theorem eLpNorm_sub_smul_le_of_eqOn_tsupport
     _ ≤ ‖u x - ψ₀ x‖ := by
       have hηx : ‖η x‖ ≤ 1 := by simpa only [Real.norm_eq_abs] using hη_norm x
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hηx (norm_nonneg (u x - ψ₀ x))
+
+/-- For `p = 1`, an `eLpNorm` bound is the same as
+an ordinary integral bound on the pointwise norm once the difference field is
+known to be integrable. -/
+lemma integral_norm_le_of_eLpNorm_one_le
+    {α : Type*} [MeasurableSpace α]
+    {μ : MeasureTheory.Measure α}
+    {F : Type*} [NormedAddCommGroup F]
+    {h : α → F} {ε : ℝ}
+    (hhInt : MeasureTheory.Integrable h μ)
+    (hε : 0 ≤ ε)
+    (hh : MeasureTheory.eLpNorm h 1 μ ≤ ENNReal.ofReal ε) :
+    ∫ x, ‖h x‖ ∂μ ≤ ε := by
+  -- Rewrite the `p = 1` seminorm as the lintegral of the norm and then back as a real integral.
+  have hnonneg : 0 ≤ᵐ[μ] fun x ↦ ‖h x‖ := Filter.Eventually.of_forall fun x ↦ norm_nonneg _
+  have hrewrite :
+      ENNReal.ofReal (∫ x, ‖h x‖ ∂μ) = MeasureTheory.eLpNorm h 1 μ := by
+    rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+    simpa using MeasureTheory.ofReal_integral_eq_lintegral_ofReal hhInt.norm hnonneg
+  have hbound :
+      ENNReal.ofReal (∫ x, ‖h x‖ ∂μ) ≤ ENNReal.ofReal ε := by
+    simpa [hrewrite] using hh
+  exact (ENNReal.ofReal_le_ofReal_iff hε).mp hbound
 
 universe u
 
