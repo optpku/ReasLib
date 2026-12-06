@@ -1,0 +1,57 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "11bf2797bac599d43696f569227bc18240929d2d49385a4c59ba37f3671dc845",
+      "before_sha256": "1c181533f203c0f9f848d1813630f3ddcc7a18264d8553a0156643a344ea67e2",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_30/ExpectedObjective.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdGcv.gcvAdmissibleIndexSet",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdGcv.gcvAdmissibleIndexSet"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdGcv.mem_gcvAdmissibleIndexSet_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdGcv.mem_gcvAdmissibleIndexSet_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdGcv.gcvAdmissibleIndexSet_subset_admissibleIndexSet",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdGcv.gcvAdmissibleIndexSet_subset_admissibleIndexSet"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdGcv.expectedObjective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdGcv.expectedObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdGcv.expectedObjective_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdGcv.expectedObjective_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_30.ExpectedObjective",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "11bf2797bac599d43696f569227bc18240929d2d49385a4c59ba37f3671dc845",
+  "source_digest_before": "1c181533f203c0f9f848d1813630f3ddcc7a18264d8553a0156643a344ea67e2",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_30/ExpectedObjective.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_30/ExpectedObjective.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
