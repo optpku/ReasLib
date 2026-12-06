@@ -32,6 +32,8 @@ The proof takes Radon–Nikodym derivatives of signed measures obtained by
 testing the functional on indicators in finite-measure pieces, then
 assembles them into a global density. For a finite measure, evaluating the
 functional on unit indicators also defines a global signed measure directly.
+The resulting density gives surjectivity for the pairing at any supplied
+pair of finite Hölder-conjugate exponents.
 -/
 
 open MeasureTheory ENNReal
@@ -3236,5 +3238,44 @@ public theorem memLp_conjugate_of_unitIndicator (hp : p ≠ ∞) (hq : q ≠ ∞
   refine ⟨(hgm.norm.pow_const _).aestronglyMeasurable, ?_⟩
   change (∫⁻ x, ‖‖g x‖ ^ q.toReal‖ₑ ∂μ) < ∞
   simpa only [← ofReal_norm, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)] using hfinite
+
+/-- On a finite measure space, every continuous real-linear functional on `Lp`
+for `1 < p < ∞` is integration against a function in `Lq`, where `q` is
+the supplied finite Hölder conjugate of `p`. -/
+public theorem surjective_mul_lpPairing_of_isFiniteMeasure [Fact (1 ≤ q)]
+    [p.HolderConjugate q] (hp : p ≠ ∞) (hq : q ≠ ∞)
+    (hpq : p.toReal.HolderConjugate q.toReal) :
+    Function.Surjective ((ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p) := by
+  intro ℓ
+  obtain ⟨g, hgm, hg, hrep⟩ := exists_integrable_density_on_indicators μ p hp ℓ
+  have hgq : MemLp g q μ := memLp_conjugate_of_unitIndicator μ p q hp hq hpq ℓ hgm hg hrep
+  let J : StrongDual ℝ (Lp ℝ p μ) :=
+    (ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p (hgq.toLp g)
+  refine ⟨hgq.toLp g, ?_⟩
+  have hsimple : ∀ f : SimpleFunc α ℝ,
+      J ((f.memLp_of_isFiniteMeasure p μ).toLp f) =
+        ℓ ((f.memLp_of_isFiniteMeasure p μ).toLp f) := by
+    intro f
+    rw [apply_simpleFunc_eq_integral_of_unitIndicator μ p ℓ hg hrep f]
+    change (ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p (hgq.toLp g)
+      ((f.memLp_of_isFiniteMeasure p μ).toLp f) = _
+    rw [ContinuousLinearMap.lpPairing_eq_integral]
+    apply integral_congr_ae
+    filter_upwards [hgq.coeFn_toLp, (f.memLp_of_isFiniteMeasure p μ).coeFn_toLp]
+      with x hx hy
+    simpa only [ContinuousLinearMap.mul_apply', hx, hy] using mul_comm (g x) (f x)
+  apply ContinuousLinearMap.ext
+  intro f
+  refine (Lp.simpleFunc.denseRange (E := ℝ) (μ := μ) hp).induction_on
+    (p := fun f ↦ J f = ℓ f) f (isClosed_eq J.continuous ℓ.continuous) ?_
+  intro s
+  let t := Lp.simpleFunc.toSimpleFunc s
+  have hs : ((t.memLp_of_isFiniteMeasure p μ).toLp t : Lp ℝ p μ) =
+      (s : Lp ℝ p μ) := by
+    have h := congrArg (fun t : Lp.simpleFunc ℝ p μ ↦ (t : Lp ℝ p μ))
+      (Lp.simpleFunc.toLp_toSimpleFunc s)
+    simpa only [Lp.simpleFunc.toLp_eq_toLp] using h
+  rw [← hs]
+  exact hsimple t
 
 end ContinuousLinearMap
