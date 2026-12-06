@@ -122,4 +122,28 @@ lemma bias_ratio_of_scaled_limits {ι : Type*} {l : Filter ι} {α B₂ B₃ : �
   filter_upwards [hα] with n hn
   exact mul_div_mul_left _ _ (Real.rpow_pos_of_pos hn u).ne'
 
+/-- A ratio with eventually nonnegative numerator and positive denominator tends
+to one if it eventually zeros the balance and the balance has the strict sign
+of `t - 1` uniformly outside every sufficiently small neighborhood of one. -/
+lemma div_tendsto_one_of_eventual_sign_gap
+    {ι : Type*} {l : Filter ι} {α β : ι → ℝ} {B : ι → ℝ → ℝ}
+    (h_alpha_nonneg : ∀ᶠ n in l, 0 ≤ α n)
+    (h_beta_pos : ∀ᶠ n in l, 0 < β n)
+    (h_balance_zero : ∀ᶠ n in l, B n (α n / β n) = 0)
+    (h_sign_gap : ∀ ε : ℝ, 0 < ε → ε < 1 →
+      ∀ᶠ n in l, ∀ t : ℝ, 0 ≤ t → ε ≤ dist t 1 → 0 < (t - 1) * B n t) :
+    Tendsto (fun n ↦ α n / β n) l (𝓝 1) := by
+  refine Metric.tendsto_nhds.2 ?_
+  intro ε hε
+  let δ : ℝ := min ε (1 / 2)
+  have hδ_pos : 0 < δ := lt_min hε (by norm_num)
+  have hδ_lt_one : δ < 1 := lt_of_le_of_lt (min_le_right _ _) (by norm_num)
+  filter_upwards [h_alpha_nonneg, h_beta_pos, h_balance_zero,
+    h_sign_gap δ hδ_pos hδ_lt_one] with n hα hβ hzero hgap
+  have hdist : dist (α n / β n) 1 < δ := by
+    by_contra! hfar
+    have hstrict := hgap (α n / β n) (div_nonneg hα hβ.le) hfar
+    simp [hzero] at hstrict
+  exact lt_of_lt_of_le hdist (min_le_left _ _)
+
 end TikhonovEstimation

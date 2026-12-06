@@ -10,6 +10,7 @@ public import ReasLib.Analysis.InverseProblems.Tikhonov.DiscrepancyConstants
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Data.PNat.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # The discrepancy principle for Tikhonov regularization
@@ -82,6 +83,17 @@ theorem isTikhonovDiscrepancyParameterFamily_iff
         IsTikhonovDiscrepancyParameter K d Rtikh σ n (alphaDiscrep n) := by
   -- The family owner is definitionally pointwise.
   rfl
+
+/-- A discrepancy parameter family specified at each positive sample size
+is eventually nonnegative along the natural numbers. -/
+lemma discrepancyParameterFamily_eventually_nonneg
+    {K : ℕ → H →L[ℝ] F} {d : ℕ → F} {Rtikh : ℕ → ℝ → F →L[ℝ] H}
+    {σ : ℝ} {alphaDiscrep : ℕ → ℝ}
+    (h_alphaDiscrep : IsTikhonovDiscrepancyParameterFamily K d Rtikh σ alphaDiscrep) :
+    ∀ᶠ n : ℕ in Filter.atTop, 0 ≤ alphaDiscrep n := by
+  filter_upwards [Filter.Ici_mem_atTop 1] with n hn
+  exact ((isTikhonovDiscrepancyParameterFamily_iff K d Rtikh σ alphaDiscrep).mp
+    h_alphaDiscrep ⟨n, lt_of_lt_of_le Nat.zero_lt_one hn⟩).1
 
 end DiscrepancyEquation
 
