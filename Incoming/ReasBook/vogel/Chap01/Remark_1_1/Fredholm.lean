@@ -6,45 +6,33 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import ReasLib.Analysis.InverseProblems.Fredholm
 
-public section
+/-!
+# Fredholm blur and midpoint quadrature
+
+The one-dimensional first-kind Fredholm operator on `[0, 1]` integrates
+the input against a difference kernel. The Gaussian kernel has independent
+amplitude and width, and its midpoint-quadrature matrix weights each sample
+by the grid spacing.
+-/
 
 open scoped Interval
 
-noncomputable section
+/- vogel | Chap01.Remark_1_1 | ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Remark_1_1.Fredholm -/
+#check (_root_.Fredholm1D.operator : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ)
 
-namespace Fredholm1D
+#check (_root_.Fredholm1D.operator_apply : ∀ (k f : ℝ → ℝ) (x : ℝ),
+  _root_.Fredholm1D.operator k f x = ∫ t in (0 : ℝ)..1, k (x - t) * f t)
 
-/-- The one-dimensional Fredholm first-kind blur operator on `[0, 1]`. -/
-@[expose] def operator (k f : ℝ → ℝ) : ℝ → ℝ :=
-  fun x ↦ ∫ t in (0 : ℝ)..1, k (x - t) * f t
+#check (_root_.Fredholm1D.gaussianKernel : ℝ → ℝ → ℝ → ℝ)
 
-/-- Pointwise formula for `Fredholm1D.operator`. -/
-theorem operator_apply (k f : ℝ → ℝ) (x : ℝ) :
-    operator k f x = ∫ t in (0 : ℝ)..1, k (x - t) * f t := rfl
+#check (_root_.Fredholm1D.gaussianKernel_apply : ∀ (C γ x : ℝ),
+  _root_.Fredholm1D.gaussianKernel C γ x = C * Real.exp (-(x ^ 2) / (2 * γ ^ 2)))
 
-/-- The Gaussian blur kernel from the source model. -/
-@[expose] def gaussianKernel (C γ : ℝ) : ℝ → ℝ :=
-  fun x ↦ C * Real.exp (-(x ^ 2) / (2 * γ ^ 2))
+#check (_root_.Fredholm1D.midpointMatrix : (n : ℕ) → ℝ → ℝ → Matrix (Fin n) (Fin n) ℝ)
 
-/-- Pointwise formula for `Fredholm1D.gaussianKernel`. -/
-theorem gaussianKernel_apply (C γ x : ℝ) :
-    gaussianKernel C γ x = C * Real.exp (-(x ^ 2) / (2 * γ ^ 2)) := rfl
-
-/-- The midpoint-quadrature matrix associated with the Gaussian blur kernel. -/
-@[expose] def midpointMatrix (n : ℕ) (C γ : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
-  fun i j ↦
-    let h : ℝ := 1 / n
-    h * C * Real.exp (-((((((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)) * h) ^ 2) / (2 * γ ^ 2)))
-
-/-- Entrywise formula for `Fredholm1D.midpointMatrix`. -/
-theorem midpointMatrix_apply (n : ℕ) (C γ : ℝ) (i j : Fin n) :
-    midpointMatrix n C γ i j =
+#check (_root_.Fredholm1D.midpointMatrix_apply : ∀ (n : ℕ) (C γ : ℝ) (i j : Fin n),
+  _root_.Fredholm1D.midpointMatrix n C γ i j =
       let h : ℝ := 1 / n
-      h * C * Real.exp (-((((((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)) * h) ^ 2) / (2 * γ ^ 2))) := rfl
-
-end Fredholm1D
+      h * C * Real.exp (-((((((i : ℕ) : ℝ) - ((j : ℕ) : ℝ)) * h) ^ 2) / (2 * γ ^ 2))))
