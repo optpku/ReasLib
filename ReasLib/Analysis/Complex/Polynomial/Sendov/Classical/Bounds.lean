@@ -108,6 +108,34 @@ lemma c_pos_of_le_half_M (hn : 2 ≤ n) (hα : 0 ≤ α) (hhalf : α ≤ M n / 2
   simp only [c]
   linarith
 
+/-- For `2 ≤ n` and `0 ≤ α`, the coefficient `c n α` is at most one. If it is also
+positive, the zero `1 / c n α` of the chord lies at or beyond `1`. -/
+lemma c_le_one (hn : 2 ≤ n) (hα : 0 ≤ α) : c n α ≤ 1 := by
+  have hM : 0 < M n := M_pos hn
+  have h3 : (0 : ℝ) < 3 + α := three_add_pos hα
+  simp only [c]
+  have h1 : 0 ≤ α / M n := by positivity
+  have h2 : 0 ≤ α / (2 * (3 + α)) := by positivity
+  linarith
+
+/-- For `101 ≤ n` and `0 ≤ α ≤ 17`, the coefficient `c n α` is at least
+`81 / 200` and hence positive. -/
+lemma c_ge_of_large (hn : 101 ≤ n) (hα : 0 ≤ α) (hα' : α ≤ 17) : 81 / 200 ≤ c n α := by
+  have hM : (100 : ℝ) ≤ M n := by
+    have : (101 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    simp only [M]
+    linarith
+  have hM0 : (0 : ℝ) < M n := by linarith
+  have h3 : (0 : ℝ) < 3 + α := three_add_pos hα
+  simp only [c]
+  have h1 : α / M n ≤ 17 / 100 := by
+    rw [div_le_iff₀ hM0]
+    nlinarith
+  have h2 : α / (2 * (3 + α)) ≤ 17 / 40 := by
+    rw [div_le_iff₀ (by positivity : (0 : ℝ) < 2 * (3 + α))]
+    nlinarith
+  linarith
+
 /-- For every degree `n` and parameter `α`, the integrand `t ↦ t ^ 3 * Q n α t ^ e`
 is continuous on ℝ when `e` is nonnegative, hence interval integrable. -/
 lemma continuous_rpow_integrand (n : ℕ) (α : ℝ) {e : ℝ} (he : 0 ≤ e) :
