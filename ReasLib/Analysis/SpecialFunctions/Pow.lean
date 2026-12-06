@@ -27,6 +27,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Data.Real.Sign
 import Mathlib.Tactic.GRewrite
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.MeanInequalities
 
 /-!
 # Real powers, roots, and the absolute cube
@@ -660,5 +661,112 @@ lemma mul_mul_scaled_rpow {C A δ k r : ℝ} (hA : 0 < A) (hδ : 0 < δ) :
   calc
     _ = C * A ^ (-r) * (δ * δ ^ (k * -r)) := by ring
     _ = _ := by rw [hpw]
+
+/-- A balanced weighted sum of opposite powers on positive inputs is bounded
+below by its value at unit scale. -/
+lemma weightedPowerProfile_ge
+    {A B a b t : ℝ}
+    (hA : 0 < A) (hB : 0 < B) (_ha : 0 < a) (_hb : 0 < b)
+    (h_balance : A * a = B * b) (ht : 0 < t) :
+    A + B ≤ A * t ^ a + B * t ^ (-b) := by
+  have hAB_pos : 0 < A + B := add_pos hA hB
+  have hAB_ne : A + B ≠ 0 := ne_of_gt hAB_pos
+  have hw :
+      A / (A + B) + B / (A + B) = 1 := by
+    field_simp [hAB_ne]
+  have hgeom_one :
+      (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) = 1 := by
+    rw [← Real.rpow_mul ht.le a (A / (A + B))]
+    rw [← Real.rpow_mul ht.le (-b) (B / (A + B))]
+    rw [← Real.rpow_add ht]
+    have hexp :
+        a * (A / (A + B)) + (-b) * (B / (A + B)) = 0 := by
+      field_simp [hAB_ne]
+      linarith
+    rw [hexp, Real.rpow_zero]
+  have hweighted :
+      1 ≤
+        (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) := by
+    have hgm :
+        (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) ≤
+          (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) :=
+      Real.geom_mean_le_arith_mean2_weighted
+        (show 0 ≤ A / (A + B) by positivity)
+        (show 0 ≤ B / (A + B) by positivity)
+        (show 0 ≤ t ^ a by positivity)
+        (show 0 ≤ t ^ (-b) by positivity)
+        hw
+    calc
+      1 = (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) := by
+            exact hgeom_one.symm
+      _ ≤
+          (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) := hgm
+  -- Multiply the weighted-AM-GM lower bound by the common positive denominator.
+  calc
+    A + B = (A + B) * 1 := by ring
+    _ ≤
+        (A + B) *
+          ((A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b)) :=
+      mul_le_mul_of_nonneg_left hweighted hAB_pos.le
+    _ = A * t ^ a + B * t ^ (-b) := by
+      field_simp [hAB_ne]
+
+/-- A balanced weighted sum of opposite powers with positive weights and
+exponents attains its unit-scale value exactly at unit scale. -/
+lemma weightedPowerProfile_eq_iff
+    {A B a b t : ℝ}
+    (hA : 0 < A) (hB : 0 < B) (ha : 0 < a) (hb : 0 < b)
+    (h_balance : A * a = B * b) (ht : 0 < t) :
+    A * t ^ a + B * t ^ (-b) = A + B ↔ t = 1 := by
+  have hAB_pos : 0 < A + B := add_pos hA hB
+  have hAB_ne : A + B ≠ 0 := ne_of_gt hAB_pos
+  have hw1 : 0 < A / (A + B) := div_pos hA hAB_pos
+  have hw2 : 0 < B / (A + B) := div_pos hB hAB_pos
+  have hw :
+      A / (A + B) + B / (A + B) = 1 := by
+    field_simp [hAB_ne]
+  have hgeom_one :
+      (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) = 1 := by
+    rw [← Real.rpow_mul ht.le a (A / (A + B))]
+    rw [← Real.rpow_mul ht.le (-b) (B / (A + B))]
+    rw [← Real.rpow_add ht]
+    have hexp :
+        a * (A / (A + B)) + (-b) * (B / (A + B)) = 0 := by
+      field_simp [hAB_ne]
+      linarith
+    rw [hexp, Real.rpow_zero]
+  have hab_ne : a + b ≠ 0 := by
+    linarith
+  constructor
+  · intro h_eq
+    -- Convert equality of the source profile to equality in weighted AM-GM.
+    have hweighted_eq :
+        (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) = 1 := by
+      calc
+        (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b)
+            = (A * t ^ a + B * t ^ (-b)) / (A + B) := by
+                field_simp [hAB_ne]
+        _ = (A + B) / (A + B) := by rw [h_eq]
+        _ = 1 := by field_simp [hAB_ne]
+    have hpow_eq :
+        t ^ a = t ^ (-b) := by
+      refine
+        (Real.geom_mean_eq_arith_mean2_weighted_iff_of_pos
+          hw1 hw2 (by positivity) (by positivity) hw).mp ?_
+      rw [hgeom_one, hweighted_eq]
+    have hpow_one :
+        t ^ (a + b) = 1 := by
+      calc
+        t ^ (a + b) = t ^ a * t ^ b := by
+          rw [← Real.rpow_add ht]
+        _ = t ^ (-b) * t ^ b := by rw [hpow_eq]
+        _ = t ^ (-b + b) := by rw [← Real.rpow_add ht]
+        _ = 1 := by rw [neg_add_cancel, Real.rpow_zero]
+    exact
+      (Real.rpow_left_inj ht.le (show 0 ≤ (1 : ℝ) by positivity) hab_ne).mp
+        (by simpa using hpow_one)
+  · intro ht_eq
+    -- Substituting `t = 1` collapses both powers in the profile.
+    simp [ht_eq]
 
 end Real

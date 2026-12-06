@@ -10,6 +10,7 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.Data.PNat.Equiv
 
 /-!
 # Power-law kernel, quadrature, and moment integral
@@ -77,5 +78,19 @@ theorem integral_def (p : ℝ) (j : ℕ) (s : ℝ) :
     integral p j s =
       MeasureTheory.integral (Measure.restrict volume (Set.Ioi (0 : ℝ)))
         (fun u ↦ integrand p j s u) := rfl
+
+/-- The uniform-grid quadrature series is the sum of the scaled kernel samples
+over positive natural indices. -/
+lemma quadratureSeries_eq_tsum_pnat
+    (p : ℝ) (j : ℕ) (s h : ℝ) :
+    KernelMoment.quadratureSeries p j s h =
+      ∑' i : ℕ+, h * KernelMoment.integrand p j s ((i : ℝ) * h) := by
+  -- Rewrite the `ℕ`-indexed series through the canonical `ℕ+ ≃ ℕ`
+  -- equivalence before matching it with the positive singular-mode indexing.
+  rw [KernelMoment.quadratureSeries_def]
+  symm
+  simpa using
+    (Equiv.pnatEquivNat.tsum_eq
+      (fun k : ℕ ↦ h * KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h)))
 
 end KernelMoment

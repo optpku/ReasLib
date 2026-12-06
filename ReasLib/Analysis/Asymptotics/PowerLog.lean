@@ -75,6 +75,14 @@ logarithm of `x`. -/
 /-- Evaluating the logarithmic power profile gives the power times the negative logarithm. -/
 theorem logPower_apply (a x : ℝ) : logPower a x = x ^ a * (-Real.log x) := rfl
 
+/-- On positive inputs, the logarithmic power profile of a product splits into
+the scaled profile of the second factor and the logarithm of the first factor. -/
+theorem logPower_mul {a t β : ℝ} (ht : 0 < t) (hβ : 0 < β) :
+    logPower a (t * β) =
+      t ^ a * logPower a β - t ^ a * β ^ a * Real.log t := by
+  simp only [logPower_apply, Real.mul_rpow ht.le hβ.le, Real.log_mul ht.ne' hβ.ne']
+  ring
+
 /-- For a positive exponent, the logarithmic power profile tends to zero along an
 eventually positive family tending to zero. -/
 lemma logPower_tendsto_zero {ι : Type*} {l : Filter ι} {α : ι → ℝ} {a : ℝ} (ha : 0 < a)

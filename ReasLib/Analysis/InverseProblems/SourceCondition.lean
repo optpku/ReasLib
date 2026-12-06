@@ -149,6 +149,21 @@ theorem adjointCompSourceSeries_summable_of_saturation
     (fun i ↦
       (adjointCompSourceSeries_eq_of_algebraicDecay S h_length fTrue h_singular h_fourier i).symm)
 
+/-- Strict positivity of the totalized squared adjoint source norm forces the
+series of squared Fourier coefficients weighted by inverse fourth powers of singular values to be summable. -/
+lemma adjointCompSourceSeries_summable_of_normSq_pos
+    {K : H →L[ℝ] F}
+    (S : ContinuousLinearMap.SingularSystem K) (h_length : S.length = ⊤) (fTrue : H)
+    (h_norm_pos : 0 < adjointCompSourceNormSq S h_length fTrue) :
+    Summable (adjointCompSourceSeries S h_length fTrue) := by
+  by_contra h_not_summable
+  have h_norm_zero :
+      adjointCompSourceNormSq S h_length fTrue = 0 := by
+    rw [adjointCompSourceNormSq_def]
+    exact tsum_eq_zero_of_not_summable h_not_summable
+  -- A positive series sum cannot coincide with the nonsummable fallback value `0`.
+  exact (ne_of_gt h_norm_pos) h_norm_zero
+
 end TikhonovEstimation
 
 namespace TikhonovDiscrepancy
