@@ -6,45 +6,36 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_15.OptimalIndex
+public import ReasLib.Analysis.InverseProblems.TSVD.Benchmark
 
-public section
+/-!
+# TSVD optimal filter parameter
 
-noncomputable section
+The TSVD filter threshold comes from the optimal truncation index in (7.63).
+Its power-law benchmark and asymptotic coefficient are given in (7.65).
+-/
 
-namespace TsvdEstimation
+/- The explicit TSVD asymptotic constant `C₂^TSVD` from (7.65). -/
+#check (_root_.TsvdEstimation.parameterConstant : ℝ → ℝ → ℝ → ℝ → ℝ)
 
-/-- The explicit TSVD asymptotic constant `C₂^TSVD` from `(7.65)`. -/
-def parameterConstant (b c p q : ℝ) : ℝ :=
-  (c ^ q / b ^ p) ^ (1 / (p + q))
+/- The defining closed form for the coefficient. -/
+#check (_root_.TsvdEstimation.parameterConstant_def : ∀ (b c p q : ℝ),
+  _root_.TsvdEstimation.parameterConstant b c p q = (c ^ q / b ^ p) ^ (1 / (p + q)))
 
-/-- The defining closed form for `parameterConstant`. -/
-theorem parameterConstant_def (b c p q : ℝ) :
-    parameterConstant b c p q = (c ^ q / b ^ p) ^ (1 / (p + q)) := by
-  -- This companion theorem just exposes the closed form already stored in the definition.
-  rfl
+/- The explicit TSVD filter-parameter benchmark sequence from (7.65). -/
+#check (_root_.TsvdEstimation.parameterBenchmark : ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ)
 
-/-- The explicit TSVD filter-parameter benchmark sequence from `(7.65)`. -/
-def parameterBenchmark (b c p q σ : ℝ) : ℕ → ℝ :=
-  fun n ↦ parameterConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (p / (p + q)))
+/- The defining pointwise formula for the benchmark sequence. -/
+#check (_root_.TsvdEstimation.parameterBenchmark_def : ∀ (b c p q σ : ℝ) (n : ℕ),
+  _root_.TsvdEstimation.parameterBenchmark b c p q σ n =
+    _root_.TsvdEstimation.parameterConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (p / (p + q))))
 
-/-- The defining formula for `parameterBenchmark`. -/
-theorem parameterBenchmark_def (b c p q σ : ℝ) (n : ℕ) :
-    parameterBenchmark b c p q σ n =
-      parameterConstant b c p q * (((σ ^ 2) / (n : ℝ)) ^ (p / (p + q))) := by
-  -- This benchmark theorem is a direct rewrite anchor for the local definition.
-  rfl
+/- vogel | Chap07.Remark_7_17 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_17.OptimalParameter
+The explicit TSVD filter-parameter sequence derived from the optimal truncation index (7.63).
+-/
+#check (_root_.TsvdEstimation.optimalFilterParameter : ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ)
 
-/-- The explicit TSVD benchmark filter-parameter sequence derived from the
-optimal truncation index `(7.63)`. -/
-def optimalFilterParameter (b c p q σ : ℝ) : ℕ → ℝ :=
-  fun n ↦ c * ((TsvdEstimation.optimalIndex b c p q σ n : ℝ) ^ (-p))
-
-/-- The defining formula for `optimalFilterParameter`. -/
-theorem optimalFilterParameter_def (b c p q σ : ℝ) (n : ℕ) :
-    optimalFilterParameter b c p q σ n =
-      c * ((TsvdEstimation.optimalIndex b c p q σ n : ℝ) ^ (-p)) := by
-  -- This theorem only unfolds the owned TSVD parameter sequence once.
-  rfl
-
-end TsvdEstimation
+/- The defining pointwise formula for the filter threshold. -/
+#check (_root_.TsvdEstimation.optimalFilterParameter_def : ∀ (b c p q σ : ℝ) (n : ℕ),
+  _root_.TsvdEstimation.optimalFilterParameter b c p q σ n =
+    c * ((_root_.TsvdEstimation.optimalIndex b c p q σ n : ℝ) ^ (-p)))
