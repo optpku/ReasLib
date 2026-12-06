@@ -1,0 +1,195 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "dd54610e33c78f1012a2ab62fcd56f3a0cb4b87bfc3cdf69b709855b739089c9",
+      "before_sha256": "dec272c4ef0b808b7a323ed5d70dfc34bd10c8fb13928c03e123f04fc31b6e0b",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Exercise_8_16.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.admissibleTestField_negNormLeOne"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergenceContinuous",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.admissibleDivergenceContinuous"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergenceHasCompactSupport",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.admissibleDivergenceHasCompactSupport"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergenceMemLpTop",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.admissibleDivergenceMemLpTop"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergence_negate",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.admissibleDivergence_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.integrable_mul_admissibleDivergence",
+      "owner_file": "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.pairingIntegrable"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.integral_neg_mul_admissibleDivergence",
+      "owner_file": "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.negPairingIntegral_eq_pairing_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormPenalty_integrable",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.smoothPenaltyIntegrable"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.smoothPenalty_nonneg_ae"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.smoothPenaltyIntegral_le_volume"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.huberPenaltyIntegrable"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.huberPenalty_nonneg_ae"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.huberPenaltyIntegral_le_volume"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.divergence_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.admissibleDivergence_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.totalVariation_nonneg",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.totalVariation_nonneg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation_nonneg",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.huberApproxTotalVariation_nonneg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "EReal.edist_eq_toENNReal_sub_of_le",
+      "owner_file": "ReasLib/Topology/Instances/EReal/Uniformity.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.edist_eq_toENNReal_sub_of_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "EReal.edist_le_of_nonneg_le_add",
+      "owner_file": "ReasLib/Topology/Instances/EReal/Uniformity.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.edist_le_of_nonneg_le_add"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation_orderBounds",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.smoothNormApproxTotalVariation_orderBounds"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation_orderBounds",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Approximation.lean",
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.huberApproxTotalVariation_orderBounds"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.smoothNormApproxTotalVariation_edist_lt_of_smallError"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.ApproximationUniformConvergence.huberApproxTotalVariation_edist_lt_of_smallError"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation_tendstoUniformlyOn",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/UniformConvergence.lean",
+      "source_name": "VariationalRegularization.smoothNormApproxTotalVariation_tendstoUniformlyOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.smoothNormApproxTotalVariation_tendstoUniformlyOn_edist",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/UniformConvergence.lean",
+      "source_name": "VariationalRegularization.smoothNormApproxTotalVariation_tendstoUniformlyOn_edist"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation_tendstoUniformlyOn",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/UniformConvergence.lean",
+      "source_name": "VariationalRegularization.huberApproxTotalVariation_tendstoUniformlyOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.huberApproxTotalVariation_tendstoUniformlyOn_edist",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/UniformConvergence.lean",
+      "source_name": "VariationalRegularization.huberApproxTotalVariation_tendstoUniformlyOn_edist"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "EReal.instPseudoEMetricSpace",
+      "owner_file": "ReasLib/Topology/Instances/EReal/Uniformity.lean",
+      "source_name": "EReal.instPseudoEMetricSpace"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Exercise_8_16",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "dd54610e33c78f1012a2ab62fcd56f3a0cb4b87bfc3cdf69b709855b739089c9",
+  "source_digest_before": "dec272c4ef0b808b7a323ed5d70dfc34bd10c8fb13928c03e123f04fc31b6e0b",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Exercise_8_16.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Exercise_8_16.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/Approximation.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/UniformConvergence.lean",
+      "ReasLib/Topology/Instances/EReal/Uniformity.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
