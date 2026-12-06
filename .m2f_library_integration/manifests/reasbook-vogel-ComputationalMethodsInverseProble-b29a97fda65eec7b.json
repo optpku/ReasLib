@@ -1,0 +1,93 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0a1ca1cf2629b73d79d8ec7d1064fdd24f7c200a9de3d7349334b04451131165",
+      "before_sha256": "be804fa1f3d52e33245d633fa45afddcbbf2847d584b6ce98d878004415dbfae",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Notation_2_4.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.tikhonovFunctional",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.tikhonovFunctional"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.tikhonovFunctional_eq_generalizedTikhonovFunctional",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.tikhonovFunctional_eq_generalizedTikhonovFunctional"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.tikhonovFunctional_def",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.tikhonovFunctional_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsTikhonovMinimizer",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.IsTikhonovMinimizer"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.tikhonovMinimizers",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.tikhonovMinimizers"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsTikhonovMinimizer.ofMemAndIsMinOn",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.IsTikhonovMinimizer.ofMemAndIsMinOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsTikhonovMinimizer.mem",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.IsTikhonovMinimizer.mem"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsTikhonovMinimizer.isMinOn",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.IsTikhonovMinimizer.isMinOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.mem_tikhonovMinimizers_iff",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.mem_tikhonovMinimizers_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.mem_tikhonovMinimizers_iff_mem_and_isMinOn",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.mem_tikhonovMinimizers_iff_mem_and_isMinOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.isTikhonovMinimizer_iff",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean",
+      "source_name": "ContinuousLinearMap.isTikhonovMinimizer_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Notation_2_4",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0a1ca1cf2629b73d79d8ec7d1064fdd24f7c200a9de3d7349334b04451131165",
+  "source_digest_before": "be804fa1f3d52e33245d633fa45afddcbbf2847d584b6ce98d878004415dbfae",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Notation_2_4.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Notation_2_4.lean",
+      "ReasLib/Optimization/Applications/Tikhonov/Quadratic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
