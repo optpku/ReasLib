@@ -5,13 +5,14 @@ Formalization tool: Quokka.
 -/
 module
 
-public import HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.Sharpness
+public import ReasLib.Analysis.Polynomial.RootExcess
 
 @[expose] public section
 
 open Polynomial
 
-/- Sharpness after Remark 1.1. The explicit extremal family `(X - 1) * (X + 1) ^ s`. -/
+/- sendov | Sendov.Sharpness | HigherDerivativeSendov_2026.Sendov.Sharpness
+Sharpness after Remark 1.1. The explicit extremal family `(X - 1) * (X + 1) ^ s`. -/
 #check (Polynomial.sharpnessPolynomial : ℕ → ℂ[X])
 
 /- Evaluation of the explicit sharpness polynomial. -/
