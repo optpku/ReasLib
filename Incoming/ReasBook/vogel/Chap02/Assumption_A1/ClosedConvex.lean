@@ -9,34 +9,30 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Topology.Basic
+public import ReasLib.Analysis.Convex.Set
 
-public section
+/-!
+# Closed convex sets
+
+A subset of a real module equipped with a topology is closed convex if it is
+topologically closed and convex over `ℝ`. The defining equivalence and its
+projections express these two conditions.
+-/
 
 universe u
 
-namespace Set
+/- vogel | Chap02.Assumption_A1 | ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Assumption_A1.ClosedConvex -/
+#check (@_root_.Set.ClosedConvex.{u} :
+  ∀ {E : Type u} [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] (C : Set E), Prop)
 
-variable {E : Type u} [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E]
+#check (@_root_.Set.closedConvex_iff.{u} :
+  ∀ {E : Type u} [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] {C : Set E},
+    Set.ClosedConvex C ↔ IsClosed C ∧ Convex ℝ C)
 
-/-- A subset of a real topological vector space is closed and convex. -/
-def ClosedConvex (C : Set E) : Prop :=
-  IsClosed C ∧ Convex ℝ C
+#check (@_root_.Set.ClosedConvex.isClosed.{u} :
+  ∀ {E : Type u} [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] {C : Set E},
+    Set.ClosedConvex C → IsClosed C)
 
-/-- Specification lemma for `Set.ClosedConvex`. -/
-theorem closedConvex_iff {C : Set E} :
-    ClosedConvex C ↔ IsClosed C ∧ Convex ℝ C :=
-  Iff.rfl
-
-namespace ClosedConvex
-
-/-- A closed convex set is closed. -/
-theorem isClosed {C : Set E} (hC : ClosedConvex C) : IsClosed C :=
-  hC.1
-
-/-- A closed convex set is convex. -/
-theorem convex {C : Set E} (hC : ClosedConvex C) : Convex ℝ C :=
-  hC.2
-
-end ClosedConvex
-
-end Set
+#check (@_root_.Set.ClosedConvex.convex.{u} :
+  ∀ {E : Type u} [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] {C : Set E},
+    Set.ClosedConvex C → Convex ℝ C)
