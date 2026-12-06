@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "986a5fd049a5ddd86cb69ccf65b43e512caffc6476fb91a79f6becefcb62d70e",
+      "before_sha256": "8c2b333cc56da2dc45ecb6c71462ffa0f38615c2ea16e249c4a4a224a4387341",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_17/AsymptoticOptimalBridge.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ParameterChoice.IsAsymptoticallyOptimal.of_isEquivalent",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ParameterChoice.lean",
+      "source_name": "parameterChoiceIsAsymptoticallyOptimalOfIsEquivalent"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "TikhonovGcv.parameterChoiceIsAsymptoticallyOptimalOfIsEquivalentLocal",
+      "owner_file": "Incoming/ReasBook/vogel/Chap07/Theorem_7_29.lean",
+      "source_name": "TikhonovGcv.parameterChoiceIsAsymptoticallyOptimalOfIsEquivalentLocal"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_17.AsymptoticOptimalBridge",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "986a5fd049a5ddd86cb69ccf65b43e512caffc6476fb91a79f6becefcb62d70e",
+  "source_digest_before": "8c2b333cc56da2dc45ecb6c71462ffa0f38615c2ea16e249c4a4a224a4387341",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_17/AsymptoticOptimalBridge.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_17/AsymptoticOptimalBridge.lean",
+      "ReasLib/Analysis/InverseProblems/ParameterChoice.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
