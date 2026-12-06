@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "6c231f6ab509a1e266a791f0bcae6287bfbd630b907e67c1ebe2d33371c0d179",
+      "before_sha256": "d6cb3bfa92050a14cec468a17c6a0ef6d6a83e5d0cecad965b666471da901132",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Definition_5_24/BTTB.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.bttb",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Toeplitz.lean",
+      "source_name": "Matrix.bttb"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.bttb_apply",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Toeplitz.lean",
+      "source_name": "Matrix.bttb_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.bttb_block_eq_toeplitzByDiag",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Toeplitz.lean",
+      "source_name": "Matrix.bttb_block_eq_toeplitzByDiag"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Definition_5_24.BTTB",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "6c231f6ab509a1e266a791f0bcae6287bfbd630b907e67c1ebe2d33371c0d179",
+  "source_digest_before": "d6cb3bfa92050a14cec468a17c6a0ef6d6a83e5d0cecad965b666471da901132",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Definition_5_24/BTTB.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Definition_5_24/BTTB.lean",
+      "ReasLib/LinearAlgebra/Matrix/Toeplitz.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
