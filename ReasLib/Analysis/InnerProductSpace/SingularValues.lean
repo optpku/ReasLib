@@ -2,7 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Authors: Yifan Bai, ReasBook, Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -23,6 +23,9 @@ For a continuous linear map between finite-dimensional real or complex inner
 product spaces, positivity of the adjoint’s least singular value gives a
 preimage of every right-hand side. Its norm is bounded by the norm of the
 right-hand side divided by that least singular value.
+
+The spectrum of a positive real endomorphism consists of the singular values
+indexed below the dimension.
 
 For algebraic linear maps the module also defines the singular quotient and its
 infimum and supremum on the nonzero vectors of a subspace.
@@ -73,6 +76,53 @@ theorem LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero
       simp [hzero x]
     rw [hT]
     simp
+
+/-- The real spectrum of a positive endomorphism of a finite-dimensional real inner product
+space is the set of its singular values at indices strictly below the dimension. -/
+theorem LinearMap.spectrum_eq_range_singularValues_of_isPositive
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (T : E →ₗ[ℝ] E) (hT : T.IsPositive) :
+    spectrum ℝ T = Set.range (fun i : Fin (Module.finrank ℝ E) ↦ T.singularValues i) := by
+  have hsq : T.adjoint ∘ₗ T = T ^ 2 := by
+    rw [hT.adjoint_eq, pow_two]
+    rfl
+  ext μ
+  constructor
+  · intro hμ
+    have heigen := Module.End.HasEigenvalue.of_mem_spectrum hμ
+    obtain ⟨j, hj⟩ := hT.isSymmetric.exists_eigenvalues_eq rfl heigen
+    change hT.isSymmetric.eigenvalues rfl j = μ at hj
+    have hμ_nonneg : 0 ≤ μ := by
+      simpa only [hj] using hT.nonneg_eigenvalues rfl j
+    have heigen_sq : Module.End.HasEigenvalue (T.adjoint ∘ₗ T) (μ ^ 2) := by
+      rw [hsq]
+      exact heigen.pow 2
+    obtain ⟨i, hi⟩ := T.isSymmetric_adjoint_comp_self.exists_eigenvalues_eq rfl heigen_sq
+    refine ⟨i, (sq_eq_sq₀ (T.singularValues_nonneg i) hμ_nonneg).1 ?_⟩
+    exact (T.sq_singularValues_fin rfl i).trans hi
+  · rintro ⟨i, rfl⟩
+    obtain ⟨v, hv⟩ :=
+      (T.hasEigenvalue_adjoint_comp_self_sq_singularValues i.isLt).exists_hasEigenvector
+    let b := hT.isSymmetric.eigenvectorBasis rfl
+    have hv_repr : b.repr v ≠ 0 := by
+      exact fun h ↦ hv.2 (b.repr.injective (by simpa using h))
+    have hv_coord : ∃ j, b.repr v j ≠ 0 := by
+      by_contra! h
+      exact hv_repr (by ext j; exact h j)
+    obtain ⟨j, hj⟩ := hv_coord
+    have hcoord := congrArg (fun w ↦ b.repr w j) hv.apply_eq_smul
+    have hsq_coord :
+        (hT.isSymmetric.eigenvalues rfl j) ^ 2 * b.repr v j =
+          (T.singularValues i) ^ 2 * b.repr v j := by
+      simpa only [hsq, pow_two, Module.End.mul_apply, LinearIsometryEquiv.map_smul,
+        PiLp.smul_apply, smul_eq_mul, b, hT.isSymmetric.eigenvectorBasis_apply_self_apply,
+        mul_assoc] using! hcoord
+    have heq : hT.isSymmetric.eigenvalues rfl j = T.singularValues i :=
+      (sq_eq_sq₀ (hT.nonneg_eigenvalues rfl j) (T.singularValues_nonneg i)).1
+        (mul_right_cancel₀ hj hsq_coord)
+    change T.singularValues (i : ℕ) ∈ spectrum ℝ T
+    rw [← heq]
+    exact (hT.isSymmetric.hasEigenvalue_eigenvalues rfl j).mem_spectrum
 
 open scoped InnerProduct
 
