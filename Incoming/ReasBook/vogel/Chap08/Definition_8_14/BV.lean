@@ -6,106 +6,60 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_9
+public import ReasLib.Analysis.Distribution.BoundedVariation
 
-public section
+/-!
+# Functions of bounded variation
 
-noncomputable section
+On an open Euclidean domain `Ω`, `BV(Ω)` is the subtype of `L¹(Ω)` elements
+whose `L¹` norm plus distributional total variation is strictly below `⊤` in
+`EReal`. The constructor takes an `L¹(Ω)` element and a finiteness witness,
+and the projection recovers the underlying element. The BV norm applies
+`EReal.toReal` to that finite sum.
+-/
 
 namespace VariationalRegularization
 
-variable {d : ℕ}
+/- vogel | Chap08.Definition_8_14 | ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_14.BV
+The bounded-variation space on the canonical `L¹(Ω)` carrier. -/
+#check (@_root_.VariationalRegularization.BV :
+  ∀ {d : ℕ}, TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d)) → Type)
 
-/-- An `L¹(Ω)` function is BV-admissible when its Chapter 8 BV quantity
-`‖f‖ + totalVariation f` is finite in `EReal`. -/
-@[expose]
-def IsBV
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) : Prop :=
-  ((‖f‖ : ℝ) : EReal) + totalVariation f < ⊤
+#check (@_root_.VariationalRegularization.IsBV :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))},
+    MeasureTheory.Lp ℝ 1 (domainMeasure Ω) → Prop)
 
-/-- The Chapter 8 bounded-variation space on the canonical `L¹(Ω)` carrier. -/
-@[expose]
-def BV
-    (Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))) :=
-  {f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω) // IsBV f}
+#check (@_root_.VariationalRegularization.isBV_iff :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)),
+    IsBV f ↔ ((‖f‖ : ℝ) : EReal) + totalVariation f < ⊤)
 
-/-- The defining finiteness criterion for `IsBV`. -/
-theorem isBV_iff
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) :
-    IsBV f ↔ ((‖f‖ : ℝ) : EReal) + totalVariation f < ⊤ := by
-  -- Expose `IsBV` exactly as its defining finiteness inequality.
-  rfl
+#check (@_root_.VariationalRegularization.BV.ofLp :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)), IsBV f → BV(Ω))
 
-/-- The source-facing notation for the bounded-variation space over `Ω`. -/
-notation "BV(" Ω ")" => BV Ω
+#check (@_root_.VariationalRegularization.BV.toL1 :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))},
+    BV(Ω) → MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
 
-namespace BV
+#check (@_root_.VariationalRegularization.BV.ofLp_toL1 :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
+    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω)) (hf : IsBV f),
+    (BV.ofLp f hf).toL1 = f)
 
-/-- Construct a bounded-variation element from its underlying `L¹(Ω)` datum
-and BV finiteness witness. -/
-@[expose]
-def ofLp
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (hf : IsBV f) :
-    BV Ω :=
-  ⟨f, hf⟩
+#check (@_root_.VariationalRegularization.BV.isBV_toL1 :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} (u : BV(Ω)),
+    IsBV u.toL1)
 
-/-- The underlying canonical `L¹(Ω)` element of a bounded-variation function. -/
-@[expose]
-def toL1
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (u : BV Ω) :
-    MeasureTheory.Lp ℝ 1 (domainMeasure Ω) :=
-  u.1
+#check (@_root_.VariationalRegularization.instNormBV :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}, Norm (BV(Ω)))
 
-/-- `ofLp` recovers the supplied `L¹(Ω)` datum. -/
-theorem ofLp_toL1
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (f : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
-    (hf : IsBV f) :
-    (ofLp f hf).toL1 = f := by
-  -- The constructor stores `f` as the subtype's first projection.
-  rfl
+#check (@_root_.VariationalRegularization.BV.norm_def :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} (u : BV(Ω)),
+    ‖u‖ = (((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1).toReal)
 
-/-- The underlying `L¹(Ω)` datum of a bounded-variation element satisfies the
-BV finiteness condition. -/
-theorem isBV_toL1
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (u : BV Ω) :
-    IsBV u.toL1 := by
-  -- Transport the stored subtype witness to the projection `u.toL1`.
-  simpa [toL1] using u.2
-
-end BV
-
-/-- The Chapter 8 BV norm on `BV(Ω)` given by `EReal.toReal` of the source
-quantity `((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1`. -/
-instance instNormBV
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} :
-    Norm (BV Ω) where
-  norm u := ((((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1).toReal)
-
-namespace BV
-
-/-- The defining formula for the Chapter 8 BV norm. -/
-theorem norm_def
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (u : BV Ω) :
-    ‖u‖ = ((((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1).toReal) := by
-  -- Unfold the `Norm` instance once to expose the declared BV norm formula.
-  rfl
-
-/-- Every bounded-variation element has finite Chapter 8 BV quantity. -/
-theorem norm_add_totalVariation_lt_top
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (u : BV Ω) :
-    ((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1 < ⊤ := by
-  -- Re-express the stored BV witness as the explicit finiteness inequality.
-  simpa [IsBV] using isBV_toL1 u
-
-end BV
+#check (@_root_.VariationalRegularization.BV.norm_add_totalVariation_lt_top :
+  ∀ {d : ℕ} {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))} (u : BV(Ω)),
+    ((‖u.toL1‖ : ℝ) : EReal) + totalVariation u.toL1 < ⊤)
 
 end VariationalRegularization
