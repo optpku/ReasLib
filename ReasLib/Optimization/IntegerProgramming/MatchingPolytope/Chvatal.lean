@@ -543,11 +543,12 @@ private lemma incidentIncidenceSum_eq_degree
     calc
       (incidentEdgeFinset G v).sum (H.edgeIncidenceVector ℝ) =
           incidentInH.sum (fun _ ↦ (1 : ℝ)) := by
-            simpa [incidentInH, SimpleGraph.Subgraph.edgeIncidenceVector_apply] using
-              (Finset.sum_filter
-                (s := incidentEdgeFinset G v)
-                (p := fun e : G.edgeSet ↦ e.1 ∈ H.edgeSet)
-                (f := fun _ ↦ (1 : ℝ))).symm
+            change _ = ((incidentEdgeFinset G v).filter
+              fun e : G.edgeSet ↦ e.1 ∈ H.edgeSet).sum (fun _ ↦ (1 : ℝ))
+            rw [Finset.sum_filter]
+            refine Finset.sum_congr rfl ?_
+            intro e _
+            exact SimpleGraph.Subgraph.edgeIncidenceVector_apply ℝ H e
       _ = (incidentInH.card : ℝ) := by
             simp
   let edgeEmbedding : G.edgeSet ↪ Sym2 V :=
@@ -667,7 +668,7 @@ lemma halfOddCycleIncidence_spec
     calc
       ((G.inducedEdgeCoordFinset U)).sum (p.toSubgraph.edgeIncidenceVector ℝ) =
           Fintype.card ((p.toSubgraph.induce U).edgeSet) := by
-            simpa [U] using
+            simpa only [Set.coe_toFinset] using
               SimpleGraph.Subgraph.sum_edgeIncidenceVector_induced p.toSubgraph U.toFinset
       _ = Fintype.card p.toSubgraph.edgeSet := by
             simpa [hInduce]

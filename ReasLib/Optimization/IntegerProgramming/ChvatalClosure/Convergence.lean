@@ -48,7 +48,7 @@ theorem pureInteger_eq_empty_of_no_affine_integer_point
   change P = primal_feasible_region B br at hP_eq
   let Rows := {i : Fin m // i ∈ implicit_equality_indices B br}
   let e : Fin (Fintype.card Rows) ≃ Rows := (Fintype.equivFin Rows).symm
-  let AeqQ : Matrix (Fin (Fintype.card Rows)) (Fin n) ℚ := fun i j ↦ A (e i).1 j
+  let AeqQ : Matrix (Fin (Fintype.card Rows)) (Fin n) ℚ := Matrix.of fun i j ↦ A (e i).1 j
   let beqQ : Fin (Fintype.card Rows) → ℚ := fun i ↦ b (e i).1
   have h_no_integer_solution : ¬ RationalLinearSystem.hasIntegerSolution AeqQ beqQ := by
     intro hHas
