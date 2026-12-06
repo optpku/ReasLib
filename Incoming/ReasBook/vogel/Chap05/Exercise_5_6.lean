@@ -6,100 +6,57 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_4
-public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.Analysis.Fourier.ZMod
-public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
-public import Mathlib.LinearAlgebra.UnitaryGroup
+public import ReasLib.Analysis.Fourier.Matrix
 
-public section
+/-!
+# The normalized Fourier transform on complex Euclidean space
 
-open scoped Matrix BigOperators
+For nonzero dimension, the normalized Fourier matrix induces a unitary continuous
+linear endomorphism that preserves the complex Euclidean inner product and norm.
+The operator acts by the Euclidean linear map of the normalized Fourier matrix.
+-/
 
-noncomputable section
-
-
-/-- The Chapter 5 discrete Fourier transform as a continuous linear endomorphism of
-`EuclideanSpace ℂ (Fin n)`. -/
-@[expose]
-noncomputable def dftToEuclideanCLM (n : ℕ) [NeZero n] :
-    EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n) :=
-  (Matrix.toEuclideanCLM :
-      Matrix (Fin n) (Fin n) ℂ ≃⋆ₐ[ℂ]
-        (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)))
-    (Matrix.fourierMatrix n)
-
-/-- The underlying linear map of `dftToEuclideanCLM n` is `Matrix.toEuclideanLin
-  (Matrix.fourierMatrix n)`. -/
-@[simp] theorem dftToEuclideanCLM_toLinearMap (n : ℕ) [NeZero n] :
-    (dftToEuclideanCLM n).toLinearMap = Matrix.toEuclideanLin (Matrix.fourierMatrix n) :=
-  rfl
-
-/-- Helper for Exercise 5.6: applying `dftToEuclideanCLM n` agrees with the textbook
-DFT operator `Matrix.toEuclideanLin (Matrix.fourierMatrix n)`. -/
-@[simp] theorem dftToEuclideanCLM_apply (n : ℕ) [NeZero n]
-    (x : EuclideanSpace ℂ (Fin n)) :
-    dftToEuclideanCLM n x = Matrix.toEuclideanLin (Matrix.fourierMatrix n) x :=
-  rfl
-
-/-- The Euclidean-space operator induced by `Matrix.fourierMatrix n` is unitary. -/
-theorem dftToEuclideanCLM_mem_unitary (n : ℕ) [NeZero n] :
-    dftToEuclideanCLM n ∈ unitary (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) := by
-  -- Transport the Fourier-matrix unitary witness through the
-  -- Euclidean-space star algebra equivalence.
-  simpa [dftToEuclideanCLM] using
-    Unitary.map_mem Matrix.toEuclideanCLM (Matrix.fourierMatrix_mem_unitaryGroup n)
-
-/-- Helper for Exercise 5.6: the DFT continuous linear map preserves Euclidean inner
-products. -/
-theorem dftToEuclideanCLM_inner_preserving (n : ℕ) [NeZero n]
-    (x y : EuclideanSpace ℂ (Fin n)) :
-    inner ℂ (dftToEuclideanCLM n x) (dftToEuclideanCLM n y) = inner ℂ x y := by
-  -- Apply the standard inner-product preservation theorem to the unitary DFT operator.
-  simpa using
-    ContinuousLinearMap.inner_map_map_of_mem_unitary (dftToEuclideanCLM_mem_unitary n) x y
-
-/-- Helper for Exercise 5.6: the DFT continuous linear map preserves Euclidean norms. -/
-theorem dftToEuclideanCLM_norm_preserving (n : ℕ) [NeZero n]
-    (x : EuclideanSpace ℂ (Fin n)) :
-    ‖dftToEuclideanCLM n x‖ = ‖x‖ := by
-  -- The same unitary witness gives norm preservation immediately.
-  simpa using
-    ContinuousLinearMap.norm_map_of_mem_unitary (dftToEuclideanCLM_mem_unitary n) x
-
-/-- Exercise 5.6. The Chapter 5 discrete Fourier transform `Matrix.fourierMatrix n`
-preserves the Euclidean inner product on `EuclideanSpace ℂ (Fin n)` and hence preserves
-the Euclidean norm. -/
-theorem dftInnerNormPreserving (n : ℕ) [NeZero n] :
+/- vogel | Chap05.Exercise_5_6 | ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_6
+The Chapter 5 discrete Fourier transform preserves the Euclidean inner product
+and hence the Euclidean norm.
+-/
+#check (_root_.Matrix.normalizedFourier_inner_norm_preserving :
+  ∀ (n : ℕ) [NeZero n],
     (∀ x y : EuclideanSpace ℂ (Fin n),
-      inner ℂ (Matrix.toEuclideanLin (Matrix.fourierMatrix n) x)
-        (Matrix.toEuclideanLin (Matrix.fourierMatrix n) y) =
-        inner ℂ x y) ∧
+      inner ℂ (Matrix.toEuclideanLin (Matrix.normalizedFourier n) x)
+        (Matrix.toEuclideanLin (Matrix.normalizedFourier n) y) = inner ℂ x y) ∧
     (∀ x : EuclideanSpace ℂ (Fin n),
-      ‖Matrix.toEuclideanLin (Matrix.fourierMatrix n) x‖ = ‖x‖) := by
-  constructor
-  · intro x y
-    -- The CLM wrapper gives the textbook inner-product identity directly.
-    simpa using dftToEuclideanCLM_inner_preserving n x y
-  · intro x
-    -- Norm preservation follows from the same unitary DFT operator.
-    simpa using dftToEuclideanCLM_norm_preserving n x
+      ‖Matrix.toEuclideanLin (Matrix.normalizedFourier n) x‖ = ‖x‖))
 
-/-- First conclusion of Exercise 5.6: the Chapter 5 discrete Fourier transform
-`Matrix.fourierMatrix n` preserves the Euclidean inner product on `EuclideanSpace ℂ (Fin n)`. -/
-theorem dftInnerPreserving (n : ℕ) [NeZero n]
-    (x y : EuclideanSpace ℂ (Fin n)) :
-    inner ℂ (Matrix.toEuclideanLin (Matrix.fourierMatrix n) x)
-      (Matrix.toEuclideanLin (Matrix.fourierMatrix n) y) =
-      inner ℂ x y := by
-  -- Rewrite the textbook matrix operator into the CLM wrapper and reuse the helper theorem.
-  simpa using dftToEuclideanCLM_inner_preserving n x y
+#check (_root_.Matrix.normalizedFourierCLM :
+  ∀ (n : ℕ) [NeZero n], EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n))
 
-/-- Second conclusion of Exercise 5.6: the Chapter 5 discrete Fourier transform
-`Matrix.fourierMatrix n` preserves the Euclidean norm on `EuclideanSpace ℂ (Fin n)`. -/
-theorem dftNormPreserving (n : ℕ) [NeZero n]
-    (x : EuclideanSpace ℂ (Fin n)) :
-    ‖Matrix.toEuclideanLin (Matrix.fourierMatrix n) x‖ = ‖x‖ := by
-  -- Rewrite the textbook operator into the CLM wrapper and invoke the norm helper.
-  simpa using dftToEuclideanCLM_norm_preserving n x
+#check (_root_.Matrix.normalizedFourierCLM_toLinearMap :
+  ∀ (n : ℕ) [NeZero n],
+    (Matrix.normalizedFourierCLM n).toLinearMap = Matrix.toEuclideanLin (Matrix.normalizedFourier n))
+
+#check (_root_.Matrix.normalizedFourierCLM_apply :
+  ∀ (n : ℕ) [NeZero n] (x : EuclideanSpace ℂ (Fin n)),
+    Matrix.normalizedFourierCLM n x = Matrix.toEuclideanLin (Matrix.normalizedFourier n) x)
+
+#check (_root_.Matrix.normalizedFourierCLM_mem_unitary :
+  ∀ (n : ℕ) [NeZero n],
+    Matrix.normalizedFourierCLM n ∈
+      unitary (EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)))
+
+#check (_root_.Matrix.normalizedFourier_inner_preserving :
+  ∀ (n : ℕ) [NeZero n] (x y : EuclideanSpace ℂ (Fin n)),
+    inner ℂ (Matrix.normalizedFourierCLM n x) (Matrix.normalizedFourierCLM n y) = inner ℂ x y)
+
+#check (_root_.Matrix.normalizedFourier_norm_preserving :
+  ∀ (n : ℕ) [NeZero n] (x : EuclideanSpace ℂ (Fin n)),
+    ‖Matrix.normalizedFourierCLM n x‖ = ‖x‖)
+
+#check (_root_.Matrix.normalizedFourier_inner_preserving :
+  ∀ (n : ℕ) [NeZero n] (x y : EuclideanSpace ℂ (Fin n)),
+    inner ℂ (Matrix.toEuclideanLin (Matrix.normalizedFourier n) x)
+      (Matrix.toEuclideanLin (Matrix.normalizedFourier n) y) = inner ℂ x y)
+
+#check (_root_.Matrix.normalizedFourier_norm_preserving :
+  ∀ (n : ℕ) [NeZero n] (x : EuclideanSpace ℂ (Fin n)),
+    ‖Matrix.toEuclideanLin (Matrix.normalizedFourier n) x‖ = ‖x‖)
