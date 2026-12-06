@@ -26,11 +26,11 @@ open scoped Matrix
 namespace DFP.Polar.Normalized.AngularScale
 
 /-- The entries of a raw matrix in the coordinates given by congruence with `diag(τ, 1)`. -/
-def coordinates (τ : ℝ) (Z : Matrix (Fin 2) (Fin 2) ℝ) : ℝ × ℝ × ℝ :=
+@[expose] def coordinates (τ : ℝ) (Z : Matrix (Fin 2) (Fin 2) ℝ) : ℝ × ℝ × ℝ :=
   (τ ^ 2 * Z 0 0, τ * Z 0 1, Z 1 1)
 
 /-- Recover the raw symmetric matrix from its three coordinates at scale `τ`. -/
-def rawMatrix (τ : ℝ) (x : ℝ × ℝ × ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+@[expose] def rawMatrix (τ : ℝ) (x : ℝ × ℝ × ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   RealSymmetric2.matrix (x.1 / τ ^ 2) (x.2.1 / τ) x.2.2
 
 /-- Normalizing the reconstructed raw matrix recovers the coordinates at nonzero scale. -/
@@ -249,6 +249,19 @@ theorem scaleRatio_eq_rpow (p s : ℝ) (hs : 0 < 1 + s) :
     ℝ × ℝ × ℝ :=
   let m := feedback g s x.1
   stage b τ (stage a τ x 1 m) m 1
+
+/-- At positive scale, two equal-angle raw updates of a symmetric matrix normalize to the
+two unit-angle stages with a shared multiplier computed from the incoming diagonal. -/
+theorem coordinates_twoStep (g : ℝ → ℝ) (τ s : ℝ) (Z : Matrix (Fin 2) (Fin 2) ℝ)
+    (hτ : 0 < τ) (hZ : Z.IsHermitian) :
+    let m := feedback g s (coordinates τ Z).1
+    coordinates τ (DFP.Polar.matrixStep (DFP.Polar.matrixStep Z τ 1 m) τ m 1) =
+      twoStep 1 1 g τ s (coordinates τ Z) := by
+  let m := feedback g s (coordinates τ Z).1
+  change coordinates τ (DFP.Polar.matrixStep (DFP.Polar.matrixStep Z τ 1 m) τ m 1) = _
+  have hmiddle := DFP.Polar.matrixStep_isHermitian Z τ 1 m hZ
+  rw [twoStep, coordinates_matrixStep τ _ m 1 hτ hmiddle,
+    coordinates_matrixStep τ Z 1 m hτ hZ]
 
 /-- The two-step update expressed at the next angular scale. -/
 @[expose] def cycleMap (p a b : ℝ) (g : ℝ → ℝ) (τ s : ℝ) (x : ℝ × ℝ × ℝ) :

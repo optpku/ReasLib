@@ -1,0 +1,269 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "517d940fab4e4d1817e67532e5bf5016fe2729c322373bfbb7c4c962ed629d1d",
+      "before_sha256": "5fddef45e40b8a843faf1f3f917baac2252fbcf589c7860106b0c45574f915f9",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/dfp/DFPWolfe/MP20251124/FixedRecurrence.lean"
+    },
+    {
+      "after_sha256": "59e8ee1ab9376e70ca954510701b4bdc7fee18829c271a62cf3f86574b450b2a",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean"
+    },
+    {
+      "after_sha256": "f2ccb0856fe76bb6f557166985f3d022f2ec0300bca36eae71996bb2a040228d",
+      "before_sha256": "6dc3516a22e3c57028b320d3d5e7ee8c0ca0311b08b9c0c924d7b875899326b8",
+      "operation": "edit",
+      "path": "ReasLib/Optimization/DFP/Polar/Normalized/AngularScale.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.tau",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.tau"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.inverseIndex",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.inverseIndex"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.EqualAngleCycle.gain",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleCycle.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.feedbackGain"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialInverseHessian",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialInverseHessian"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.multiplier",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.multiplier"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.cycleMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.cycleMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.evenMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.evenMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.oddMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.oddMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.matrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.matrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.angleIncrement",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.angleIncrement"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.angle",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.angle"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.zeta",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.zeta"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.normalizedState",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.normalizedState"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.EqualAngleCycle.gain_formula",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleCycle.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.feedbackGain_formula"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialMatrix_apply",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialMatrix_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialInverseHessian_apply",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialInverseHessian_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.evenMatrix_zero",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.evenMatrix_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.evenMatrix_succ",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.evenMatrix_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.normalizedState_apply",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.normalizedState_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.matrix_phases",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.matrix_phases"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.zeta_phases",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.zeta_phases"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.angle_zero",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.angle_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.angle_succ",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.angle_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.tau_formula",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.tau_formula"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.tau_pos",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.tau_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.tau_succ",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.tau_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.multiplier_formula",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.multiplier_formula"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialMatrix_inverse",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialMatrix_inverse"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialMatrix_isHermitian",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialMatrix_isHermitian"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.evenMatrix_isHermitian",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.evenMatrix_isHermitian"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.initialData",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.initialData"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.Normalized.AngularScale.rawMatrix_coordinates",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/AngularScale.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.recoverCoordinates"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.recoverTwoStep",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.recoverTwoStep"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.normalizedCycle",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.normalizedCycle"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.normalizedState_succ",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.normalizedState_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.angleIncrement_phases",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.angleIncrement_phases"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.EqualAngleRecurrence.matrix_step",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "source_name": "DFPWolfe.MP20251124.FixedRecurrence.matrix_step"
+    }
+  ],
+  "item_key": "reasbook:dfp:DFPWolfe.MP20251124.FixedRecurrence",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "517d940fab4e4d1817e67532e5bf5016fe2729c322373bfbb7c4c962ed629d1d",
+  "source_digest_before": "5fddef45e40b8a843faf1f3f917baac2252fbcf589c7860106b0c45574f915f9",
+  "source_target": "Incoming/ReasBook/dfp/DFPWolfe/MP20251124/FixedRecurrence.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/dfp/DFPWolfe/MP20251124/FixedRecurrence.lean",
+      "ReasLib/Optimization/DFP/Polar/EqualAngleCycle.lean",
+      "ReasLib/Optimization/DFP/Polar/EqualAngleRecurrence.lean",
+      "ReasLib/Optimization/DFP/Polar/Normalized/AngularScale.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
