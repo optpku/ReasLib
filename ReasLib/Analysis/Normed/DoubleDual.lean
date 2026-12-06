@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Normed.Module.DoubleDual
 
 The canonical evaluation map into the continuous bidual is surjective exactly when its
 weak-to-weak-star version is surjective.
+Surjective transposed dual pairings give a criterion for this surjectivity over the reals.
 -/
 
 public section
@@ -37,5 +38,39 @@ theorem surjective_inclusionInDoubleDualWeak_iff
     refine ⟨toWeakSpace 𝕜 E x, ?_⟩
     apply WeakDual.toStrongDual.injective
     exact hx
+
+/-- If two surjective continuous linear maps from real normed spaces into each other's
+strong duals have transposed evaluations, the canonical bidual inclusion of the first space
+is surjective. -/
+lemma inclusionInDoubleDual_surjective_of_dualPair
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (P : E →L[ℝ] StrongDual ℝ F) (Q : F →L[ℝ] StrongDual ℝ E)
+    (hflip : ∀ x y, P x y = Q y x)
+    (hP : Function.Surjective P) (hQ : Function.Surjective Q) :
+    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E) := by
+  intro Φ
+  obtain ⟨x, hx⟩ := hP (Φ.comp Q)
+  refine ⟨x, ?_⟩
+  ext g
+  obtain ⟨y, rfl⟩ := hQ g
+  change Q y x = Φ (Q y)
+  rw [← hflip, hx]
+  rfl
+
+/-- Two surjective continuous linear maps from real normed spaces into each other's
+strong duals, with transposed evaluations, fill the weak-star bidual of the first space.
+The canonical weak-to-weak-star bidual map therefore has closed range. -/
+lemma isClosed_range_inclusionInDoubleDualWeak_of_dualPair
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (P : E →L[ℝ] StrongDual ℝ F) (Q : F →L[ℝ] StrongDual ℝ E)
+    (hflip : ∀ x y, P x y = Q y x)
+    (hP : Function.Surjective P) (hQ : Function.Surjective Q) :
+    IsClosed (Set.range (NormedSpace.inclusionInDoubleDualWeak ℝ E)) := by
+  have hsurj := (surjective_inclusionInDoubleDualWeak_iff ℝ E).mpr
+    (inclusionInDoubleDual_surjective_of_dualPair P Q hflip hP hQ)
+  rw [Set.range_eq_univ.mpr hsurj]
+  exact isClosed_univ
 
 end NormedSpace

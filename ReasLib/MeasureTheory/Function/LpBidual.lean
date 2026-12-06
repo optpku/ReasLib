@@ -1,0 +1,43 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
+-/
+
+module
+
+public import ReasLib.Analysis.Normed.DoubleDual
+public import Mathlib.MeasureTheory.Function.Holder
+
+/-!
+# The weak-star bidual of real `Lp`
+
+Surjectivity of the multiplication pairings for both orders of Hölder conjugate
+exponents gives a closed-range criterion for the canonical weak bidual map.
+-/
+
+public section
+
+namespace MeasureTheory.Lp
+
+/-- The canonical weak-to-weak-star bidual map of real `Lp` at exponent `p` has closed
+range if the multiplication pairings in both orders of the Hölder conjugate exponents
+`p` and `q` represent every continuous linear functional on the paired spaces. -/
+lemma isClosed_range_inclusionInDoubleDualWeak_of_pairingSurjective
+    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α)
+    (p q : ENNReal) [Fact (1 ≤ p)] [Fact (1 ≤ q)]
+    [p.HolderConjugate q] [q.HolderConjugate p]
+    (hp : Function.Surjective ((ContinuousLinearMap.mul ℝ ℝ).lpPairing μ p q))
+    (hq : Function.Surjective ((ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p)) :
+    IsClosed (Set.range
+      (NormedSpace.inclusionInDoubleDualWeak ℝ (MeasureTheory.Lp ℝ p μ))) := by
+  apply NormedSpace.isClosed_range_inclusionInDoubleDualWeak_of_dualPair
+    ((ContinuousLinearMap.mul ℝ ℝ).lpPairing μ p q)
+    ((ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p) _ hp hq
+  intro f g
+  rw [ContinuousLinearMap.lpPairing_eq_integral, ContinuousLinearMap.lpPairing_eq_integral]
+  congr 1
+  funext x
+  exact mul_comm _ _
+
+end MeasureTheory.Lp
