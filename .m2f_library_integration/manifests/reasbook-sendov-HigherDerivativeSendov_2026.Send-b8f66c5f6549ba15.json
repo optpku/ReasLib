@@ -1,0 +1,117 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c5c7fb0c779f68b4ea01b6f37ade4fa9d31c7a0b1309befb543c2de1477646e4",
+      "before_sha256": "adc193bd0ebb03afa1fed3ef40ff1e0478303a0c2e377a0077d6162363b72048",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/LargeDegree/Monotone.lean"
+    },
+    {
+      "after_sha256": "137650665412ee25aaba37fc2464259433870c4463d9be0e5083293351d3d623",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.T1",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.T1"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.T2",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.T2"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.tail1_poly",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.tail1_poly"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.tail2_poly",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.tail2_poly"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.c_mono",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.c_mono"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.rpow_B_eq",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.rpow_B_eq"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.beta_prod",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.beta_prod"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.U_eq",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.U_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.T1_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.T1_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.sqrtB_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.sqrtB_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.T2_step",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.T2_step"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.T2_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.T2_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.Ut",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.Ut"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.U_le_Ut",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean",
+      "source_name": "Sendov.Classical.U_le_Ut"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.LargeDegree.Monotone",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c5c7fb0c779f68b4ea01b6f37ade4fa9d31c7a0b1309befb543c2de1477646e4",
+  "source_digest_before": "adc193bd0ebb03afa1fed3ef40ff1e0478303a0c2e377a0077d6162363b72048",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/LargeDegree/Monotone.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/LargeDegree/Monotone.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LargeDegreeBounds.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
