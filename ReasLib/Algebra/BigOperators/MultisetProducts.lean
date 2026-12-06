@@ -1,0 +1,84 @@
+/-
+Copyright (c) 2026 Terence Tao. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasLib, ReasBook, Terence Tao
+ReasBook module-path adaptation: Chengliang Tan.
+-/
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Multiset
+public import Mathlib.Algebra.Field.Defs
+
+/-!
+# Multiset product identities
+
+The erasure sum adds the products obtained by omitting one occurrence at a time.
+We also give product formulas for extracting a constant and clearing inverses.
+-/
+
+public section
+
+namespace Multiset
+
+section CommSemiring
+
+variable {R : Type*} [CommSemiring R]
+
+open scoped Classical in
+/-- The sum of the products obtained by erasing one occurrence at a time, with multiplicity.
+It is the denominator-cleared form of the product times the sum of reciprocals, and is
+defined even when some entries vanish. -/
+@[expose] noncomputable def sumEraseProd (s : Multiset R) : R :=
+  (s.map (fun j => (s.erase j).prod)).sum
+
+/-- The empty multiset has no occurrences to erase, so its erasure sum is zero. -/
+@[simp] theorem sumEraseProd_zero : sumEraseProd (0 : Multiset R) = 0 := by
+  simp [sumEraseProd]
+
+open scoped Classical in
+/-- Erasing the head contributes the product of the tail. Every erasure in the
+tail contributes its product multiplied by the head. -/
+theorem sumEraseProd_cons (v : R) (t : Multiset R) :
+    sumEraseProd (v ::ₘ t) = t.prod + v * sumEraseProd t := by
+  simp only [sumEraseProd, Multiset.map_cons, Multiset.sum_cons, Multiset.erase_cons_head]
+  congr 1
+  rw [← Multiset.sum_map_mul_left]
+  refine congrArg Multiset.sum (Multiset.map_congr rfl ?_)
+  intro j hj
+  rw [Multiset.erase_cons_tail_of_mem hj, Multiset.prod_cons]
+
+end CommSemiring
+
+/-- Multiplying every mapped entry by a constant multiplies the product by that
+constant to the power of the multiset cardinality. -/
+theorem prod_map_const_mul {ι M : Type*} [CommMonoid M] (b : M) (s : Multiset ι) (f : ι → M) :
+    (s.map (fun v => b * f v)).prod = b ^ s.card * (s.map f).prod := by
+  rw [Multiset.prod_map_mul, Multiset.map_const', Multiset.prod_replicate]
+
+/-- For a multiset of nonzero entries, the product of its inverses times its
+original product is one. -/
+theorem prod_map_inv_mul_prod {G : Type*} [CommGroupWithZero G] (q : Multiset G)
+    (hq : ∀ v ∈ q, v ≠ 0) :
+    (q.map (fun v => v⁻¹)).prod * q.prod = 1 := by
+  calc
+    (q.map (fun v => v⁻¹)).prod * q.prod = (q.map (fun v => v⁻¹ * v)).prod := by
+      rw [Multiset.prod_map_mul, Multiset.map_id']
+    _ = (q.map (fun _ => (1 : G))).prod := by
+      exact congrArg Multiset.prod (Multiset.map_congr rfl fun v hv => inv_mul_cancel₀ (hq v hv))
+    _ = 1 := by simp
+
+/-- For nonzero entries `v`, multiplying the product of `v⁻¹ - a` by the product
+of the entries gives the product of `1 - a * v`. -/
+theorem prod_map_inv_sub_mul_prod {K : Type*} [Field K] {a : K} (q : Multiset K)
+    (hq : ∀ v ∈ q, v ≠ 0) :
+    (q.map (fun v => v⁻¹ - a)).prod * q.prod = (q.map (fun v => 1 - a * v)).prod := by
+  calc
+    (q.map (fun v => v⁻¹ - a)).prod * q.prod =
+        (q.map (fun v => (v⁻¹ - a) * v)).prod := by
+      rw [Multiset.prod_map_mul, Multiset.map_id']
+    _ = (q.map (fun v => 1 - a * v)).prod := by
+      refine congrArg Multiset.prod (Multiset.map_congr rfl ?_)
+      intro v hv
+      rw [sub_mul, inv_mul_cancel₀ (hq v hv)]
+
+end Multiset
