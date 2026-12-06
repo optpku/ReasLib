@@ -56,6 +56,7 @@ residual norm for the noisy datum at data size `n` and parameter `α`. -/
   fun n α ↦
     ∫ ω, ‖K n (Rtikh n α (K n fTrue + η n ω)) - (K n fTrue + η n ω)‖ ^ 2 ∂μ
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- The expected residual energy at `n` and `α` equals the integral of the squared residual norm. -/
 theorem expectedResidualSq_apply (n : ℕ) (α : ℝ) :
     expectedResidualSq μ K Rtikh fTrue η n α =
@@ -69,6 +70,7 @@ norm of the reconstruction from noisy data at data size `n` and parameter `α`. 
   fun n α ↦
     ∫ ω, ‖Rtikh n α (K n fTrue + η n ω)‖ ^ 2 ∂μ
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- The expected solution energy at `n` and `α` equals the integral of the squared reconstruction norm. -/
 theorem expectedSolutionSq_apply (n : ℕ) (α : ℝ) :
     expectedSolutionSq μ K Rtikh fTrue η n α =
@@ -84,6 +86,7 @@ and solution energies, using the parameter derivative of the expected solution e
       (expectedResidualSq μ K Rtikh fTrue η n)
       (expectedSolutionSq μ K Rtikh fTrue η n) α
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- The expected curvature at `n` and `α` is the signed energy formula evaluated at `α`. -/
 theorem expectedCurvature_apply (n : ℕ) (α : ℝ) :
     expectedCurvature μ K Rtikh fTrue η n α =
@@ -157,6 +160,7 @@ theorem expectedCurvature_eq_signedProfile
 
 end NormalizedCurvatureProfile
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- A family minimizes negated expected curvature over positive competitors exactly when,
 at each index, its expected curvature is at least that of every positive parameter.
 The comparison allows the chosen parameter to lie outside the competitor set. -/
