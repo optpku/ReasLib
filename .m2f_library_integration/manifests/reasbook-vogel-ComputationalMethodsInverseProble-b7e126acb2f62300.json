@@ -1,0 +1,251 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "1157bea52cfd6cbae872a6930d37f01bd1a3e379c05615564a8d31fb4cc29c1f",
+      "before_sha256": "f0cc328f21934d9350ca252321ce75c0fb7bfce51971b9f6b95d9796c3325c5e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/ExpectedError.lean"
+    },
+    {
+      "after_sha256": "24255faa87b2efd47ffda85c9ddcfba1884ed66570ce5e639e169f4ac9420a25",
+      "before_sha256": "3aa4cd3a956c1b8a3534dc43577b1acb36d4acd79820e05b7fe27d993edbc8fa",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.IsTikhonovReconstructionFamily",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.IsTikhonovReconstructionFamily"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.isTikhonovReconstructionFamily_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.isTikhonovReconstructionFamily_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.admissibleParameters",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.admissibleParameters"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.mem_admissibleParameters",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.mem_admissibleParameters"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.expectedObjective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.expectedObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.expectedObjective_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.expectedObjective_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.objectiveAlong",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.objectiveAlong"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.objectiveAlong_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.objectiveAlong_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.adjointCompSourceSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SourceCondition.lean",
+      "source_name": "TikhonovEstimation.adjointCompSourceSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.adjointCompSourceSeries_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SourceCondition.lean",
+      "source_name": "TikhonovEstimation.adjointCompSourceSeries_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.adjointCompSourceNormSq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SourceCondition.lean",
+      "source_name": "TikhonovEstimation.adjointCompSourceNormSq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.adjointCompSourceNormSq_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SourceCondition.lean",
+      "source_name": "TikhonovEstimation.adjointCompSourceNormSq_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.nullspaceErrorFloor",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.nullspaceErrorFloor"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.nullspaceErrorFloor_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean",
+      "source_name": "TikhonovEstimation.nullspaceErrorFloor_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.parameterConstantC1",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.parameterConstantC1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.parameterConstantC1_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.parameterConstantC1_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.parameterConstantC2",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.parameterConstantC2"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.parameterConstantC2_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.parameterConstantC2_def"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.criticalRootRhs",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.criticalRootRhs"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.errorConstantC3",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.errorConstantC3"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.errorConstantC4",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.errorConstantC4"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.scalarSourceNormSq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.scalarSourceNormSq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.errorConstantC5",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.errorConstantC5"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.SatisfiesCriticalRootEquation",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.SatisfiesCriticalRootEquation"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.IsCriticalBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.IsCriticalBenchmark"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.isCriticalBenchmark_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.isCriticalBenchmark_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.nonsaturatedParameterBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.nonsaturatedParameterBenchmark"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.saturatedParameterBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.saturatedParameterBenchmark"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.nonsaturatedErrorBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.nonsaturatedErrorBenchmark"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.criticalErrorBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.criticalErrorBenchmark"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.saturatedErrorBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.saturatedErrorBenchmark"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.nonsaturatedParameterBenchmark_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.nonsaturatedParameterBenchmark_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.saturatedParameterBenchmark_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.saturatedParameterBenchmark_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.nonsaturatedErrorBenchmark_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.nonsaturatedErrorBenchmark_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.criticalErrorBenchmark_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.criticalErrorBenchmark_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.saturatedErrorBenchmark_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.saturatedErrorBenchmark_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_21.ExpectedError",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "1157bea52cfd6cbae872a6930d37f01bd1a3e379c05615564a8d31fb4cc29c1f",
+  "source_digest_before": "f0cc328f21934d9350ca252321ce75c0fb7bfce51971b9f6b95d9796c3325c5e",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/ExpectedError.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/ExpectedError.lean",
+      "ReasLib/Analysis/InverseProblems/SourceCondition.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/Objective.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

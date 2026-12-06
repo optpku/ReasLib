@@ -1,14 +1,16 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasLib, ReasBook, ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import ReasLib.Analysis.SpecialFunctions.KernelMoment
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import ReasLib.Analysis.SpecialFunctions.KernelMoment.Basic
 
 /-!
 # Tikhonov estimation benchmarks across saturation regimes
@@ -60,22 +62,35 @@ theorem parameterConstantC2_def (c p kStarKNormSq : ℝ) :
   rfl
 
 /-- The right-hand side of the critical parameter equation is a kernel moment scaled
-by the noise-to-sample-size ratio and the factors `b⁻¹`, `c²`, and `p`. -/
+by the noise-to-sample-size ratio and the factors `b⁻¹`, `c²`, `c ^ (1 / p)`, and `p`. -/
 @[expose] def criticalRootRhs (b c p σ : ℝ) (n : ℕ) : ℝ :=
-  ((σ ^ 2) / (n : ℝ)) * b ^ ((-1 : ℝ)) * c ^ 2 * p * KernelMoment.integral p 3 (2 * p)
+  ((σ ^ 2) / (n : ℝ)) * b ^ (-1 : ℝ) * c ^ 2 * c ^ (1 / p) * p *
+    KernelMoment.integral p 3 (2 * p)
 
-/-- The nonsaturated error prefactor `C₃` is the kernel moment at exponent `2 * p - q`
-scaled by `b * c ^ (-(q - 1) / p)`. -/
+/-- The nonsaturated error prefactor `C₃` combines the variance kernel moment and
+the bias contribution expressed through a ratio of kernel moments. Their sum is
+scaled by `c ^ (1 / p)` and `C₁ ^ (-(p + 1) / p)`. -/
 @[expose] def errorConstantC3 (b c p q : ℝ) : ℝ :=
-  b * c ^ (-(q - 1) / p) * KernelMoment.integral p 2 (2 * p - q)
+  c ^ (1 / p) * (parameterConstantC1 b c p q) ^ (-(p + 1) / p) *
+    (KernelMoment.integral p 2 p + KernelMoment.integral p 3 (2 * p) *
+      (KernelMoment.integral p 2 (2 * p - q) / KernelMoment.integral p 3 (2 * p - q)))
 
-/-- The critical error prefactor `C₄` is the kernel moment at exponent `p` scaled by `c ^ (1 / p)`. -/
+/-- The critical error prefactor `C₄` scales the sum of the kernel moments with
+orders and exponents `(2, p)` and `(3, 2 * p)` by `c ^ (1 / p)`. -/
 @[expose] def errorConstantC4 (c p : ℝ) : ℝ :=
-  c ^ (1 / p) * KernelMoment.integral p 2 p
+  c ^ (1 / p) * (KernelMoment.integral p 2 p + KernelMoment.integral p 3 (2 * p))
 
-/-- The saturated error prefactor `C₅` is the unit normalization. -/
-@[expose] def errorConstantC5 : ℝ :=
-  1
+/-- The squared spectral source term for the power-law model is the totalized sum
+of the shifted powers `(k + 1) ^ (2 * p - q)`, scaled by `b / c²`. -/
+@[expose] def scalarSourceNormSq (b c p q : ℝ) : ℝ :=
+  (b / c ^ 2) * ∑' k : ℕ, ((k : ℝ) + 1) ^ (2 * p - q)
+
+/-- The saturated error prefactor `C₅` scales the sum of two kernel moments by
+`c ^ (1 / p)` and the power `-(p + 1) / p` of the parameter prefactor determined
+by the squared spectral source term `sourceNormSq`. -/
+@[expose] def errorConstantC5 (c p sourceNormSq : ℝ) : ℝ :=
+  c ^ (1 / p) * (parameterConstantC2 c p sourceNormSq) ^ (-(p + 1) / p) *
+    (KernelMoment.integral p 2 p + KernelMoment.integral p 3 (2 * p))
 
 /-- A parameter `β` satisfies the critical root equation when its power weighted by
 `-Real.log β` equals the scaled kernel moment at index `n`. -/
@@ -83,16 +98,16 @@ scaled by `b * c ^ (-(q - 1) / p)`. -/
   -(β ^ ((3 * p + 1) / p)) * Real.log β = criticalRootRhs b c p σ n
 
 /-- A sequence `βe` is a critical benchmark when it satisfies the logarithmic root
-equation at every natural index. -/
+equation at all sufficiently large natural indices. -/
 @[expose] def IsCriticalBenchmark (b c p σ : ℝ) (βe : ℕ → ℝ) : Prop :=
-  ∀ n, SatisfiesCriticalRootEquation b c p σ n (βe n)
+  ∀ᶠ n in Filter.atTop, SatisfiesCriticalRootEquation b c p σ n (βe n)
 
 /-- The critical benchmark condition is equivalent to the logarithmic root equation
-holding at each index of the supplied sequence. -/
+holding eventually along the supplied sequence. -/
 @[simp] theorem isCriticalBenchmark_iff
     (b c p σ : ℝ) (βe : ℕ → ℝ) :
     IsCriticalBenchmark b c p σ βe ↔
-      ∀ n, SatisfiesCriticalRootEquation b c p σ n (βe n) :=
+      ∀ᶠ n in Filter.atTop, SatisfiesCriticalRootEquation b c p σ n (βe n) :=
   Iff.rfl
 
 /-- The nonsaturated parameter benchmark scales `(σ² / n) ^ (p / (p + q))` by `C₁`. -/
@@ -110,14 +125,16 @@ prefactor `C₂` determined by the squared spectral source term. -/
   fun n ↦
     errorConstantC3 b c p q * (((σ ^ 2) / (n : ℝ)) ^ ((q - 1) / (p + q)))
 
-/-- The critical error benchmark scales the supplied critical parameter sequence
-raised to the power `-p - 1` by `C₄`. -/
-@[expose] def criticalErrorBenchmark (c p : ℝ) (βe : ℕ → ℝ) : ℕ → ℝ :=
-  fun n ↦ errorConstantC4 c p * (βe n ^ (-p - 1))
+/-- The critical error benchmark multiplies the power `-(p + 1) / p` of the
+supplied parameter sequence by `C₄` and the noise-to-sample-size ratio. -/
+@[expose] def criticalErrorBenchmark (c p σ : ℝ) (βe : ℕ → ℝ) : ℕ → ℝ :=
+  fun n ↦ errorConstantC4 c p * (σ ^ 2 / (n : ℝ)) * (βe n ^ (-(p + 1) / p))
 
-/-- The saturated error benchmark scales `(σ² / n) ^ (2 * p / (3 * p + 1))` by `C₅`. -/
-@[expose] def saturatedErrorBenchmark (p σ : ℝ) : ℕ → ℝ :=
-  fun n ↦ errorConstantC5 * (((σ ^ 2) / (n : ℝ)) ^ (2 * p / (3 * p + 1)))
+/-- The saturated error benchmark scales `(σ² / n) ^ (2 * p / (3 * p + 1))` by
+`C₅` evaluated at the squared source term for power-law decay. -/
+@[expose] def saturatedErrorBenchmark (b c p q σ : ℝ) : ℕ → ℝ :=
+  fun n ↦ errorConstantC5 c p (scalarSourceNormSq b c p q) *
+    (((σ ^ 2) / (n : ℝ)) ^ (2 * p / (3 * p + 1)))
 
 /-- At index `n`, the nonsaturated parameter benchmark is the power `p / (p + q)`
 of the noise-to-sample-size ratio times the nonsaturated parameter prefactor. -/
@@ -143,20 +160,22 @@ of the noise-to-sample-size ratio times the nonsaturated error prefactor. -/
       errorConstantC3 b c p q * (((σ ^ 2) / (n : ℝ)) ^ ((q - 1) / (p + q))) :=
   rfl
 
-/-- At index `n`, the critical error benchmark is the power `-p - 1` of `βe n`
-times the critical error prefactor. -/
+/-- At index `n`, the critical error benchmark is the power `-(p + 1) / p` of
+`βe n` times the critical error prefactor and the noise-to-sample-size ratio. -/
 @[simp] theorem criticalErrorBenchmark_apply
-    (c p : ℝ) (βe : ℕ → ℝ) (n : ℕ) :
-    criticalErrorBenchmark c p βe n =
-      errorConstantC4 c p * (βe n ^ (-p - 1)) :=
+    (c p σ : ℝ) (βe : ℕ → ℝ) (n : ℕ) :
+    criticalErrorBenchmark c p σ βe n =
+      errorConstantC4 c p * (σ ^ 2 / (n : ℝ)) * (βe n ^ (-(p + 1) / p)) :=
   rfl
 
 /-- At index `n`, the saturated error benchmark is the power `2 * p / (3 * p + 1)`
-of the noise-to-sample-size ratio times the saturated error prefactor. -/
+of the noise-to-sample-size ratio times the saturated error prefactor for the
+squared source term in the power-law model. -/
 @[simp] theorem saturatedErrorBenchmark_apply
-    (p σ : ℝ) (n : ℕ) :
-    saturatedErrorBenchmark p σ n =
-      errorConstantC5 * (((σ ^ 2) / (n : ℝ)) ^ (2 * p / (3 * p + 1))) :=
+    (b c p q σ : ℝ) (n : ℕ) :
+    saturatedErrorBenchmark b c p q σ n =
+      errorConstantC5 c p (scalarSourceNormSq b c p q) *
+        (((σ ^ 2) / (n : ℝ)) ^ (2 * p / (3 * p + 1))) :=
   rfl
 
 end TikhonovEstimation
