@@ -1,0 +1,64 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "f7f75532137f2926ce394ff19e9acf66ebfbfc093351aebd0aa9703dde2d8b90",
+      "before_sha256": "62061711ef10b5bd0b06b47dd3e7bd8d13b728bcb666c0e3e740c9579cc5ce20",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_15/Objective.lean"
+    },
+    {
+      "after_sha256": "a9a1927ec3a82e6268493e6f06b3f33ace6a0e9fb1d1be1712f45775db838783",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean"
+    },
+    {
+      "after_sha256": "58d46b91d305b6a61565bbef0093d1950f03f6b1ece680a9d5da4a3d68661557",
+      "before_sha256": "83dc3fc7041fdd3f735727dc9b54ef18cb62f26620e7c91d5ae00244ab3bba9b",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.admissibleIndexSet",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "source_name": "TsvdEstimation.admissibleIndexSet"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.mem_admissibleIndexSet_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "source_name": "TsvdEstimation.mem_admissibleIndexSet_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorObjective_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_15.Objective",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "f7f75532137f2926ce394ff19e9acf66ebfbfc093351aebd0aa9703dde2d8b90",
+  "source_digest_before": "62061711ef10b5bd0b06b47dd3e7bd8d13b728bcb666c0e3e740c9579cc5ce20",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_15/Objective.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_15/Objective.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/EstimationObjective.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
