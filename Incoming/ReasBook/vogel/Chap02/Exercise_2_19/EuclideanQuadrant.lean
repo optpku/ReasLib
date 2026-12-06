@@ -7,15 +7,10 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
+public import ReasLib.Analysis.Order.NonnegativeOrthant
 
-public section
-
-namespace EuclideanQuadrant
-
-/-- The nonnegative orthant in `EuclideanSpace ℝ (Fin n)` is closed. -/
-theorem isClosed_nonnegativeOrthant (n : ℕ) :
-    IsClosed {x : EuclideanSpace ℝ (Fin n) | ∀ i, 0 ≤ x i} := by
-  rw [← range_euclideanQuadrant]
-  exact (modelWithCornersEuclideanQuadrant n).isClosed_range
-
-end EuclideanQuadrant
+/- vogel | Chap02.Exercise_2_19 | ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Exercise_2_19.EuclideanQuadrant
+The nonnegative orthant in `EuclideanSpace ℝ (Fin n)` is closed.
+-/
+#check (EuclideanQuadrant.isClosed_nonnegativeOrthant :
+  ∀ n : ℕ, IsClosed {x : EuclideanSpace ℝ (Fin n) | ∀ i : Fin n, 0 ≤ x i})
