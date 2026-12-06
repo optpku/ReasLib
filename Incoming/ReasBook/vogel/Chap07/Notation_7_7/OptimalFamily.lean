@@ -6,34 +6,39 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Order.Filter.Extr
+public import ReasLib.Optimization.Optimality.OptimalFamily
 
-public section
+/-!
+# Optimal parameter families
 
-namespace ParameterChoice
+Vogel's notation for pointwise optimality of a parameter family with
+admissible sets that may vary with data size.
+-/
 
 universe u
 
-/-- A parameter family `a` is optimal for an `n`-indexed objective family on an
+/- vogel | Chap07.Notation_7_7 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Notation_7_7.OptimalFamily
+
+A parameter family `a` is optimal for an `n`-indexed objective family on an
 `n`-indexed admissible family when `a n` minimizes the `n`th objective on the
-`n`th admissible set for every data size `n`. -/
-@[expose] def IsOptimalParameterFamily {τ : Type u}
-    (objective : ℕ → τ → ℝ) (admissible : ℕ → Set τ) (a : ℕ → τ) : Prop :=
-  ∀ n, IsMinOn (objective n) (admissible n) (a n)
+`n`th admissible set for every data size `n`.
+-/
+#check (_root_.ParameterChoice.IsOptimalParameterFamily :
+  ∀ {τ : Type u}, (objective : ℕ → τ → ℝ) → (admissible : ℕ → Set τ) →
+    (a : ℕ → τ) → Prop)
 
-/-- The defining pointwise minimizer characterization of
+/- The defining pointwise minimizer characterization of
 `IsOptimalParameterFamily`. -/
-theorem isOptimalParameterFamily_iff {τ : Type u}
-    (objective : ℕ → τ → ℝ) (admissible : ℕ → Set τ) (a : ℕ → τ) :
-    IsOptimalParameterFamily objective admissible a ↔
-      ∀ n, IsMinOn (objective n) (admissible n) (a n) := Iff.rfl
+#check (_root_.ParameterChoice.isOptimalParameterFamily_iff :
+  ∀ {τ : Type u},
+    ∀ (objective : ℕ → τ → ℝ) (admissible : ℕ → Set τ) (a : ℕ → τ),
+      ParameterChoice.IsOptimalParameterFamily objective admissible a ↔
+        ∀ n, IsMinOn (objective n) (admissible n) (a n))
 
-/-- For a constant admissible set `S`, `IsOptimalParameterFamily` is equivalent
+/- For a constant admissible set `S`, `IsOptimalParameterFamily` is equivalent
 to minimizing each objective `objective n` on `S`. -/
-theorem isOptimalParameterFamily_const_iff {τ : Type u}
-    (objective : ℕ → τ → ℝ) (S : Set τ) (a : ℕ → τ) :
-    IsOptimalParameterFamily objective (fun _ ↦ S) a ↔
-      ∀ n, IsMinOn (objective n) S (a n) := Iff.rfl
-
-end ParameterChoice
+#check (_root_.ParameterChoice.isOptimalParameterFamily_const_iff :
+  ∀ {τ : Type u},
+    ∀ (objective : ℕ → τ → ℝ) (S : Set τ) (a : ℕ → τ),
+      ParameterChoice.IsOptimalParameterFamily objective (fun _ ↦ S) a ↔
+        ∀ n, IsMinOn (objective n) S (a n))

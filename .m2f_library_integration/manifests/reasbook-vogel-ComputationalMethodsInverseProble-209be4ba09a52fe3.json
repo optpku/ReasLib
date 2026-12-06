@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0d0ac28c20440e7630f56d14aacc4f923c74e58bd98c8818957887b0dfe341fd",
+      "before_sha256": "47cc416211151403c012e7566ff930b04236823d120f5e6e6b0c6681ddfa9a37",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Notation_7_7/OptimalFamily.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ParameterChoice.IsOptimalParameterFamily",
+      "owner_file": "ReasLib/Optimization/Optimality/OptimalFamily.lean",
+      "source_name": "ParameterChoice.IsOptimalParameterFamily"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ParameterChoice.isOptimalParameterFamily_iff",
+      "owner_file": "ReasLib/Optimization/Optimality/OptimalFamily.lean",
+      "source_name": "ParameterChoice.isOptimalParameterFamily_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ParameterChoice.isOptimalParameterFamily_const_iff",
+      "owner_file": "ReasLib/Optimization/Optimality/OptimalFamily.lean",
+      "source_name": "ParameterChoice.isOptimalParameterFamily_const_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Notation_7_7.OptimalFamily",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0d0ac28c20440e7630f56d14aacc4f923c74e58bd98c8818957887b0dfe341fd",
+  "source_digest_before": "47cc416211151403c012e7566ff930b04236823d120f5e6e6b0c6681ddfa9a37",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Notation_7_7/OptimalFamily.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Notation_7_7/OptimalFamily.lean",
+      "ReasLib/Optimization/Optimality/OptimalFamily.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
