@@ -12,6 +12,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import ReasLib.Analysis.InverseProblems.AdjointRange
 import Mathlib.Analysis.PSeries
 import Mathlib.Data.PNat.Equiv
+import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 /-!
@@ -38,6 +39,8 @@ public section
 noncomputable section
 
 namespace TikhonovEstimation
+
+open scoped BigOperators
 
 universe u v
 
@@ -82,6 +85,69 @@ Fourier coefficients weighted by the inverse fourth powers of the singular value
     adjointCompSourceNormSq S h_length fTrue =
       tsum (adjointCompSourceSeries S h_length fTrue) :=
   rfl
+
+/-- The two algebraic decay laws identify the `K* K` source-series term
+with `(b / c²) * i ^ (2p - q)`. -/
+theorem adjointCompSourceSeries_eq_of_algebraicDecay
+    {K : H →L[ℝ] F}
+    (S : ContinuousLinearMap.SingularSystem K) (h_length : S.length = ⊤) (fTrue : H)
+    {b c p q : ℝ}
+    (h_singular : S.HasAlgebraicSingularValueSquareDecay h_length c p)
+    (h_fourier : S.HasAlgebraicFourierCoefficientSquareDecay h_length fTrue b q) (i : ℕ+) :
+    adjointCompSourceSeries S h_length fTrue i = (b / c ^ 2) * (i : ℝ) ^ (2 * p - q) := by
+  have hi : 0 < (i : ℝ) := by exact_mod_cast i.2
+  have hfour : S.singularValueSequence h_length i ^ 4 =
+      (c * (i : ℝ) ^ (-p)) ^ (2 : ℕ) := by
+    calc
+      _ = (S.singularValueSequence h_length i ^ 2) ^ (2 : ℕ) := by ring
+      _ = _ := by rw [h_singular i]
+  rw [adjointCompSourceSeries_apply, h_fourier i, hfour, mul_pow,
+    Real.rpow_neg hi.le p, inv_pow, div_mul_eq_div_div, div_inv_eq_mul]
+  calc
+    _ = (b / c ^ 2) * (((i : ℝ) ^ (-q) * (i : ℝ) ^ p) * (i : ℝ) ^ p) := by ring
+    _ = _ := by
+      rw [← Real.rpow_add hi, ← Real.rpow_add hi]
+      congr 1
+      congr 1
+      ring
+
+/-- Under the two exact algebraic decay laws, the squared `K* K` spectral source
+quantity equals `b / c²` times the totalized sum of `(k + 1) ^ (2p - q)`. -/
+theorem adjointCompSourceNormSq_eq_of_algebraicDecay
+    {K : H →L[ℝ] F}
+    (S : ContinuousLinearMap.SingularSystem K) (h_length : S.length = ⊤) (fTrue : H)
+    {b c p q : ℝ}
+    (h_singular : S.HasAlgebraicSingularValueSquareDecay h_length c p)
+    (h_fourier : S.HasAlgebraicFourierCoefficientSquareDecay h_length fTrue b q) :
+    adjointCompSourceNormSq S h_length fTrue =
+      (b / c ^ 2) * ∑' k : ℕ, ((k : ℝ) + 1) ^ (2 * p - q) := by
+  have hterm :=
+    adjointCompSourceSeries_eq_of_algebraicDecay S h_length fTrue h_singular h_fourier
+  rw [adjointCompSourceNormSq_def]
+  rw [show adjointCompSourceSeries S h_length fTrue =
+    (fun i : ℕ+ ↦ (b / c ^ 2) * (i : ℝ) ^ (2 * p - q)) from funext hterm]
+  rw [tsum_mul_left]
+  congr 1
+  simpa using (Equiv.pnatEquivNat.tsum_eq
+    (fun k : ℕ ↦ (((k + 1 : ℕ) : ℝ)) ^ (2 * p - q)))
+
+/-- Under exact algebraic decay of the squared singular values and Fourier
+coefficients, the strict saturation inequality `2p - q < -1` makes the inverse
+fourth-power source series summable. -/
+theorem adjointCompSourceSeries_summable_of_saturation
+    {K : H →L[ℝ] F}
+    (S : ContinuousLinearMap.SingularSystem K) (h_length : S.length = ⊤) (fTrue : H)
+    {b c p q : ℝ}
+    (h_singular : S.HasAlgebraicSingularValueSquareDecay h_length c p)
+    (h_fourier : S.HasAlgebraicFourierCoefficientSquareDecay h_length fTrue b q)
+    (hs : 2 * p - q < -1) :
+    Summable (adjointCompSourceSeries S h_length fTrue) := by
+  have hsum : Summable (fun i : ℕ+ ↦ (i : ℝ) ^ (2 * p - q)) := by
+    simpa only [Function.comp_def] using
+      (Real.summable_nat_rpow.2 hs).comp_injective PNat.coe_injective
+  exact (hsum.mul_left (b / c ^ 2)).congr
+    (fun i ↦
+      (adjointCompSourceSeries_eq_of_algebraicDecay S h_length fTrue h_singular h_fourier i).symm)
 
 end TikhonovEstimation
 
