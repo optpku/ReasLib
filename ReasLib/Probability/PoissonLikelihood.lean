@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Wanli Ma, Zichen Wang
+Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -124,6 +124,28 @@ private lemma strictConvexOn_coordinateObjective {a : ℝ} (ha : 0 < a) :
     mul_lt_mul_of_pos_left hlog ha
   calc
     (α * x + β * y) - a * Real.log (α * x + β * y) <
+        (α * x + β * y) - a * (α * Real.log x + β * Real.log y) := by
+      linarith
+    _ = α * (x - a * Real.log x) + β * (y - a * Real.log y) := by
+      ring
+
+/-- For a nonnegative weight `a`, the scalar Poisson objective `x ↦ x - a * log x`
+is convex on the positive ray. -/
+lemma convexOn_coordinateObjective
+    {a : ℝ} (ha : 0 ≤ a) :
+    ConvexOn ℝ (Set.Ioi 0) (fun x : ℝ ↦ x - a * Real.log x) := by
+  refine ⟨convex_Ioi 0, ?_⟩
+  intro x hx y hy α β hα hβ hαβ
+  have hlog :
+      α * Real.log x + β * Real.log y ≤ Real.log (α * x + β * y) := by
+    simpa [smul_eq_mul] using
+      strictConcaveOn_log_Ioi.concaveOn.2 hx hy hα hβ hαβ
+  have hscaled :
+      a * (α * Real.log x + β * Real.log y) ≤
+        a * Real.log (α * x + β * y) :=
+    mul_le_mul_of_nonneg_left hlog ha
+  calc
+    (α * x + β * y) - a * Real.log (α * x + β * y) ≤
         (α * x + β * y) - a * (α * Real.log x + β * Real.log y) := by
       linarith
     _ = α * (x - a * Real.log x) + β * (y - a * Real.log y) := by
