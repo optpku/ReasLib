@@ -6,38 +6,37 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import Mathlib.Analysis.Normed.Operator.Basic
+public import ReasLib.Analysis.InverseProblems.RegularizationError
 
-public section
+/-!
+# Error terms in linear reconstruction
 
-namespace FilterRegularization
+The truncation error is the reconstruction bias `((R ∘L K) - 1) fTrue`.
+The noise error is the propagated perturbation `R η`.
+-/
 
 universe u v
 
-variable {E : Type u} {F : Type v}
-variable [NormedAddCommGroup E] [NormedSpace ℝ E]
-variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+/- vogel | Chap01.Exercise_1_4 | ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_4.ErrorTerms -/
+#check (_root_.FilterRegularization.truncationError :
+  ∀ {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F],
+    (F →L[ℝ] E) → (E →L[ℝ] F) → E → E)
 
-/-- The truncation error is the reconstruction bias `((R ∘L K) - 1) fTrue`. -/
-@[expose]
-def truncationError (R : F →L[ℝ] E) (K : E →L[ℝ] F) (fTrue : E) : E :=
-  (((R ∘L K) - (1 : E →L[ℝ] E)) fTrue)
+/- The defining formula for `truncationError`. -/
+#check (_root_.FilterRegularization.truncationError_eq :
+  ∀ {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (R : F →L[ℝ] E) (K : E →L[ℝ] F) (fTrue : E),
+    _root_.FilterRegularization.truncationError R K fTrue =
+      ((R ∘L K) - (1 : E →L[ℝ] E)) fTrue)
 
-/-- The defining formula for `truncationError`. -/
-theorem truncationError_eq (R : F →L[ℝ] E) (K : E →L[ℝ] F) (fTrue : E) :
-    truncationError R K fTrue = (((R ∘L K) - (1 : E →L[ℝ] E)) fTrue) := by
-  unfold truncationError
-  rfl
+#check (_root_.FilterRegularization.noiseError :
+  ∀ {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F], (F →L[ℝ] E) → F → E)
 
-/-- The noise error is the propagated perturbation `R η`. -/
-@[expose]
-def noiseError (R : F →L[ℝ] E) (η : F) : E :=
-  R η
-
-/-- The defining formula for `noiseError`. -/
-theorem noiseError_eq (R : F →L[ℝ] E) (η : F) :
-    noiseError R η = R η := by
-  unfold noiseError
-  rfl
-
-end FilterRegularization
+/- The defining formula for `noiseError`. -/
+#check (_root_.FilterRegularization.noiseError_eq :
+  ∀ {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (R : F →L[ℝ] E) (η : F),
+    _root_.FilterRegularization.noiseError R η = R η)
