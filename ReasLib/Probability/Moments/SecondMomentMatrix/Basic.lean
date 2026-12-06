@@ -15,6 +15,9 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 
 The second-moment matrix of a real random vector integrates the uncentered products of its
 coordinates. Commutativity of the coordinate products gives transpose symmetry.
+
+The rectangular cross-correlation matrix integrates the uncentered coordinate products of two
+real random vectors, and swapping the vectors transposes the matrix.
 -/
 
 public section
@@ -23,7 +26,7 @@ noncomputable section
 
 namespace ProbabilityTheory
 
-universe u v
+universe u v w
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {n : Type v}
@@ -48,5 +51,37 @@ theorem secondMomentMatrix_transpose
     Matrix.transpose (secondMomentMatrix μ X) = secondMomentMatrix μ X := by
   ext i j
   simp [secondMomentMatrix, mul_comm]
+
+variable {m : Type w}
+
+/-- The cross-correlation matrix of real random vectors `X` and `Z` with respect to `μ`.
+Its rectangular array of entries consists of the uncentered coordinate product integrals
+`∫ ω, X ω i * Z ω j ∂μ`. -/
+@[expose]
+def crossCorrelationMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n)
+    (Z : Ω → EuclideanSpace ℝ m) : Matrix n m ℝ :=
+  fun i j ↦ ∫ ω, X ω i * Z ω j ∂μ
+
+/-- Entry `(i, j)` of the cross-correlation matrix is `∫ ω, X ω i * Z ω j ∂μ`. -/
+theorem crossCorrelationMatrix_apply
+    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n}
+    {Z : Ω → EuclideanSpace ℝ m} (i : n) (j : m) :
+    crossCorrelationMatrix μ X Z i j = ∫ ω, X ω i * Z ω j ∂μ := by
+  simp [crossCorrelationMatrix]
+
+/-- Swapping the two random vectors transposes their cross-correlation matrix. -/
+theorem crossCorrelationMatrix_transpose
+    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n}
+    {Z : Ω → EuclideanSpace ℝ m} :
+    crossCorrelationMatrix μ Z X = Matrix.transpose (crossCorrelationMatrix μ X Z) := by
+  ext i j
+  simp [crossCorrelationMatrix, mul_comm]
+
+/-- The cross-correlation matrix of a real random vector with itself is its second moment matrix. -/
+theorem crossCorrelationMatrix_self
+    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
+    crossCorrelationMatrix μ X X = secondMomentMatrix μ X := by
+  ext i j
+  rw [crossCorrelationMatrix_apply, secondMomentMatrix_apply]
 
 end ProbabilityTheory
