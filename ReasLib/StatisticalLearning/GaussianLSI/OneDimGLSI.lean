@@ -125,7 +125,10 @@ private lemma tendsto_integral_norm_fderiv_sq_of_sobolev (f : ℝ → ℝ) (g : 
         eLpNorm (fun x => ‖fderiv ℝ f x‖ - ‖fderiv ℝ (g k) x‖) 2 μ ≤
           eLpNorm (fun x => ‖fderiv ℝ f x - fderiv ℝ (g k) x‖) 2 μ := by
       intro k
-      refine eLpNorm_mono_ae ?_
+      have hmeas : AEStronglyMeasurable
+          (fun x => ‖fderiv ℝ f x‖ - ‖fderiv ℝ (g k) x‖) μ :=
+        hf_mem.aestronglyMeasurable.sub (hg_mem k).aestronglyMeasurable
+      refine eLpNorm_mono_ae hmeas ?_
       refine Eventually.of_forall ?_
       intro x
       simpa [Real.norm_eq_abs] using
@@ -146,13 +149,11 @@ private lemma tendsto_integral_norm_fderiv_sq_of_sobolev (f : ℝ → ℝ) (g : 
       (tendsto_eLpNorm_sq_sub_of_tendsto_L2
         (f := fun x => ‖fderiv ℝ f x‖) (g := fun k x => ‖fderiv ℝ (g k) x‖) (μ := μ)
         (fun k => (hg_cont_norm k).aestronglyMeasurable) hf_mem h_norm_tend)
-  have h_int_f : Integrable (fun x => ‖fderiv ℝ f x‖^2) μ :=
-    hf_mem.integrable_sq
   have h_int_g : ∀ᶠ k in atTop, Integrable (fun x => ‖fderiv ℝ (g k) x‖^2) μ :=
     Eventually.of_forall (fun k => (hg_mem k).integrable_sq)
   have h_int_tend :=
     tendsto_integral_of_L1' (f := fun x => ‖fderiv ℝ f x‖^2)
-      h_int_f.aestronglyMeasurable h_int_g h_sq_tend
+      h_int_g h_sq_tend
   simpa using h_int_tend
 
 /-! ## Compact support -/
@@ -198,8 +199,7 @@ theorem gaussian_logSobolev_W12_real {f : ℝ → ℝ}
       (hg_supp k).comp_left (g := fun t : ℝ => t^2) (zero_pow (by decide))
     exact h_cont.integrable_of_hasCompactSupport h_supp
   have h_mass : Tendsto (fun k => ∫ x, qk k x ∂μ) atTop (nhds (∫ x, q x ∂μ)) :=
-    tendsto_integral_of_L1' q h_int_q.aestronglyMeasurable
-      (Eventually.of_forall h_int_qk) h_L1
+    tendsto_integral_of_L1' q (Eventually.of_forall h_int_qk) h_L1
   have h_density (k : ℕ) : Integrable (fun x => qk k x * Real.log (qk k x)) μ :=
     integrable_phi_sq_of_compactSupport μ (hg_smooth k).continuous (hg_supp k)
   have hg_compact : ∀ k, EfronSteinApp.CompactlySupportedSmooth (g k) := by

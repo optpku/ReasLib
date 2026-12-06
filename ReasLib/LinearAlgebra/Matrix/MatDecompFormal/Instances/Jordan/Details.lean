@@ -215,7 +215,7 @@ theorem isJordanMatrix_reindex_universe
     right_inv := by
       intro x
       rcases x with ⟨b, i⟩
-      simp [eBlock]
+      refine Sigma.ext (eBlock.apply_symm_apply b) ?_
       exact cast_heq _ _
   }
   refine ⟨{

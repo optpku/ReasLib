@@ -85,10 +85,7 @@ theorem bidiagonalizationReady_iff
     BidiagonalizationReady m n A ↔
       (∀ i : BidiagonalRowTail m, A i (headElem (α := n)) = 0) ∧
         ∀ j : BidiagonalColTail n, A (headElem (α := m)) j = 0 := by
-  simp only [BidiagonalizationReady, Matrix.toBlocks₂₁, Matrix.toBlocks₁₂,
-    Matrix.of_apply, Matrix.reindex_apply, Matrix.submatrix_apply,
-    headTailLexEquiv, Equiv.symm_trans_apply, sumToLexEquiv_symm_apply_inl_raw,
-    sumToLexEquiv_symm_apply_inr_raw, headTailEquiv_symm_apply_inl, headTailEquiv_symm_apply_inr]
+  rfl
 
 /--
 Boundary-aware readiness for the classical bidiagonal recursion: the head
@@ -114,10 +111,7 @@ theorem bidiagonalizationBoundaryReady_iff
       (∀ i : BidiagonalRowTail m, A i (headElem (α := n)) = 0) ∧
         ∀ j : BidiagonalColTail n,
           0 < finiteOrderRank (BidiagonalColTail n) j → A (headElem (α := m)) j = 0 := by
-  simp only [BidiagonalizationBoundaryReady, Matrix.toBlocks₂₁, Matrix.toBlocks₁₂,
-    Matrix.of_apply, Matrix.reindex_apply, Matrix.submatrix_apply,
-    headTailLexEquiv, Equiv.symm_trans_apply, sumToLexEquiv_symm_apply_inl_raw,
-    sumToLexEquiv_symm_apply_inr_raw, headTailEquiv_symm_apply_inl, headTailEquiv_symm_apply_inr]
+  rfl
 
 /-- Classical decidability of vanishing in both off-diagonal head-tail blocks. -/
 noncomputable instance bidiagonalizationDescentReadyDecidable

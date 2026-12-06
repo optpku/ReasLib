@@ -26,7 +26,7 @@ namespace MatDecompFormal.Instances
 
 universe u v
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Components.Properties
 open MatDecompFormal.Framework
 
@@ -173,10 +173,10 @@ variable {R : Type v} [Semiring R] [Neg R]
 /-- The two-coordinate Givens block with rows `(c, s)` and `(-s, c)`. -/
 noncomputable def givens2x2CS (c s : R) : Matrix (Unit ⊕ Unit) (Unit ⊕ Unit) R :=
   fromBlocks
-    (fun _ _ => c)
-    (fun _ _ => s)
-    (fun _ _ => -s)
-    (fun _ _ => c)
+    (Matrix.of fun _ _ : Unit ↦ c)
+    (Matrix.of fun _ _ : Unit ↦ s)
+    (Matrix.of fun _ _ : Unit ↦ -s)
+    (Matrix.of fun _ _ : Unit ↦ c)
 
 variable {ι : Type u} [Fintype ι] [DecidableEq ι]
 
@@ -1311,11 +1311,11 @@ noncomputable def givensLiftEquiv
       | inl uv =>
           have hs : e.symm (Sum.inl uv) = b := by
             simpa using (congrArg e.symm h).symm
-          simp [h, hs]
+          simp [h, hs] <;> rfl
       | inr g =>
           have hs : e.symm (Sum.inr g) = b := by
             simpa using (congrArg e.symm h).symm
-          simp [h, hs]
+          simp [h, hs] <;> rfl
   right_inv := by
     intro x
     rcases x with (_ | x)
@@ -1337,20 +1337,22 @@ lemma blockDiag_one_givensEmbeddedMatrix
     (fromBlocks (1 : Matrix Unit Unit R) 0 0 (givensEmbeddedMatrix e c s) :
         Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) R) =
       givensEmbeddedMatrix (givensLiftEquiv e) c s := by
-  ext i j <;> rcases i with (_ | i) <;> rcases j with (_ | j)
-  · simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply]
+  ext i j
+  change _ = (givensEmbeddedBlockMatrix (Unit ⊕ γ) c s) (givensLiftEquiv e i) (givensLiftEquiv e j)
+  rcases i with (⟨⟩ | i) <;> rcases j with (⟨⟩ | j)
+  · simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply] <;> rfl
   · cases h : e j with
     | inl uv =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h]
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
     | inr g =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h]
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
   · cases h : e i with
     | inl uv =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h]
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
     | inr g =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h]
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
   · cases hi : e i <;> cases hj : e j <;>
-      simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, hi, hj]
+      simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, hi, hj] <;> rfl
 
 /-- Adjoining a singleton identity block to a Givens matrix gives an embedded Givens matrix. -/
 lemma isGivensMatrix_blockDiag_one
@@ -1445,13 +1447,13 @@ theorem givensQRReady_headTailSubmatrixLift
       have hUpper := hR'
       dsimp [IsUpperTriangular, BlockTriangular] at hUpper ⊢
       intro i j hij
-      rcases i with (_ | i)
-      · rcases j with (_ | j)
-        · simpa using hij
+      rcases i with (⟨⟩ | i)
+      · rcases j with (⟨⟩ | j)
+        · exact (lt_irrefl () (Sum.Lex.inl_lt_inl_iff.mp hij)).elim
         · exfalso
           exact Sum.Lex.not_inr_lt_inl hij
-      · rcases j with (_ | j)
-        · simp
+      · rcases j with (⟨⟩ | j)
+        · rfl
         · exact hUpper (Sum.Lex.inr_lt_inr_iff.mp hij)
     have hRreindexed :
         IsUpperTriangular ((Matrix.reindex e e) (Matrix.reindex e.symm e.symm Rblk)) := by
@@ -1861,10 +1863,10 @@ lemma complexGivens_annihilate_second (a b : ℂ) :
 noncomputable def complexGivens2x2CS (c s : ℂ) :
     Matrix (Unit ⊕ Unit) (Unit ⊕ Unit) ℂ :=
   fromBlocks
-    (fun _ _ => c)
-    (fun _ _ => s)
-    (fun _ _ => -star s)
-    (fun _ _ => star c)
+    (Matrix.of fun _ _ : Unit ↦ c)
+    (Matrix.of fun _ _ : Unit ↦ s)
+    (Matrix.of fun _ _ : Unit ↦ -star s)
+    (Matrix.of fun _ _ : Unit ↦ star c)
 
 /-- The two-coordinate block is unitary when the squared norms of its coefficients sum to one. -/
 lemma isUnitaryMatrix_complexGivens2x2CS (c s : ℂ)

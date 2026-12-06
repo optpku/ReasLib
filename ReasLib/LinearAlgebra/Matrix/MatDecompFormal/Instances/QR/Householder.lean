@@ -20,7 +20,7 @@ product of Householder matrices.
 
 namespace MatDecompFormal.Instances
 
-open Matrix
+open Matrix hiding IsLowerTriangular IsUpperTriangular
 open MatDecompFormal.Framework
 open MatDecompFormal.Components.Properties
 
@@ -171,7 +171,7 @@ lemma isHouseholderProduct_of_isOrthogonalMatrix
       simpa [IsOrthogonalMatrix] using congrArg (fun M => M *ᵥ x.ofLp) hQ
     calc
       ((L.adjoint.comp L) x) i = (((Qᵀ * Q) *ᵥ x.ofLp) i) := by
-        simp [LinearMap.comp_apply, hAdj, L, Matrix.toEuclideanLin_apply, Matrix.mulVec_mulVec]
+        simp [LinearMap.comp_apply, hAdj, L, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
       _ = x.ofLp i := by simpa using congrArg (fun v => v i) hQvec
       _ = x i := by rfl
   have hinner : ∀ x y : EuclideanSpace ℝ ι, inner ℝ (L x) (L y) = inner ℝ x y := by
@@ -401,13 +401,13 @@ theorem householderQRReady_headTailSubmatrixLift
       have hUpper := hR'
       dsimp [IsUpperTriangular, BlockTriangular] at hUpper ⊢
       intro i j hij
-      rcases i with (_ | i)
-      · rcases j with (_ | j)
-        · simp at hij
+      rcases i with (⟨⟩ | i)
+      · rcases j with (⟨⟩ | j)
+        · exact (lt_irrefl () (Sum.Lex.inl_lt_inl_iff.mp hij)).elim
         · exfalso
           exact Sum.Lex.not_inr_lt_inl hij
-      · rcases j with (_ | j)
-        · simp
+      · rcases j with (⟨⟩ | j)
+        · rfl
         · exact hUpper (Sum.Lex.inr_lt_inr_iff.mp hij)
     have hRreindexed :
         IsUpperTriangular ((Matrix.reindex e e) (Matrix.reindex e.symm e.symm Rblk)) := by

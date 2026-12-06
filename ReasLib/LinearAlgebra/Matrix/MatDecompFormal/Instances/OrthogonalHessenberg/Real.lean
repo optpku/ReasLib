@@ -444,8 +444,9 @@ noncomputable def orthogonalHessenbergBoundaryProofDataOfStepOracle
     have hmono :
         hessenbergBoundaryμ (y_sub : HessenbergBoundaryUniverse.{u} ℝ) ≤
           hessenbergBoundaryμ (x_sub : HessenbergBoundaryUniverse.{u} ℝ) := by
-      simp [y_sub, orthogonalHessenbergBoundaryStepObject,
+      simp only [y_sub, orthogonalHessenbergBoundaryStepObject,
         orthogonalHessenbergBoundarySimilarityObject, hessenbergBoundaryμ]
+      exact le_rfl
     exact
       ⟨y_sub, hslice, rfl,
         lt_of_lt_of_le (hessenbergBoundarySliceProgress y_sub) hmono⟩

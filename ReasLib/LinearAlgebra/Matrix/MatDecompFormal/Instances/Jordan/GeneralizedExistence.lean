@@ -350,7 +350,9 @@ noncomputable def generalizedJordanRCFBlockSliceWitness
         unfold jordanBlockSlice
         rw [hblock]
         ext i j
-        simp [jordanBlockDiagLex, Matrix.toBlocks₂₂, Matrix.reindex_apply]
+        change (Matrix.fromBlocks step.head 0 0 step.tail) (Sum.inr i) (Sum.inr j) =
+          step.tail i j
+        rfl
       rw [htail]
       exact hblock
   exact {

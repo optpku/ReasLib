@@ -35,9 +35,8 @@ private lemma exists_lt_of_tendsto_nhdsWithin_right {f : ℝ → ℝ≥0∞} {b 
     (hf : Tendsto f (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) (hb : 0 < b) :
     ∃ ε : ℝ, 0 < ε ∧ f ε < b := by
   -- Use the Filter.Tendsto.eventually to get f x < b eventually
-  have hev : ∀ᶠ x in nhdsWithin (0 : ℝ) (Set.Ioi 0), f x < b := by
-    apply hf.eventually
-    exact Iio_mem_nhds hb
+  have hev : ∀ᶠ x in nhdsWithin (0 : ℝ) (Set.Ioi 0), f x < b :=
+    hf.eventually (Iio_mem_nhds hb)
   -- nhdsWithin 0 (Ioi 0) is the right filter
   rw [Filter.Eventually, mem_nhdsWithin] at hev
   obtain ⟨U, hU_open, h0U, hU_prop⟩ := hev
@@ -147,7 +146,7 @@ theorem exists_smooth_compactSupport_approx (f : E n → ℝ) (hf : MemW12Gaussi
     exact hcont.congr (fun x => (heq x).symm)
 
   -- AE measurability
-  have hf_aesm : AEStronglyMeasurable f (stdGaussianE n) := hf.1.1
+  have hf_aesm : AEStronglyMeasurable f (stdGaussianE n) := hf.1.aestronglyMeasurable
   have hfχ_aesm : AEStronglyMeasurable (f * smoothCutoffR R) (stdGaussianE n) := by
     apply AEStronglyMeasurable.mul hf_aesm
     exact (smoothCutoffR_contDiff hR).continuous.aestronglyMeasurable

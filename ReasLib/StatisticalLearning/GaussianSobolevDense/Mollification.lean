@@ -85,8 +85,12 @@ lemma gradient_L2_convergence_gaussian {g : E n → ℝ} {R : ℝ} (hR : 0 < R)
   have hg_compact : HasCompactSupport g :=
     HasCompactSupport.of_support_subset_isCompact (isCompact_closedBall 0 (2 * R))
       (fun _ hx => hg_supp (subset_closure hx))
-  simpa only [← Pi.sub_apply, eLpNorm_norm] using
-    tendsto_eLpNorm_fderiv_mollify_sub (stdGaussianE n) hg_c1 hg_compact
+  refine (tendsto_eLpNorm_fderiv_mollify_sub (stdGaussianE n) hg_c1 hg_compact).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have hmeas : AEStronglyMeasurable (fderiv ℝ (mollify ε g) - fderiv ℝ g)
+      (stdGaussianE n) := ((mollify_smooth hg_c1.continuous.locallyIntegrable hε).continuous_fderiv
+    (by simp)).aestronglyMeasurable.sub hg_grad_cont.aestronglyMeasurable
+  exact (eLpNorm_norm _ hmeas).symm
 
 /-- For a fixed positive cutoff radius, product mollification of the radial cutoff of a
 differentiable function with continuous derivative converges in the squared Gaussian

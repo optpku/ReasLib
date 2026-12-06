@@ -677,7 +677,9 @@ noncomputable def JordanRCFSplitBlockBridge.blockSliceWitness
         unfold jordanBlockSlice
         rw [hblock]
         ext i j
-        simp [jordanBlockDiagLex, Matrix.toBlocks₂₂, Matrix.reindex_apply]
+        change (Matrix.fromBlocks step.head 0 0 step.tail) (Sum.inr i) (Sum.inr j) =
+          step.tail i j
+        rfl
       rw [htail]
       exact hblock
   exact {
@@ -759,7 +761,9 @@ noncomputable def jordan_rcf_split_block_proofData
           unfold jordanBlockSlice
           rw [hblock]
           ext i j
-          simp [jordanBlockDiagLex, Matrix.toBlocks₂₂, Matrix.reindex_apply]
+          change (Matrix.fromBlocks step.head 0 0 step.tail) (Sum.inr i) (Sum.inr j) =
+            step.tail i j
+          rfl
         rw [htail]
         exact hblock
     }
@@ -782,7 +786,9 @@ noncomputable def jordan_rcf_split_block_proofData
             step.block_eq
         rw [hblock]
         ext i j
-        simp [jordanBlockDiagLex, Matrix.toBlocks₂₂, Matrix.reindex_apply]
+        change (Matrix.fromBlocks step.head 0 0 step.tail) (Sum.inr i) (Sum.inr j) =
+          step.tail i j
+        rfl
       have hsplitTail' : step.tail.charpoly.Splits := by
         rwa [htail] at hsplitTail
       have hTailJordan : HasJordanMatrix step.tail := by
@@ -920,7 +926,9 @@ noncomputable def jordan_block_reach
         y_sub.1.fintype_ι y_sub.1.decEq_ι y_sub.1.linOrder_ι
         w.fintype_β w.decEq_β w.linOrder_β w.fintype_γ w.decEq_γ w.linOrder_γ
         y_sub.1.A w.ready
-    simpa [y_sub, JordanBlockDriverStepData.target] using hready
+    change @Fintype.card w.γ w.fintype_γ <
+      @Fintype.card x_sub.1.ι x_sub.1.fintype_ι at hready
+    exact hready
 
 /-- Proof hooks for the dependent Jordan block driver. -/
 noncomputable def jordan_block_proofData
