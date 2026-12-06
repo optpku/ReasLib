@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d0d7882e284968622fc59ba4aa186eee5ac64458f7f4f8b835a609bc2185b872",
+      "before_sha256": "72da4795f06e3f7e05e17927dac669f05050dbed76760edb07990dbb7626e5e4",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_19.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.existsUnique_tvMinimizer_on_compact",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalMinimizer.lean",
+      "source_name": "VariationalRegularization.existsUnique_constrainedMinimizer_objective_8_73"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_19",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d0d7882e284968622fc59ba4aa186eee5ac64458f7f4f8b835a609bc2185b872",
+  "source_digest_before": "72da4795f06e3f7e05e17927dac669f05050dbed76760edb07990dbb7626e5e4",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_19.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_19.lean",
+      "ReasLib/Analysis/InverseProblems/VariationalMinimizer.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
