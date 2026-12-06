@@ -5,20 +5,23 @@ Formalization tool: Quokka.
 -/
 module
 
-public import HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.Sharpness
-public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Analysis.Complex.Norm
+public import ReasLib.Analysis.Polynomial.RootExcess
 
-@[expose] public section
+/-!
+# Equality in the higher-derivative root bound
+
+This file records the equality classification for complex polynomials of degree `s + 1`
+with roots in the closed unit disk and their `s`-fold derivatives.
+-/
 
 open Polynomial
 
-/- Equality after Remark 1.1. Assume the hypotheses of Theorem A and degree `s + 1`.
+/- sendov | Sendov.SharpnessEquality | HigherDerivativeSendov_2026.Sendov.SharpnessEquality
+Equality after Remark 1.1. Assume the hypotheses of Theorem A and degree `s + 1`.
 The directed distance from the roots of `p` to those of its
 `s`-fold ordinary derivative is `2 * s / (s + 1)` exactly for nonzero scalar multiples
 of `(X - C a) * (X + C a) ^ s` with `‖a‖ = 1`. -/
-#check (Polynomial.rootExcess_eq_iff : ∀ (s : ℕ) (p : ℂ[X]), 0 < s →
+#check (_root_.Polynomial.rootExcess_eq_iff : ∀ (s : ℕ) (p : ℂ[X]), 0 < s →
     p.natDegree = s + 1 →
     p.rootSet ℂ ⊆ Metric.closedBall (0 : ℂ) 1 →
     (Metric.excess (p.rootSet ℂ) ((derivative^[s] p).rootSet ℂ) =
