@@ -6,46 +6,36 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_5.Filters
+public import ReasLib.Analysis.InverseProblems.SpectralFilter
 
-public section
+/-!
+# Discrete TSVD and Tikhonov scalar filters
 
-noncomputable section
+Both discrete filters evaluate their base scalar weights at the regularization
+parameter `(n : ℝ) * α`, where `n` is the discrete problem size.
+-/
 
-namespace SpectralFilter
+/- vogel | Chap07.Remark_7_10 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_10.Filters
+The discrete TSVD scalar filter rescales the regularization parameter by `n`.
+-/
+#check (_root_.SpectralFilter.discreteTsvd : (n : ℕ) → (α lam : ℝ) → ℝ)
 
-/-- The Chapter 7 discrete TSVD scalar filter rescales the regularization parameter by `n`. -/
-@[expose]
-def discreteTsvd (n : ℕ) (α lam : ℝ) : ℝ :=
-  tsvd ((n : ℝ) * α) lam
+/- Rewriting the discrete TSVD weight through the base TSVD scalar filter. -/
+#check (_root_.SpectralFilter.discreteTsvd_eq_tsvd : ∀ (n : ℕ) (α lam : ℝ),
+  _root_.SpectralFilter.discreteTsvd n α lam = _root_.SpectralFilter.tsvd ((n : ℝ) * α) lam)
 
-/-- Rewriting `discreteTsvd` through the base TSVD scalar filter. -/
-theorem discreteTsvd_eq_tsvd (n : ℕ) (α lam : ℝ) :
-    discreteTsvd n α lam = tsvd ((n : ℝ) * α) lam := by
-  unfold discreteTsvd
-  rfl
+/- The discrete TSVD weight is one at or above the rescaled cutoff and zero below it. -/
+#check (_root_.SpectralFilter.discreteTsvd_eq : ∀ (n : ℕ) (α lam : ℝ),
+  _root_.SpectralFilter.discreteTsvd n α lam = if ((n : ℝ) * α) ≤ lam then 1 else 0)
 
-/-- The Chapter 7 discrete TSVD scalar filter has the expected cutoff formula. -/
-theorem discreteTsvd_eq (n : ℕ) (α lam : ℝ) :
-    discreteTsvd n α lam = if ((n : ℝ) * α) ≤ lam then 1 else 0 := by
-  unfold discreteTsvd tsvd
-  rfl
+/- The discrete Tikhonov scalar filter rescales the regularization parameter by `n`. -/
+#check (_root_.SpectralFilter.discreteTikhonov : (n : ℕ) → (α lam : ℝ) → ℝ)
 
-/-- The Chapter 7 discrete Tikhonov scalar filter rescales the regularization parameter by `n`. -/
-@[expose]
-def discreteTikhonov (n : ℕ) (α lam : ℝ) : ℝ :=
-  tikhonov ((n : ℝ) * α) lam
+/- Rewriting the discrete Tikhonov weight through the base Tikhonov scalar filter. -/
+#check (_root_.SpectralFilter.discreteTikhonov_eq_tikhonov : ∀ (n : ℕ) (α lam : ℝ),
+  _root_.SpectralFilter.discreteTikhonov n α lam =
+    _root_.SpectralFilter.tikhonov ((n : ℝ) * α) lam)
 
-/-- Rewriting `discreteTikhonov` through the base Tikhonov scalar filter. -/
-theorem discreteTikhonov_eq_tikhonov (n : ℕ) (α lam : ℝ) :
-    discreteTikhonov n α lam = tikhonov ((n : ℝ) * α) lam := by
-  unfold discreteTikhonov
-  rfl
-
-/-- The Chapter 7 discrete Tikhonov scalar filter has the expected rational formula. -/
-theorem discreteTikhonov_eq (n : ℕ) (α lam : ℝ) :
-    discreteTikhonov n α lam = lam / (lam + (n : ℝ) * α) := by
-  unfold discreteTikhonov tikhonov
-  rw [add_comm]
-
-end SpectralFilter
+/- The discrete Tikhonov weight divides the spectral value by its sum with the rescaled parameter. -/
+#check (_root_.SpectralFilter.discreteTikhonov_eq : ∀ (n : ℕ) (α lam : ℝ),
+  _root_.SpectralFilter.discreteTikhonov n α lam = lam / (lam + (n : ℝ) * α))
