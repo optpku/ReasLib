@@ -67,17 +67,12 @@ private lemma uniformIntegrable_centered
   -- Proof comment: subtract the time-constant family `C` from the original uniformly integrable
   -- walk.
   have hsub : UniformIntegrable ((fun n ω ↦ (X n ω : ℝ)) - C) 1 P := by
-    refine ⟨fun n ↦ (hUI.aestronglyMeasurable n).sub (hconst.aestronglyMeasurable n), ?_, ?_⟩
-    · exact hUI.unifIntegrable.sub hconst.unifIntegrable le_rfl
-        hUI.aestronglyMeasurable hconst.aestronglyMeasurable
-    · obtain ⟨walkBound, hWalkBound⟩ := hUI.2.2
-      obtain ⟨offsetBound, hOffsetBound⟩ := hconst.2.2
-      refine ⟨walkBound + offsetBound, fun n ↦ ?_⟩
-      simpa [sub_eq_add_neg] using
-        (eLpNorm_add_le (hUI.aestronglyMeasurable n)
-          (hconst.aestronglyMeasurable n).neg le_rfl).trans (by
-            rw [eLpNorm_neg]
-            exact add_le_add (hWalkBound n) (hOffsetBound n))
+    refine ⟨hUI.unifIntegrable.sub hconst.unifIntegrable le_rfl, ?_⟩
+    obtain ⟨walkBound, hWalkBound⟩ := hUI.2
+    obtain ⟨offsetBound, hOffsetBound⟩ := hconst.2
+    refine ⟨walkBound + offsetBound, fun n ↦ ?_⟩
+    exact (eLpNorm_sub_le (f := fun ω ↦ (X n ω : ℝ)) (g := C n)
+      (μ := P) (p := 1) le_rfl).trans (by simpa using add_le_add (hWalkBound n) (hOffsetBound n))
   have hcentered : (fun n ω ↦ ((X n ω - X 0 ω : ℤ) : ℝ)) = (fun n ω ↦ (X n ω : ℝ)) - C := by
     funext n ω
     exact Int.cast_sub (X n ω) (X 0 ω)

@@ -452,6 +452,13 @@ open ContinuousOptionalStopping
 variable {Ω : Type u} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 variable {ℱ : Filtration NNReal mΩ} {M : NNReal → Ω → ℝ}
 
+private lemma stoppedProcess_nnreal_zero (X : NNReal → Ω → ℝ) (σ : Ω → ENNReal) :
+    stoppedProcess X σ 0 = X 0 := by
+  funext ω
+  change X (min ((0 : NNReal) : ENNReal) (σ ω)).untopA ω = X 0 ω
+  rw [min_eq_left (show ((0 : NNReal) : ENNReal) ≤ σ ω from bot_le)]
+  rfl
+
 private lemma martingale_stoppedProcess_of_bounded_of_boundedStoppingTime
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : NNReal → Ω → ℝ} (hX : Martingale X ℱ μ)
     (hX_cont : ∀ ω : Ω, Continuous fun t : NNReal ↦ X t ω)
@@ -490,10 +497,10 @@ lemma martingale_stoppedProcess_of_bounded
             have hDoubleStop :
                 stoppedProcess (stoppedProcess X σ) (fun _ ↦ (n : ENNReal)) =
                   stoppedProcess X (fun ω ↦ min (σ ω) (n : ENNReal)) := by
-              simpa [min_comm] using
-                (stoppedProcess_stoppedProcess' :
-                  stoppedProcess (stoppedProcess X σ) (fun _ ↦ (n : ENNReal)) =
-                    stoppedProcess X (fun ω ↦ min ((fun _ ↦ (n : ENNReal)) ω) (σ ω)))
+              calc
+                _ = stoppedProcess X (fun ω ↦ min (n : ENNReal) (σ ω)) :=
+                  stoppedProcess_stoppedProcess'
+                _ = _ := congrArg (stoppedProcess X) (funext fun ω ↦ min_comm _ _)
             have hStoppedMart :
                 Martingale (stoppedProcess X (fun ω ↦ min (σ ω) (n : ENNReal))) ℱ μ :=
               martingale_stoppedProcess_of_bounded_of_boundedStoppingTime
@@ -544,7 +551,7 @@ lemma integral_stoppedValue_eq_initial_of_bounded_martingale
     intro n
     -- Proof comment: every deterministic time marginal of the stopped martingale has the same
     -- expectation as its initial value.
-    simpa [setIntegral_univ, stoppedProcess] using
+    simpa [setIntegral_univ, stoppedProcess_nnreal_zero] using
       (hStoppedMart.setIntegral_eq (show (0 : NNReal) ≤ n from bot_le)
         (s := Set.univ) MeasurableSet.univ).symm
   have hConstTendsto :
@@ -578,7 +585,7 @@ lemma integral_stoppedValue_eq_initial_of_bounded_stop
       simpa [setIntegral_univ] using
         (hStoppedMart.setIntegral_eq (show (0 : NNReal) ≤ T from bot_le)
           (s := Set.univ) MeasurableSet.univ).symm
-    _ = μ[X 0] := by simp [stoppedProcess]
+    _ = μ[X 0] := by simp only [stoppedProcess_nnreal_zero]
 
 /-- Stopping a continuous local martingale at a stopping time preserves the local martingale
 property. -/
@@ -613,13 +620,16 @@ lemma isLocalMartingale_stoppedProcess
     have hDouble :
         stoppedProcess (stoppedProcess M σ) (β n) =
           stoppedProcess (stoppedProcess M (α n)) γ := by
-      rw [stoppedProcess_stoppedProcess', stoppedProcess_stoppedProcess']
-      congr 1
-      funext ω
-      change min (min (α n ω) (n : ENNReal)) (σ ω) =
-        min (min (σ ω) (n : ENNReal)) (α n ω)
-      rw [min_right_comm (α n ω) (n : ENNReal) (σ ω), min_comm (α n ω) (σ ω),
-        min_right_comm (σ ω) (α n ω) (n : ENNReal)]
+      calc
+        _ = stoppedProcess M (fun ω ↦ min (β n ω) (σ ω)) := stoppedProcess_stoppedProcess'
+        _ = stoppedProcess M (fun ω ↦ min (γ ω) (α n ω)) := by
+          apply congrArg (stoppedProcess M)
+          funext ω
+          change min (min (α n ω) (n : ENNReal)) (σ ω) =
+            min (min (σ ω) (n : ENNReal)) (α n ω)
+          rw [min_right_comm (α n ω) (n : ENNReal) (σ ω), min_comm (α n ω) (σ ω),
+            min_right_comm (σ ω) (α n ω) (n : ENNReal)]
+        _ = _ := stoppedProcess_stoppedProcess'.symm
     rw [hDouble]
     refine ⟨hMart, ?_⟩
     have hFixed :

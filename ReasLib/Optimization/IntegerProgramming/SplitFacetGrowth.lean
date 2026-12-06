@@ -553,15 +553,28 @@ private lemma cayleyFamilyPolyhedron_two_mul_add_two {r : ℕ} (hr : 0 < r) :
   have hrows : 2 * r + 2 = 2 * cayleyFamilyDim (2 * r + 2) + 2 := by
     rw [hd]
   -- Select the fitted matrix branch and discard the proof-only row cast.
-  rw [cayleyFamilyPolyhedron, cayleyFamilyMatrix, cayleyFamilyRhs,
-    dif_pos hrows, dif_pos hrows, cayleySplitPrecursor_eq_polyhedron]
-  ext x
-  rw [mem_primal_feasible_region_iff, mem_primal_feasible_region_iff]
+  let A := @cayleyConstraintMatrix (cayleyFamilyDim (2 * r + 2))
+    (cayleyFamilyDim_neZero (2 * r + 2))
+  let b := @cayleyConstraintRhs (cayleyFamilyDim (2 * r + 2))
+    (cayleyFamilyDim_neZero (2 * r + 2))
+  let A' : Matrix (Fin (2 * r + 2)) (Fin (cayleyFamilyDim (2 * r + 2))) ℝ :=
+    Matrix.of (fun i j ↦ A (Fin.cast hrows i) j)
+  let b' : Fin (2 * r + 2) → ℝ := fun i ↦ b (Fin.cast hrows i)
+  have hmatrix : cayleyFamilyMatrix (2 * r + 2) = A' := by
+    unfold cayleyFamilyMatrix
+    exact dite_eq_left hrows
+  have hrhs : cayleyFamilyRhs (2 * r + 2) = b' := by
+    unfold cayleyFamilyRhs
+    exact dite_eq_left hrows
+  rw [cayleyFamilyPolyhedron, hmatrix, hrhs, cayleySplitPrecursor_eq_polyhedron]
+  refine Set.ext fun x ↦ ?_
+  change (A' *ᵥ x ≤ b') ↔ (A *ᵥ x ≤ b)
   constructor
   · intro hx k
-    simpa [Matrix.mulVec] using hx (Fin.cast hrows.symm k)
+    have hk : Fin.cast hrows (Fin.cast hrows.symm k) = k := Fin.ext rfl
+    simpa only [A', b', Matrix.mulVec, Matrix.of_apply, hk] using hx (Fin.cast hrows.symm k)
   · intro hx k
-    exact hx (Fin.cast hrows k)
+    simpa only [A', b', Matrix.mulVec, Matrix.of_apply] using hx (Fin.cast hrows k)
 
 /-- Every fitted family member retains the exponential facet lower
 bound. -/

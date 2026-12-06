@@ -428,12 +428,11 @@ private lemma greenFunctionTop_of_greenFunctionSelfTop_andStepMass
   have htail_le :
       ∑' n : ℕ, (P y : Measure Ω) {ω | X (k + n) ω = x} ≤
         ∑' n : ℕ, (P y : Measure Ω) {ω | X n ω = x} := by
-    exact
-      (ENNReal.summable.tsum_le_tsum_of_inj (fun n : ℕ ↦ k + n)
-        (by
-          intro a b hab
-          exact Nat.add_left_cancel hab)
-        (fun _ _ ↦ zero_le) (fun _ ↦ le_rfl)) ENNReal.summable
+    exact ENNReal.tsum_comp_le_tsum_of_injective (f := fun n : ℕ ↦ k + n)
+      (by
+        intro a b hab
+        exact Nat.add_left_cancel hab)
+      (fun n : ℕ ↦ (P y : Measure Ω) {ω | X n ω = x})
   have hyx_series_top :
       ∑' n : ℕ, (P y : Measure Ω) {ω | X n ω = x} = ⊤ := by
     apply top_unique
@@ -497,12 +496,11 @@ private lemma greenFunctionSelf_eq_top_of_greenFunctionTop_andStepMass
   have htail_le :
       ∑' n : ℕ, (P x : Measure Ω) {ω | X (n + k) ω = x} ≤
         ∑' n : ℕ, (P x : Measure Ω) {ω | X n ω = x} := by
-    exact
-      (ENNReal.summable.tsum_le_tsum_of_inj (fun n : ℕ ↦ n + k)
-        (by
-          intro a b hab
-          exact Nat.add_right_cancel hab)
-        (fun _ _ ↦ zero_le) (fun _ ↦ le_rfl)) ENNReal.summable
+    exact ENNReal.tsum_comp_le_tsum_of_injective (f := fun n : ℕ ↦ n + k)
+      (by
+        intro a b hab
+        exact Nat.add_right_cancel hab)
+      (fun n : ℕ ↦ (P x : Measure Ω) {ω | X n ω = x})
   have htail_ne_top :
       ∑' n : ℕ, (P x : Measure Ω) {ω | X (n + k) ω = x} ≠ ⊤ := by
     exact lt_top_iff_ne_top.1 (lt_of_le_of_lt htail_le hdiag_lt_top)

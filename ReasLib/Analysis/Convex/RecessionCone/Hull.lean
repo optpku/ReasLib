@@ -408,7 +408,7 @@ theorem closed_convexConeGenerated_of_bounded {n : Nat} {C : Set (Fin n → Real
   let K : Set (Fin n → Real) := insert 0 (ConvexCone.hull ℝ C : Set _)
   have hrecC :
       Set.rayRecessionCone ℝ C' = ({0} : Set (EuclideanSpace Real (Fin n))) := by
-    exact (e.symm.lipschitz.isBounded_image hCbdd).recessionCone_eq_singleton_zero
+    exact (e.symm.lipschitzWith.isBounded_image hCbdd).recessionCone_eq_singleton_zero
       (hCne.image e.symm)
   have hclosure :
       closure K = K ∪ recC := by

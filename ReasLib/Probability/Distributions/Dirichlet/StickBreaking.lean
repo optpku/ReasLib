@@ -68,10 +68,13 @@ private theorem dirichletStickBreakingTailSum_zero {m : ℕ} (θ : Fin (m + 2) �
       Finset.univ.filter (fun j : Fin (m + 2) ↦ (0 : Fin (m + 1)).castSucc < j) =
         (Finset.univ : Finset (Fin (m + 1))).map ⟨Fin.succ, Fin.succ_injective _⟩ := by
     ext j
+    rw [Finset.mem_filter, Finset.mem_map]
+    simp only [Finset.mem_univ, true_and]
+    change (0 : Fin (m + 2)) < j ↔ ∃ i : Fin (m + 1), i.succ = j
     refine Fin.cases ?_ ?_ j
     · simp
     · intro j
-      simp
+      exact ⟨fun _ ↦ ⟨j, rfl⟩, fun _ ↦ Fin.succ_pos j⟩
   rw [hfilter, Finset.sum_map]
   simp
 
@@ -118,7 +121,8 @@ private theorem map_piBeta_split_head_eq_prod {m : ℕ} {η : Fin (m + 2) → �
     fun x ↦ (Fin.tail x, x 0)
   let factors (i : Fin (m + 1)) : ProbabilityMeasure ℝ :=
     ⟨μ i, isProbabilityMeasureBeta (hη i.castSucc) (dirichletStickBreakingTailSum_pos hη i)⟩
-  let tail := ProbabilityMeasure.pi fun i : Fin m ↦ factors (Fin.succAbove 0 i)
+  letI : ∀ i, IsProbabilityMeasure (μ i) := fun i ↦
+    isProbabilityMeasureBeta (hη i.castSucc) (dirichletStickBreakingTailSum_pos hη i)
   let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) ↦ ℝ) 0
   have hMapEq :
       (Measure.pi μ).map e =
@@ -142,9 +146,8 @@ private theorem map_piBeta_split_head_eq_prod {m : ℕ} {η : Fin (m + 2) → �
     _ = (((μ 0).prod (Measure.pi fun i : Fin m ↦ μ (Fin.succAbove 0 i))).map Prod.swap) := by
           rw [hMapEq]
     _ = (Measure.pi fun i : Fin m ↦ μ (Fin.succAbove 0 i)).prod (μ 0) := by
-          simpa only [tail, ProbabilityMeasure.toMeasure_pi, factors, ProbabilityMeasure.coe_mk]
-            using (Measure.prod_swap (μ := (factors 0 : Measure ℝ))
-              (ν := (tail : Measure (Fin m → ℝ))))
+          exact Measure.prod_swap (μ := μ 0)
+            (ν := Measure.pi fun i : Fin m ↦ μ (Fin.succAbove 0 i))
     _ = (Measure.pi fun i : Fin m ↦
           betaMeasure ((fun j : Fin (m + 1) ↦ η j.succ) i.castSucc)
             (dirichletStickBreakingTailSum (fun j : Fin (m + 1) ↦ η j.succ) i)).prod
@@ -210,18 +213,17 @@ theorem map_finiteStickBreaking_piBeta_eq_dirichletVectorMeasure
       have hsourceHead_pos : 0 < ∑ i : Fin (m + 1), θ i.succ := by
         rw [← dirichletStickBreakingTailSum_zero θ]
         exact dirichletStickBreakingTailSum_pos hθ 0
-      let tail := ProbabilityMeasure.pi fun i : Fin m ↦
-        (⟨betaMeasure (θ i.castSucc.succ)
-            (dirichletStickBreakingTailSum (fun j : Fin (m + 1) ↦ θ j.succ) i),
-          isProbabilityMeasureBeta (hθ i.castSucc.succ)
-            (dirichletStickBreakingTailSum_pos (fun j ↦ hθ j.succ) i)⟩ : ProbabilityMeasure ℝ)
-      let head : ProbabilityMeasure ℝ :=
-        ⟨sourceHead, isProbabilityMeasureBeta (hθ 0) hsourceHead_pos⟩
+      letI : ∀ i : Fin m, IsProbabilityMeasure
+          (betaMeasure (θ i.castSucc.succ)
+            (dirichletStickBreakingTailSum (fun j : Fin (m + 1) ↦ θ j.succ) i)) := fun i ↦
+        isProbabilityMeasureBeta (hθ i.castSucc.succ)
+          (dirichletStickBreakingTailSum_pos (fun j ↦ hθ j.succ) i)
+      letI : IsProbabilityMeasure sourceHead := isProbabilityMeasureBeta (hθ 0) hsourceHead_pos
       have hsplit_meas : Measurable splitHead := by
         fun_prop
       have htailMap_meas : Measurable tailMap := measurable_finiteStickBreaking_appendTerminalOne
       have hassemble_meas : Measurable assemble := by
-        refine measurable_pi_lambda _ ?_
+        refine Measurable.of_eval ?_
         intro i
         refine Fin.cases ?_ ?_ i
         · simpa [assemble] using measurable_snd
@@ -230,7 +232,7 @@ theorem map_finiteStickBreaking_piBeta_eq_dirichletVectorMeasure
           exact (measurable_const.sub measurable_snd).mul
             ((measurable_pi_apply j).comp measurable_fst)
       have hrecurseAssemble_meas : Measurable recurseAssemble := by
-        refine measurable_pi_lambda _ ?_
+        refine Measurable.of_eval ?_
         intro i
         refine Fin.cases ?_ ?_ i
         · simpa [recurseAssemble] using measurable_snd
@@ -261,10 +263,8 @@ theorem map_finiteStickBreaking_piBeta_eq_dirichletVectorMeasure
                   rfl,
                   Measure.map_map hassemble_meas (htailMap_meas.prodMap measurable_id)]
         _ = Measure.map assemble ((Measure.map tailMap sourceTail).prod (Measure.map id sourceHead)) := by
-              simpa only [tail, ProbabilityMeasure.toMeasure_pi, head, ProbabilityMeasure.coe_mk,
-                sourceTail] using congrArg (Measure.map assemble)
-                  (Measure.map_prod_map (tail : Measure (Fin m → ℝ)) (head : Measure ℝ)
-                    htailMap_meas measurable_id).symm
+              exact congrArg (Measure.map assemble)
+                (Measure.map_prod_map sourceTail sourceHead htailMap_meas measurable_id).symm
         _ = Measure.map assemble ((dirichletVectorMeasure fun i : Fin (m + 1) ↦ θ i.succ).prod sourceHead) := by
               rw [ih (θ := fun i : Fin (m + 1) ↦ θ i.succ) (hθ := fun i ↦ hθ i.succ), Measure.map_id]
         _ = Measure.map assemble
@@ -293,7 +293,7 @@ theorem hasLaw_finiteStickBreaking_dirichletVectorMeasure
         (fun ω i ↦ V i ω)
         (Measure.pi fun i : Fin n ↦ betaMeasure (θ i.castSucc) (dirichletStickBreakingTailSum θ i))
         P := by
-    refine ⟨aemeasurable_pi_lambda _ fun i ↦ (hV_law i).aemeasurable, ?_⟩
+    refine ⟨AEMeasurable.of_eval fun i ↦ (hV_law i).aemeasurable, ?_⟩
     -- Proof comment: independence identifies the whole Beta input vector with the product of its
     -- one-dimensional coordinate laws.
     rw [show

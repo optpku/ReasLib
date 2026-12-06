@@ -1732,8 +1732,6 @@ private theorem figure17_1_expectedFirstReturnTime_s8 :
                 (sum_measure_singleton
                   (μ := ν)
                   (s := ({s1, s2, s3, s4, s5, s6, s7, s8} : Finset State))).symm
-      _ = ν ({s6, s7, s8} : Set State) := by
-            norm_num [hνs1, hνs2, hνs3, hνs4, hνs5, add_assoc, add_left_comm, add_comm]
       _ = (17 : ℝ≥0∞) / 8 := by
             have hclosed :
                 ν ({s6, s7, s8} : Set State) =
@@ -1744,6 +1742,13 @@ private theorem figure17_1_expectedFirstReturnTime_s8 :
                 (sum_measure_singleton
                   (μ := ν)
                   (s := ({s6, s7, s8} : Finset State))).symm
+            have hsum :
+                (Finset.sum ({s1, s2, s3, s4, s5, s6, s7, s8} : Finset State)
+                  (fun x ↦ ν ({x} : Set State))) =
+                    ν ({s6, s7, s8} : Set State) := by
+              simpa [hνs1, hνs2, hνs3, hνs4, hνs5, add_assoc, add_left_comm, add_comm] using
+                hclosed.symm
+            rw [hsum]
             rw [hclosed, hs6mass, hs7mass, hνself]
             change (1 / 2 : ℝ≥0∞) + 5 / 8 + 1 = (17 : ℝ≥0∞) / 8
             have hhalf_lt_top : (1 / 2 : ℝ≥0∞) < ⊤ := by

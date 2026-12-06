@@ -354,8 +354,9 @@ theorem lowFrameProduct_entryRatio
           (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) /
         ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
             (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂)) := by
+  simp only [Matrix.mul_apply]
   unfold EuclideanPlane.frame
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, EuclideanPlane.perp_apply,
+  simp only [Fin.sum_univ_two, EuclideanPlane.perp_apply,
     RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
   field_simp [h₁, h₂]

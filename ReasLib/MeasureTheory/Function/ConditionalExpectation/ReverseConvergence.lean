@@ -906,8 +906,8 @@ private lemma eLpNorm_indicator_eq_ofReal_setIntegral_abs
     eLpNorm (s.indicator f) 1 μ = ENNReal.ofReal (∫ ω in s, |f ω| ∂μ) := by
   -- Proof comment: move the indicator into the restricted measure and then use the `p = 1`
   -- seminorm formula there.
-  rw [MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hs,
-    MeasureTheory.eLpNorm_one_eq_lintegral_enorm,
+  rw [MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,
+    MeasureTheory.eLpNorm_one_eq_lintegral_enorm hf.restrict.aestronglyMeasurable,
     ← MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm hf.restrict]
   simp [Real.norm_eq_abs]
 
@@ -981,7 +981,7 @@ private lemma finiteSpanningSlice_indicator_condExp_tendstoL1
           = eLpNorm (μ[g | m n] - μ[g | mInf]) 1 (μ.restrict s) := by
               simpa using
                 (MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict (μ := μ) (p := (1 : ℝ≥0∞))
-                  (f := μ[g | m n] - μ[g | mInf]) hs)
+                  (f := μ[g | m n] - μ[g | mInf]) hs.nullMeasurableSet)
       _ = eLpNorm (((μ.restrict s)[g | m n]) - ((μ.restrict s)[g | mInf])) 1 (μ.restrict s) := by
             refine eLpNorm_congr_ae ?_
             exact
@@ -1035,13 +1035,11 @@ private lemma finiteSpanningPartialUnion_indicator_le_sum
                 rw [hUnion, Set.indicator_union_of_disjoint Set.disjoint_sdiff_right]
                 rfl
         _ ≤ eLpNorm (U.indicator f) 1 μ + eLpNorm ((A \ U).indicator f) 1 μ := by
-              exact eLpNorm_add_le
-                (hf.aestronglyMeasurable.indicator hU)
-                (hf.aestronglyMeasurable.indicator (hA.diff hU))
-                (by norm_num)
+              exact eLpNorm_add_le le_rfl
         _ ≤ eLpNorm (U.indicator f) 1 μ + eLpNorm (A.indicator f) 1 μ := by
               refine add_le_add le_rfl ?_
-              exact eLpNorm_mono fun ω ↦ norm_indicator_le_of_subset Set.diff_subset f ω
+              exact eLpNorm_mono (hf.aestronglyMeasurable.indicator (hA.diff hU))
+                (fun ω ↦ norm_indicator_le_of_subset Set.sdiff_subset f ω)
         _ ≤
             Finset.sum (Finset.range (N + 1)) (fun k ↦ eLpNorm ((S.set k).indicator f) 1 μ) +
               eLpNorm (A.indicator f) 1 μ := by
@@ -1191,7 +1189,7 @@ theorem tendsto_eLpNorm_condExp_iInf_of_antitone_of_sigmaFinite
     -- Proof comment: on the complement, the conditional-expectation difference is controlled by
     -- the sum of the two conditional-expectation tails.
     rw [Uᶜ.indicator_sub' (μ[g | m n]) (μ[g | mInf])]
-    exact (eLpNorm_sub_le hAsm_n hAsm_inf le_rfl).trans
+    exact (eLpNorm_sub_le le_rfl).trans
       (add_le_add hCond_n_small hCond_inf_small)
   have hAsm_tail :
       AEStronglyMeasurable[mΩ] (Uᶜ.indicator (μ[g | m n] - μ[g | mInf])) μ :=
@@ -1212,7 +1210,7 @@ theorem tendsto_eLpNorm_condExp_iInf_of_antitone_of_sigmaFinite
     _ ≤
         eLpNorm (Uᶜ.indicator (μ[g | m n] - μ[g | mInf])) 1 μ +
           eLpNorm (U.indicator (μ[g | m n] - μ[g | mInf])) 1 μ := by
-      exact eLpNorm_add_le hAsm_tail hAsm_main le_rfl
+      exact eLpNorm_add_le le_rfl
     _ ≤ (ε / 3 + ε / 3) + ε / 3 := add_le_add hTailDiff hMainSmall
     _ = ε := by simp only [ENNReal.add_thirds]
 

@@ -167,7 +167,7 @@ private lemma vertexCoverNum_eq_ncard_compl_of_isMaximumIndepSet [Finite V] (S :
   have hCover : G.IsVertexCover ((↑S : Set V)ᶜ) := by
     simpa using hS.isIndepSet
   refine le_antisymm ?_ ?_
-  · simpa using hCover.vertexCoverNum_le
+  · simpa [ENat.card_eq_coe_natCard] using hCover.vertexCoverNum_le
   · obtain ⟨C, hCcard, hCcover⟩ := SimpleGraph.vertexCoverNum_exists G
     have hCindep : G.IsIndepSet (Cᶜ : Set V) := by
       simpa using

@@ -68,6 +68,7 @@ theorem is_rational_polyhedron.exists_integral_matrix_presentation
         (common_denominator_scaled_vector (A i) j : ℝ) =
           (rational_vector_common_denominator (A i) : ℝ) * (A i j : ℝ) := by
       exact_mod_cast hcoord
+    simp only [Matrix.map_apply]
     norm_num [C, d]
     rw [hcoordReal]
     ring

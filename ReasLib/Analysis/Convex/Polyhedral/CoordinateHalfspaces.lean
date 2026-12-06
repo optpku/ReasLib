@@ -29,7 +29,7 @@ halfspace description under the stated cone convention.
 open scoped BigOperators Pointwise
 open Topology
 
-local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => setOf (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
+local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => Set.ofPred (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
 
 /-- A set `C ⊆ ℝ^n` is polyhedral convex if there exist vectors `b i` and
 scalars `β i` such that `C` is the intersection of finitely many closed half-spaces

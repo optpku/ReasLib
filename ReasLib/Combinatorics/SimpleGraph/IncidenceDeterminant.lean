@@ -412,7 +412,7 @@ private noncomputable def ambientEdgeAvoidingVertexToInducedEdge {W : Type*} (H 
   have hab : H.Adj e.1.1.out.1 e.1.1.out.2 := by
     exact H.mem_edgeSet.mp (by simpa [e.1.1.out_eq] using e.1.2)
   exact ((H.induce ({v}ᶜ : Set W)).mem_edgeSet).2 <| by
-    simpa [SimpleGraph.induce_adj, a, b] using hab
+    exact hab
 
 /-- Embedding back the induced edge rebuilt from an avoiding ambient edge
 returns the original ambient edge. -/
@@ -506,21 +506,24 @@ lemma leafTailBlock_incidenceSet_iff {W : Type*} (H : SimpleGraph W)
     ((σ j.1 : H.edgeSet) : Sym2 W) ∈ H.incidenceSet i.1 ↔
       ((leafTailEdgeEquiv H σ hσ he₀ hunique j).1 : Sym2 {x : W // x ≠ v}) ∈
         (H.induce ({v}ᶜ : Set W)).incidenceSet i := by
-  -- Rewrite both incidence statements as endpoint membership in the underlying unordered edge.
-  rw [SimpleGraph.edge_mem_incidenceSet_iff, SimpleGraph.edge_mem_incidenceSet_iff]
+  let e := leafTailEdgeEquiv H σ hσ he₀ hunique j
+  have hleft : ((σ j.1 : H.edgeSet) : Sym2 W) ∈ H.incidenceSet i.1 ↔
+      i.1 ∈ ((σ j.1 : H.edgeSet) : Sym2 W) := and_iff_right (σ j.1).property
+  have hright : (e.1 : Sym2 {x : W // x ≠ v}) ∈
+      (H.induce ({v}ᶜ : Set W)).incidenceSet i ↔ i ∈ (e.1 : Sym2 {x : W // x ≠ v}) :=
+    and_iff_right e.property
+  refine hleft.trans (Iff.trans ?_ hright.symm)
   rw [← induceComplSingletonEdgeEmbedding_leafTailEdgeEquiv
     (H := H) (σ := σ) hσ he₀ hunique j]
-  change i.1 ∈
-      Sym2.map (Subtype.val : {x : W // x ≠ v} → W)
-        ((leafTailEdgeEquiv H σ hσ he₀ hunique j).1 : Sym2 {x : W // x ≠ v}) ↔
-    i ∈ ((leafTailEdgeEquiv H σ hσ he₀ hunique j).1 : Sym2 {x : W // x ≠ v})
+  let i' : ↥({v}ᶜ : Set W) := i
+  change (i' : W) ∈ Sym2.map (Subtype.val : ↥({v}ᶜ : Set W) → W) e.1 ↔ i' ∈ e.1
   rw [Sym2.mem_map]
   constructor
   · rintro ⟨w, hw, hwEq⟩
-    have hwi : w = i := Subtype.ext hwEq
+    have hwi : w = i' := Subtype.ext hwEq
     exact hwi ▸ hw
   · intro hi
-    exact ⟨i, hi, rfl⟩
+    exact ⟨i', hi, rfl⟩
 
 /-- The deleted-vertex square block of the special-column incidence
 matrix is exactly the incidence matrix of the deleted-leaf graph. -/

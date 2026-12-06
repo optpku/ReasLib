@@ -68,7 +68,7 @@ coordinate map recovers its characteristic function on `ℝ` by evaluating at `r
 private theorem charFun_map_euclidean1ToReal
     (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin 1))) (t : ℝ) :
     charFun
-      (μ.map measurable_euclidean1ToReal.aemeasurable : Measure ℝ) t =
+      (μ.map euclidean1ToReal : Measure ℝ) t =
       charFun (μ : Measure (EuclideanSpace ℝ (Fin 1))) (realToEuclidean1 t) := by
   -- Proof comment: rewrite the pushforward characteristic function via `integral_map`,
   -- then identify the Euclidean inner product with the unique coordinate.
@@ -216,7 +216,7 @@ private theorem cfpPowerLimit_limitIsCFP
     partiallyContinuousAtZero_comp_euclidean1ToReal hφ0
   rcases exists_probabilityMeasure_of_tendsto_charFun (d := 1) Ps hcharE1 hφE0 with
     ⟨Q, hQchar, _⟩
-  refine ⟨Q.map measurable_euclidean1ToReal.aemeasurable, ?_⟩
+  refine ⟨Q.map euclidean1ToReal, ?_⟩
   funext t
   -- Proof comment: read the unique coordinate of the limiting `ℝ¹` law to recover the real-line
   -- characteristic function `φ`.
@@ -707,7 +707,7 @@ theorem isCFP_exp_smul_of_linearized_limit
     IsCFP (fun t ↦ Complex.exp ((r : ℂ) * ψ t)) := by
   rcases existsEuclidean1ProbabilityMeasure_of_linearizedLimit hcfp hlin hψ_cont hr.le with
     ⟨Q, hQchar⟩
-  refine ⟨Q.map measurable_euclidean1ToReal.aemeasurable, ?_⟩
+  refine ⟨Q.map euclidean1ToReal, ?_⟩
   funext t
   -- Proof comment: read the unique coordinate of the limiting law on `ℝ¹`.
   rw [charFun_map_euclidean1ToReal]

@@ -696,8 +696,8 @@ theorem is_rational_mixed_polyhedron_iff
   constructor
   · rintro ⟨m, M, b, hP⟩
     -- Split every flat rational row into its integer and continuous coordinate blocks.
-    let A : Matrix (Fin m) (Fin n) ℚ := fun i j ↦ M i (Fin.castAdd p j)
-    let G : Matrix (Fin m) (Fin p) ℚ := fun i j ↦ M i (Fin.natAdd n j)
+    let A : Matrix (Fin m) (Fin n) ℚ := Matrix.of fun i j ↦ M i (Fin.castAdd p j)
+    let G : Matrix (Fin m) (Fin p) ℚ := Matrix.of fun i j ↦ M i (Fin.natAdd n j)
     refine ⟨m, A, G, b, Set.ext fun xy ↦ ?_⟩
     have hmatrix :
         mixedConstraintMatrix (A.map (Rat.castHom ℝ)) (G.map (Rat.castHom ℝ)) =
@@ -705,9 +705,9 @@ theorem is_rational_mixed_polyhedron_iff
       ext i j
       refine Fin.addCases ?_ ?_ j
       · intro k
-        simp [mixedConstraintMatrix, A]
+        simp [mixedConstraintMatrix, Matrix.map_apply, A]
       · intro k
-        simp [mixedConstraintMatrix, G]
+        simp [mixedConstraintMatrix, Matrix.map_apply, G]
     constructor
     · intro hxy
       have hflat : Fin.appendEquiv n p xy ∈ (Fin.appendEquiv n p) '' P :=
@@ -729,7 +729,7 @@ theorem is_rational_mixed_polyhedron_iff
       exact (Fin.appendEquiv n p).injective heq ▸ hxy'P
   · rintro ⟨m, A, G, b, rfl⟩
     -- Join the two rational blocks to obtain the canonical flat presentation.
-    let M : Matrix (Fin m) (Fin (n + p)) ℚ := fun i ↦ Fin.addCases (A i) (G i)
+    let M : Matrix (Fin m) (Fin (n + p)) ℚ := Matrix.of fun i ↦ Fin.addCases (A i) (G i)
     refine ⟨m, M, b, ?_⟩
     have hmatrix :
         M.map (Rat.castHom ℝ) =
@@ -737,9 +737,9 @@ theorem is_rational_mixed_polyhedron_iff
       ext i j
       refine Fin.addCases ?_ ?_ j
       · intro k
-        simp [M, mixedConstraintMatrix]
+        simp [M, mixedConstraintMatrix, Matrix.map_apply]
       · intro k
-        simp [M, mixedConstraintMatrix]
+        simp [M, mixedConstraintMatrix, Matrix.map_apply]
     have hreal :
         rational_mixed_polyhedron A G b =
           real_mixed_polyhedron (A.map (Rat.castHom ℝ)) (G.map (Rat.castHom ℝ))
@@ -754,9 +754,9 @@ theorem is_rational_mixed_polyhedron_iff
 private def nonnegativeRationalMixedWitnessA
     (A : Matrix (Fin m) (Fin n) ℚ) :
     Matrix (Fin (m + (n + p))) (Fin n) ℚ :=
-  fun i ↦
+  Matrix.of fun i ↦
     Fin.addCases
-      A
+      (fun r j ↦ A r j)
       (Fin.addCases
         (fun i' j ↦ if j = i' then -1 else 0)
         (fun _ _ ↦ 0))
@@ -767,9 +767,9 @@ private def nonnegativeRationalMixedWitnessA
 private def nonnegativeRationalMixedWitnessG
     (G : Matrix (Fin m) (Fin p) ℚ) :
     Matrix (Fin (m + (n + p))) (Fin p) ℚ :=
-  fun i ↦
+  Matrix.of fun i ↦
     Fin.addCases
-      G
+      (fun r j ↦ G r j)
       (Fin.addCases
         (fun _ _ ↦ 0)
         (fun i' j ↦ if j = i' then -1 else 0))
@@ -802,7 +802,8 @@ private theorem nonnegativeRationalMixedWitness_le_iff
       -- Restrict the augmented system to its leading block to recover `A x + G y ≤ b`.
       have hrow := hxy (Fin.castAdd (n + p) i)
       simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
-        nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct] using hrow
+        nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, Matrix.map_apply, Fin.addCases_left,
+          Fin.addCases_right, dotProduct] using hrow
     · intro j
       -- The first auxiliary block is the row `-x j ≤ 0`.
       have hrow := hxy (Fin.natAdd m (Fin.castAdd p j))
@@ -815,7 +816,8 @@ private theorem nonnegativeRationalMixedWitness_le_iff
         · simp
       exact neg_nonpos.mp <| by
         simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
-          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using hrow
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, Matrix.map_apply, Fin.addCases_left,
+          Fin.addCases_right, dotProduct, hsum] using hrow
     · intro j
       -- The second auxiliary block is the row `-y j ≤ 0`.
       have hrow := hxy (Fin.natAdd m (Fin.natAdd n j))
@@ -828,14 +830,16 @@ private theorem nonnegativeRationalMixedWitness_le_iff
         · simp
       exact neg_nonpos.mp <| by
         simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
-          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using hrow
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, Matrix.map_apply, Fin.addCases_left,
+          Fin.addCases_right, dotProduct, hsum] using hrow
   · rintro ⟨hineq, hx_nonneg, hy_nonneg⟩
     intro row
     refine Fin.addCases ?_ ?_ row
     · intro i
       -- The original rows come directly from `hineq`.
       simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
-        nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct] using hineq i
+        nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, Matrix.map_apply, Fin.addCases_left,
+          Fin.addCases_right, dotProduct] using hineq i
     · refine Fin.addCases ?_ ?_
       · intro j
         -- The appended `x`-block rows encode `0 ≤ xy.1`.
@@ -847,7 +851,8 @@ private theorem nonnegativeRationalMixedWitness_le_iff
             simp [hx]
           · simp
         simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
-          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, Matrix.map_apply, Fin.addCases_left,
+          Fin.addCases_right, dotProduct, hsum] using
           (neg_nonpos.mpr (hx_nonneg j) : -xy.1 j ≤ 0)
       · intro j
         -- The appended `y`-block rows encode `0 ≤ xy.2`.
@@ -859,7 +864,8 @@ private theorem nonnegativeRationalMixedWitness_le_iff
             simp [hx]
           · simp
         simpa [nonnegativeRationalMixedWitnessA, nonnegativeRationalMixedWitnessG,
-          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, dotProduct, hsum] using
+          nonnegativeRationalMixedWitnessRhs, Matrix.mulVec, Matrix.map_apply, Fin.addCases_left,
+          Fin.addCases_right, dotProduct, hsum] using
           (neg_nonpos.mpr (hy_nonneg j) : -xy.2 j ≤ 0)
 
 /-- The nonnegative mixed system is exactly the rational mixed polyhedron obtained by

@@ -485,7 +485,9 @@ lemma Subgraph.IsMatching.edgeIncidenceVector_mem_constraints
     let m : ℕ := ((G.inducedEdgeCoordFinset U).filter fun e : G.edgeSet ↦ e.1 ∈ M.edgeSet).card
     have hsum_card :
         (G.inducedEdgeCoordFinset U).sum (M.edgeIncidenceVector ℝ) = (m : ℝ) := by
-      simp [m, SimpleGraph.Subgraph.edgeIncidenceVector_apply]
+      classical
+      change (∑ e ∈ G.inducedEdgeCoordFinset U, if e.1 ∈ M.edgeSet then (1 : ℝ) else 0) = _
+      exact Finset.sum_boole (fun e : G.edgeSet ↦ e.1 ∈ M.edgeSet) (G.inducedEdgeCoordFinset U)
     have hdegree_le :
         Finset.sum U.toFinset
             (fun v ↦

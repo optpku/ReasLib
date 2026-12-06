@@ -63,7 +63,7 @@ public theorem Martingale.uniformIntegrable_abs_rpow_of_lp_bounded
   have hp0 : 0 < p := zero_lt_one.trans hp
   obtain ⟨C, hC⟩ := hbounded
   have hmem_X : ∀ n, MemLp (X n) (ENNReal.ofReal p) μ := fun n ↦
-    ⟨(hf.integrable n).aestronglyMeasurable, (hC n).trans_lt ENNReal.coe_lt_top⟩
+    (hC n).trans_lt ENNReal.coe_lt_top
   have hUI_l1 : UniformIntegrable X 1 μ :=
     uniformIntegrable_of_bounded_memLp_family_of_one_lt μ hp hmem_X ⟨C, hC⟩
   have hmem_limit : MemLp L (ENNReal.ofReal p) μ :=
@@ -104,7 +104,7 @@ public theorem martingale_convergence_to_memLp_limitProcess_of_lp_bounded
   have hp1 : 1 ≤ ENNReal.ofReal p := ENNReal.one_le_ofReal.mpr hp.le
   obtain ⟨C, hC⟩ := hbounded
   have hmem_X : ∀ n, MemLp (X n) (ENNReal.ofReal p) μ := fun n ↦
-    ⟨(hf.integrable n).aestronglyMeasurable, (hC n).trans_lt ENNReal.coe_lt_top⟩
+    (hC n).trans_lt ENNReal.coe_lt_top
   have hmem_limit := hf.submartingale.memLp_limitProcess hC
   have hUI_l1 : UniformIntegrable X 1 μ :=
     uniformIntegrable_of_bounded_memLp_family_of_one_lt μ hp hmem_X ⟨C, hC⟩
@@ -449,7 +449,8 @@ public theorem exists_eLpNorm_one_le_of_posPart_bdd
   -- `p = 1` normalization.
   calc
     eLpNorm (Y n) 1 μ = ENNReal.ofReal (∫ ω, ‖Y n ω‖ ∂μ) := by
-      rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)]
+      rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).aestronglyMeasurable,
+        ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)]
     _ ≤ ENNReal.ofReal (2 * B + |μ[Y ⊥]|) :=
       ENNReal.ofReal_le_ofReal hnorm_bound
     _ = R := by

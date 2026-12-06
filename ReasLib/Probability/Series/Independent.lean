@@ -213,8 +213,7 @@ theorem exists_memLp_two_ae_tendsto_partialSum_of_iIndepFun_summable_variance
   have hshift_one : ∀ n, eLpNorm (shiftedPartialSum Xm n) 1 P ≤ K := by
     intro n
     exact (MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le
-      (show (1 : ENNReal) ≤ 2 by norm_num)
-      (hpartial_memLp (n + 1)).aestronglyMeasurable).trans (hshift_two n)
+      (show (1 : ENNReal) ≤ 2 by norm_num)).trans (hshift_two n)
   have hY_tendsto := hmart.submartingale.ae_tendsto_limitProcess hshift_one
   refine ⟨ℱ.limitProcess (shiftedPartialSum Xm) P,
     hmart.submartingale.memLp_limitProcess hshift_two, ?_⟩

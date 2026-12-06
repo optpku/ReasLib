@@ -994,7 +994,7 @@ private theorem liftedGain_sub_one_eLpNorm_one (n : ℕ) :
   calc
     eLpNorm (fun ω ↦ liftedGain n ω - 1) 1 liftedMeasure.{u} =
         ENNReal.ofReal (∫ ω, ‖liftedGain n ω - 1‖ ∂liftedMeasure.{u}) := by
-          rw [eLpNorm_one_eq_lintegral_enorm]
+          rw [eLpNorm_one_eq_lintegral_enorm hInt.aestronglyMeasurable]
           exact (ofReal_integral_norm_eq_lintegral_enorm hInt).symm
     _ = ENNReal.ofReal
           (liftedMeasure.real {ω : ULift.{u} ℕ | n ≤ ULift.down ω} * (2 : ℝ) ^ n) := by
@@ -1019,9 +1019,6 @@ private theorem liftedGain_sub_one_eLpNorm_one (n : ℕ) :
 /-- The lifted process is uniformly bounded in `L¹` by `2`. -/
 private theorem liftedGain_eLpNorm_one_le_two (n : ℕ) :
     eLpNorm (liftedGain n) 1 liftedMeasure.{u} ≤ 2 := by
-  have hMeasSub :
-      AEStronglyMeasurable (fun ω ↦ liftedGain n ω - 1) liftedMeasure.{u} :=
-    (martingale_liftedGain.integrable n).aestronglyMeasurable.sub aestronglyMeasurable_const
   have hMeasConst :
       AEStronglyMeasurable (fun _ : ULift.{u} ℕ ↦ (1 : ℝ)) liftedMeasure.{u} :=
     aestronglyMeasurable_const
@@ -1035,10 +1032,10 @@ private theorem liftedGain_eLpNorm_one_le_two (n : ℕ) :
             ring
     _ ≤ eLpNorm (fun ω ↦ liftedGain n ω - 1) 1 liftedMeasure.{u} +
           eLpNorm (fun _ : ULift.{u} ℕ ↦ (1 : ℝ)) 1 liftedMeasure.{u} := by
-            exact eLpNorm_add_le hMeasSub hMeasConst le_rfl
+            exact eLpNorm_add_le le_rfl
     _ = 1 + 1 := by
           rw [liftedGain_sub_one_eLpNorm_one]
-          simp [eLpNorm_one_eq_lintegral_enorm]
+          simp [eLpNorm_one_eq_lintegral_enorm hMeasConst]
     _ = 2 := by norm_num
 
 /-- Squaring `Xₙ - 1` produces the tail indicator `4^n
@@ -1109,7 +1106,7 @@ private theorem liftedGain_sub_one_eLpNorm_two_ge_one (n : ℕ) :
             exact (ENNReal.ofReal_toReal hMem.eLpNorm_ne_top).symm
       _ = ENNReal.ofReal
             (lpNorm (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u}) := by
-            rw [toReal_eLpNorm hMem.aestronglyMeasurable]
+            rw [toReal_eLpNorm]
       _ = ENNReal.ofReal
             (Real.sqrt
               (liftedMeasure.{u}[fun ω ↦ (liftedGain n ω - 1) ^ 2])) := by

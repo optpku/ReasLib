@@ -436,8 +436,8 @@ lemma exists_linearIndependent_nonnegLinearCombination_subfamily {n k : Nat}
               exact e1.injective (e0.injective h) }
         refine ⟨m, ?_, e, c1, hc1, ?_, ?_⟩
         · exact le_trans hm_le (Nat.le_succ k)
-        · simpa [e] using hlin
-        · simpa [e] using hsum
+        · exact hlin
+        · exact hsum
       · have hpos : ∀ i, 0 < c i := by
           intro i
           have hne : c i ≠ 0 := by
@@ -461,8 +461,8 @@ lemma exists_linearIndependent_nonnegLinearCombination_subfamily {n k : Nat}
                 exact e1.injective (e0.injective h) }
           refine ⟨m, ?_, e, c1, hc1, ?_, ?_⟩
           · exact le_trans hm_le (Nat.le_succ k)
-          · simpa [e] using hlin'
-          · simpa [e] using hsum
+          · exact hlin'
+          · exact hsum
 
 namespace PointedCone
 

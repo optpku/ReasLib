@@ -77,7 +77,7 @@ of future times, including repeated times and the empty tuple. -/
 private lemma measurable_pathCoordinateProjection {n : ℕ} (t : Fin n → I) :
     Measurable (fun y : I → E ↦ fun i ↦ y (t i)) := by
   -- Proof comment: each tuple coordinate is just evaluation at the selected time `t i`.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact measurable_pi_apply (t i)
 
 /-- The full future-path formula implies the ordered finite-coordinate formula by testing
@@ -135,7 +135,7 @@ lemma restrictedFutureCoordinateLaw_eq_mix
   have hcoordinateProjection_meas : Measurable coordinateProjection := by
     -- Proof comment: the tuple projection from path space to the chosen coordinates is
     -- coordinatewise measurable.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact measurable_pi_apply (t i)
   have hIndicator_meas : Measurable indicatorA := by
     -- Proof comment: measurable cylinder sets give measurable indicator test functions.
@@ -215,7 +215,7 @@ private lemma mapRestrict_eq_of_orderedTupleMap_eq
   have htuple_meas : Measurable (fun y : I → E ↦ fun i ↦ y (t i)) := by
     -- Proof comment: the ordered tuple projection is coordinatewise evaluation on the selected
     -- times.
-    refine measurable_pi_lambda _ fun i ↦ ?_
+    refine Measurable.of_eval fun i ↦ ?_
     exact measurable_pi_apply (t i)
   have hcomp :
       (fun y : I → E ↦ (MeasurableEquiv.piCongrLeft (fun _ : J ↦ E) e) (fun i ↦ y (t i))) =
@@ -377,7 +377,7 @@ lemma restrictedFuturePathLaw_eq_mix
     have htupleProjection_meas : Measurable tupleProjection := by
       -- Proof comment: the ordered tuple projection is coordinatewise evaluation on the selected
       -- times.
-      refine measurable_pi_lambda _ fun i ↦ ?_
+      refine Measurable.of_eval fun i ↦ ?_
       exact measurable_pi_apply (t i)
     have hleft_real :
         ∀ A : Set (Fin n → E), MeasurableSet A →
@@ -589,7 +589,7 @@ lemma pathLaw_eq_kernel_of_futurePathFormula_zero
   let pathMap : Ω → I → E := fun ω t ↦ X t ω
   have hpathMap_meas : Measurable pathMap := by
     -- Proof comment: the full path map is the zero-shifted future-path map.
-    refine measurable_pi_lambda _ fun t ↦ ?_
+    refine Measurable.of_eval fun t ↦ ?_
     simpa [pathMap] using hX_meas t
   have hpath_eq_future0 : pathMap = futurePath X 0 := by
     -- Proof comment: shifting by time `0` leaves the full path unchanged.
@@ -771,7 +771,7 @@ private lemma pathKernelRow_map_orderedTuple_eq_realizedTupleLaw
   have hpathMap_meas : Measurable pathMap := by
     -- Proof comment: the full path map is measurable because every coordinate of `X` is
     -- measurable under the Markov-process owner.
-    refine measurable_pi_lambda _ fun u ↦ ?_
+    refine Measurable.of_eval fun u ↦ ?_
     exact hMarkov.measurable_process u
   have hcoord_meas :
       Measurable (fun y : I → E ↦ fun i ↦ y (t i)) :=
@@ -948,7 +948,7 @@ private lemma orderedFutureFormula_finOne
     -- Proof comment: a one-coordinate cylinder function is just `f` composed with the constant
     -- `Fin 1` tuple constructor.
     have hsingle_meas : Measurable (fun z : E ↦ fun _ : Fin 1 ↦ z) := by
-      refine measurable_pi_lambda _ fun _ ↦ measurable_id
+      refine Measurable.of_eval fun _ ↦ measurable_id
     exact hf_meas.comp hsingle_meas
   have hstateObservable_bdd : Bornology.IsBounded (Set.range stateObservable) := by
     -- Proof comment: the one-coordinate observable takes values in the bounded range of `f`.
@@ -1143,7 +1143,7 @@ private lemma monotonePathCoordinateProjectionFactorsThroughOrderedImage
 private lemma measurable_tuplePostcompose {m n : ℕ} (lift : Fin n → Fin m) :
     Measurable (fun z : (Fin m → E) ↦ fun i : Fin n ↦ z (lift i)) := by
   -- Proof comment: each output coordinate is evaluation at the fixed source coordinate `lift i`.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   exact measurable_pi_apply (lift i)
 
 private lemma futurePathCoordinates_succSplit {n : ℕ}
@@ -1179,7 +1179,7 @@ private lemma measurable_tupleSnoc {n : ℕ} :
     Measurable (fun p : (Fin (n + 1) → E) × E ↦ (Fin.snoc p.1 p.2 : Fin (n + 2) → E)) := by
   -- Proof comment: each coordinate of the appended tuple is either a prefix coordinate or the
   -- terminal state projection.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
   · simpa [Fin.snoc_castSucc, Function.comp_def] using (measurable_pi_apply j).comp measurable_fst
   · simpa [Fin.snoc_last] using measurable_snd
@@ -1598,7 +1598,7 @@ private lemma strictOrderedFutureFormula_of_markovWithGap
                 measurable_pathCoordinateProjection (I := I) (E := E) u
             have hrealizedTuple_meas : Measurable realizedTuple := by
               -- Proof comment: the realized finite tuple is coordinatewise measurable.
-              refine measurable_pi_lambda _ fun i ↦ ?_
+              refine Measurable.of_eval fun i ↦ ?_
               simpa [realizedTuple] using hX_meas (u i)
             calc
               ∫ y, φ (tupleProjection y) ∂κ z

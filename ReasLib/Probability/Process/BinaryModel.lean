@@ -10,6 +10,7 @@ public import ReasLib.Probability.Process.Basic
 public import ReasLib.Probability.Process.Filtration
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+public import Mathlib.Probability.Process.LimitProcess
 
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fin.Tuple.Basic

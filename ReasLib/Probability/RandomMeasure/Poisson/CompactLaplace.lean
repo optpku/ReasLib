@@ -319,21 +319,22 @@ theorem law_eq_poisson_of_compactLaplace
         ν A ≠ ⊤)
     (P' : ProbabilityMeasure Omega') (Y : Omega' → Measure F)
     (hY : IsPoissonPointProcess ν P' Y) :
-    P.map hXkappa.1.aemeasurable =
+    P.map Xkappa =
       poissonPointProcessLaw ν P' Y hY := by
   rcases isEmpty_or_nonempty F with hF | hF
-  · have hXzero :
+  · letI : IsEmpty F := hF
+    have hXzero :
         (fun ω ↦ Xkappa ω) =ᵐ[(P : Measure Omega)] fun _ ↦ (0 : Measure F) :=
-      Filter.Eventually.of_forall fun ω ↦ @Measure.eq_zero_of_isEmpty F hF _ (Xkappa ω)
+      Filter.Eventually.of_forall fun ω ↦ Measure.eq_zero_of_isEmpty (Xkappa ω)
     have hYzero :
         (fun ω ↦ Y ω) =ᵐ[(P' : Measure Omega')] fun _ ↦ (0 : Measure F) :=
-      Filter.Eventually.of_forall fun ω ↦ @Measure.eq_zero_of_isEmpty F hF _ (Y ω)
+      Filter.Eventually.of_forall fun ω ↦ Measure.eq_zero_of_isEmpty (Y ω)
     -- Proof comment: on the empty mark space every sample measure is the zero measure, so both
     -- pushforward laws collapse to the same Dirac mass at `0`.
     rw [poissonPointProcessLaw_def]
     ext A hA
-    change (P.map hXkappa.1.aemeasurable : Measure (Measure F)) A =
-      (P'.map hY.1.1.aemeasurable : Measure (Measure F)) A
+    change (P.map Xkappa : Measure (Measure F)) A =
+      (P'.map Y : Measure (Measure F)) A
     rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map]
     rw [Measure.map_congr hXzero, Measure.map_congr hYzero]
     simp [Measure.map_const]
@@ -368,9 +369,9 @@ theorem law_eq_poisson_of_compactLaplace
         hY.1.1 x0 hYBallFinite with
       ⟨Ybf, hYbfMeas, hYbfCoe⟩
     let PXbf : ProbabilityMeasure (BoundedlyFiniteMeasure F) :=
-      P.map hXbfMeas.aemeasurable
+      P.map Xbf
     let PYbf : ProbabilityMeasure (BoundedlyFiniteMeasure F) :=
-      P'.map hYbfMeas.aemeasurable
+      P'.map Ybf
     have hLaplaceEq :
         ∀ f : CompactlySupportedContinuousMap F NNReal,
           BoundedlyFiniteMeasure.laplaceTransform PXbf f =
@@ -423,13 +424,13 @@ theorem law_eq_poisson_of_compactLaplace
     have hXMeasureLaw :
         Measure.map (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F))
             (PXbf : Measure (BoundedlyFiniteMeasure F)) =
-          (P.map hXkappa.1.aemeasurable : Measure (Measure F)) :=
+          (P.map Xkappa : Measure (Measure F)) :=
       BoundedlyFiniteMeasure.map_representative_law
         hXkappa.1 hXbfMeas hXbfCoe
     have hYMeasureLaw :
         Measure.map (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F))
             (PYbf : Measure (BoundedlyFiniteMeasure F)) =
-          (P'.map hY.1.1.aemeasurable : Measure (Measure F)) :=
+          (P'.map Y : Measure (Measure F)) :=
       BoundedlyFiniteMeasure.map_representative_law
         hY.1.1 hYbfMeas hYbfCoe
     have hMeasureBF :
@@ -443,17 +444,17 @@ theorem law_eq_poisson_of_compactLaplace
     -- `Measure F` recovers the original measure-valued laws.
     rw [poissonPointProcessLaw_def]
     ext A hA
-    change (P.map hXkappa.1.aemeasurable : Measure (Measure F)) A =
-      (P'.map hY.1.1.aemeasurable : Measure (Measure F)) A
+    change (P.map Xkappa : Measure (Measure F)) A =
+      (P'.map Y : Measure (Measure F)) A
     calc
-      (P.map hXkappa.1.aemeasurable : Measure (Measure F)) A
+      (P.map Xkappa : Measure (Measure F)) A
           = Measure.map (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F))
               (PXbf : Measure (BoundedlyFiniteMeasure F)) A := by
                 rw [hXMeasureLaw]
       _ = Measure.map (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F))
             (PYbf : Measure (BoundedlyFiniteMeasure F)) A := by
               rw [hMeasureBF]
-      _ = (P'.map hY.1.1.aemeasurable : Measure (Measure F)) A := by
+      _ = (P'.map Y : Measure (Measure F)) A := by
             rw [hYMeasureLaw]
 
 end ProbabilityTheory

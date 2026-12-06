@@ -45,9 +45,14 @@ private theorem pi_quotient_le_of_valid_pair
     (hvalid : IsValidGomoryJohnsonPair f π ψ)
     (hε : 0 < ε) :
     π (ε • r) / ε ≤ ψ r := by
+  classical
   let x : (Fin q → ℝ) →₀ ℕ := Finsupp.single (-f - ε • r) 1
   let a : NNReal := ⟨ε, hε.le⟩
   let y : (Fin q → ℝ) →₀ NNReal := Finsupp.single r a
+  have hsum : y.sum (fun s b ↦ (b : ℝ) • s) = (a : ℝ) • r := by
+    simp only [y, Finsupp.sum_single_index, NNReal.coe_zero, zero_smul]
+  have hcost : y.sum (fun s b ↦ ψ s * (b : ℝ)) = ψ r * (a : ℝ) := by
+    simp only [y, Finsupp.sum_single_index, NNReal.coe_zero, mul_zero]
   have hxy : (x, y) ∈ mixed_integer_relaxation_set f := by
     rw [mem_mixed_integer_relaxation_set_iff]
     refine ⟨0, ?_⟩
@@ -57,12 +62,12 @@ private theorem pi_quotient_le_of_valid_pair
         f i + (-f i - ε * r i + r i * (a : ℝ)) = 0 := by
       rw [show (a : ℝ) = ε by rfl, mul_comm]
       ring
-    simpa [x, y, a, smul_eq_mul, add_assoc, add_comm, add_left_comm, mul_comm, mul_left_comm,
+    simpa [x, hsum, a, smul_eq_mul, add_assoc, add_comm, add_left_comm, mul_comm, mul_left_comm,
       mul_assoc] using hcoord
   have hcut :
       1 ≤ ψ r * (a : ℝ) + π (-f - ε • r) := by
     -- Evaluating mixed validity on the one-atom point produces the basic quotient estimate.
-    simpa [x, y, a, add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc]
+    simpa [x, hcost, a, add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc]
       using hvalid.one_le hxy
   have hsym :
       π (ε • r) + π (-f - ε • r) = 1 :=

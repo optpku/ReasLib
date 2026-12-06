@@ -126,26 +126,26 @@ theorem objective_succ_le
     apply hk
     apply WithLp.ofLp_injective 2
     apply (Matrix.mulVec_injective_iff_isUnit.mpr hG.isUnit)
-    simpa only [g, Matrix.ofLp_toEuclideanLin_apply, WithLp.ofLp_zero, Matrix.mulVec_zero]
+    simpa only [g, Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp, WithLp.ofLp_zero, Matrix.mulVec_zero]
       using congrArg WithLp.ofLp hg0
   have hc_pos : 0 < c := by
     -- The ray curvature is positive on every nonstationary centered quadratic iterate.
     simpa [c, g] using hG.dotProduct_mulVec_pos (x := g.ofLp) (by simpa using hg_ne)
   have hd_pos : 0 < d := by
     -- The inverse quadratic form is positive for the same nonzero gradient ray.
-    simpa [d, g, Matrix.toEuclideanLin_apply] using
+    simpa [d, g, Matrix.toEuclideanLin, Matrix.toLpLin_apply] using
       hG.inv.dotProduct_mulVec_pos (x := g.ofLp) (by simpa using hg_ne)
   have hObj :
       quadraticObjective G 0 0 (x k) = (1 / 2 : ℝ) * d := by
     -- Rewrite the current objective exactly as the inverse-gradient quadratic form.
-    simpa [g, d, Matrix.toEuclideanLin_apply] using
+    simpa [g, d, Matrix.toEuclideanLin, Matrix.toLpLin_apply] using
       Matrix.CenteredQuadratic.objective_eq_half_inverse_gradient_form
         (G := G) hG (x k)
   have hK :
       ((4 : ℝ) * lambdaMax * lambdaMin) / (lambdaMax + lambdaMin) ^ (2 : ℕ) ≤
         a ^ (2 : ℕ) / (c * d) := by
     -- The Kantorovich quotient `(gᵀ g)^2 / ((gᵀ G g) (gᵀ G⁻¹ g))` has the sharp spectral lower bound.
-    simpa [a, c, d, g, Matrix.toEuclideanLin_apply, mul_assoc, mul_left_comm, mul_comm] using
+    simpa [a, c, d, g, Matrix.toEuclideanLin, Matrix.toLpLin_apply, mul_assoc, mul_left_comm, mul_comm] using
       Matrix.PosDef.kantorovichInequality_euclidean
         (G := G) (hG := hG) (lambdaMax := lambdaMax) (lambdaMin := lambdaMin)
         hLambdaMax hLambdaMin (g := g) hg_ne

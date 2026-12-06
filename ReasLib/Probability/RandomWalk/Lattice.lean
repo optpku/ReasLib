@@ -122,7 +122,7 @@ for two independent lattice increments with common law `ν`. -/
   let μ : Measure (LatticePoint d × LatticePoint d) := ν.toMeasure.prod ν.toMeasure
   let subtract : LatticePoint d × LatticePoint d → LatticePoint d := fun s ↦ s.1 - s.2
   Measure.toPMF (μ.map subtract)
-    (h := Measure.isProbabilityMeasure_map (μ := μ) (by fun_prop))
+    (h := by dsimp [μ]; infer_instance)
 
 /-- The singleton-mass step matrix of the lattice walk with independent difference increments. -/
 @[expose] noncomputable def differenceStepMatrix {d : ℕ} (ν : PMF (LatticePoint d)) :

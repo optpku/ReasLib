@@ -178,7 +178,15 @@ theorem proxEstimateBound_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace �
             (hQ_convex := hQ_convex) (hf_diff := hf_diff) (hL := hL)
             (hgrad_lipschitz := hgrad_lipschitz) (hconv := hconv) (hσ := hσ) (x0 := x0)
             (hx0 := hx0) (hα0 := hα0) z hz
-  simpa [ProxEstimateBound, accumulatedWeights, proxEstimateValue, proxEstimateObjective, hxSeq0, hySeq0] using hgoal
+  have hobjective : proxEstimateObjective Q f d L σ α xSeq 0 =
+      fun a ↦ L / σ * d a + α 0 * (f ↑x0 + fderiv ℝ f x0 (a - x0)) := by
+    funext a
+    unfold proxEstimateObjective
+    simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton, hxSeq0]
+    rfl
+  unfold ProxEstimateBound proxEstimateValue
+  rw [hobjective, hySeq0]
+  simpa only [accumulatedWeights, Nat.zero_add, Finset.range_one, Finset.sum_singleton] using hgoal
 
 /-- Selects a feasible minimizer of the proximal estimate objective when one exists,
 with `xSeq k` as the fallback when the infimum is unattained. -/

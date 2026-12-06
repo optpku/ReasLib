@@ -444,7 +444,8 @@ theorem initialRadiusFiveQuarters_gamma_eq :
     norm_num [subproblemAt, start,
       gradient, point, dotProduct, Fin.sum_univ_two]
   -- Evaluate the double-dogleg ratio on the explicit quadratic data.
-  rw [TrustRegionSubproblem.doubleDoglegGamma, hnorm_four, hcurv_eq, hnewton_dot]
+  dsimp only [TrustRegionSubproblem.doubleDoglegGamma]
+  rw [hnorm_four, hcurv_eq, hnewton_dot]
   norm_num
 
 /-- If `‖x‖ ≤ Δ`, then the Newton step `-x` is feasible for

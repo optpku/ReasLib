@@ -50,7 +50,7 @@ coordinate projection on the longer prefix space. -/
 @[fun_prop] theorem measurable_dropFirstPrefix (n : ℕ) :
     Measurable (dropFirstPrefix (E := E) n) := by
   -- Proof comment: product measurability reduces to measurability of each shifted coordinate.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa [dropFirstPrefix] using
     (measurable_pi_apply
       (⟨i.1 + 1, mem_Iic.2 (Nat.succ_le_succ (mem_Iic.1 i.2))⟩ : Iic (n + 1)))
@@ -85,7 +85,7 @@ the terminal coordinate projection on `Iic 1`. -/
     Measurable (lastStateAsHistory (E := E)) := by
   -- Proof comment: the codomain is a singleton product, so measurability reduces to the last
   -- coordinate projection.
-  refine measurable_pi_lambda _ fun i ↦ ?_
+  refine Measurable.of_eval fun i ↦ ?_
   simpa [lastStateAsHistory] using
     (measurable_pi_apply (⟨1, mem_Iic.2 le_rfl⟩ : Iic 1))
 

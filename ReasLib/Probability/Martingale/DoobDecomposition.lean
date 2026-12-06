@@ -69,7 +69,12 @@ public lemma predictablePart_stoppedProcess_ae_eq [SigmaFiniteFiltration μ ℱ]
       -- both predictable parts start at `0`, so the stopped process also starts
       -- at `0`.
       filter_upwards with ω
-      simp [stoppedProcess]
+      change predictablePart (stoppedProcess Y τ) ℱ μ 0 ω =
+        predictablePart Y ℱ μ (min ((0 : ℕ) : ℕ∞) (τ ω)).untopA ω
+      have hzero : min ((0 : ℕ) : ℕ∞) (τ ω) = ((0 : ℕ) : ℕ∞) := min_eq_left bot_le
+      rw [hzero]
+      change predictablePart (stoppedProcess Y τ) ℱ μ 0 ω = predictablePart Y ℱ μ 0 ω
+      simp only [predictablePart_zero]
   | succ n ih =>
       -- compare the one-step predictable increments after rewriting the stopped
       -- increment as an indicator of the original increment.
@@ -248,7 +253,7 @@ public theorem Supermartingale.exists_integrable_bound_predictablePart
   let M := martingalePart X ℱ μ
   have hA_strong : StronglyAdapted ℱ A := by
     simpa [A] using (stronglyAdapted_predictablePart' : StronglyAdapted ℱ A)
-  obtain ⟨R, hR⟩ := hX_UI.2.2
+  obtain ⟨R, hR⟩ := hX_UI.2
   have hA_meas : ∀ n, Measurable (A n) := by
     intro n
     exact ((hA_strong n).mono (ℱ.le n)).measurable
@@ -286,7 +291,7 @@ public theorem Supermartingale.exists_integrable_bound_predictablePart
     intro n
     -- Convert the uniform `eLpNorm` bound from uniform integrability into a real `L¹` bound.
     have hRn := hR n
-    rw [eLpNorm_one_eq_lintegral_enorm,
+    rw [eLpNorm_one_eq_lintegral_enorm (hX.integrable n).aestronglyMeasurable,
       ← ofReal_integral_norm_eq_lintegral_enorm (hX.integrable n)] at hRn
     exact_mod_cast hRn
   have hM_integral_eq : ∀ n, ∫ ω, M n ω ∂μ = ∫ ω, X 0 ω ∂μ := by

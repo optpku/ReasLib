@@ -64,8 +64,10 @@ theorem gap_eq_energy_of_minimizer
         quadraticObjective G b c xStar +
           dotProduct ((gradient (quadraticObjective G b c) xStar : EuclideanSpace ℝ ι)) (x - xStar) +
             (1 / 2 : ℝ) * dotProduct (x - xStar) (Matrix.toEuclideanLin G (x - xStar)) := by
-    simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, Matrix.toEuclideanLin_apply] using
-      quadraticObjective_eq_at_reference_add_gradient_displacement G b c hGsymm xStar (x - xStar)
+    have h := quadraticObjective_eq_at_reference_add_gradient_displacement
+      G b c hGsymm xStar (x - xStar)
+    rw [show xStar + (x - xStar) = x by abel] at h
+    simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp, WithLp.ofLp_sub] using h
   unfold gap energy
   rw [hExpand]
   simp [hGradZero, add_assoc, add_left_comm, add_comm]
