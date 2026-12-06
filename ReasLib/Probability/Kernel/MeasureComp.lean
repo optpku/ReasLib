@@ -7,6 +7,7 @@ Authors: Xuanzhi Ren
 module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
+import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Tactic.GCongr
@@ -43,6 +44,22 @@ the nonnegative integral of the kernel evaluations `X ω A` against `μ`. -/
 theorem bind_kernel_apply (μ : Measure Ω) (X : Kernel Ω E) {A : Set E}
     (hA : MeasurableSet A) : (X ∘ₘ μ) A = ∫⁻ ω, X ω A ∂μ :=
   Measure.bind_apply hA X.aemeasurable
+
+/-- The Bochner integral under a measure composed with a kernel is the integral of the
+row integrals, provided the function is integrable under the composed measure. -/
+theorem integral_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {μ : Measure Ω} {κ : Kernel Ω E} {f : E → F} (hf : Integrable f (κ ∘ₘ μ)) :
+    ∫ y, f y ∂(κ ∘ₘ μ) = ∫ x, ∫ y, f y ∂κ x ∂μ := by
+  rw [comp_eq_comp_const_apply] at hf ⊢
+  simpa only [Kernel.const_apply] using Kernel.integral_comp hf
+
+/-- Integrability under a measure composed with a kernel implies integrability of the
+row Bochner integral under the mixing measure. -/
+theorem integrable_integral_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {μ : Measure Ω} {κ : Kernel Ω E} {f : E → F} (hf : Integrable f (κ ∘ₘ μ)) :
+    Integrable (fun x ↦ ∫ y, f y ∂κ x) μ := by
+  rw [comp_eq_comp_const_apply] at hf
+  simpa only [Kernel.const_apply] using hf.integral_comp
 
 /-- The real mass of a measurable event under a Markov kernel mixed against a restricted
 pushforward is the integral of the corresponding row masses over the restricting set. -/

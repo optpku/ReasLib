@@ -15,9 +15,29 @@ Fixing either coordinate in a product gives a measurable map from the other
 factor into the product. Pulling a measurable set back along this map gives a
 measurable section, and composing a measurable function with it gives a
 measurable function of the remaining coordinate.
+Currying a jointly measurable function gives a measurable map into a function
+space equipped with the coordinatewise product σ-algebra.
 -/
 
 public section
+
+/-
+The following notice applies to Measurable.of_uncurry.
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
+Authors: Shangtong Zhang
+-/
+
+/-- If the uncurried function is measurable on the product, the curried
+function is measurable into the function space with its coordinatewise
+product σ-algebra. -/
+lemma Measurable.of_uncurry
+  {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
+  {f : α → β → γ} (h : Measurable (Function.uncurry f))
+  : Measurable f := by
+    apply measurable_pi_iff.mpr
+    intro a
+    apply Measurable.of_uncurry_right h
 
 variable {Ω₁ Ω₂ : Type*} [MeasurableSpace Ω₁] [MeasurableSpace Ω₂]
 

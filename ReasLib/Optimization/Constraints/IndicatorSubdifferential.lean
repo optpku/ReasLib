@@ -192,8 +192,8 @@ private theorem indicator_sublevel_mem_iff
       have ha_eq : a.toLinearMap = f := by
         apply LinearMap.ext
         intro v
-        have hpv := (mem_subdifferential_iff (fun y => f y) x a).mp ha (x + v)
-        have hnv := (mem_subdifferential_iff (fun y => f y) x a).mp ha (x + -v)
+        have hpv := (mem_subdifferentialAt_iff (fun y => f y) x a).mp ha (x + v)
+        have hnv := (mem_subdifferentialAt_iff (fun y => f y) x a).mp ha (x + -v)
         simp only [add_sub_cancel_left, map_add, map_neg] at hpv hnv
         change a v = f v
         linarith

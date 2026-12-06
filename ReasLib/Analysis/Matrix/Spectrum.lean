@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 Wanli Ma. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Wanli Ma
+Authors: Wanli Ma, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -20,6 +21,7 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Matrix.EuclideanAction
 
 /-!
 # Eigenvalues and spectral formulas for matrices
@@ -30,7 +32,8 @@ forms by the largest eigenvalue and gives simultaneous orthogonal
 diagonalizations for commuting real symmetric matrices, including formulas
 for trace pairings in a common eigenbasis.
 
-For Hermitian matrices, the trace of a matrix function is the sum of the
+The ordered Euclidean eigenbasis of a Hermitian matrix gives diagonal
+and rank-one spectral decompositions. The trace of a matrix function is the sum of the
 scalar function on the eigenvalues with multiplicity, and the real spectral
 radius is the supremum of their absolute values. For real symmetric
 matrices the sum of absolute eigenvalues defines the Schatten one norm
@@ -86,6 +89,93 @@ theorem toReal_spectralRadius_eq_iSup_abs_eigenvalues
   · simp [Real.norm_eq_abs]
   · intro i
     simp
+
+section
+
+variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
+variable {A : Matrix n n 𝕜} (hA : A.IsHermitian)
+
+/--
+The orthonormal eigenbasis of the Euclidean action of a Hermitian matrix, indexed by
+`Fin (Fintype.card n)` in the order of `eigenvalues₀`.
+-/
+noncomputable def eigenvectorBasisToEuclideanLin :
+    OrthonormalBasis (Fin (Fintype.card n)) 𝕜 (EuclideanSpace 𝕜 n) :=
+  (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace
+
+/-- A Hermitian matrix acts diagonally on its Euclidean eigenbasis. -/
+theorem apply_eigenvectorBasisToEuclideanLin (i : Fin (Fintype.card n)) :
+    A.toEuclideanLin (hA.eigenvectorBasisToEuclideanLin i) =
+      (hA.eigenvalues₀ i : 𝕜) • hA.eigenvectorBasisToEuclideanLin i := by
+  exact (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).apply_eigenvectorBasis
+    finrank_euclideanSpace i
+
+/--
+Matrix-form spectral decomposition of a Hermitian matrix in its orthonormal eigenbasis:
+the matrix of `A` in that basis is diagonal with the real eigenvalues on the diagonal.
+-/
+theorem spectral_decomposition_toEuclideanLin :
+    let b := hA.eigenvectorBasisToEuclideanLin.toBasis
+    A.toEuclideanLin.toMatrix b b =
+      Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues₀) := by
+  exact (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).toMatrix_eigenvectorBasis
+    finrank_euclideanSpace
+
+/--
+Literal rank-one spectral decomposition of a Hermitian matrix:
+`A = Σ i, λ_i • vecMulVec u_i (star u_i)`.
+-/
+theorem eq_sum_eigenvalue_vecMulVec :
+    A =
+      ∑ i : Fin (Fintype.card n),
+        (hA.eigenvalues₀ i : 𝕜) •
+          Matrix.vecMulVec (hA.eigenvectorBasisToEuclideanLin i)
+            (star (hA.eigenvectorBasisToEuclideanLin i)) := by
+  apply Matrix.toEuclideanLin.injective
+  apply LinearMap.ext
+  intro x
+  calc
+    A.toEuclideanLin x =
+        A.toEuclideanLin
+          (∑ i : Fin (Fintype.card n),
+            hA.eigenvectorBasisToEuclideanLin.repr x i •
+              hA.eigenvectorBasisToEuclideanLin i) := by
+      rw [hA.eigenvectorBasisToEuclideanLin.sum_repr x]
+    _ = ∑ i : Fin (Fintype.card n),
+          hA.eigenvectorBasisToEuclideanLin.repr x i •
+            A.toEuclideanLin (hA.eigenvectorBasisToEuclideanLin i) := by
+      simp [map_sum, map_smul]
+    _ = ∑ i : Fin (Fintype.card n),
+          hA.eigenvectorBasisToEuclideanLin.repr x i •
+            ((hA.eigenvalues₀ i : 𝕜) •
+              hA.eigenvectorBasisToEuclideanLin i) := by
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [hA.apply_eigenvectorBasisToEuclideanLin i]
+    _ = ∑ i : Fin (Fintype.card n),
+          (((hA.eigenvalues₀ i : ℝ) : 𝕜) •
+            InnerProductSpace.rankOne 𝕜
+              (hA.eigenvectorBasisToEuclideanLin i) (hA.eigenvectorBasisToEuclideanLin i)) x := by
+      simp only [OrthonormalBasis.repr_apply_apply]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      change
+        inner 𝕜 (hA.eigenvectorBasisToEuclideanLin i) x •
+            ((hA.eigenvalues₀ i : 𝕜) • hA.eigenvectorBasisToEuclideanLin i) =
+          (hA.eigenvalues₀ i : 𝕜) •
+            (inner 𝕜 (hA.eigenvectorBasisToEuclideanLin i) x •
+              hA.eigenvectorBasisToEuclideanLin i)
+      rw [smul_smul, smul_smul]
+      exact congrArg (fun c : 𝕜 ↦ c • hA.eigenvectorBasisToEuclideanLin i) (mul_comm _ _)
+    _ =
+        (∑ i : Fin (Fintype.card n),
+          (hA.eigenvalues₀ i : 𝕜) •
+            Matrix.vecMulVec (hA.eigenvectorBasisToEuclideanLin i)
+              (star (hA.eigenvectorBasisToEuclideanLin i))).toEuclideanLin x := by
+      simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
+      refine Finset.sum_congr rfl fun i _ ↦ ?_
+      rw [Matrix.vecMulVec_star_toEuclideanLin_eq_rankOne]
+      rfl
+
+end
 
 end Matrix.IsHermitian
 

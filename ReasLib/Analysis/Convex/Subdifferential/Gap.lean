@@ -41,7 +41,7 @@ lemma objectiveGap_le_subgradientNorm_mul_dist
     (mem_unconstrained_problem_solutions_iff_eq_iInf f h_solution y).1 hy
   have h_subgrad :
       f y ≥ f z + ξ (y - z) :=
-    (mem_subdifferential_iff f z ξ).1 hξ y
+    (mem_subdifferentialAt_iff f z ξ).1 hξ y
   have h_eval :
       ξ (y - z) = -ξ (z - y) := by
     simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]

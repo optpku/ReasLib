@@ -1,0 +1,2852 @@
+/-
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+-/
+import ReasLib.MeasureTheory.Measure.Prod
+import ReasLib.Probability.Concentration.Chernoff
+import ReasLib.Probability.Distributions.Gaussian.Quadratic
+import ReasLib.Probability.Moments.MGF
+import ReasLib.Probability.Moments.SubGaussian
+import ReasLib.Probability.Moments.SubGaussianQuadratic
+import ReasLib.StatisticalLearning.SubGaussian
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.InnerProductSpace.SingularValues
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+
+/-!
+# Hanson-Wright Inequality
+
+This file formalizes a finite-dimensional Hanson-Wright tail bound for real
+quadratic forms.  The public theorem proves the required Hanson-Wright MGF
+certificate from independent sub-Gaussian coordinates, using local
+diagonal/off-diagonal MGF infrastructure and then optimizing the resulting
+two-scale Chernoff bound.
+
+## Main definitions
+
+* `HansonWright.quadraticForm`: the deterministic quadratic form `xᵀ A x`.
+* `HansonWright.centeredQuadraticForm`: the centered random quadratic form.
+* `HansonWright.frobeniusNorm`: the Frobenius norm of a finite real matrix.
+* `HansonWright.operatorNorm`: the `ℓ²` operator norm of a finite real matrix.
+* `HansonWright.entrywiseL1Norm`: the entrywise `ℓ¹` norm of a finite real matrix.
+* `HansonWright.HasHansonWrightMGF`: the local quadratic CGF hypothesis used
+  internally by the tail optimization step.
+
+## Main results
+
+* `HansonWright.hasHansonWrightMGF_of_subgaussian`: a proved Hanson-Wright MGF
+  certificate for independent sub-Gaussian coordinates.
+* `HansonWright.hasHansonWrightMGF_of_bounded`: a proved Hanson-Wright MGF
+  certificate for bounded coordinates.
+* `HansonWright.hanson_wright_inequality`: Hanson-Wright tail bound after
+  deriving the MGF certificate from independent sub-Gaussian coordinates.
+* `HansonWright.hanson_wright_inequality_hdp`: HDP-style Hanson-Wright tail bound
+  using the maximum coordinate ψ₂ scale.
+
+The ψ₂ scale used here is defined by sub-Gaussian MGF bounds and is equivalent up to
+absolute constants to the usual Orlicz ψ₂ scale.
+
+## References
+
+The maximum-coordinate formulation corresponds to Theorem 6.2.2 of HDP.
+-/
+
+open MeasureTheory ProbabilityTheory Real
+open scoped BigOperators NNReal
+
+noncomputable section
+
+namespace HansonWright
+
+variable {Ω : Type*} [MeasurableSpace Ω]
+
+/-- The deterministic quadratic form `xᵀ A x`. -/
+def quadraticForm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) : ℝ :=
+  ∑ i, ∑ j, A i j * x i * x j
+
+/-- The random quadratic form associated to a random vector `X`. -/
+def randomQuadraticForm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (X : Fin n → Ω → ℝ) : Ω → ℝ :=
+  fun ω => quadraticForm A fun i => X i ω
+
+/-- The coordinate random vector as an element of Euclidean space. -/
+def randomVector {n : ℕ} (X : Fin n → Ω → ℝ) : Ω → EuclideanSpace ℝ (Fin n) :=
+  fun ω => WithLp.toLp 2 fun i => X i ω
+
+omit [MeasurableSpace Ω] in
+/-- The coordinates of the Euclidean lift agree with the original coordinate functions. -/
+@[simp]
+lemma randomVector_apply {n : ℕ} (X : Fin n → Ω → ℝ) (ω : Ω) (i : Fin n) :
+    randomVector X ω i = X i ω := rfl
+
+/-- Almost-everywhere measurability of finitely many coordinates implies almost-everywhere
+measurability of their Euclidean lift. -/
+lemma randomVector_aemeasurable {μ : Measure Ω} {n : ℕ} {X : Fin n → Ω → ℝ}
+    (hX_meas : ∀ i, AEMeasurable (X i) μ) :
+    AEMeasurable (randomVector X) μ := by
+  exact (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurable.comp_aemeasurable
+    (aemeasurable_pi_lambda _ hX_meas)
+
+/-- The centered random quadratic form `Xᵀ A X - E Xᵀ A X`. -/
+def centeredQuadraticForm {n : ℕ} (μ : Measure Ω) (A : Matrix (Fin n) (Fin n) ℝ)
+    (X : Fin n → Ω → ℝ) : Ω → ℝ :=
+  fun ω => randomQuadraticForm A X ω - ∫ ω, randomQuadraticForm A X ω ∂μ
+
+/-- The squared Frobenius norm of a finite real matrix. -/
+def frobeniusNormSq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
+  ∑ i, ∑ j, (A i j) ^ 2
+
+/-- The Frobenius norm of a finite real matrix. -/
+def frobeniusNorm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
+  sqrt (frobeniusNormSq A)
+
+/-- The `ℓ²` operator norm of a finite real matrix. -/
+def operatorNorm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
+  ‖Matrix.toEuclideanCLM (𝕜 := ℝ) A‖
+
+/-- The entrywise `ℓ¹` norm of a finite real matrix. -/
+def entrywiseL1Norm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
+  ∑ i, ∑ j, |A i j|
+
+/-- The matrix obtained by deleting the diagonal entries. -/
+def offDiagonalMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    Matrix (Fin n) (Fin n) ℝ :=
+  fun i j => if i = j then 0 else A i j
+
+/-- The matrix keeping only rows in `s` and columns outside `s`. -/
+def cutMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (s : Finset (Fin n)) :
+    Matrix (Fin n) (Fin n) ℝ :=
+  fun i j => if i ∈ s ∧ j ∉ s then A i j else 0
+
+/-- Coordinate projection onto a finite set of coordinates. -/
+def coordinateMask {n : ℕ} (s : Finset (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=
+  WithLp.toLp 2 fun i => if i ∈ s then x i else 0
+
+/-- The coordinate mask retains entries indexed by the set and sends all other entries to zero. -/
+@[simp]
+lemma coordinateMask_apply {n : ℕ} (s : Finset (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
+    coordinateMask s x i = if i ∈ s then x i else 0 := rfl
+
+/-- Embed a tuple indexed by a finite set into Euclidean space, filling other coordinates by zero. -/
+def subtypeMask {n : ℕ} (s : Finset (Fin n)) (x : s → ℝ) :
+    EuclideanSpace ℝ (Fin n) :=
+  WithLp.toLp 2 fun i => if h : i ∈ s then x ⟨i, h⟩ else 0
+
+/-- Zero extension evaluates to the input on the finite subset and to zero outside it. -/
+@[simp]
+lemma subtypeMask_apply {n : ℕ} (s : Finset (Fin n)) (x : s → ℝ) (i : Fin n) :
+    subtypeMask s x i = if h : i ∈ s then x ⟨i, h⟩ else 0 := rfl
+
+/-- Zero extension from a finite coordinate subset is measurable. -/
+lemma measurable_subtypeMask {n : ℕ} (s : Finset (Fin n)) :
+    Measurable (subtypeMask (n := n) s) := by
+  exact (MeasurableEquiv.toLp 2 (Fin n → ℝ)).measurable.comp
+    (measurable_pi_lambda _ fun i => by
+      by_cases hi : i ∈ s
+      · simpa [hi] using
+          (measurable_pi_apply (⟨i, hi⟩ : s) : Measurable fun x : s → ℝ => x ⟨i, hi⟩)
+      · simp [hi])
+
+omit [MeasurableSpace Ω] in
+/-- Restricting to a coordinate subset and extending by zero agrees with masking the original
+Euclidean vector. -/
+lemma subtypeMask_subtype_randomVector {n : ℕ} (s : Finset (Fin n))
+    (X : Fin n → Ω → ℝ) :
+    (fun ω => subtypeMask s (fun i : s => X i ω)) =
+      fun ω => coordinateMask s (randomVector X ω) := by
+  ext ω i
+  by_cases hi : i ∈ s
+  · simp [hi]
+  · simp [hi]
+
+/-- Masking the Euclidean lift preserves almost-everywhere measurability of the coordinate family. -/
+lemma coordinateMask_aemeasurable {μ : Measure Ω} {n : ℕ} (s : Finset (Fin n))
+    {X : Fin n → Ω → ℝ} (hX_meas : ∀ i, AEMeasurable (X i) μ) :
+    AEMeasurable (fun ω => coordinateMask s (randomVector X ω)) μ := by
+  rw [← subtypeMask_subtype_randomVector s X]
+  exact (measurable_subtypeMask s).aemeasurable.comp_aemeasurable
+    (aemeasurable_pi_lambda _ fun i => hX_meas i)
+
+/-- The vectors masked to complementary subsets are independent when the original coordinates are
+independent and almost-everywhere measurable. -/
+lemma coordinateMask_indepFun_compl {μ : Measure Ω} {n : ℕ} {X : Fin n → Ω → ℝ}
+    (h_indep : iIndepFun X μ) (hX_meas : ∀ i, AEMeasurable (X i) μ)
+    (s : Finset (Fin n)) :
+    (fun ω => coordinateMask ((Finset.univ : Finset (Fin n)) \ s) (randomVector X ω))
+      ⟂ᵢ[μ]
+    (fun ω => coordinateMask s (randomVector X ω)) := by
+  classical
+  let t : Finset (Fin n) := (Finset.univ : Finset (Fin n)) \ s
+  have hdisj : Disjoint t s := by
+    dsimp [t]
+    exact Finset.sdiff_disjoint
+  have hblocks :
+      (fun ω (i : t) => X i ω) ⟂ᵢ[μ] (fun ω (i : s) => X i ω) :=
+    h_indep.indepFun_finset₀ t s hdisj hX_meas
+  have hcomp :
+      ((subtypeMask t) ∘ fun ω (i : t) => X i ω) ⟂ᵢ[μ]
+        ((subtypeMask s) ∘ fun ω (i : s) => X i ω) :=
+    hblocks.comp (measurable_subtypeMask t) (measurable_subtypeMask s)
+  refine hcomp.congr ?_ ?_
+  · filter_upwards with ω
+    ext i
+    by_cases hi : i ∈ t
+    · simp [t, coordinateMask, subtypeMask]
+    · simp [t, coordinateMask, subtypeMask]
+  · filter_upwards with ω
+    ext i
+    by_cases hi : i ∈ s
+    · simp [coordinateMask, subtypeMask, hi]
+    · simp [coordinateMask, subtypeMask, hi]
+
+/-- The sum of the squared entries of a real matrix is nonnegative. -/
+lemma frobeniusNormSq_nonneg {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    0 ≤ frobeniusNormSq A := by
+  unfold frobeniusNormSq
+  exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+/-- The Frobenius norm is nonnegative. -/
+lemma frobeniusNorm_nonneg {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    0 ≤ frobeniusNorm A :=
+  sqrt_nonneg _
+
+/-- The Euclidean operator norm is nonnegative. -/
+lemma operatorNorm_nonneg {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    0 ≤ operatorNorm A :=
+  norm_nonneg _
+
+/-- The sum of the absolute values of the matrix entries is nonnegative. -/
+lemma entrywiseL1Norm_nonneg {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    0 ≤ entrywiseL1Norm A := by
+  unfold entrywiseL1Norm
+  exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
+
+/-- A coordinate mask is contractive for the Euclidean norm. -/
+lemma coordinateMask_norm_le {n : ℕ} (s : Finset (Fin n))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    ‖coordinateMask s x‖ ≤ ‖x‖ := by
+  refine le_of_sq_le_sq ?_ (norm_nonneg _)
+  calc
+    ‖coordinateMask s x‖ ^ 2
+        = ∑ i : Fin n, (coordinateMask s x i) ^ 2 := by
+            rw [EuclideanSpace.real_norm_sq_eq]
+    _ ≤ ∑ i : Fin n, x i ^ 2 := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        by_cases hi : i ∈ s
+        · simp [hi]
+        · simp [hi, sq_nonneg]
+    _ = ‖x‖ ^ 2 := by
+        rw [EuclideanSpace.real_norm_sq_eq]
+
+/-- A cut matrix acts by masking the input on the complement and the output on the cut set. -/
+lemma toEuclideanCLM_cutMatrix_apply {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) (x : EuclideanSpace ℝ (Fin n)) :
+    Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) x =
+      coordinateMask s
+        (Matrix.toEuclideanCLM (𝕜 := ℝ) A
+          (coordinateMask ((Finset.univ : Finset (Fin n)) \ s) x)) := by
+  ext i
+  by_cases hi : i ∈ s
+  · simp [Matrix.toEuclideanCLM_toLp, coordinateMask, cutMatrix, Matrix.mulVec, dotProduct, hi]
+  · simp [Matrix.toEuclideanCLM_toLp, coordinateMask, cutMatrix, Matrix.mulVec, dotProduct, hi]
+
+/-- The bilinear form of a cut matrix is the original matrix bilinear form evaluated on
+complementary coordinate masks. -/
+lemma inner_toEuclideanCLM_cutMatrix_eq_inner_masks {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (s : Finset (Fin n))
+    (x y : EuclideanSpace ℝ (Fin n)) :
+    inner ℝ (Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) x) y =
+      inner ℝ
+        (Matrix.toEuclideanCLM (𝕜 := ℝ) A
+          (coordinateMask ((Finset.univ : Finset (Fin n)) \ s) x))
+        (coordinateMask s y) := by
+  rw [toEuclideanCLM_cutMatrix_apply]
+  rw [PiLp.inner_apply, PiLp.inner_apply]
+  simp only [coordinateMask_apply, RCLike.inner_apply, conj_trivial]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : i ∈ s
+  · simp [hi]
+  · simp [hi]
+
+/-- Restricting a matrix to a directed cut does not increase its Euclidean operator norm. -/
+lemma operatorNorm_cutMatrix_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) :
+    operatorNorm (cutMatrix A s) ≤ operatorNorm A := by
+  unfold operatorNorm
+  let T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg T) fun x => ?_
+  rw [toEuclideanCLM_cutMatrix_apply]
+  calc
+    ‖coordinateMask s (T (coordinateMask ((Finset.univ : Finset (Fin n)) \ s) x))‖
+        ≤ ‖T (coordinateMask ((Finset.univ : Finset (Fin n)) \ s) x)‖ :=
+          coordinateMask_norm_le s _
+    _ ≤ ‖T‖ * ‖coordinateMask ((Finset.univ : Finset (Fin n)) \ s) x‖ :=
+          T.le_opNorm _
+    _ ≤ ‖T‖ * ‖x‖ :=
+          mul_le_mul_of_nonneg_left
+            (coordinateMask_norm_le ((Finset.univ : Finset (Fin n)) \ s) x) (norm_nonneg T)
+
+/-- Restricting a matrix to a directed cut does not increase the sum of squared entries. -/
+lemma frobeniusNormSq_cutMatrix_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) :
+    frobeniusNormSq (cutMatrix A s) ≤ frobeniusNormSq A := by
+  unfold frobeniusNormSq cutMatrix
+  refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
+  by_cases h : i ∈ s ∧ j ∉ s
+  · simp [h]
+  · simp [h, sq_nonneg]
+
+/-- Squaring the Frobenius norm gives the sum of squared matrix entries. -/
+lemma frobeniusNorm_sq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    frobeniusNorm A ^ 2 = frobeniusNormSq A := by
+  unfold frobeniusNorm
+  rw [sq_sqrt (frobeniusNormSq_nonneg A)]
+
+/-- The squared Frobenius norm of a cut is bounded by the squared Frobenius norm of the matrix. -/
+lemma frobeniusNorm_cutMatrix_sq_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) :
+    frobeniusNorm (cutMatrix A s) ^ 2 ≤ frobeniusNorm A ^ 2 := by
+  rw [frobeniusNorm_sq, frobeniusNorm_sq]
+  exact frobeniusNormSq_cutMatrix_le A s
+
+private lemma card_powerset_filter_mem_notMem_eq {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    (((Finset.univ : Finset (Fin n)).powerset.filter
+      (fun s => i ∈ s ∧ j ∉ s)).card) =
+      (((((Finset.univ : Finset (Fin n)).erase i).erase j).powerset).card) := by
+  classical
+  let S : Finset (Finset (Fin n)) :=
+    (Finset.univ : Finset (Fin n)).powerset.filter (fun s => i ∈ s ∧ j ∉ s)
+  let T : Finset (Finset (Fin n)) :=
+    (((Finset.univ : Finset (Fin n)).erase i).erase j).powerset
+  change S.card = T.card
+  refine Finset.card_nbij' (fun u => u.erase i) (fun u => insert i u) ?_ ?_ ?_ ?_
+  · intro u hu
+    have hu' :
+        u ∈ (Finset.univ : Finset (Fin n)).powerset.filter
+          (fun s => i ∈ s ∧ j ∉ s) := by
+      simpa [S] using hu
+    dsimp [T]
+    change u.erase i ∈ ((((Finset.univ : Finset (Fin n)).erase i).erase j).powerset)
+    rw [Finset.mem_filter, Finset.mem_powerset] at hu'
+    rw [Finset.mem_powerset]
+    intro k hk
+    rw [Finset.mem_erase] at hk ⊢
+    refine ⟨?_, ?_⟩
+    · intro hkj
+      exact hu'.2.2 (by simpa [hkj] using hk.2)
+    · rw [Finset.mem_erase]
+      exact ⟨hk.1, Finset.mem_univ k⟩
+  · intro u hu
+    have hu_set : (u : Set (Fin n)) ⊆ (Set.univ \ {i}) \ {j} := by
+      simpa [T, Finset.mem_powerset] using hu
+    have hu_sub : u ⊆ (((Finset.univ : Finset (Fin n)).erase i).erase j) := by
+      intro k hk
+      have hkset := hu_set hk
+      rw [Finset.mem_erase, Finset.mem_erase]
+      simp at hkset
+      exact ⟨hkset.2, hkset.1, Finset.mem_univ k⟩
+    dsimp [S]
+    change insert i u ∈
+      ((Finset.univ : Finset (Fin n)).powerset.filter (fun s => i ∈ s ∧ j ∉ s))
+    rw [Finset.mem_filter, Finset.mem_powerset]
+    constructor
+    · intro k hk
+      exact Finset.mem_univ k
+    · constructor
+      · exact Finset.mem_insert_self i u
+      · intro hju
+        rw [Finset.mem_insert] at hju
+        rcases hju with hji | hju
+        · exact hij hji.symm
+        · have hj_erase := hu_sub hju
+          exact (Finset.mem_erase.mp hj_erase).1 rfl
+  · intro u hu
+    have hu' :
+        u ∈ (Finset.univ : Finset (Fin n)).powerset.filter
+          (fun s => i ∈ s ∧ j ∉ s) := by
+      simpa [S] using hu
+    rw [Finset.mem_filter] at hu'
+    exact Finset.insert_erase hu'.2.1
+  · intro u hu
+    dsimp [T] at hu
+    have hi_not : i ∉ u := by
+      intro hiu
+      have hi_erase := (Finset.mem_powerset.mp hu) hiu
+      exact (Finset.mem_erase.mp (Finset.mem_erase.mp hi_erase).2).1 rfl
+    exact Finset.erase_insert hi_not
+
+private lemma four_mul_card_powerset_filter_mem_notMem {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    4 * (((Finset.univ : Finset (Fin n)).powerset.filter
+      (fun s => i ∈ s ∧ j ∉ s)).card) =
+      ((Finset.univ : Finset (Fin n)).powerset).card := by
+  classical
+  let T : Finset (Fin n) := ((Finset.univ : Finset (Fin n)).erase i).erase j
+  have hcard_filter :
+      (((Finset.univ : Finset (Fin n)).powerset.filter
+        (fun s => i ∈ s ∧ j ∉ s)).card) = T.powerset.card := by
+    simpa [T] using card_powerset_filter_mem_notMem_eq (n := n) hij
+  have hj_mem : j ∈ (Finset.univ : Finset (Fin n)).erase i := by
+    rw [Finset.mem_erase]
+    exact ⟨hij.symm, Finset.mem_univ j⟩
+  have hT_card_add :
+      T.card + 2 = (Finset.univ : Finset (Fin n)).card := by
+    have h1 :
+        ((Finset.univ : Finset (Fin n)).erase i).card + 1 =
+          (Finset.univ : Finset (Fin n)).card :=
+      Finset.card_erase_add_one (Finset.mem_univ i)
+    have h2 :
+        T.card + 1 = ((Finset.univ : Finset (Fin n)).erase i).card := by
+      dsimp [T]
+      exact Finset.card_erase_add_one hj_mem
+    omega
+  rw [hcard_filter, Finset.card_powerset, Finset.card_powerset]
+  rw [← hT_card_add]
+  rw [Nat.pow_add]
+  norm_num
+  rw [Nat.mul_comm]
+
+private lemma sum_powerset_cut_indicator {n : ℕ} (i j : Fin n) (a : ℝ) :
+    (∑ s ∈ (Finset.univ : Finset (Fin n)).powerset,
+      (if i ∈ s ∧ j ∉ s then a else 0)) =
+      (((Finset.univ : Finset (Fin n)).powerset.filter
+        (fun s => i ∈ s ∧ j ∉ s)).card : ℝ) * a := by
+  classical
+  rw [← Finset.sum_filter]
+  simp
+
+private lemma four_mul_sum_cut_quadraticForm_eq_card_mul_offDiagonal {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) :
+    4 * (∑ s ∈ (Finset.univ : Finset (Fin n)).powerset,
+      quadraticForm (cutMatrix A s) x) =
+      (((Finset.univ : Finset (Fin n)).powerset).card : ℝ) *
+        quadraticForm (offDiagonalMatrix A) x := by
+  classical
+  let P : Finset (Finset (Fin n)) := (Finset.univ : Finset (Fin n)).powerset
+  have hpair : ∀ i j : Fin n,
+      4 * (∑ s ∈ P, (if i ∈ s ∧ j ∉ s then A i j * x i * x j else 0)) =
+        (P.card : ℝ) * ((if i = j then 0 else A i j) * x i * x j) := by
+    intro i j
+    by_cases hij : i = j
+    · subst j
+      simp [P]
+    · have hsum :=
+        sum_powerset_cut_indicator (n := n) i j (A i j * x i * x j)
+      have hcount_nat :
+          4 * ((P.filter (fun s => i ∈ s ∧ j ∉ s)).card) = P.card := by
+        simpa [P] using four_mul_card_powerset_filter_mem_notMem (n := n) hij
+      have hcount_real :
+          (4 : ℝ) * ((P.filter (fun s => i ∈ s ∧ j ∉ s)).card : ℝ) =
+            (P.card : ℝ) := by
+        exact_mod_cast hcount_nat
+      calc
+        4 * (∑ s ∈ P, (if i ∈ s ∧ j ∉ s then A i j * x i * x j else 0))
+            = 4 * (((P.filter (fun s => i ∈ s ∧ j ∉ s)).card : ℝ) *
+                (A i j * x i * x j)) := by
+                rw [hsum]
+        _ = ((4 : ℝ) * ((P.filter (fun s => i ∈ s ∧ j ∉ s)).card : ℝ)) *
+              (A i j * x i * x j) := by ring
+        _ = (P.card : ℝ) * (A i j * x i * x j) := by rw [hcount_real]
+        _ = (P.card : ℝ) * ((if i = j then 0 else A i j) * x i * x j) := by
+              simp [hij]
+  calc
+    4 * (∑ s ∈ P, quadraticForm (cutMatrix A s) x)
+        = 4 * (∑ i, ∑ j, ∑ s ∈ P,
+            (if i ∈ s ∧ j ∉ s then A i j * x i * x j else 0)) := by
+            congr 1
+            unfold quadraticForm cutMatrix
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro j _
+            apply Finset.sum_congr rfl
+            intro s _
+            by_cases hs : i ∈ s ∧ j ∉ s <;> simp [hs]
+    _ = ∑ i, ∑ j,
+          4 * (∑ s ∈ P, (if i ∈ s ∧ j ∉ s then A i j * x i * x j else 0)) := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [Finset.mul_sum]
+    _ = ∑ i, ∑ j,
+          (P.card : ℝ) * ((if i = j then 0 else A i j) * x i * x j) := by
+            apply Finset.sum_congr rfl
+            intro i _
+            apply Finset.sum_congr rfl
+            intro j _
+            exact hpair i j
+    _ = (P.card : ℝ) * quadraticForm (offDiagonalMatrix A) x := by
+            unfold quadraticForm offDiagonalMatrix
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [Finset.mul_sum]
+
+/-- The off-diagonal quadratic form is four times the uniform average of the directed cut forms. -/
+lemma quadraticForm_offDiagonal_eq_average_cut {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) :
+    quadraticForm (offDiagonalMatrix A) x =
+      (4 / (((Finset.univ : Finset (Fin n)).powerset).card : ℝ)) *
+        ∑ s ∈ (Finset.univ : Finset (Fin n)).powerset,
+          quadraticForm (cutMatrix A s) x := by
+  classical
+  let P : Finset (Finset (Fin n)) := (Finset.univ : Finset (Fin n)).powerset
+  have hP_pos : 0 < (P.card : ℝ) := by
+    exact_mod_cast Finset.card_pos.mpr ⟨∅, Finset.empty_mem_powerset _⟩
+  have hmul := four_mul_sum_cut_quadraticForm_eq_card_mul_offDiagonal A x
+  change quadraticForm (offDiagonalMatrix A) x =
+    (4 / (P.card : ℝ)) * ∑ s ∈ P, quadraticForm (cutMatrix A s) x
+  calc
+    quadraticForm (offDiagonalMatrix A) x
+        = (P.card : ℝ)⁻¹ * ((P.card : ℝ) *
+            quadraticForm (offDiagonalMatrix A) x) := by
+            field_simp [ne_of_gt hP_pos]
+    _ = (P.card : ℝ)⁻¹ *
+          (4 * ∑ s ∈ P, quadraticForm (cutMatrix A s) x) := by
+            rw [← hmul]
+    _ = (4 / (P.card : ℝ)) * ∑ s ∈ P, quadraticForm (cutMatrix A s) x := by
+            field_simp [ne_of_gt hP_pos]
+
+/-- The exponential tilt of the off-diagonal form is bounded by the uniform average of the cut
+exponentials at four times the tilt. -/
+lemma exp_mul_quadraticForm_offDiagonal_le_average_cut {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) (l : ℝ) :
+    exp (l * quadraticForm (offDiagonalMatrix A) x) ≤
+      (((Finset.univ : Finset (Fin n)).powerset).card : ℝ)⁻¹ *
+        ∑ s ∈ (Finset.univ : Finset (Fin n)).powerset,
+          exp (4 * l * quadraticForm (cutMatrix A s) x) := by
+  classical
+  let P : Finset (Finset (Fin n)) := (Finset.univ : Finset (Fin n)).powerset
+  let w : Finset (Fin n) → ℝ := fun _ => (P.card : ℝ)⁻¹
+  let p : Finset (Fin n) → ℝ := fun s => 4 * l * quadraticForm (cutMatrix A s) x
+  have hP_pos : 0 < (P.card : ℝ) := by
+    exact_mod_cast Finset.card_pos.mpr ⟨∅, Finset.empty_mem_powerset _⟩
+  have hw_nonneg : ∀ s ∈ P, 0 ≤ w s := by
+    intro s hs
+    dsimp [w]
+    exact inv_nonneg.mpr hP_pos.le
+  have hw_sum : ∑ s ∈ P, w s = 1 := by
+    simp [w]
+    field_simp [ne_of_gt hP_pos]
+  have hp_mem : ∀ s ∈ P, p s ∈ (Set.univ : Set ℝ) := by
+    simp
+  have hconv := convexOn_exp.map_sum_le (s := Set.univ) (t := P)
+    (w := w) (p := p) hw_nonneg hw_sum hp_mem
+  have harg :
+      (∑ s ∈ P, w s • p s) =
+        l * quadraticForm (offDiagonalMatrix A) x := by
+    rw [quadraticForm_offDiagonal_eq_average_cut A x]
+    dsimp only [w, p]
+    simp only [smul_eq_mul]
+    rw [← Finset.mul_sum]
+    rw [← Finset.mul_sum]
+    field_simp [ne_of_gt hP_pos]
+    ring
+  have hrhs :
+      (∑ s ∈ P, w s • exp (p s)) =
+        (P.card : ℝ)⁻¹ * ∑ s ∈ P,
+          exp (4 * l * quadraticForm (cutMatrix A s) x) := by
+    simp [w, p, smul_eq_mul, Finset.mul_sum]
+  rw [harg, hrhs] at hconv
+  simpa [P] using hconv
+
+/-- The coordinate quadratic form agrees with the Euclidean inner product of the matrix action with
+the vector. -/
+lemma quadraticForm_eq_inner_toEuclideanCLM {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) :
+    quadraticForm A x =
+      inner ℝ (Matrix.toEuclideanCLM (𝕜 := ℝ) A (WithLp.toLp 2 x)) (WithLp.toLp 2 x) := by
+  unfold quadraticForm
+  rw [Matrix.toEuclideanCLM_toLp, PiLp.inner_apply]
+  simp only [RCLike.inner_apply, conj_trivial, Matrix.mulVec, dotProduct]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- The squared diagonal entries sum to at most the total squared entry sum. -/
+lemma sum_diag_sq_le_frobeniusNormSq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    (∑ i, A i i ^ 2) ≤ frobeniusNormSq A := by
+  unfold frobeniusNormSq
+  exact Finset.sum_le_sum fun i _ => by
+    exact Finset.single_le_sum (fun j _ => sq_nonneg (A i j)) (Finset.mem_univ i)
+
+/-- The squared diagonal entries sum to at most the squared Frobenius norm. -/
+lemma sum_diag_sq_le_frobeniusNorm_sq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    (∑ i, A i i ^ 2) ≤ frobeniusNorm A ^ 2 := by
+  rw [frobeniusNorm_sq]
+  exact sum_diag_sq_le_frobeniusNormSq A
+
+/-- The absolute value of each diagonal entry is bounded by the Euclidean operator norm. -/
+lemma abs_diag_le_operatorNorm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (i : Fin n) :
+    |A i i| ≤ operatorNorm A := by
+  let e : EuclideanSpace ℝ (Fin n) := EuclideanSpace.single i (1 : ℝ)
+  have hcoord :
+      |A i i| ≤ ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A e‖ := by
+    have h :=
+      PiLp.norm_apply_le
+        (x := Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A e) i
+    simpa [e, Matrix.toEuclideanCLM_toLp, Matrix.mulVec_single_one, Real.norm_eq_abs]
+      using h
+  have hop :=
+    (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A).le_opNorm e
+  have he_norm : ‖e‖ = 1 := by
+    simp [e]
+  calc
+    |A i i| ≤ ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A e‖ := hcoord
+    _ ≤ ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) A‖ * ‖e‖ := hop
+    _ = operatorNorm A := by
+      rw [he_norm, mul_one]
+      rfl
+
+/-- If the input coordinates are bounded in absolute value by `K`, the quadratic form is bounded in
+absolute value by `K ^ 2` times the entrywise ℓ¹ norm. -/
+lemma abs_quadraticForm_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {x : Fin n → ℝ} {K : ℝ} (hK : 0 ≤ K) (hx : ∀ i, |x i| ≤ K) :
+    |quadraticForm A x| ≤ K ^ 2 * entrywiseL1Norm A := by
+  unfold quadraticForm entrywiseL1Norm
+  calc |∑ i, ∑ j, A i j * x i * x j|
+      ≤ ∑ i, |∑ j, A i j * x i * x j| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i, ∑ j, |A i j * x i * x j| := by
+        exact Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i, ∑ j, |A i j| * K ^ 2 := by
+        refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
+        calc |A i j * x i * x j|
+            = |A i j| * |x i| * |x j| := by rw [abs_mul, abs_mul]
+          _ ≤ |A i j| * K * K := by
+              have hprod : |x i| * |x j| ≤ K * K :=
+                mul_le_mul (hx i) (hx j) (abs_nonneg _) hK
+              calc |A i j| * |x i| * |x j|
+                  = |A i j| * (|x i| * |x j|) := by ring
+                _ ≤ |A i j| * (K * K) :=
+                    mul_le_mul_of_nonneg_left hprod (abs_nonneg _)
+                _ = |A i j| * K * K := by ring
+          _ = |A i j| * K ^ 2 := by ring
+    _ = K ^ 2 * ∑ i, ∑ j, |A i j| := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro j _
+        ring
+
+/-- A quadratic form of almost-everywhere measurable coordinates is almost-everywhere measurable. -/
+lemma randomQuadraticForm_aemeasurable {μ : Measure Ω} {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) {X : Fin n → Ω → ℝ}
+    (hX_meas : ∀ i, AEMeasurable (X i) μ) :
+    AEMeasurable (randomQuadraticForm A X) μ := by
+  unfold randomQuadraticForm quadraticForm
+  exact Finset.aemeasurable_fun_sum _ fun i _ =>
+    Finset.aemeasurable_fun_sum _ fun j _ =>
+      (((hX_meas i).mul (hX_meas j)).const_mul (A i j)).congr
+        (ae_of_all _ fun ω => by simp only [Pi.mul_apply, mul_assoc])
+
+/-- Almost-sure coordinate bounds by `K` place the quadratic form in the symmetric interval of
+radius `K ^ 2` times the entrywise ℓ¹ norm. -/
+lemma randomQuadraticForm_mem_Icc_of_ae_coord_bound {μ : Measure Ω} {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) {X : Fin n → Ω → ℝ} {K : ℝ}
+    (hK : 0 ≤ K) (hX_bound : ∀ i, ∀ᵐ ω ∂μ, |X i ω| ≤ K) :
+    ∀ᵐ ω ∂μ, randomQuadraticForm A X ω ∈
+      Set.Icc (-(K ^ 2 * entrywiseL1Norm A)) (K ^ 2 * entrywiseL1Norm A) := by
+  rw [← ae_all_iff] at hX_bound
+  filter_upwards [hX_bound] with ω hω
+  have h_abs := abs_quadraticForm_le A hK (fun i => hω i)
+  exact abs_le.mp h_abs
+
+private lemma bounded_hansonWright_cgf_constant_le {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) {K C : ℝ}
+    (hC_bound : 2 * entrywiseL1Norm A ^ 2 ≤ C * frobeniusNorm A ^ 2) (l : ℝ) :
+    2 * (K ^ 2 * entrywiseL1Norm A) ^ 2 * l ^ 2 ≤
+      C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by
+  have hmul : 0 ≤ K ^ 4 * l ^ 2 := by positivity
+  calc 2 * (K ^ 2 * entrywiseL1Norm A) ^ 2 * l ^ 2
+      = (2 * entrywiseL1Norm A ^ 2) * (K ^ 4 * l ^ 2) := by ring
+    _ ≤ (C * frobeniusNorm A ^ 2) * (K ^ 4 * l ^ 2) := by
+        exact mul_le_mul_of_nonneg_right hC_bound hmul
+    _ = C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by ring
+
+/-- Local quadratic CGF control and exponential integrability for a centered quadratic form.
+
+For `Y = Xᵀ A X - E Xᵀ A X`, this records
+`cgf Y λ ≤ C λ² K⁴ ‖A‖_F²` for
+`|λ| ≤ (2 C K² ‖A‖)⁻¹`, together with local exponential integrability. -/
+def HasHansonWrightMGF {n : ℕ} (μ : Measure Ω) (A : Matrix (Fin n) (Fin n) ℝ)
+    (X : Fin n → Ω → ℝ) (K C : ℝ) : Prop :=
+  (∀ l : ℝ, |l| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ →
+    cgf (centeredQuadraticForm μ A X) μ l ≤
+      C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2) ∧
+  ∀ l : ℝ, |l| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ →
+    Integrable (fun ω => exp (l * centeredQuadraticForm μ A X ω)) μ
+
+/-- The trace of the matrix Gram product equals the sum of squared entries. -/
+lemma matrix_trace_conjTranspose_mul_self_eq_frobeniusNormSq {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) :
+    (A.conjTranspose * A).trace = frobeniusNormSq A := by
+  unfold Matrix.trace frobeniusNormSq Matrix.diag
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
+  simp only [star_trivial]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- The Euclidean continuous linear map of the conjugate transpose is the adjoint of the original
+map. -/
+lemma toEuclideanCLM_adjoint {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    ContinuousLinearMap.adjoint (Matrix.toEuclideanCLM (𝕜 := ℝ) A) =
+      Matrix.toEuclideanCLM (𝕜 := ℝ) A.conjTranspose := by
+  rw [show Matrix.toEuclideanCLM (𝕜 := ℝ) A =
+    LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin A) by rfl]
+  rw [← LinearMap.adjoint_toContinuousLinearMap]
+  rw [← Matrix.toEuclideanLin_conjTranspose_eq_adjoint]
+  rfl
+
+/-- Conjugate transposition preserves the Euclidean operator norm. -/
+lemma operatorNorm_conjTranspose {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    operatorNorm A.conjTranspose = operatorNorm A := by
+  unfold operatorNorm
+  rw [← toEuclideanCLM_adjoint A]
+  exact ContinuousLinearMap.adjoint.norm_map _
+
+/-- Conjugate transposition preserves the sum of squared entries of a real matrix. -/
+lemma frobeniusNormSq_conjTranspose {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    frobeniusNormSq A.conjTranspose = frobeniusNormSq A := by
+  unfold frobeniusNormSq
+  simp only [Matrix.conjTranspose_apply, star_trivial]
+  rw [Finset.sum_comm]
+
+/-- Conjugate transposition preserves the squared Frobenius norm. -/
+lemma frobeniusNorm_conjTranspose_sq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    frobeniusNorm A.conjTranspose ^ 2 = frobeniusNorm A ^ 2 := by
+  rw [frobeniusNorm_sq, frobeniusNorm_sq, frobeniusNormSq_conjTranspose]
+
+/-- The trace of a matrix’s Euclidean Gram operator equals the sum of squared matrix entries. -/
+lemma trace_adjoint_comp_toEuclideanCLM_eq_frobeniusNormSq {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) :
+    (LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n)))
+      ((ContinuousLinearMap.adjoint (Matrix.toEuclideanCLM (𝕜 := ℝ) A) ∘L
+        Matrix.toEuclideanCLM (𝕜 := ℝ) A).toLinearMap) = frobeniusNormSq A := by
+  let T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let S : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    ContinuousLinearMap.adjoint T ∘L T
+  change (LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n))) S.toLinearMap = frobeniusNormSq A
+  rw [LinearMap.trace_eq_sum_inner S.toLinearMap (EuclideanSpace.basisFun (Fin n) ℝ)]
+  unfold frobeniusNormSq
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  dsimp [S, T]
+  rw [EuclideanSpace.basisFun_apply]
+  rw [Matrix.toEuclideanCLM_toLp]
+  rw [toEuclideanCLM_adjoint]
+  rw [Matrix.toEuclideanCLM_toLp]
+  rw [PiLp.inner_apply]
+  simp only [PiLp.single_apply, Matrix.conjTranspose_apply, star_trivial, Matrix.mulVec,
+    dotProduct]
+  rw [Finset.sum_eq_single j]
+  · simp
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  · intro i _ hij
+    simp [hij]
+  · intro hj
+    exact (hj (Finset.mem_univ j)).elim
+
+/-- Every eigenvalue of the Gram operator of a continuous linear map is bounded by the square of its
+operator norm. -/
+lemma eigenvalue_adjoint_comp_le_opNorm_sq {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    (T : E →L[ℝ] E) (i : Fin (Module.finrank ℝ E)) :
+    let S : E →L[ℝ] E := ContinuousLinearMap.adjoint T ∘L T
+    let hSpos : S.toLinearMap.IsPositive :=
+      (ContinuousLinearMap.isPositive_adjoint_comp_self T).toLinearMap
+    hSpos.isSymmetric.eigenvalues rfl i ≤ ‖T‖ ^ 2 := by
+  intro S hSpos
+  let hsym := hSpos.isSymmetric
+  let b := hsym.eigenvectorBasis (by rfl : Module.finrank ℝ E = Module.finrank ℝ E)
+  let e := b i
+  let lam := hsym.eigenvalues rfl i
+  have heig : S.toLinearMap e = lam • e := by
+    exact hsym.apply_eigenvectorBasis (by rfl : Module.finrank ℝ E = Module.finrank ℝ E) i
+  have hinner : inner ℝ (S e) e = lam := by
+    rw [show S e = S.toLinearMap e by rfl, heig]
+    rw [inner_smul_left]
+    rw [inner_self_eq_norm_sq_to_K]
+    simp [e, b]
+  have hnorm_sq : ‖T e‖ ^ 2 = inner ℝ (S e) e := by
+    simpa [S] using ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left T e
+  have hnorm_le : ‖T e‖ ≤ ‖T‖ := by
+    have h := T.le_opNorm e
+    simpa [e, b, OrthonormalBasis.norm_eq_one] using h
+  have hnorm_nonneg : 0 ≤ ‖T e‖ := norm_nonneg _
+  have hop_nonneg : 0 ≤ ‖T‖ := norm_nonneg _
+  calc
+    lam = ‖T e‖ ^ 2 := by rw [← hinner, ← hnorm_sq]
+    _ ≤ ‖T‖ ^ 2 := by nlinarith
+
+/-- Integrability of the exponential of a Gaussian bilinear form. -/
+lemma integrable_exp_inner_toEuclideanCLM_prod_stdGaussian {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) {l : ℝ}
+    (hsmall : (l ^ 2 / 2) * operatorNorm A ^ 2 * exp 1 < 1) :
+    Integrable
+      (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) =>
+        exp (l * inner ℝ (Matrix.toEuclideanCLM (𝕜 := ℝ) A p.1) p.2))
+      ((stdGaussian (EuclideanSpace ℝ (Fin n))).prod
+        (stdGaussian (EuclideanSpace ℝ (Fin n)))) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let γ : Measure E := stdGaussian E
+  let T : E →L[ℝ] E := Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let S : E →L[ℝ] E := ContinuousLinearMap.adjoint T ∘L T
+  let hSpos : S.toLinearMap.IsPositive :=
+    (ContinuousLinearMap.isPositive_adjoint_comp_self T).toLinearMap
+  let f : E × E → ℝ := fun p => exp (l * inner ℝ (T p.1) p.2)
+  have hf_aesm : AEStronglyMeasurable f (γ.prod γ) := by
+    dsimp [f]
+    fun_prop
+  have hθ_nonneg : 0 ≤ l ^ 2 / 2 := by positivity
+  have hsmall_eig :
+      ∀ i : Fin (Module.finrank ℝ E),
+        (l ^ 2 / 2) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 < 1 := by
+    intro i
+    have heig_le : hSpos.isSymmetric.eigenvalues rfl i ≤ ‖T‖ ^ 2 := by
+      simpa [S, hSpos] using eigenvalue_adjoint_comp_le_opNorm_sq T i
+    have hcoef_nonneg : 0 ≤ l ^ 2 / 2 := by positivity
+    have hstep :
+        (l ^ 2 / 2) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 ≤
+          (l ^ 2 / 2) * ‖T‖ ^ 2 * exp 1 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left heig_le hcoef_nonneg) (exp_nonneg 1)
+    exact lt_of_le_of_lt hstep (by simpa [operatorNorm, T] using hsmall)
+  have hquad_int :
+      Integrable (fun y : E => exp ((l ^ 2 / 2) * inner ℝ (S y) y)) γ :=
+    integrable_exp_quadratic_stdGaussian S hSpos hθ_nonneg hsmall_eig
+  rw [integrable_prod_iff hf_aesm]
+  constructor
+  · filter_upwards with y
+    simpa [f] using integrable_exp_innerSL_stdGaussian (E := E) (T y) l
+  · have houter_eq :
+        (fun y : E => ∫ x : E, ‖f (y, x)‖ ∂γ) =ᵐ[γ]
+          fun y : E => exp ((l ^ 2 / 2) * inner ℝ (S y) y) := by
+      filter_upwards with y
+      have hinner :
+          ∫ x : E, ‖f (y, x)‖ ∂γ =
+            ∫ x : E, exp (l * inner ℝ (T y) x) ∂γ := by
+        apply integral_congr_ae
+        filter_upwards with x
+        dsimp [f]
+        rw [abs_of_nonneg (exp_nonneg _)]
+      rw [hinner, integral_exp_innerSL_stdGaussian (E := E) (T y) l]
+      have hnorm_sq : ‖T y‖ ^ 2 = inner ℝ (S y) y := by
+        simpa [S] using ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left T y
+      rw [hnorm_sq]
+      ring_nf
+    exact hquad_int.congr houter_eq.symm
+
+/-- A Frobenius-scale bound for the exponential moment of a Gaussian bilinear form. -/
+lemma integral_exp_inner_toEuclideanCLM_prod_stdGaussian_le {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) {l : ℝ}
+    (hsmall : (l ^ 2 / 2) * operatorNorm A ^ 2 * exp 1 ≤ 1 / 2) :
+    ∫ p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n),
+        exp (l * inner ℝ (Matrix.toEuclideanCLM (𝕜 := ℝ) A p.1) p.2)
+      ∂((stdGaussian (EuclideanSpace ℝ (Fin n))).prod
+        (stdGaussian (EuclideanSpace ℝ (Fin n)))) ≤
+      exp (exp 1 ^ 2 * l ^ 2 * frobeniusNorm A ^ 2) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let γ : Measure E := stdGaussian E
+  let T : E →L[ℝ] E := Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let S : E →L[ℝ] E := ContinuousLinearMap.adjoint T ∘L T
+  let hSpos : S.toLinearMap.IsPositive :=
+    (ContinuousLinearMap.isPositive_adjoint_comp_self T).toLinearMap
+  let f : E × E → ℝ := fun p => exp (l * inner ℝ (T p.1) p.2)
+  have hf_int : Integrable f (γ.prod γ) :=
+    integrable_exp_inner_toEuclideanCLM_prod_stdGaussian A (by
+      exact lt_of_le_of_lt hsmall (by norm_num))
+  have hθ_nonneg : 0 ≤ l ^ 2 / 2 := by positivity
+  have hsmall_eig :
+      ∀ i : Fin (Module.finrank ℝ E),
+        (l ^ 2 / 2) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 ≤ 1 / 2 := by
+    intro i
+    have heig_le : hSpos.isSymmetric.eigenvalues rfl i ≤ ‖T‖ ^ 2 := by
+      simpa [S, hSpos] using eigenvalue_adjoint_comp_le_opNorm_sq T i
+    have hcoef_nonneg : 0 ≤ l ^ 2 / 2 := by positivity
+    have hstep :
+        (l ^ 2 / 2) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 ≤
+          (l ^ 2 / 2) * ‖T‖ ^ 2 * exp 1 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left heig_le hcoef_nonneg) (exp_nonneg 1)
+    exact hstep.trans (by simpa [operatorNorm, T] using hsmall)
+  have hsum_eq :
+      (∑ i : Fin (Module.finrank ℝ E), hSpos.isSymmetric.eigenvalues rfl i) =
+        frobeniusNormSq A := by
+    have htrace_eigs :
+        (LinearMap.trace ℝ E) S.toLinearMap =
+          ∑ i : Fin (Module.finrank ℝ E), hSpos.isSymmetric.eigenvalues rfl i := by
+      simpa using hSpos.isSymmetric.trace_eq_sum_eigenvalues
+        (by rfl : Module.finrank ℝ E = Module.finrank ℝ E)
+    have htrace_frob :
+        (LinearMap.trace ℝ E) S.toLinearMap = frobeniusNormSq A := by
+      simpa [E, S, T] using trace_adjoint_comp_toEuclideanCLM_eq_frobeniusNormSq A
+    exact htrace_eigs.symm.trans htrace_frob
+  have hinner_eq :
+      (fun y : E => ∫ x : E, f (y, x) ∂γ) =ᵐ[γ]
+        fun y : E => exp ((l ^ 2 / 2) * inner ℝ (S y) y) := by
+    filter_upwards with y
+    rw [integral_exp_innerSL_stdGaussian (E := E) (T y) l]
+    have hnorm_sq : ‖T y‖ ^ 2 = inner ℝ (S y) y := by
+      simpa [S] using ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left T y
+    rw [hnorm_sq]
+    ring_nf
+  calc
+    ∫ p : E × E, f p ∂(γ.prod γ)
+        = ∫ y : E, ∫ x : E, f (y, x) ∂γ ∂γ := by
+          rw [integral_prod f hf_int]
+    _ = ∫ y : E, exp ((l ^ 2 / 2) * inner ℝ (S y) y) ∂γ := by
+          exact integral_congr_ae hinner_eq
+    _ ≤ exp (2 * exp 1 ^ 2 * (l ^ 2 / 2) *
+          (∑ i : Fin (Module.finrank ℝ E), hSpos.isSymmetric.eigenvalues rfl i)) :=
+          integral_exp_quadratic_stdGaussian_le S hSpos hθ_nonneg hsmall_eig
+    _ = exp (exp 1 ^ 2 * l ^ 2 * frobeniusNorm A ^ 2) := by
+          rw [hsum_eq, frobeniusNorm_sq]
+          congr 1
+          ring
+
+/-- The centered diagonal part of a quadratic form. -/
+def diagonalCenteredQuadraticForm {n : ℕ} (μ : Measure Ω)
+    (A : Matrix (Fin n) (Fin n) ℝ) (X : Fin n → Ω → ℝ) : Ω → ℝ :=
+  fun ω => ∑ i, A i i * (X i ω ^ 2 - ∫ ω, X i ω ^ 2 ∂μ)
+
+private lemma iIndepFun_centered_sq {μ : Measure Ω} {n : ℕ} {X : Fin n → Ω → ℝ}
+    (h_indep : iIndepFun X μ) :
+    iIndepFun (fun i => fun ω => X i ω ^ 2 - ∫ ω, X i ω ^ 2 ∂μ) μ := by
+  simpa [Function.comp_def] using
+    h_indep.comp
+      (fun i x => x ^ 2 - ∫ ω, X i ω ^ 2 ∂μ)
+      (fun _ => by fun_prop)
+
+/-- Independent sub-Gaussian coordinates give a Frobenius-scale quadratic CGF bound for the centered
+diagonal form on the stated operator-norm tilt interval. -/
+lemma diagonalCenteredQuadraticForm_cgf_le {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C θ : ℝ} (hK : 0 < K) (hC : 0 < C)
+    (hC_domain : exp 1 ≤ C) (hC_quad : 2 * exp 1 ^ 3 ≤ C)
+    (hOp : 0 < operatorNorm A)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hθ : |θ| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹) :
+    cgf (diagonalCenteredQuadraticForm μ A X) μ θ ≤
+      C * θ ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by
+  let Y : Fin n → Ω → ℝ :=
+    fun i ω => X i ω ^ 2 - ∫ ω, X i ω ^ 2 ∂μ
+  let Z : Fin n → Ω → ℝ := fun i ω => A i i * Y i ω
+  have hKsq_pos : 0 < K ^ 2 := sq_pos_of_pos hK
+  have hKsq_nonneg : 0 ≤ K ^ 2 := hKsq_pos.le
+  have hC0_le : ((⟨K ^ 2, sq_nonneg K⟩ : ℝ≥0) : ℝ) ≤ K ^ 2 := by simp
+  have hscale :
+      |θ| * K ^ 2 * operatorNorm A ≤ 1 / (2 * C) := by
+    have hfactor_nonneg : 0 ≤ K ^ 2 * operatorNorm A :=
+      mul_nonneg hKsq_nonneg (operatorNorm_nonneg A)
+    calc
+      |θ| * K ^ 2 * operatorNorm A
+          = |θ| * (K ^ 2 * operatorNorm A) := by ring_nf
+      _ ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ * (K ^ 2 * operatorNorm A) :=
+          mul_le_mul_of_nonneg_right hθ hfactor_nonneg
+      _ = 1 / (2 * C) := by
+          field_simp [hC.ne', hKsq_pos.ne', hOp.ne']
+  have hhalf_i : ∀ i, |A i i * θ| * K ^ 2 * exp 1 ≤ 1 / 2 := by
+    intro i
+    have hdiag := abs_diag_le_operatorNorm A i
+    have hθ_abs_nonneg : 0 ≤ |θ| := abs_nonneg θ
+    have hle_op :
+        |θ| * |A i i| * K ^ 2 ≤ |θ| * operatorNorm A * K ^ 2 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hdiag hθ_abs_nonneg) hKsq_nonneg
+    calc
+      |A i i * θ| * K ^ 2 * exp 1
+          = (|θ| * |A i i| * K ^ 2) * exp 1 := by
+              rw [abs_mul]
+              ring_nf
+      _ ≤ (|θ| * operatorNorm A * K ^ 2) * exp 1 :=
+          mul_le_mul_of_nonneg_right hle_op (exp_nonneg 1)
+      _ = (|θ| * K ^ 2 * operatorNorm A) * exp 1 := by ring_nf
+      _ ≤ (1 / (2 * C)) * exp 1 :=
+          mul_le_mul_of_nonneg_right hscale (exp_nonneg 1)
+      _ ≤ 1 / 2 := by
+          have hdiv : exp 1 / C ≤ 1 := (div_le_one hC).mpr hC_domain
+          calc
+            (1 / (2 * C)) * exp 1 = (1 / 2) * (exp 1 / C) := by
+              field_simp [hC.ne']
+            _ ≤ (1 / 2) * 1 := mul_le_mul_of_nonneg_left hdiv (by norm_num)
+            _ = 1 / 2 := by norm_num
+  have hZ_indep : iIndepFun Z μ := by
+    have hY_indep : iIndepFun Y μ := by
+      simpa [Y] using iIndepFun_centered_sq (μ := μ) (X := X) h_indep
+    simpa [Z, Function.comp_def] using
+      hY_indep.comp (fun i x => A i i * x) (fun _ => by fun_prop)
+  have hZ_meas : ∀ i, AEMeasurable (Z i) μ := by
+    intro i
+    dsimp [Z, Y]
+    exact (((hX_subG i).aemeasurable.pow_const 2).sub_const _).const_mul _
+  have hZ_int :
+      ∀ i ∈ (Finset.univ : Finset (Fin n)),
+        Integrable (fun ω => exp (θ * Z i ω)) μ := by
+    intro i _
+    have hsmall_lt : |A i i * θ| * K ^ 2 * exp 1 < 1 := by
+      linarith [hhalf_i i]
+    have hint :=
+      integrable_exp_centered_sq_of_hasSubgaussianMGF_of_le
+        (hX_subG i) hKsq_pos hC0_le hsmall_lt
+    convert hint using 1
+    ext ω
+    dsimp [Z, Y]
+    ring_nf
+  have hcgf_sum :
+      cgf (fun ω => ∑ i, Z i ω) μ θ = ∑ i, cgf (Z i) μ θ := by
+    have hfun : (fun ω => ∑ i, Z i ω) = (∑ i, Z i) := by
+      ext ω
+      simp
+    rw [hfun]
+    exact hZ_indep.cgf_sum₀ hZ_meas (s := Finset.univ) hZ_int
+  have hcgf_i :
+      ∀ i, cgf (Z i) μ θ ≤
+        2 * exp 1 * (A i i * θ * K ^ 2 * exp 1) ^ 2 := by
+    intro i
+    have hbase :=
+      centered_sq_cgf_le_of_hasSubgaussianMGF_of_le
+        (hX_subG i) hKsq_pos hC0_le (hhalf_i i)
+    calc
+      cgf (Z i) μ θ
+          = cgf (Y i) μ (A i i * θ) := by
+              dsimp [Z]
+              exact cgf_const_mul (μ := μ) (Y := Y i) (A i i) θ
+      _ ≤ 2 * exp 1 * (A i i * θ * K ^ 2 * exp 1) ^ 2 := hbase
+  have hsum_cgf_le :
+      (∑ i, cgf (Z i) μ θ) ≤
+        ∑ i, 2 * exp 1 * (A i i * θ * K ^ 2 * exp 1) ^ 2 :=
+    Finset.sum_le_sum fun i _ => hcgf_i i
+  have hsum_eq :
+      (∑ i, 2 * exp 1 * (A i i * θ * K ^ 2 * exp 1) ^ 2) =
+        (2 * exp 1 ^ 3) * θ ^ 2 * K ^ 4 * ∑ i, A i i ^ 2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring_nf
+  have hconst_le :
+      (2 * exp 1 ^ 3) * θ ^ 2 * K ^ 4 * ∑ i, A i i ^ 2 ≤
+        C * θ ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by
+    have hnonneg : 0 ≤ θ ^ 2 * K ^ 4 := by positivity
+    have hdiag_le := sum_diag_sq_le_frobeniusNorm_sq A
+    calc
+      (2 * exp 1 ^ 3) * θ ^ 2 * K ^ 4 * ∑ i, A i i ^ 2
+          = (2 * exp 1 ^ 3) * (θ ^ 2 * K ^ 4) * ∑ i, A i i ^ 2 := by ring_nf
+      _ ≤ C * (θ ^ 2 * K ^ 4) * ∑ i, A i i ^ 2 := by
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right hC_quad hnonneg)
+            (Finset.sum_nonneg fun i _ => sq_nonneg (A i i))
+      _ ≤ C * (θ ^ 2 * K ^ 4) * frobeniusNorm A ^ 2 := by
+          exact mul_le_mul_of_nonneg_left hdiag_le
+            (mul_nonneg hC.le hnonneg)
+      _ = C * θ ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by ring_nf
+  calc
+    cgf (diagonalCenteredQuadraticForm μ A X) μ θ
+        = cgf (fun ω => ∑ i, Z i ω) μ θ := by rfl
+    _ = ∑ i, cgf (Z i) μ θ := hcgf_sum
+    _ ≤ ∑ i, 2 * exp 1 * (A i i * θ * K ^ 2 * exp 1) ^ 2 := hsum_cgf_le
+    _ = (2 * exp 1 ^ 3) * θ ^ 2 * K ^ 4 * ∑ i, A i i ^ 2 := hsum_eq
+    _ ≤ C * θ ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := hconst_le
+
+/-- The centered diagonal form of independent sub-Gaussian coordinates has integrable exponential
+tilts on the stated operator-norm interval. -/
+lemma diagonalCenteredQuadraticForm_integrable_exp {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C θ : ℝ} (hK : 0 < K) (hC : 0 < C)
+    (hC_domain : exp 1 ≤ C) (hOp : 0 < operatorNorm A)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hθ : |θ| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹) :
+    Integrable (fun ω => exp (θ * diagonalCenteredQuadraticForm μ A X ω)) μ := by
+  let Y : Fin n → Ω → ℝ :=
+    fun i ω => X i ω ^ 2 - ∫ ω, X i ω ^ 2 ∂μ
+  let Z : Fin n → Ω → ℝ := fun i ω => A i i * Y i ω
+  have hKsq_pos : 0 < K ^ 2 := sq_pos_of_pos hK
+  have hKsq_nonneg : 0 ≤ K ^ 2 := hKsq_pos.le
+  have hC0_le : ((⟨K ^ 2, sq_nonneg K⟩ : ℝ≥0) : ℝ) ≤ K ^ 2 := by simp
+  have hscale :
+      |θ| * K ^ 2 * operatorNorm A ≤ 1 / (2 * C) := by
+    have hfactor_nonneg : 0 ≤ K ^ 2 * operatorNorm A :=
+      mul_nonneg hKsq_nonneg (operatorNorm_nonneg A)
+    calc
+      |θ| * K ^ 2 * operatorNorm A
+          = |θ| * (K ^ 2 * operatorNorm A) := by ring_nf
+      _ ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ * (K ^ 2 * operatorNorm A) :=
+          mul_le_mul_of_nonneg_right hθ hfactor_nonneg
+      _ = 1 / (2 * C) := by
+          field_simp [hC.ne', hKsq_pos.ne', hOp.ne']
+  have hhalf_i : ∀ i, |A i i * θ| * K ^ 2 * exp 1 ≤ 1 / 2 := by
+    intro i
+    have hdiag := abs_diag_le_operatorNorm A i
+    have hθ_abs_nonneg : 0 ≤ |θ| := abs_nonneg θ
+    have hle_op :
+        |θ| * |A i i| * K ^ 2 ≤ |θ| * operatorNorm A * K ^ 2 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hdiag hθ_abs_nonneg) hKsq_nonneg
+    calc
+      |A i i * θ| * K ^ 2 * exp 1
+          = (|θ| * |A i i| * K ^ 2) * exp 1 := by
+              rw [abs_mul]
+              ring_nf
+      _ ≤ (|θ| * operatorNorm A * K ^ 2) * exp 1 :=
+          mul_le_mul_of_nonneg_right hle_op (exp_nonneg 1)
+      _ = (|θ| * K ^ 2 * operatorNorm A) * exp 1 := by ring_nf
+      _ ≤ (1 / (2 * C)) * exp 1 :=
+          mul_le_mul_of_nonneg_right hscale (exp_nonneg 1)
+      _ ≤ 1 / 2 := by
+          have hdiv : exp 1 / C ≤ 1 := (div_le_one hC).mpr hC_domain
+          calc
+            (1 / (2 * C)) * exp 1 = (1 / 2) * (exp 1 / C) := by
+              field_simp [hC.ne']
+            _ ≤ (1 / 2) * 1 := mul_le_mul_of_nonneg_left hdiv (by norm_num)
+            _ = 1 / 2 := by norm_num
+  have hZ_indep : iIndepFun Z μ := by
+    have hY_indep : iIndepFun Y μ := by
+      simpa [Y] using iIndepFun_centered_sq (μ := μ) (X := X) h_indep
+    simpa [Z, Function.comp_def] using
+      hY_indep.comp (fun i x => A i i * x) (fun _ => by fun_prop)
+  have hZ_meas : ∀ i, AEMeasurable (Z i) μ := by
+    intro i
+    dsimp [Z, Y]
+    exact (((hX_subG i).aemeasurable.pow_const 2).sub_const _).const_mul _
+  have hZ_int :
+      ∀ i ∈ (Finset.univ : Finset (Fin n)),
+        Integrable (fun ω => exp (θ * Z i ω)) μ := by
+    intro i _
+    have hsmall_lt : |A i i * θ| * K ^ 2 * exp 1 < 1 := by
+      linarith [hhalf_i i]
+    have hint :=
+      integrable_exp_centered_sq_of_hasSubgaussianMGF_of_le
+        (hX_subG i) hKsq_pos hC0_le hsmall_lt
+    convert hint using 1
+    ext ω
+    dsimp [Z, Y]
+    ring_nf
+  have hsum_int :
+      Integrable (fun ω => exp (θ * (∑ i, Z i) ω)) μ :=
+    iIndepFun.integrable_exp_mul_sum₀ hZ_indep hZ_meas (s := Finset.univ) hZ_int
+  convert hsum_int using 1
+  ext ω
+  simp [diagonalCenteredQuadraticForm, Z, Y]
+
+/-- If all off-diagonal entries vanish, the quadratic form is the diagonal-weighted sum of squared
+coordinates. -/
+lemma quadraticForm_eq_sum_diag_of_offdiag_eq_zero {n : ℕ}
+    {A : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ}
+    (hA_diag : ∀ i j, i ≠ j → A i j = 0) :
+    quadraticForm A x = ∑ i, A i i * x i ^ 2 := by
+  unfold quadraticForm
+  apply Finset.sum_congr rfl
+  intro i _
+  calc
+    ∑ j, A i j * x i * x j = A i i * x i * x i := by
+      exact Finset.sum_eq_single i
+        (fun j _ hji => by
+          rw [hA_diag i j hji.symm]
+          ring)
+        (fun hi => (hi (Finset.mem_univ i)).elim)
+    _ = A i i * x i ^ 2 := by ring_nf
+
+/-- For a diagonal matrix, centering the entire random quadratic form agrees with centering its
+diagonal terms individually under the stated integrability hypotheses. -/
+lemma centeredQuadraticForm_eq_diagonalCentered_of_offdiag_eq_zero
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K : ℝ}
+    (hA_diag : ∀ i j, i ≠ j → A i j = 0)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ) :
+    centeredQuadraticForm μ A X = diagonalCenteredQuadraticForm μ A X := by
+  have hterm_int : ∀ i, Integrable (fun ω => A i i * X i ω ^ 2) μ := by
+    intro i
+    exact ((integrable_pow_of_integrable_exp_mul
+      (X := X i) (t := 1) one_ne_zero
+      (by simpa using (hX_subG i).integrable_exp_mul 1)
+      (by simpa using (hX_subG i).integrable_exp_mul (-1)) 2).const_mul (A i i))
+  ext ω
+  unfold centeredQuadraticForm randomQuadraticForm diagonalCenteredQuadraticForm
+  have hqfun :
+      (fun ω => quadraticForm A fun i => X i ω) =
+        (fun ω => ∑ i, A i i * X i ω ^ 2) := by
+    ext ω
+    exact quadraticForm_eq_sum_diag_of_offdiag_eq_zero hA_diag
+  rw [quadraticForm_eq_sum_diag_of_offdiag_eq_zero hA_diag]
+  rw [show (∫ ω, quadraticForm A (fun i => X i ω) ∂μ) =
+      ∫ ω, (∑ i, A i i * X i ω ^ 2) ∂μ by rw [hqfun]]
+  have hintegral :
+      ∫ ω, (∑ i, A i i * X i ω ^ 2) ∂μ =
+        ∑ i, ∫ ω, A i i * X i ω ^ 2 ∂μ := by
+    rw [integral_finsetSum]
+    intro i _
+    exact hterm_int i
+  rw [hintegral]
+  calc
+    (∑ i, A i i * X i ω ^ 2) - ∑ i, ∫ (ω : Ω), A i i * X i ω ^ 2 ∂μ
+        = ∑ i, (A i i * X i ω ^ 2 - ∫ (ω : Ω), A i i * X i ω ^ 2 ∂μ) := by
+            rw [← Finset.sum_sub_distrib]
+    _ = ∑ i, A i i * (X i ω ^ 2 - ∫ (ω : Ω), X i ω ^ 2 ∂μ) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [integral_const_mul]
+        ring_nf
+
+/-- Hanson-Wright MGF certificate for diagonal quadratic forms with sub-Gaussian coordinates. -/
+theorem hasHansonWrightMGF_diagonal_of_subgaussian {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C : ℝ} (hK : 0 < K) (hC : 0 < C)
+    (hC_domain : exp 1 ≤ C) (hC_quad : 2 * exp 1 ^ 3 ≤ C)
+    (hOp : 0 < operatorNorm A)
+    (hA_diag : ∀ i j, i ≠ j → A i j = 0)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ) :
+    HasHansonWrightMGF μ A X K C := by
+  have hcenter_eq :
+      centeredQuadraticForm μ A X = diagonalCenteredQuadraticForm μ A X :=
+    centeredQuadraticForm_eq_diagonalCentered_of_offdiag_eq_zero hA_diag hX_subG
+  refine ⟨?_, ?_⟩
+  · intro l hl
+    rw [hcenter_eq]
+    exact diagonalCenteredQuadraticForm_cgf_le hK hC hC_domain hC_quad hOp h_indep hX_subG hl
+  · intro l hl
+    rw [hcenter_eq]
+    exact diagonalCenteredQuadraticForm_integrable_exp hK hC hC_domain hOp h_indep hX_subG hl
+
+/-- A quadratic form splits into the sum of its diagonal contribution and the quadratic form of its
+off-diagonal entries. -/
+lemma quadraticForm_eq_diag_add_offDiagonal {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℝ) :
+    quadraticForm A x =
+      (∑ i, A i i * x i ^ 2) + quadraticForm (offDiagonalMatrix A) x := by
+  classical
+  unfold quadraticForm offDiagonalMatrix
+  calc
+    ∑ i, ∑ j, A i j * x i * x j
+        = ∑ i, (A i i * x i ^ 2 +
+            ∑ j, (if i = j then 0 else A i j) * x i * x j) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          have hdiag_sum :
+              (∑ j, (if i = j then A i i * x i * x i else 0)) =
+                A i i * x i * x i := by
+            rw [Finset.sum_eq_single i]
+            · simp
+            · intro j _ hji
+              simp [hji.symm]
+            · intro hi
+              exact (hi (Finset.mem_univ i)).elim
+          calc
+            ∑ j, A i j * x i * x j
+                = (∑ j, (if i = j then A i i * x i * x i else 0)) +
+                    ∑ j, (if i = j then 0 else A i j) * x i * x j := by
+                  rw [← Finset.sum_add_distrib]
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  by_cases hij : i = j
+                  · subst j
+                    simp
+                  · rw [if_neg hij, if_neg hij]
+                    ring
+            _ = A i i * x i ^ 2 +
+                    ∑ j, (if i = j then 0 else A i j) * x i * x j := by
+                  rw [hdiag_sum]
+                  ring
+    _ = (∑ i, A i i * x i ^ 2) +
+          ∑ i, ∑ j, (if i = j then 0 else A i j) * x i * x j := by
+          rw [Finset.sum_add_distrib]
+
+/-- A quadratic form of sub-Gaussian coordinates with the matrix diagonal removed is integrable. -/
+lemma integrable_randomQuadraticForm_offDiagonal_of_subgaussian {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ) :
+    Integrable (randomQuadraticForm (offDiagonalMatrix A) X) μ := by
+  classical
+  have hterm : ∀ i j,
+      Integrable (fun ω => offDiagonalMatrix A i j * X i ω * X j ω) μ := by
+    intro i j
+    by_cases hij : i = j
+    · subst j
+      simp [offDiagonalMatrix]
+    · have hmul : Integrable ((X i) * (X j)) μ :=
+        (h_indep.indepFun hij).integrable_mul (hX_subG i).integrable
+          (hX_subG j).integrable
+      convert hmul.const_mul (A i j) using 1
+      ext ω
+      simp [offDiagonalMatrix, hij]
+      ring
+  unfold randomQuadraticForm quadraticForm
+  exact integrable_finsetSum _ fun i _ =>
+    integrable_finsetSum _ fun j _ => hterm i j
+
+/-- The off-diagonal quadratic form of independent sub-Gaussian coordinates has mean zero. -/
+lemma integral_randomQuadraticForm_offDiagonal_eq_zero {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ) :
+    ∫ ω, randomQuadraticForm (offDiagonalMatrix A) X ω ∂μ = 0 := by
+  classical
+  have hterm_int : ∀ i j,
+      Integrable (fun ω => offDiagonalMatrix A i j * X i ω * X j ω) μ := by
+    intro i j
+    by_cases hij : i = j
+    · subst j
+      simp [offDiagonalMatrix]
+    · have hmul : Integrable ((X i) * (X j)) μ :=
+        (h_indep.indepFun hij).integrable_mul (hX_subG i).integrable
+          (hX_subG j).integrable
+      convert hmul.const_mul (A i j) using 1
+      ext ω
+      simp [offDiagonalMatrix, hij]
+      ring
+  have hrow_int : ∀ i,
+      Integrable (fun ω => ∑ j, offDiagonalMatrix A i j * X i ω * X j ω) μ := by
+    intro i
+    exact integrable_finsetSum _ fun j _ => hterm_int i j
+  calc
+    ∫ ω, randomQuadraticForm (offDiagonalMatrix A) X ω ∂μ
+        = ∑ i, ∑ j,
+            ∫ ω, offDiagonalMatrix A i j * X i ω * X j ω ∂μ := by
+          unfold randomQuadraticForm quadraticForm
+          rw [integral_finsetSum]
+          · apply Finset.sum_congr rfl
+            intro i _
+            rw [integral_finsetSum]
+            intro j _
+            exact hterm_int i j
+          · intro i _
+            exact hrow_int i
+    _ = 0 := by
+          apply Finset.sum_eq_zero
+          intro i _
+          apply Finset.sum_eq_zero
+          intro j _
+          by_cases hij : i = j
+          · subst j
+            simp [offDiagonalMatrix]
+          · have hpair := h_indep.indepFun hij
+            have hmeas_i : AEStronglyMeasurable (X i) μ :=
+              (hX_subG i).integrable.aestronglyMeasurable
+            have hmeas_j : AEStronglyMeasurable (X j) μ :=
+              (hX_subG j).integrable.aestronglyMeasurable
+            have hmul_eq :
+                ∫ ω, X i ω * X j ω ∂μ =
+                  (∫ ω, X i ω ∂μ) * (∫ ω, X j ω ∂μ) :=
+              hpair.integral_fun_mul_eq_mul_integral hmeas_i hmeas_j
+            calc
+              ∫ ω, offDiagonalMatrix A i j * X i ω * X j ω ∂μ
+                  = ∫ ω, A i j * (X i ω * X j ω) ∂μ := by
+                    apply integral_congr_ae
+                    filter_upwards with ω
+                    simp [offDiagonalMatrix, hij]
+                    ring
+              _ = A i j * ∫ ω, X i ω * X j ω ∂μ := by
+                    rw [integral_const_mul]
+              _ = A i j * ((∫ ω, X i ω ∂μ) * (∫ ω, X j ω ∂μ)) := by
+                    rw [hmul_eq]
+              _ = 0 := by
+                    rw [(hX_subG i).integral_eq_zero]
+                    ring
+
+/-- For independent sub-Gaussian coordinates, the centered quadratic form is the sum of the centered
+diagonal form and the off-diagonal form. -/
+lemma centeredQuadraticForm_eq_diagonal_add_offDiagonal {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ) :
+    centeredQuadraticForm μ A X =
+      fun ω => diagonalCenteredQuadraticForm μ A X ω +
+        quadraticForm (offDiagonalMatrix A) (fun i => X i ω) := by
+  classical
+  have hdiag_term_int : ∀ i, Integrable (fun ω => A i i * X i ω ^ 2) μ := by
+    intro i
+    exact ((integrable_pow_of_integrable_exp_mul
+      (X := X i) (t := 1) one_ne_zero
+      (by simpa using (hX_subG i).integrable_exp_mul 1)
+      (by simpa using (hX_subG i).integrable_exp_mul (-1)) 2).const_mul (A i i))
+  have hdiag_int :
+      Integrable (fun ω => ∑ i, A i i * X i ω ^ 2) μ :=
+    integrable_finsetSum _ fun i _ => hdiag_term_int i
+  have hoff_int :
+      Integrable (fun ω => quadraticForm (offDiagonalMatrix A) (fun i => X i ω)) μ :=
+    integrable_randomQuadraticForm_offDiagonal_of_subgaussian A h_indep hX_subG
+  have hqfun :
+      (fun ω => randomQuadraticForm A X ω) =
+        fun ω => (∑ i, A i i * X i ω ^ 2) +
+          quadraticForm (offDiagonalMatrix A) (fun i => X i ω) := by
+    ext ω
+    exact quadraticForm_eq_diag_add_offDiagonal A (fun i => X i ω)
+  ext ω
+  unfold centeredQuadraticForm diagonalCenteredQuadraticForm
+  rw [show randomQuadraticForm A X ω =
+      (∑ i, A i i * X i ω ^ 2) +
+        quadraticForm (offDiagonalMatrix A) (fun i => X i ω) by
+        exact congrFun hqfun ω]
+  rw [show (∫ ω, randomQuadraticForm A X ω ∂μ) =
+      ∫ ω, (∑ i, A i i * X i ω ^ 2) +
+        quadraticForm (offDiagonalMatrix A) (fun i => X i ω) ∂μ by rw [hqfun]]
+  rw [integral_add hdiag_int hoff_int]
+  have hoff_zero :
+      ∫ a, quadraticForm (offDiagonalMatrix A) (fun i => X i a) ∂μ = 0 := by
+    simpa [randomQuadraticForm] using
+      integral_randomQuadraticForm_offDiagonal_eq_zero A h_indep hX_subG
+  rw [hoff_zero]
+  rw [integral_finsetSum]
+  · calc
+      (∑ i, A i i * X i ω ^ 2) + quadraticForm (offDiagonalMatrix A)
+          (fun i => X i ω) - (∑ i, ∫ (ω : Ω), A i i * X i ω ^ 2 ∂μ + 0)
+          = (∑ i, (A i i * X i ω ^ 2 -
+              ∫ (ω : Ω), A i i * X i ω ^ 2 ∂μ)) +
+              quadraticForm (offDiagonalMatrix A) (fun i => X i ω) := by
+              let O : ℝ := quadraticForm (offDiagonalMatrix A) (fun i => X i ω)
+              let f : Fin n → ℝ := fun i => A i i * X i ω ^ 2
+              let g : Fin n → ℝ := fun i => ∫ (ω : Ω), A i i * X i ω ^ 2 ∂μ
+              have hsum_sub : (∑ i, f i) - ∑ i, g i = ∑ i, (f i - g i) := by
+                rw [← Finset.sum_sub_distrib]
+              change (∑ i, f i) + O - (∑ i, g i + 0) =
+                (∑ i, (f i - g i)) + O
+              rw [← hsum_sub]
+              ring
+      _ = (∑ i, A i i * (X i ω ^ 2 - ∫ (ω : Ω), X i ω ^ 2 ∂μ)) +
+            quadraticForm (offDiagonalMatrix A) (fun i => X i ω) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [integral_const_mul]
+          ring
+  · intro i _
+    exact hdiag_term_int i
+
+/-- Fixed linear forms of an independent sub-Gaussian coordinate vector are sub-Gaussian. -/
+lemma inner_randomVector_hasSubgaussianMGF_of_iIndepFun {μ : Measure Ω}
+    {n : ℕ} {X : Fin n → Ω → ℝ} {K : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (v : EuclideanSpace ℝ (Fin n)) :
+    HasSubgaussianMGF (fun ω => inner ℝ v (randomVector X ω))
+      ⟨K ^ 2 * ‖v‖ ^ 2, mul_nonneg (sq_nonneg K) (sq_nonneg ‖v‖)⟩ μ := by
+  let cK : ℝ≥0 := Real.toNNReal (K ^ 2)
+  have hcK : cK = (⟨K ^ 2, sq_nonneg K⟩ : ℝ≥0) := by
+    ext
+    exact Real.coe_toNNReal (K ^ 2) (sq_nonneg K)
+  have hX_subG' :
+      ∀ i ∈ (Finset.univ : Finset (Fin n)), HasSubgaussianMGF (X i) cK μ := by
+    intro i _
+    rw [hcK]
+    exact hX_subG i
+  have hsum :=
+    HasSubgaussianMGF.sum_const_mul_of_iIndepFun
+      (μ := μ) h_indep (s := Finset.univ) hX_subG' (fun i => v i)
+  have hsum_inner :
+      HasSubgaussianMGF (fun ω => inner ℝ v (randomVector X ω))
+        (∑ i ∈ (Finset.univ : Finset (Fin n)), Real.toNNReal (v i ^ 2) * cK) μ := by
+    refine hsum.congr (ae_of_all _ fun ω => ?_)
+    change (∑ i : Fin n, v i * X i ω) = inner ℝ v (randomVector X ω)
+    rw [PiLp.inner_apply]
+    simp only [randomVector_apply, RCLike.inner_apply, conj_trivial]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  have hparam :
+      (((∑ i ∈ (Finset.univ : Finset (Fin n)), Real.toNNReal (v i ^ 2) * cK) : ℝ≥0) :
+          ℝ) ≤ K ^ 2 * ‖v‖ ^ 2 := by
+    rw [EuclideanSpace.real_norm_sq_eq]
+    simp only [cK, NNReal.coe_sum, NNReal.coe_mul]
+    rw [Finset.mul_sum]
+    apply le_of_eq
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Real.coe_toNNReal (v i ^ 2) (sq_nonneg (v i)),
+      Real.coe_toNNReal (K ^ 2) (sq_nonneg K)]
+    ring
+  exact hasSubgaussianMGF_mono_param hsum_inner hparam
+
+/-- Gaussian-comparison square-exponential bound for a linear image of an independent
+sub-Gaussian vector. -/
+lemma integral_exp_norm_toEuclideanCLM_randomVector_sq_le {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K θ : ℝ} (hθ : 0 ≤ θ)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall : θ * K ^ 2 * operatorNorm A ^ 2 * exp 1 ≤ 1 / 2) :
+    ∫ ω, exp (θ *
+        ‖Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X ω)‖ ^ 2) ∂μ ≤
+      exp (2 * exp 1 ^ 2 * θ * K ^ 2 * frobeniusNorm A ^ 2) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let γ : Measure E := stdGaussian E
+  let T : E →L[ℝ] E := Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let U : E →L[ℝ] E := ContinuousLinearMap.adjoint T
+  let S : E →L[ℝ] E := ContinuousLinearMap.adjoint U ∘L U
+  let hSpos : S.toLinearMap.IsPositive :=
+    (ContinuousLinearMap.isPositive_adjoint_comp_self U).toLinearMap
+  let s : ℝ := sqrt (2 * θ)
+  let f : E × Ω → ℝ := fun p => exp (s * inner ℝ (U p.1) (randomVector X p.2))
+  have hs_nonneg : 0 ≤ s := by
+    dsimp [s]
+    exact sqrt_nonneg _
+  have hs_sq : s ^ 2 = 2 * θ := by
+    dsimp [s]
+    rw [sq_sqrt]
+    nlinarith
+  have hKθ_nonneg : 0 ≤ K ^ 2 * θ := mul_nonneg (sq_nonneg K) hθ
+  have hUnorm : ‖U‖ = operatorNorm A := by
+    dsimp [U, T, operatorNorm]
+    exact ContinuousLinearMap.adjoint.norm_map _
+  have hsmall_eig :
+      ∀ i : Fin (Module.finrank ℝ E),
+        (K ^ 2 * θ) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 ≤ 1 / 2 := by
+    intro i
+    have heig_le : hSpos.isSymmetric.eigenvalues rfl i ≤ ‖U‖ ^ 2 := by
+      simpa [S, hSpos] using eigenvalue_adjoint_comp_le_opNorm_sq U i
+    have hstep :
+        (K ^ 2 * θ) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 ≤
+          (K ^ 2 * θ) * ‖U‖ ^ 2 * exp 1 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left heig_le hKθ_nonneg) (exp_nonneg 1)
+    exact hstep.trans (by
+      rw [hUnorm]
+      nlinarith [hsmall])
+  have hsmall_eig_lt :
+      ∀ i : Fin (Module.finrank ℝ E),
+        (K ^ 2 * θ) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 < 1 := by
+    intro i
+    linarith [hsmall_eig i]
+  have hquad_int :
+      Integrable (fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g)) γ :=
+    integrable_exp_quadratic_stdGaussian S hSpos hKθ_nonneg hsmall_eig_lt
+  have hf_aesm : AEStronglyMeasurable f (γ.prod μ) := by
+    have hX_aemeas : AEMeasurable (randomVector X) μ :=
+      randomVector_aemeasurable fun i => (hX_subG i).aemeasurable
+    have hU_aemeas :
+        AEMeasurable (fun p : E × Ω => U p.1) (γ.prod μ) :=
+      AEMeasurable.comp_fst (μ := γ) (ν := μ) U.continuous.aemeasurable
+    have hX_prod :
+        AEMeasurable (fun p : E × Ω => randomVector X p.2) (γ.prod μ) :=
+      AEMeasurable.comp_snd (μ := γ) (ν := μ) hX_aemeas
+    have hinner :
+        AEMeasurable
+          (fun p : E × Ω => inner ℝ (U p.1) (randomVector X p.2)) (γ.prod μ) := by
+      exact AEMeasurable.inner hU_aemeas hX_prod
+    exact ((hinner.const_mul s).exp).aestronglyMeasurable
+  have hinner_bound : (fun g : E => ∫ ω, f (g, ω) ∂μ) ≤ᵐ[γ]
+      fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+    filter_upwards with g
+    have hlin := inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG (U g)
+    have hmgf := hlin.mgf_le s
+    have hnorm_sq : ‖U g‖ ^ 2 = inner ℝ (S g) g := by
+      simpa [S] using ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left U g
+    calc
+      ∫ ω, f (g, ω) ∂μ
+          = mgf (fun ω => inner ℝ (U g) (randomVector X ω)) μ s := by
+            rfl
+      _ ≤ exp ((K ^ 2 * ‖U g‖ ^ 2) * s ^ 2 / 2) := hmgf
+      _ = exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+            rw [hs_sq, hnorm_sq]
+            congr 1
+            ring
+  have hnorm_inner_bound : (fun g : E => ∫ ω, ‖f (g, ω)‖ ∂μ) ≤ᵐ[γ]
+      fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+    filter_upwards [hinner_bound] with g hg
+    have hnorm_eq : ∫ ω, ‖f (g, ω)‖ ∂μ = ∫ ω, f (g, ω) ∂μ := by
+      apply integral_congr_ae
+      filter_upwards with ω
+      dsimp [f]
+      rw [abs_of_nonneg (exp_nonneg _)]
+    rwa [hnorm_eq]
+  have hf_int : Integrable f (γ.prod μ) := by
+    rw [integrable_prod_iff hf_aesm]
+    constructor
+    · filter_upwards with g
+      exact
+        (inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG (U g)).integrable_exp_mul s
+    · have hnorm_outer_bound :
+          (fun g : E => ‖∫ ω, ‖f (g, ω)‖ ∂μ‖) ≤ᵐ[γ]
+            fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+        filter_upwards [hnorm_inner_bound] with g hg
+        rw [Real.norm_eq_abs, abs_of_nonneg]
+        · exact hg
+        · exact integral_nonneg fun ω => norm_nonneg _
+      exact Integrable.mono' hquad_int hf_aesm.norm.integral_prod_right' hnorm_outer_bound
+  have hsum_eq :
+      (∑ i : Fin (Module.finrank ℝ E), hSpos.isSymmetric.eigenvalues rfl i) =
+        frobeniusNormSq A := by
+    have htrace_eigs :
+        (LinearMap.trace ℝ E) S.toLinearMap =
+          ∑ i : Fin (Module.finrank ℝ E), hSpos.isSymmetric.eigenvalues rfl i := by
+      simpa using hSpos.isSymmetric.trace_eq_sum_eigenvalues
+        (by rfl : Module.finrank ℝ E = Module.finrank ℝ E)
+    have htrace_frob :
+        (LinearMap.trace ℝ E) S.toLinearMap = frobeniusNormSq A := by
+      have hUeq : U = Matrix.toEuclideanCLM (𝕜 := ℝ) A.conjTranspose := by
+        dsimp [U, T]
+        exact toEuclideanCLM_adjoint A
+      calc
+        (LinearMap.trace ℝ E) S.toLinearMap
+            = (LinearMap.trace ℝ E)
+                ((ContinuousLinearMap.adjoint U ∘L U).toLinearMap) := by
+                rfl
+        _ = (LinearMap.trace ℝ E)
+                ((ContinuousLinearMap.adjoint
+                    (Matrix.toEuclideanCLM (𝕜 := ℝ) A.conjTranspose) ∘L
+                  Matrix.toEuclideanCLM (𝕜 := ℝ) A.conjTranspose).toLinearMap) := by
+                rw [hUeq]
+        _ = frobeniusNormSq A.conjTranspose :=
+                trace_adjoint_comp_toEuclideanCLM_eq_frobeniusNormSq A.conjTranspose
+        _ = frobeniusNormSq A := frobeniusNormSq_conjTranspose A
+    exact htrace_eigs.symm.trans htrace_frob
+  have hprod_bound :
+      ∫ p : E × Ω, f p ∂(γ.prod μ) ≤
+        exp (2 * exp 1 ^ 2 * θ * K ^ 2 * frobeniusNorm A ^ 2) := by
+    calc
+      ∫ p : E × Ω, f p ∂(γ.prod μ)
+          = ∫ g : E, ∫ ω, f (g, ω) ∂μ ∂γ := by
+              rw [integral_prod f hf_int]
+      _ ≤ ∫ g : E, exp ((K ^ 2 * θ) * inner ℝ (S g) g) ∂γ := by
+              exact integral_mono_ae hf_int.integral_prod_left hquad_int hinner_bound
+      _ ≤ exp (2 * exp 1 ^ 2 * (K ^ 2 * θ) *
+            (∑ i : Fin (Module.finrank ℝ E), hSpos.isSymmetric.eigenvalues rfl i)) :=
+              integral_exp_quadratic_stdGaussian_le S hSpos hKθ_nonneg hsmall_eig
+      _ = exp (2 * exp 1 ^ 2 * θ * K ^ 2 * frobeniusNorm A ^ 2) := by
+              rw [hsum_eq, frobeniusNorm_sq]
+              congr 1
+              ring
+  have hleft_eq :
+      ∫ ω, exp (θ * ‖T (randomVector X ω)‖ ^ 2) ∂μ =
+        ∫ ω, ∫ g : E, f (g, ω) ∂γ ∂μ := by
+    apply integral_congr_ae
+    filter_upwards with ω
+    have hfg : (fun g : E => f (g, ω)) =
+        fun g : E => exp (s * inner ℝ (T (randomVector X ω)) g) := by
+      ext g
+      dsimp [f, U]
+      rw [ContinuousLinearMap.adjoint_inner_left T (randomVector X ω) g]
+      rw [real_inner_comm]
+    rw [hfg, integral_exp_innerSL_stdGaussian (E := E) (T (randomVector X ω)) s]
+    rw [hs_sq]
+    congr 1
+    ring
+  calc
+      ∫ ω, exp (θ * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X ω)‖ ^ 2) ∂μ
+          = ∫ ω, exp (θ * ‖T (randomVector X ω)‖ ^ 2) ∂μ := by rfl
+      _ = ∫ ω, ∫ g : E, f (g, ω) ∂γ ∂μ := hleft_eq
+      _ = ∫ q : Ω × E, f q.swap ∂(μ.prod γ) := by
+          exact (integral_prod (fun q : Ω × E => f q.swap) hf_int.swap).symm
+      _ ≤ exp (2 * exp 1 ^ 2 * θ * K ^ 2 * frobeniusNorm A ^ 2) := by
+          rw [integral_prod_swap f]
+          exact hprod_bound
+
+/-- For independent sub-Gaussian coordinates, the squared norm of a matrix image has integrable
+exponential tilts within the strict operator-norm radius. -/
+lemma integrable_exp_norm_toEuclideanCLM_randomVector_sq {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K θ : ℝ} (hθ : 0 ≤ θ)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall : θ * K ^ 2 * operatorNorm A ^ 2 * exp 1 < 1) :
+    Integrable (fun ω =>
+      exp (θ * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X ω)‖ ^ 2)) μ := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let γ : Measure E := stdGaussian E
+  let T : E →L[ℝ] E := Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let U : E →L[ℝ] E := ContinuousLinearMap.adjoint T
+  let S : E →L[ℝ] E := ContinuousLinearMap.adjoint U ∘L U
+  let hSpos : S.toLinearMap.IsPositive :=
+    (ContinuousLinearMap.isPositive_adjoint_comp_self U).toLinearMap
+  let s : ℝ := sqrt (2 * θ)
+  let f : E × Ω → ℝ := fun p => exp (s * inner ℝ (U p.1) (randomVector X p.2))
+  have hs_sq : s ^ 2 = 2 * θ := by
+    dsimp [s]
+    rw [sq_sqrt]
+    nlinarith
+  have hKθ_nonneg : 0 ≤ K ^ 2 * θ := mul_nonneg (sq_nonneg K) hθ
+  have hUnorm : ‖U‖ = operatorNorm A := by
+    dsimp [U, T, operatorNorm]
+    exact ContinuousLinearMap.adjoint.norm_map _
+  have hsmall_eig_lt :
+      ∀ i : Fin (Module.finrank ℝ E),
+        (K ^ 2 * θ) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 < 1 := by
+    intro i
+    have heig_le : hSpos.isSymmetric.eigenvalues rfl i ≤ ‖U‖ ^ 2 := by
+      simpa [S, hSpos] using eigenvalue_adjoint_comp_le_opNorm_sq U i
+    have hstep :
+        (K ^ 2 * θ) * hSpos.isSymmetric.eigenvalues rfl i * exp 1 ≤
+          (K ^ 2 * θ) * ‖U‖ ^ 2 * exp 1 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left heig_le hKθ_nonneg) (exp_nonneg 1)
+    exact lt_of_le_of_lt hstep (by
+      rw [hUnorm]
+      nlinarith [hsmall])
+  have hquad_int :
+      Integrable (fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g)) γ :=
+    integrable_exp_quadratic_stdGaussian S hSpos hKθ_nonneg hsmall_eig_lt
+  have hf_aesm : AEStronglyMeasurable f (γ.prod μ) := by
+    have hX_aemeas : AEMeasurable (randomVector X) μ :=
+      randomVector_aemeasurable fun i => (hX_subG i).aemeasurable
+    have hU_aemeas :
+        AEMeasurable (fun p : E × Ω => U p.1) (γ.prod μ) :=
+      AEMeasurable.comp_fst (μ := γ) (ν := μ) U.continuous.aemeasurable
+    have hX_prod :
+        AEMeasurable (fun p : E × Ω => randomVector X p.2) (γ.prod μ) :=
+      AEMeasurable.comp_snd (μ := γ) (ν := μ) hX_aemeas
+    have hinner :
+        AEMeasurable
+          (fun p : E × Ω => inner ℝ (U p.1) (randomVector X p.2)) (γ.prod μ) := by
+      exact AEMeasurable.inner hU_aemeas hX_prod
+    exact ((hinner.const_mul s).exp).aestronglyMeasurable
+  have hinner_bound : (fun g : E => ∫ ω, f (g, ω) ∂μ) ≤ᵐ[γ]
+      fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+    filter_upwards with g
+    have hlin := inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG (U g)
+    have hmgf := hlin.mgf_le s
+    have hnorm_sq : ‖U g‖ ^ 2 = inner ℝ (S g) g := by
+      simpa [S] using ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_left U g
+    calc
+      ∫ ω, f (g, ω) ∂μ
+          = mgf (fun ω => inner ℝ (U g) (randomVector X ω)) μ s := by
+            rfl
+      _ ≤ exp ((K ^ 2 * ‖U g‖ ^ 2) * s ^ 2 / 2) := hmgf
+      _ = exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+            rw [hs_sq, hnorm_sq]
+            congr 1
+            ring
+  have hnorm_inner_bound : (fun g : E => ∫ ω, ‖f (g, ω)‖ ∂μ) ≤ᵐ[γ]
+      fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+    filter_upwards [hinner_bound] with g hg
+    have hnorm_eq : ∫ ω, ‖f (g, ω)‖ ∂μ = ∫ ω, f (g, ω) ∂μ := by
+      apply integral_congr_ae
+      filter_upwards with ω
+      dsimp [f]
+      rw [abs_of_nonneg (exp_nonneg _)]
+    rwa [hnorm_eq]
+  have hf_int : Integrable f (γ.prod μ) := by
+    rw [integrable_prod_iff hf_aesm]
+    constructor
+    · filter_upwards with g
+      exact
+        (inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG (U g)).integrable_exp_mul s
+    · have hnorm_outer_bound :
+          (fun g : E => ‖∫ ω, ‖f (g, ω)‖ ∂μ‖) ≤ᵐ[γ]
+            fun g : E => exp ((K ^ 2 * θ) * inner ℝ (S g) g) := by
+        filter_upwards [hnorm_inner_bound] with g hg
+        rw [Real.norm_eq_abs, abs_of_nonneg]
+        · exact hg
+        · exact integral_nonneg fun ω => norm_nonneg _
+      exact Integrable.mono' hquad_int hf_aesm.norm.integral_prod_right' hnorm_outer_bound
+  have hleft_eq :
+      (fun ω => exp (θ * ‖T (randomVector X ω)‖ ^ 2)) =
+        fun ω => ∫ g : E, f (g, ω) ∂γ := by
+    ext ω
+    have hfg : (fun g : E => f (g, ω)) =
+        fun g : E => exp (s * inner ℝ (T (randomVector X ω)) g) := by
+      ext g
+      dsimp [f, U]
+      rw [ContinuousLinearMap.adjoint_inner_left T (randomVector X ω) g]
+      rw [real_inner_comm]
+    rw [hfg, integral_exp_innerSL_stdGaussian (E := E) (T (randomVector X ω)) s]
+    rw [hs_sq]
+    congr 1
+    ring
+  have hprod_inner_int :
+      Integrable (fun ω => ∫ g : E, f (g, ω) ∂γ) μ :=
+    (hf_int.swap).integral_prod_left
+  simpa [T, hleft_eq] using hprod_inner_int
+
+/-- The bilinear form of two independent-coordinate sub-Gaussian vectors on a product measure has
+integrable exponential tilts in the stated radius. -/
+lemma integrable_exp_inner_toEuclideanCLM_randomVector_prod {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K l : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall : (K ^ 2 * l ^ 2 / 2) * K ^ 2 * operatorNorm A ^ 2 * exp 1 < 1) :
+    Integrable
+      (fun p : Ω × Ω =>
+        exp (l * inner ℝ
+          (Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X p.1))
+          (randomVector X p.2))) (μ.prod μ) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let T : E →L[ℝ] E := Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let θ : ℝ := K ^ 2 * l ^ 2 / 2
+  let f : Ω × Ω → ℝ :=
+    fun p => exp (l * inner ℝ (T (randomVector X p.1)) (randomVector X p.2))
+  have hX_aemeas : AEMeasurable (randomVector X) μ :=
+    randomVector_aemeasurable fun i => (hX_subG i).aemeasurable
+  have hf_aesm : AEStronglyMeasurable f (μ.prod μ) := by
+    have hleft :
+        AEMeasurable (fun p : Ω × Ω => T (randomVector X p.1)) (μ.prod μ) :=
+      T.continuous.aemeasurable.comp_aemeasurable
+        (AEMeasurable.comp_fst (μ := μ) (ν := μ) hX_aemeas)
+    have hright :
+        AEMeasurable (fun p : Ω × Ω => randomVector X p.2) (μ.prod μ) :=
+      AEMeasurable.comp_snd (μ := μ) (ν := μ) hX_aemeas
+    have hinner :
+        AEMeasurable
+          (fun p : Ω × Ω => inner ℝ (T (randomVector X p.1)) (randomVector X p.2))
+          (μ.prod μ) :=
+      AEMeasurable.inner hleft hright
+    exact ((hinner.const_mul l).exp).aestronglyMeasurable
+  have hθ_nonneg : 0 ≤ θ := by
+    dsimp [θ]
+    positivity
+  have hsquare_int :
+      Integrable (fun ω =>
+        exp (θ * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X ω)‖ ^ 2)) μ :=
+    integrable_exp_norm_toEuclideanCLM_randomVector_sq A hθ_nonneg
+      h_indep hX_subG (by simpa [θ, T] using hsmall)
+  rw [integrable_prod_iff hf_aesm]
+  constructor
+  · filter_upwards with ω₁
+    exact
+      (inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG
+        (T (randomVector X ω₁))).integrable_exp_mul l
+  · have hinner_norm_bound :
+        (fun ω₁ => ∫ ω₂, ‖f (ω₁, ω₂)‖ ∂μ) ≤ᵐ[μ]
+          fun ω₁ => exp (θ * ‖T (randomVector X ω₁)‖ ^ 2) := by
+      filter_upwards with ω₁
+      have hnorm_eq :
+          ∫ ω₂, ‖f (ω₁, ω₂)‖ ∂μ = ∫ ω₂, f (ω₁, ω₂) ∂μ := by
+        apply integral_congr_ae
+        filter_upwards with ω₂
+        dsimp [f]
+        rw [abs_of_nonneg (exp_nonneg _)]
+      have hlin :=
+        inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG
+          (T (randomVector X ω₁))
+      have hmgf := hlin.mgf_le l
+      rw [hnorm_eq]
+      calc
+        ∫ ω₂, f (ω₁, ω₂) ∂μ
+            = mgf (fun ω₂ => inner ℝ (T (randomVector X ω₁)) (randomVector X ω₂)) μ l := by
+              rfl
+        _ ≤ exp ((K ^ 2 * ‖T (randomVector X ω₁)‖ ^ 2) * l ^ 2 / 2) := hmgf
+        _ = exp (θ * ‖T (randomVector X ω₁)‖ ^ 2) := by
+              congr 1
+              dsimp [θ]
+              ring
+    have houter_bound :
+        (fun ω₁ => ‖∫ ω₂, ‖f (ω₁, ω₂)‖ ∂μ‖) ≤ᵐ[μ]
+          fun ω₁ => exp (θ * ‖T (randomVector X ω₁)‖ ^ 2) := by
+      filter_upwards [hinner_norm_bound] with ω₁ hω₁
+      rw [Real.norm_eq_abs, abs_of_nonneg]
+      · exact hω₁
+      · exact integral_nonneg fun ω₂ => norm_nonneg _
+    exact Integrable.mono' (by simpa [θ, T] using hsquare_int)
+      hf_aesm.norm.integral_prod_right' houter_bound
+
+/-- The exponential moment of the matrix bilinear form on a product of sub-Gaussian vector laws has
+a Frobenius-scale bound in the stated tilt interval. -/
+lemma integral_exp_inner_toEuclideanCLM_randomVector_prod_le {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K l : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall : (K ^ 2 * l ^ 2 / 2) * K ^ 2 * operatorNorm A ^ 2 * exp 1 ≤ 1 / 2) :
+    ∫ p : Ω × Ω,
+        exp (l * inner ℝ
+          (Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X p.1))
+          (randomVector X p.2)) ∂(μ.prod μ) ≤
+      exp (exp 1 ^ 2 * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let T : E →L[ℝ] E := Matrix.toEuclideanCLM (𝕜 := ℝ) A
+  let θ : ℝ := K ^ 2 * l ^ 2 / 2
+  let f : Ω × Ω → ℝ :=
+    fun p => exp (l * inner ℝ (T (randomVector X p.1)) (randomVector X p.2))
+  have hf_int : Integrable f (μ.prod μ) :=
+    integrable_exp_inner_toEuclideanCLM_randomVector_prod A h_indep hX_subG (by
+      exact lt_of_le_of_lt hsmall (by norm_num))
+  have hθ_nonneg : 0 ≤ θ := by
+    dsimp [θ]
+    positivity
+  have hsquare_bound :
+      ∫ ω,
+          exp (θ * ‖Matrix.toEuclideanCLM (𝕜 := ℝ) A (randomVector X ω)‖ ^ 2) ∂μ ≤
+        exp (2 * exp 1 ^ 2 * θ * K ^ 2 * frobeniusNorm A ^ 2) :=
+    integral_exp_norm_toEuclideanCLM_randomVector_sq_le A hθ_nonneg
+      h_indep hX_subG (by simpa [θ, T] using hsmall)
+  have hsquare_int :
+      Integrable (fun ω =>
+        exp (θ * ‖T (randomVector X ω)‖ ^ 2)) μ := by
+    simpa [T] using
+      integrable_exp_norm_toEuclideanCLM_randomVector_sq
+        (μ := μ) (A := A) (X := X) (K := K) (θ := θ)
+        hθ_nonneg h_indep hX_subG (lt_of_le_of_lt (by simpa [θ, T] using hsmall) (by norm_num))
+  have hinner_bound :
+      (fun ω₁ => ∫ ω₂, f (ω₁, ω₂) ∂μ) ≤ᵐ[μ]
+        fun ω₁ => exp (θ * ‖T (randomVector X ω₁)‖ ^ 2) := by
+    filter_upwards with ω₁
+    have hlin :=
+      inner_randomVector_hasSubgaussianMGF_of_iIndepFun h_indep hX_subG
+        (T (randomVector X ω₁))
+    have hmgf := hlin.mgf_le l
+    calc
+      ∫ ω₂, f (ω₁, ω₂) ∂μ
+          = mgf (fun ω₂ => inner ℝ (T (randomVector X ω₁)) (randomVector X ω₂)) μ l := by
+            rfl
+      _ ≤ exp ((K ^ 2 * ‖T (randomVector X ω₁)‖ ^ 2) * l ^ 2 / 2) := hmgf
+      _ = exp (θ * ‖T (randomVector X ω₁)‖ ^ 2) := by
+            congr 1
+            dsimp [θ]
+            ring
+  calc
+    ∫ p : Ω × Ω, f p ∂(μ.prod μ)
+        = ∫ ω₁, ∫ ω₂, f (ω₁, ω₂) ∂μ ∂μ := by
+            rw [integral_prod f hf_int]
+    _ ≤ ∫ ω₁, exp (θ * ‖T (randomVector X ω₁)‖ ^ 2) ∂μ := by
+            exact integral_mono_ae hf_int.integral_prod_left
+              hsquare_int
+              hinner_bound
+    _ ≤ exp (2 * exp 1 ^ 2 * θ * K ^ 2 * frobeniusNorm A ^ 2) := by
+            simpa [T] using hsquare_bound
+    _ = exp (exp 1 ^ 2 * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2) := by
+            congr 1
+            dsimp [θ]
+            ring
+
+/-- Under independent coordinates, the exponential integral of a directed cut form equals the
+bilinear exponential integral on the product measure. -/
+lemma integral_exp_quadraticForm_cutMatrix_eq_prod {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) {X : Fin n → Ω → ℝ} {l : ℝ}
+    (h_indep : iIndepFun X μ) (hX_meas : ∀ i, AEMeasurable (X i) μ)
+    (hprod_int :
+      Integrable
+        (fun p : Ω × Ω =>
+          exp (l * inner ℝ
+            (Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) (randomVector X p.1))
+            (randomVector X p.2))) (μ.prod μ)) :
+    ∫ ω, exp (l * quadraticForm (cutMatrix A s) (fun i => X i ω)) ∂μ =
+      ∫ p : Ω × Ω,
+        exp (l * inner ℝ
+          (Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) (randomVector X p.1))
+          (randomVector X p.2)) ∂(μ.prod μ) := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let U : Ω → E :=
+    fun ω => coordinateMask ((Finset.univ : Finset (Fin n)) \ s) (randomVector X ω)
+  let V : Ω → E := fun ω => coordinateMask s (randomVector X ω)
+  let φ : Ω × Ω → E × E := fun p => (U p.1, V p.2)
+  let ψ : Ω → E × E := fun ω => (U ω, V ω)
+  let g : E × E → ℝ :=
+    fun p => exp (l * inner ℝ (Matrix.toEuclideanCLM (𝕜 := ℝ) A p.1) p.2)
+  let F : Ω × Ω → ℝ :=
+    fun p => exp (l * inner ℝ
+      (Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) (randomVector X p.1))
+      (randomVector X p.2))
+  let H : Ω → ℝ :=
+    fun ω => exp (l * quadraticForm (cutMatrix A s) (fun i => X i ω))
+  have hU_meas : AEMeasurable U μ := by
+    dsimp [U]
+    exact coordinateMask_aemeasurable _ hX_meas
+  have hV_meas : AEMeasurable V μ := by
+    dsimp [V]
+    exact coordinateMask_aemeasurable _ hX_meas
+  have hψ_meas : AEMeasurable ψ μ := hU_meas.prodMk hV_meas
+  have hφ_meas : AEMeasurable φ (μ.prod μ) :=
+    (AEMeasurable.comp_fst (μ := μ) (ν := μ) hU_meas).prodMk
+      (AEMeasurable.comp_snd (μ := μ) (ν := μ) hV_meas)
+  have hUV_indep : U ⟂ᵢ[μ] V := by
+    dsimp [U, V]
+    exact coordinateMask_indepFun_compl h_indep hX_meas s
+  have hmap_same : μ.map ψ = (μ.map U).prod (μ.map V) := by
+    simpa [ψ] using hUV_indep.map_prod_eq_prod_map_map hU_meas hV_meas
+  have hmap_prod : (μ.map U).prod (μ.map V) = (μ.prod μ).map φ := by
+    simpa [φ] using Measure.map_prod_map_of_aemeasurable (μ := μ) (ν := μ) hU_meas hV_meas
+  have hg_aesm : AEStronglyMeasurable g ((μ.map U).prod (μ.map V)) := by
+    dsimp [g]
+    fun_prop
+  have hg_aesm_prod : AEStronglyMeasurable g ((μ.prod μ).map φ) := by
+    rwa [← hmap_prod]
+  have hF_eq : F = g ∘ φ := by
+    ext p
+    dsimp [F, g, φ, U, V]
+    rw [inner_toEuclideanCLM_cutMatrix_eq_inner_masks]
+  have hcomp_int : Integrable (g ∘ φ) (μ.prod μ) := by
+    rw [← hF_eq]
+    exact hprod_int
+  have hg_int_prod : Integrable g ((μ.prod μ).map φ) :=
+    (integrable_map_measure hg_aesm_prod hφ_meas).2 hcomp_int
+  have hg_int_same : Integrable g (μ.map ψ) := by
+    rw [hmap_same, hmap_prod]
+    exact hg_int_prod
+  have hg_aesm_same : AEStronglyMeasurable g (μ.map ψ) := by
+    rw [hmap_same]
+    exact hg_aesm
+  have hH_eq : H = g ∘ ψ := by
+    ext ω
+    dsimp [H, g, ψ, U, V]
+    have hq :=
+      quadraticForm_eq_inner_toEuclideanCLM (cutMatrix A s) (fun i => X i ω)
+    rw [hq]
+    rw [inner_toEuclideanCLM_cutMatrix_eq_inner_masks]
+    rfl
+  calc
+    ∫ ω, exp (l * quadraticForm (cutMatrix A s) (fun i => X i ω)) ∂μ
+        = ∫ ω, H ω ∂μ := by rfl
+    _ = ∫ ω, (g ∘ ψ) ω ∂μ := by rw [hH_eq]
+    _ = ∫ ω, g (ψ ω) ∂μ := by rfl
+    _ = ∫ q, g q ∂(μ.map ψ) := by
+        rw [integral_map hψ_meas hg_aesm_same]
+    _ = ∫ q, g q ∂((μ.prod μ).map φ) := by
+        rw [hmap_same, hmap_prod]
+    _ = ∫ p : Ω × Ω, g (φ p) ∂(μ.prod μ) := by
+        rw [integral_map hφ_meas hg_aesm_prod]
+    _ = ∫ p : Ω × Ω, (g ∘ φ) p ∂(μ.prod μ) := by rfl
+    _ = ∫ p : Ω × Ω, F p ∂(μ.prod μ) := by rw [hF_eq]
+
+/-- For independent sub-Gaussian coordinates, the exponential tilt of a directed cut form is
+integrable in the stated cut operator-norm radius. -/
+lemma integrable_exp_quadraticForm_cutMatrix {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) {X : Fin n → Ω → ℝ} {K l : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall :
+      (K ^ 2 * l ^ 2 / 2) * K ^ 2 * operatorNorm (cutMatrix A s) ^ 2 * exp 1 < 1) :
+    Integrable
+      (fun ω => exp (l * quadraticForm (cutMatrix A s) (fun i => X i ω))) μ := by
+  let E := EuclideanSpace ℝ (Fin n)
+  let U : Ω → E :=
+    fun ω => coordinateMask ((Finset.univ : Finset (Fin n)) \ s) (randomVector X ω)
+  let V : Ω → E := fun ω => coordinateMask s (randomVector X ω)
+  let ψ : Ω → E × E := fun ω => (U ω, V ω)
+  let g : E × E → ℝ :=
+    fun p => exp (l * inner ℝ (Matrix.toEuclideanCLM (𝕜 := ℝ) A p.1) p.2)
+  let F : Ω × Ω → ℝ :=
+    fun p => exp (l * inner ℝ
+      (Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) (randomVector X p.1))
+      (randomVector X p.2))
+  let H : Ω → ℝ :=
+    fun ω => exp (l * quadraticForm (cutMatrix A s) (fun i => X i ω))
+  have hX_meas : ∀ i, AEMeasurable (X i) μ := fun i => (hX_subG i).aemeasurable
+  have hprod_int : Integrable F (μ.prod μ) := by
+    dsimp [F]
+    exact integrable_exp_inner_toEuclideanCLM_randomVector_prod (cutMatrix A s)
+      h_indep hX_subG hsmall
+  have hU_meas : AEMeasurable U μ := by
+    dsimp [U]
+    exact coordinateMask_aemeasurable _ hX_meas
+  have hV_meas : AEMeasurable V μ := by
+    dsimp [V]
+    exact coordinateMask_aemeasurable _ hX_meas
+  have hψ_meas : AEMeasurable ψ μ := hU_meas.prodMk hV_meas
+  let φ : Ω × Ω → E × E := fun p => (U p.1, V p.2)
+  have hφ_meas : AEMeasurable φ (μ.prod μ) :=
+    (AEMeasurable.comp_fst (μ := μ) (ν := μ) hU_meas).prodMk
+      (AEMeasurable.comp_snd (μ := μ) (ν := μ) hV_meas)
+  have hUV_indep : U ⟂ᵢ[μ] V := by
+    dsimp [U, V]
+    exact coordinateMask_indepFun_compl h_indep hX_meas s
+  have hmap_same : μ.map ψ = (μ.map U).prod (μ.map V) := by
+    simpa [ψ] using hUV_indep.map_prod_eq_prod_map_map hU_meas hV_meas
+  have hmap_prod : (μ.map U).prod (μ.map V) = (μ.prod μ).map φ := by
+    simpa [φ] using Measure.map_prod_map_of_aemeasurable (μ := μ) (ν := μ) hU_meas hV_meas
+  have hg_aesm : AEStronglyMeasurable g ((μ.map U).prod (μ.map V)) := by
+    dsimp [g]
+    fun_prop
+  have hg_aesm_prod : AEStronglyMeasurable g ((μ.prod μ).map φ) := by
+    rwa [← hmap_prod]
+  have hF_eq : F = g ∘ φ := by
+    ext p
+    dsimp [F, g, φ, U, V]
+    rw [inner_toEuclideanCLM_cutMatrix_eq_inner_masks]
+  have hcomp_int : Integrable (g ∘ φ) (μ.prod μ) := by
+    rw [← hF_eq]
+    exact hprod_int
+  have hg_int_prod : Integrable g ((μ.prod μ).map φ) :=
+    (integrable_map_measure hg_aesm_prod hφ_meas).2 hcomp_int
+  have hg_int_same : Integrable g (μ.map ψ) := by
+    rw [hmap_same, hmap_prod]
+    exact hg_int_prod
+  have hH_eq : H = g ∘ ψ := by
+    ext ω
+    dsimp [H, g, ψ, U, V]
+    have hq :=
+      quadraticForm_eq_inner_toEuclideanCLM (cutMatrix A s) (fun i => X i ω)
+    rw [hq]
+    rw [inner_toEuclideanCLM_cutMatrix_eq_inner_masks]
+    rfl
+  have hcomp_same : Integrable (g ∘ ψ) μ :=
+    (integrable_map_measure (by
+      rw [hmap_same]
+      exact hg_aesm) hψ_meas).1 hg_int_same
+  change Integrable H μ
+  rw [hH_eq]
+  exact hcomp_same
+
+/-- The exponential moment of a directed cut form has a bound in terms of its Frobenius norm and the
+common sub-Gaussian proxy. -/
+lemma integral_exp_quadraticForm_cutMatrix_le {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (s : Finset (Fin n)) {X : Fin n → Ω → ℝ} {K l : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall :
+      (K ^ 2 * l ^ 2 / 2) * K ^ 2 * operatorNorm (cutMatrix A s) ^ 2 * exp 1 ≤ 1 / 2) :
+    ∫ ω, exp (l * quadraticForm (cutMatrix A s) (fun i => X i ω)) ∂μ ≤
+      exp (exp 1 ^ 2 * l ^ 2 * K ^ 4 * frobeniusNorm (cutMatrix A s) ^ 2) := by
+  have hX_meas : ∀ i, AEMeasurable (X i) μ := fun i => (hX_subG i).aemeasurable
+  have hprod_int :
+      Integrable
+        (fun p : Ω × Ω =>
+          exp (l * inner ℝ
+            (Matrix.toEuclideanCLM (𝕜 := ℝ) (cutMatrix A s) (randomVector X p.1))
+            (randomVector X p.2))) (μ.prod μ) :=
+    integrable_exp_inner_toEuclideanCLM_randomVector_prod (cutMatrix A s)
+      h_indep hX_subG (lt_of_le_of_lt hsmall (by norm_num))
+  have heq :=
+    integral_exp_quadraticForm_cutMatrix_eq_prod A s h_indep hX_meas hprod_int
+  rw [heq]
+  exact integral_exp_inner_toEuclideanCLM_randomVector_prod_le (cutMatrix A s)
+    h_indep hX_subG hsmall
+
+/-- For independent sub-Gaussian coordinates, the exponential tilt of the off-diagonal form is
+integrable in the stated operator-norm radius. -/
+lemma integrable_exp_quadraticForm_offDiagonal {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K l : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall :
+      (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * operatorNorm A ^ 2 * exp 1 < 1) :
+    Integrable
+      (fun ω => exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω))) μ := by
+  classical
+  let P : Finset (Finset (Fin n)) := (Finset.univ : Finset (Fin n)).powerset
+  let R : Ω → ℝ := fun ω =>
+    (P.card : ℝ)⁻¹ *
+      ∑ s ∈ P, exp (4 * l * quadraticForm (cutMatrix A s) (fun i => X i ω))
+  have hX_meas : ∀ i, AEMeasurable (X i) μ := fun i => (hX_subG i).aemeasurable
+  have hsmall_cut : ∀ s ∈ P,
+      (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 *
+          operatorNorm (cutMatrix A s) ^ 2 * exp 1 < 1 := by
+    intro s hs
+    have hop_sq : operatorNorm (cutMatrix A s) ^ 2 ≤ operatorNorm A ^ 2 := by
+      nlinarith [operatorNorm_cutMatrix_le A s, operatorNorm_nonneg (cutMatrix A s),
+        operatorNorm_nonneg A]
+    have hcoef_nonneg :
+        0 ≤ (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * exp 1 := by positivity
+    calc
+      (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 *
+          operatorNorm (cutMatrix A s) ^ 2 * exp 1
+          = ((K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * exp 1) *
+              operatorNorm (cutMatrix A s) ^ 2 := by ring
+      _ ≤ ((K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * exp 1) *
+            operatorNorm A ^ 2 :=
+          mul_le_mul_of_nonneg_left hop_sq hcoef_nonneg
+      _ = (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * operatorNorm A ^ 2 * exp 1 := by
+          ring
+      _ < 1 := hsmall
+  have hR_int : Integrable R μ := by
+    dsimp [R]
+    refine (integrable_finsetSum P fun s hs => ?_).const_mul _
+    exact integrable_exp_quadraticForm_cutMatrix A s h_indep hX_subG (hsmall_cut s hs)
+  have hleft_aesm :
+      AEStronglyMeasurable
+        (fun ω => exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω))) μ := by
+    have hleft_ae :
+        AEMeasurable
+          (fun ω => exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω))) μ :=
+      ((randomQuadraticForm_aemeasurable (offDiagonalMatrix A) hX_meas).const_mul l).exp
+    exact hleft_ae.aestronglyMeasurable
+  have hpoint :
+      (fun ω => exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω)))
+        ≤ᵐ[μ] R := by
+    filter_upwards with ω
+    simpa [R, P] using
+      exp_mul_quadraticForm_offDiagonal_le_average_cut A (fun i => X i ω) l
+  refine Integrable.mono' hR_int hleft_aesm ?_
+  filter_upwards [hpoint] with ω hω
+  rw [Real.norm_eq_abs, abs_of_nonneg (exp_nonneg _)]
+  exact hω
+
+/-- The exponential moment of the off-diagonal form has a Frobenius-scale upper bound in the stated
+tilt interval. -/
+lemma integral_exp_quadraticForm_offDiagonal_le {μ : Measure Ω}
+    [IsProbabilityMeasure μ] {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    {X : Fin n → Ω → ℝ} {K l : ℝ}
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (hsmall :
+      (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * operatorNorm A ^ 2 * exp 1 ≤ 1 / 2) :
+    ∫ ω, exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω)) ∂μ ≤
+      exp (exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4 * frobeniusNorm A ^ 2) := by
+  classical
+  let P : Finset (Finset (Fin n)) := (Finset.univ : Finset (Fin n)).powerset
+  let R : Ω → ℝ := fun ω =>
+    (P.card : ℝ)⁻¹ *
+      ∑ s ∈ P, exp (4 * l * quadraticForm (cutMatrix A s) (fun i => X i ω))
+  let B : ℝ := exp (exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4 * frobeniusNorm A ^ 2)
+  have hX_meas : ∀ i, AEMeasurable (X i) μ := fun i => (hX_subG i).aemeasurable
+  have hP_pos : 0 < (P.card : ℝ) := by
+    exact_mod_cast Finset.card_pos.mpr ⟨∅, Finset.empty_mem_powerset _⟩
+  have hsmall_cut : ∀ s ∈ P,
+      (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 *
+          operatorNorm (cutMatrix A s) ^ 2 * exp 1 ≤ 1 / 2 := by
+    intro s hs
+    have hop_sq : operatorNorm (cutMatrix A s) ^ 2 ≤ operatorNorm A ^ 2 := by
+      nlinarith [operatorNorm_cutMatrix_le A s, operatorNorm_nonneg (cutMatrix A s),
+        operatorNorm_nonneg A]
+    have hcoef_nonneg :
+        0 ≤ (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * exp 1 := by positivity
+    calc
+      (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 *
+          operatorNorm (cutMatrix A s) ^ 2 * exp 1
+          = ((K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * exp 1) *
+              operatorNorm (cutMatrix A s) ^ 2 := by ring
+      _ ≤ ((K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * exp 1) *
+            operatorNorm A ^ 2 :=
+          mul_le_mul_of_nonneg_left hop_sq hcoef_nonneg
+      _ = (K ^ 2 * (4 * l) ^ 2 / 2) * K ^ 2 * operatorNorm A ^ 2 * exp 1 := by
+          ring
+      _ ≤ 1 / 2 := hsmall
+  have hcut_int : ∀ s ∈ P,
+      Integrable (fun ω =>
+        exp (4 * l * quadraticForm (cutMatrix A s) (fun i => X i ω))) μ := by
+    intro s hs
+    exact integrable_exp_quadraticForm_cutMatrix A s h_indep hX_subG
+      (lt_of_le_of_lt (hsmall_cut s hs) (by norm_num))
+  have hR_int : Integrable R μ := by
+    dsimp [R]
+    exact (integrable_finsetSum P hcut_int).const_mul _
+  have hleft_int :
+      Integrable
+        (fun ω => exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω))) μ :=
+    integrable_exp_quadraticForm_offDiagonal A h_indep hX_subG
+      (lt_of_le_of_lt hsmall (by norm_num))
+  have hpoint :
+      (fun ω => exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω)))
+        ≤ᵐ[μ] R := by
+    filter_upwards with ω
+    simpa [R, P] using
+      exp_mul_quadraticForm_offDiagonal_le_average_cut A (fun i => X i ω) l
+  have hcut_bound : ∀ s ∈ P,
+      ∫ ω, exp (4 * l * quadraticForm (cutMatrix A s) (fun i => X i ω)) ∂μ ≤ B := by
+    intro s hs
+    have hbase :=
+      integral_exp_quadraticForm_cutMatrix_le A s h_indep hX_subG (hsmall_cut s hs)
+    have hfrob := frobeniusNorm_cutMatrix_sq_le A s
+    have hcoef_nonneg : 0 ≤ exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4 := by positivity
+    have hexp_le :
+        exp (exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4 *
+            frobeniusNorm (cutMatrix A s) ^ 2) ≤ B := by
+      dsimp [B]
+      apply exp_le_exp.mpr
+      calc
+        exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4 * frobeniusNorm (cutMatrix A s) ^ 2
+            = (exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4) *
+                frobeniusNorm (cutMatrix A s) ^ 2 := by ring
+        _ ≤ (exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4) * frobeniusNorm A ^ 2 :=
+            mul_le_mul_of_nonneg_left hfrob hcoef_nonneg
+        _ = exp 1 ^ 2 * (4 * l) ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by ring
+    exact hbase.trans hexp_le
+  calc
+    ∫ ω, exp (l * quadraticForm (offDiagonalMatrix A) (fun i => X i ω)) ∂μ
+        ≤ ∫ ω, R ω ∂μ := integral_mono_ae hleft_int hR_int hpoint
+    _ = (P.card : ℝ)⁻¹ *
+          ∑ s ∈ P, ∫ ω,
+            exp (4 * l * quadraticForm (cutMatrix A s) (fun i => X i ω)) ∂μ := by
+          dsimp [R]
+          rw [integral_const_mul]
+          congr 1
+          rw [integral_finsetSum]
+          intro s hs
+          exact hcut_int s hs
+    _ ≤ (P.card : ℝ)⁻¹ * ∑ s ∈ P, B := by
+          exact mul_le_mul_of_nonneg_left
+            (Finset.sum_le_sum fun s hs => hcut_bound s hs) (inv_nonneg.mpr hP_pos.le)
+    _ = B := by
+          simp
+          field_simp [ne_of_gt hP_pos]
+
+private lemma exp_add_le_average_exp_two (a b : ℝ) :
+    exp (a + b) ≤ (exp (2 * a) + exp (2 * b)) / 2 := by
+  have hconv := convexOn_exp.2 (Set.mem_univ (2 * a)) (Set.mem_univ (2 * b))
+    (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1)
+  calc
+    exp (a + b) = exp ((1 / 2 : ℝ) • (2 * a) + (1 / 2 : ℝ) • (2 * b)) := by
+      congr 1
+      norm_num
+      ring
+    _ ≤ (1 / 2 : ℝ) * exp (2 * a) + (1 / 2 : ℝ) * exp (2 * b) := hconv
+    _ = (exp (2 * a) + exp (2 * b)) / 2 := by ring
+
+private lemma abs_two_mul_le_inv_quarter_of_abs_le {a C l : ℝ}
+    (ha : 0 < a) (hC : 0 < C)
+    (hl : |l| ≤ (2 * C * a)⁻¹) :
+    |2 * l| ≤ (2 * (C / 4) * a)⁻¹ := by
+  have hbase : |2 * l| ≤ 2 * (2 * C * a)⁻¹ := by
+    calc
+      |2 * l| = 2 * |l| := by rw [abs_mul, abs_of_pos two_pos]
+      _ ≤ 2 * (2 * C * a)⁻¹ := mul_le_mul_of_nonneg_left hl (by norm_num)
+  have hleft : 2 * (2 * C * a)⁻¹ = (C * a)⁻¹ := by
+    field_simp [hC.ne', ha.ne']
+  have hright : (2 * (C / 4) * a)⁻¹ = 2 * (C * a)⁻¹ := by
+    field_simp [hC.ne', ha.ne']
+    ring
+  calc
+    |2 * l| ≤ 2 * (2 * C * a)⁻¹ := hbase
+    _ = (C * a)⁻¹ := hleft
+    _ ≤ 2 * (C * a)⁻¹ := by
+      exact le_mul_of_one_le_left (inv_nonneg.mpr (mul_nonneg hC.le ha.le)) (by norm_num)
+    _ = (2 * (C / 4) * a)⁻¹ := hright.symm
+
+private lemma abs_mul_le_inv_two_of_abs_le {a C l : ℝ}
+    (ha : 0 < a) (hC : 0 < C)
+    (hl : |l| ≤ (2 * C * a)⁻¹) :
+    |l| * a ≤ 1 / (2 * C) := by
+  calc
+    |l| * a ≤ (2 * C * a)⁻¹ * a :=
+      mul_le_mul_of_nonneg_right hl ha.le
+    _ = 1 / (2 * C) := by
+      field_simp [hC.ne', ha.ne']
+
+private lemma offDiagonal_small_two_mul_of_abs_le {K C op l : ℝ}
+    (hK : 0 < K) (hC : 0 < C) (hop : 0 < op)
+    (hC_sq : 16 * exp 1 ≤ C ^ 2)
+    (hl : |l| ≤ (2 * C * K ^ 2 * op)⁻¹) :
+    (K ^ 2 * (4 * (2 * l)) ^ 2 / 2) * K ^ 2 * op ^ 2 * exp 1 ≤ 1 / 2 := by
+  let a : ℝ := K ^ 2 * op
+  have ha : 0 < a := by
+    dsimp [a]
+    positivity
+  have hscale : |l| * a ≤ 1 / (2 * C) := by
+    have hden_eq : 2 * C * a = 2 * C * K ^ 2 * op := by
+      dsimp [a]
+      ring
+    have hl_a : |l| ≤ (2 * C * a)⁻¹ := by
+      rw [hden_eq]
+      exact hl
+    exact abs_mul_le_inv_two_of_abs_le (a := a) (C := C) (l := l) ha hC hl_a
+  have hscale_sq :
+      (|l| * a) ^ 2 ≤ (1 / (2 * C)) ^ 2 :=
+    (sq_le_sq₀ (by positivity) (by positivity)).2 hscale
+  have hsq_eq : (|l| * a) ^ 2 = l ^ 2 * K ^ 4 * op ^ 2 := by
+    dsimp [a]
+    rw [mul_pow, sq_abs]
+    ring
+  have hcore : l ^ 2 * K ^ 4 * op ^ 2 ≤ (1 / (2 * C)) ^ 2 := by
+    rw [← hsq_eq]
+    exact hscale_sq
+  calc
+    (K ^ 2 * (4 * (2 * l)) ^ 2 / 2) * K ^ 2 * op ^ 2 * exp 1
+        = 32 * exp 1 * (l ^ 2 * K ^ 4 * op ^ 2) := by ring
+    _ ≤ 32 * exp 1 * ((1 / (2 * C)) ^ 2) := by
+      exact mul_le_mul_of_nonneg_left hcore (by positivity)
+    _ = 8 * exp 1 / C ^ 2 := by
+      field_simp [hC.ne']
+      ring
+    _ ≤ 1 / 2 := by
+      have hC2_pos : 0 < C ^ 2 := sq_pos_of_pos hC
+      rw [div_le_iff₀ hC2_pos]
+      nlinarith [hC_sq]
+
+private lemma offDiagonal_exponent_two_mul_le {K C F l : ℝ}
+    (hC_offdiag_quad : 64 * exp 1 ^ 2 ≤ C) :
+    exp 1 ^ 2 * (4 * (2 * l)) ^ 2 * K ^ 4 * F ^ 2 ≤
+      C * l ^ 2 * K ^ 4 * F ^ 2 := by
+  have hnonneg : 0 ≤ l ^ 2 * K ^ 4 * F ^ 2 := by positivity
+  calc
+    exp 1 ^ 2 * (4 * (2 * l)) ^ 2 * K ^ 4 * F ^ 2
+        = (64 * exp 1 ^ 2) * (l ^ 2 * K ^ 4 * F ^ 2) := by ring
+    _ ≤ C * (l ^ 2 * K ^ 4 * F ^ 2) :=
+      mul_le_mul_of_nonneg_right hC_offdiag_quad hnonneg
+    _ = C * l ^ 2 * K ^ 4 * F ^ 2 := by ring
+
+/-- Hanson-Wright MGF certificate from independent sub-Gaussian coordinates. -/
+theorem hasHansonWrightMGF_of_subgaussian {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C : ℝ} (hK : 0 < K) (hC : 0 < C)
+    (hC_domain : 4 * exp 1 ≤ C)
+    (hC_diag_quad : 8 * exp 1 ^ 3 ≤ C)
+    (hC_offdiag_domain : 16 * exp 1 ≤ C ^ 2)
+    (hC_offdiag_quad : 64 * exp 1 ^ 2 ≤ C)
+    (hOp : 0 < operatorNorm A)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ) :
+    HasHansonWrightMGF μ A X K C := by
+  let D : Ω → ℝ := diagonalCenteredQuadraticForm μ A X
+  let O : Ω → ℝ := fun ω => quadraticForm (offDiagonalMatrix A) (fun i => X i ω)
+  let B : ℝ → ℝ := fun l => C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2
+  have hX_meas : ∀ i, AEMeasurable (X i) μ := fun i => (hX_subG i).aemeasurable
+  have hKsq_op_pos : 0 < K ^ 2 * operatorNorm A := by positivity
+  have hCq_pos : 0 < C / 4 := by positivity
+  have hCq_domain : exp 1 ≤ C / 4 := by linarith
+  have hCq_quad : 2 * exp 1 ^ 3 ≤ C / 4 := by linarith
+  have hcenter_eq :
+      centeredQuadraticForm μ A X = fun ω => D ω + O ω := by
+    dsimp [D, O]
+    exact centeredQuadraticForm_eq_diagonal_add_offDiagonal A h_indep hX_subG
+  have hD_ae : AEMeasurable D μ := by
+    dsimp [D, diagonalCenteredQuadraticForm]
+    exact Finset.aemeasurable_fun_sum _ fun i _ =>
+      ((((hX_meas i).pow_const 2).sub_const _).const_mul _)
+  have hO_ae : AEMeasurable O μ := by
+    dsimp [O]
+    exact randomQuadraticForm_aemeasurable (offDiagonalMatrix A) hX_meas
+  have hmain : ∀ l : ℝ, |l| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ →
+      Integrable (fun ω => exp (l * centeredQuadraticForm μ A X ω)) μ ∧
+        ∫ ω, exp (l * centeredQuadraticForm μ A X ω) ∂μ ≤ exp (B l) := by
+    intro l hl
+    have hden_eq : 2 * C * (K ^ 2 * operatorNorm A) =
+        2 * C * K ^ 2 * operatorNorm A := by ring
+    have hl_a : |l| ≤ (2 * C * (K ^ 2 * operatorNorm A))⁻¹ := by
+      rw [hden_eq]
+      exact hl
+    have hdiag_domain_a :
+        |2 * l| ≤ (2 * (C / 4) * (K ^ 2 * operatorNorm A))⁻¹ :=
+      abs_two_mul_le_inv_quarter_of_abs_le
+        (a := K ^ 2 * operatorNorm A) (C := C) (l := l) hKsq_op_pos hC hl_a
+    have hdiag_domain :
+        |2 * l| ≤ (2 * (C / 4) * K ^ 2 * operatorNorm A)⁻¹ := by
+      simpa [mul_assoc] using hdiag_domain_a
+    have hD_int : Integrable (fun ω => exp ((2 * l) * D ω)) μ := by
+      dsimp [D]
+      exact diagonalCenteredQuadraticForm_integrable_exp
+        (A := A) (X := X) (K := K) (C := C / 4) (θ := 2 * l)
+        hK hCq_pos hCq_domain hOp h_indep hX_subG hdiag_domain
+    have hD_cgf :
+        cgf D μ (2 * l) ≤ B l := by
+      have hbase :=
+        diagonalCenteredQuadraticForm_cgf_le
+          (A := A) (X := X) (K := K) (C := C / 4) (θ := 2 * l)
+          hK hCq_pos hCq_domain hCq_quad hOp h_indep hX_subG hdiag_domain
+      dsimp [D, B] at hbase ⊢
+      calc
+        cgf (diagonalCenteredQuadraticForm μ A X) μ (2 * l)
+            ≤ (C / 4) * (2 * l) ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := hbase
+        _ = C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by ring
+    have hD_mgf_le : ∫ ω, exp ((2 * l) * D ω) ∂μ ≤ exp (B l) := by
+      change mgf D μ (2 * l) ≤ exp (B l)
+      rw [← exp_cgf hD_int]
+      exact exp_le_exp.mpr hD_cgf
+    have hsmall_offdiag :
+        (K ^ 2 * (4 * (2 * l)) ^ 2 / 2) * K ^ 2 *
+            operatorNorm A ^ 2 * exp 1 ≤ 1 / 2 :=
+      offDiagonal_small_two_mul_of_abs_le hK hC hOp hC_offdiag_domain hl
+    have hO_int : Integrable (fun ω => exp ((2 * l) * O ω)) μ := by
+      dsimp [O]
+      exact integrable_exp_quadraticForm_offDiagonal
+        (A := A) (X := X) (K := K) (l := 2 * l)
+        h_indep hX_subG (lt_of_le_of_lt hsmall_offdiag (by norm_num))
+    have hO_mgf_le : ∫ ω, exp ((2 * l) * O ω) ∂μ ≤ exp (B l) := by
+      have hbase :=
+        integral_exp_quadraticForm_offDiagonal_le
+          (A := A) (X := X) (K := K) (l := 2 * l)
+          h_indep hX_subG hsmall_offdiag
+      have hexp_le :
+          exp (exp 1 ^ 2 * (4 * (2 * l)) ^ 2 * K ^ 4 *
+              frobeniusNorm A ^ 2) ≤ exp (B l) := by
+        apply exp_le_exp.mpr
+        dsimp [B]
+        exact offDiagonal_exponent_two_mul_le
+          (K := K) (C := C) (F := frobeniusNorm A) (l := l) hC_offdiag_quad
+      dsimp [O]
+      exact hbase.trans hexp_le
+    let R : Ω → ℝ :=
+      fun ω => (exp ((2 * l) * D ω) + exp ((2 * l) * O ω)) / 2
+    have hR_int : Integrable R μ := by
+      dsimp [R]
+      exact (hD_int.add hO_int).div_const 2
+    have hleft_aesm :
+        AEStronglyMeasurable (fun ω => exp (l * (D ω + O ω))) μ :=
+      (((hD_ae.add hO_ae).const_mul l).exp).aestronglyMeasurable
+    have hpoint :
+        (fun ω => exp (l * (D ω + O ω))) ≤ᵐ[μ] R := by
+      filter_upwards with ω
+      dsimp [R]
+      have hconv := exp_add_le_average_exp_two (l * D ω) (l * O ω)
+      convert hconv using 1 <;> ring_nf
+    have hDO_int : Integrable (fun ω => exp (l * (D ω + O ω))) μ := by
+      refine Integrable.mono' hR_int hleft_aesm ?_
+      filter_upwards [hpoint] with ω hω
+      rw [Real.norm_eq_abs, abs_of_nonneg (exp_nonneg _)]
+      exact hω
+    have hcenter_int : Integrable (fun ω => exp (l * centeredQuadraticForm μ A X ω)) μ :=
+      hDO_int.congr (ae_of_all _ fun ω => by
+        change exp (l * (D ω + O ω)) = exp (l * centeredQuadraticForm μ A X ω)
+        rw [← congrFun hcenter_eq ω])
+    have hDO_integral_le :
+        ∫ ω, exp (l * (D ω + O ω)) ∂μ ≤ exp (B l) := by
+      have hmono : ∫ ω, exp (l * (D ω + O ω)) ∂μ ≤ ∫ ω, R ω ∂μ :=
+        integral_mono_ae hDO_int hR_int hpoint
+      have hR_integral :
+          ∫ ω, R ω ∂μ =
+            (∫ ω, exp ((2 * l) * D ω) ∂μ +
+              ∫ ω, exp ((2 * l) * O ω) ∂μ) / 2 := by
+        dsimp [R]
+        rw [integral_div]
+        rw [integral_add hD_int hO_int]
+      have hsum_le :
+          ∫ ω, exp ((2 * l) * D ω) ∂μ +
+              ∫ ω, exp ((2 * l) * O ω) ∂μ ≤
+            exp (B l) + exp (B l) :=
+        add_le_add hD_mgf_le hO_mgf_le
+      calc
+        ∫ ω, exp (l * (D ω + O ω)) ∂μ ≤ ∫ ω, R ω ∂μ := hmono
+        _ = (∫ ω, exp ((2 * l) * D ω) ∂μ +
+              ∫ ω, exp ((2 * l) * O ω) ∂μ) / 2 := hR_integral
+        _ ≤ (exp (B l) + exp (B l)) / 2 :=
+          div_le_div_of_nonneg_right hsum_le (by norm_num)
+        _ = exp (B l) := by ring
+    have hcenter_integral_le :
+        ∫ ω, exp (l * centeredQuadraticForm μ A X ω) ∂μ ≤ exp (B l) := by
+      calc
+        ∫ ω, exp (l * centeredQuadraticForm μ A X ω) ∂μ
+            = ∫ ω, exp (l * (D ω + O ω)) ∂μ := by
+              apply integral_congr_ae
+              filter_upwards with ω
+              rw [congrFun hcenter_eq ω]
+        _ ≤ exp (B l) := hDO_integral_le
+    exact ⟨hcenter_int, hcenter_integral_le⟩
+  refine ⟨?_, ?_⟩
+  · intro l hl
+    have hres := hmain l hl
+    have hmgf_pos : 0 < mgf (centeredQuadraticForm μ A X) μ l := mgf_pos hres.1
+    have hmgf_le : mgf (centeredQuadraticForm μ A X) μ l ≤ exp (B l) := by
+      simpa [mgf] using hres.2
+    calc
+      cgf (centeredQuadraticForm μ A X) μ l
+          = log (mgf (centeredQuadraticForm μ A X) μ l) := rfl
+      _ ≤ log (exp (B l)) := log_le_log hmgf_pos hmgf_le
+      _ = C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by
+        dsimp [B]
+        rw [log_exp]
+  · intro l hl
+    exact (hmain l hl).1
+
+/-- A proved Hanson-Wright MGF certificate for bounded coordinates.
+
+If each coordinate satisfies `|Xᵢ| ≤ K` almost surely, then the quadratic form lies
+in the interval `[-K²‖A‖₁, K²‖A‖₁]`.  The centered quadratic form is therefore
+bounded by `2K²‖A‖₁`; Hoeffding’s lemma gives a quadratic CGF
+estimate.  The explicit side condition compares this bounded-coordinate constant
+with the Frobenius-scale constant used by the Hanson-Wright tail statement. -/
+theorem hasHansonWrightMGF_of_bounded {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C : ℝ} (hK : 0 ≤ K) (hX_meas : ∀ i, AEMeasurable (X i) μ)
+    (hX_bound : ∀ i, ∀ᵐ ω ∂μ, |X i ω| ≤ K)
+    (hC_bound : 2 * entrywiseL1Norm A ^ 2 ≤ C * frobeniusNorm A ^ 2) :
+    HasHansonWrightMGF μ A X K C := by
+  set B : ℝ := K ^ 2 * entrywiseL1Norm A with hB_def
+  have hB_nonneg : 0 ≤ B := by
+    rw [hB_def]
+    exact mul_nonneg (sq_nonneg K) (entrywiseL1Norm_nonneg A)
+  have hZ_meas : AEMeasurable (randomQuadraticForm A X) μ :=
+    randomQuadraticForm_aemeasurable A hX_meas
+  have hZ_range :
+      ∀ᵐ ω ∂μ, randomQuadraticForm A X ω ∈ Set.Icc (-B) B := by
+    simpa [B, hB_def] using
+      randomQuadraticForm_mem_Icc_of_ae_coord_bound (μ := μ) A hK hX_bound
+  have hZ_int : Integrable (randomQuadraticForm A X) μ :=
+    Integrable.of_mem_Icc (-B) B hZ_meas hZ_range
+  have hmean_abs : |∫ ω, randomQuadraticForm A X ω ∂μ| ≤ B := by
+    have hlower :
+        -B ≤ ∫ ω, randomQuadraticForm A X ω ∂μ := by
+      calc -B = ∫ _ω, (-B : ℝ) ∂μ := by simp
+        _ ≤ ∫ ω, randomQuadraticForm A X ω ∂μ := by
+            exact integral_mono_ae (integrable_const _) hZ_int
+              (hZ_range.mono fun _ hω => hω.1)
+    have hupper :
+        ∫ ω, randomQuadraticForm A X ω ∂μ ≤ B := by
+      calc ∫ ω, randomQuadraticForm A X ω ∂μ
+          ≤ ∫ _ω, (B : ℝ) ∂μ := by
+            exact integral_mono_ae hZ_int (integrable_const _)
+              (hZ_range.mono fun _ hω => hω.2)
+        _ = B := by simp
+    exact abs_le.mpr ⟨hlower, hupper⟩
+  have hY_meas : AEMeasurable (centeredQuadraticForm μ A X) μ :=
+    hZ_meas.sub_const _
+  have hY_bound :
+      ∀ᵐ ω ∂μ, |centeredQuadraticForm μ A X ω| ≤ 2 * B := by
+    filter_upwards [hZ_range] with ω hω
+    have hZ_abs : |randomQuadraticForm A X ω| ≤ B := abs_le.mpr hω
+    unfold centeredQuadraticForm
+    calc |randomQuadraticForm A X ω - ∫ x, randomQuadraticForm A X x ∂μ|
+        ≤ |randomQuadraticForm A X ω| + |∫ x, randomQuadraticForm A X x ∂μ| :=
+          abs_sub _ _
+      _ ≤ B + B := add_le_add hZ_abs hmean_abs
+      _ = 2 * B := by ring
+  have hY_center : ∫ ω, centeredQuadraticForm μ A X ω ∂μ = 0 := by
+    unfold centeredQuadraticForm
+    rw [integral_sub hZ_int (integrable_const _)]
+    simp
+  have h_sg :
+      HasSubgaussianMGF (centeredQuadraticForm μ A X)
+        ⟨(2 * B) ^ 2, sq_nonneg (2 * B)⟩ μ := by
+    have hY_range :
+        ∀ᵐ ω ∂μ, centeredQuadraticForm μ A X ω ∈ Set.Icc (-(2 * B)) (2 * B) :=
+      hY_bound.mono fun _ hω => abs_le.mp hω
+    have hproxy :
+        (‖2 * B - -(2 * B)‖₊ / 2) ^ 2 = (⟨(2 * B) ^ 2, sq_nonneg (2 * B)⟩ : ℝ≥0) := by
+      apply NNReal.eq
+      change (‖2 * B - -(2 * B)‖ / 2) ^ 2 = (2 * B) ^ 2
+      rw [Real.norm_eq_abs, abs_of_nonneg (by linarith)]
+      congr 1
+      ring
+    rw [← hproxy]
+    exact hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero hY_meas hY_range hY_center
+  refine ⟨?_, fun l _ => h_sg.integrable_exp_mul l⟩
+  intro l _
+  have h_cgf := h_sg.cgf_le l
+  have h_const :
+      ((⟨(2 * B) ^ 2, sq_nonneg (2 * B)⟩ : ℝ≥0) : ℝ) * l ^ 2 / 2 =
+        2 * B ^ 2 * l ^ 2 := by
+    simp
+    ring
+  calc cgf (centeredQuadraticForm μ A X) μ l
+      ≤ ((⟨(2 * B) ^ 2, sq_nonneg (2 * B)⟩ : ℝ≥0) : ℝ) * l ^ 2 / 2 := h_cgf
+    _ = 2 * B ^ 2 * l ^ 2 := h_const
+    _ ≤ C * l ^ 2 * K ^ 4 * frobeniusNorm A ^ 2 := by
+        rw [hB_def]
+        exact bounded_hansonWright_cgf_constant_le A hC_bound l
+
+/-- The centered quadratic form of independent coordinates with common sub-Gaussian
+variance proxy `K ^ 2` has a two-sided Hanson–Wright tail. For positive matrix norms and the
+stated bounds on `C`, the rate is the minimum of the Frobenius and operator norm rates. -/
+theorem hanson_wright_inequality {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C t : ℝ} (hK : 0 < K) (hC : 0 < C)
+    (hC_domain : 4 * exp 1 ≤ C)
+    (hC_diag_quad : 8 * exp 1 ^ 3 ≤ C)
+    (hC_offdiag_domain : 16 * exp 1 ≤ C ^ 2)
+    (hC_offdiag_quad : 64 * exp 1 ^ 2 ≤ C)
+    (hF : 0 < frobeniusNorm A) (hOp : 0 < operatorNorm A)
+    (h_indep : iIndepFun X μ)
+    (hX_subG : ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ)
+    (ht : 0 ≤ t) :
+    (μ {ω | t ≤ |centeredQuadraticForm μ A X ω|}).toReal ≤
+      2 * exp (-(1 / (4 * C)) *
+        min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+          (t / (K ^ 2 * operatorNorm A))) := by
+  have hHW : HasHansonWrightMGF μ A X K C :=
+    hasHansonWrightMGF_of_subgaussian hK hC hC_domain hC_diag_quad
+      hC_offdiag_domain hC_offdiag_quad hOp h_indep hX_subG
+  have hv : 0 < K ^ 4 * frobeniusNorm A ^ 2 := by positivity
+  have hb : 0 < K ^ 2 * operatorNorm A := by positivity
+  exact bernstein_two_sided_of_cgf_bound hC hv hb
+    (Y := centeredQuadraticForm μ A X)
+    (fun l hl => by
+      have hl' : |l| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ := by
+        convert hl using 2
+        ring
+      simpa [mul_assoc, mul_left_comm, mul_comm] using hHW.1 l hl')
+    (fun l hl => by
+      have hl' : |l| ≤ (2 * C * K ^ 2 * operatorNorm A)⁻¹ := by
+        convert hl using 2
+        ring
+      exact hHW.2 l hl') ht
+
+private lemma hanson_wright_scaled_rhs_le {K C F O t : ℝ} (hK : 0 < K)
+    (hC : 0 < C) (hF : 0 < F) (hO : 0 < O) (ht : 0 ≤ t) :
+    2 * exp (-(1 / (4 * (C / 16))) *
+        min (t ^ 2 / ((2 * K) ^ 4 * F ^ 2))
+          (t / ((2 * K) ^ 2 * O))) ≤
+      2 * exp (-(1 / (4 * C)) *
+        min (t ^ 2 / (K ^ 4 * F ^ 2))
+          (t / (K ^ 2 * O))) := by
+  set q : ℝ := t ^ 2 / (K ^ 4 * F ^ 2) with hq_def
+  set r : ℝ := t / (K ^ 2 * O) with hr_def
+  have hq_nonneg : 0 ≤ q := by
+    rw [hq_def]
+    positivity
+  have hr_nonneg : 0 ≤ r := by
+    rw [hr_def]
+    positivity
+  have hq_scaled :
+      t ^ 2 / ((2 * K) ^ 4 * F ^ 2) = q / 16 := by
+    rw [hq_def]
+    field_simp [hK.ne', hF.ne']
+    ring
+  have hr_scaled :
+      t / ((2 * K) ^ 2 * O) = r / 4 := by
+    rw [hr_def]
+    field_simp [hK.ne', hO.ne']
+    ring
+  have hcoef : 1 / (4 * (C / 16)) = 4 / C := by
+    field_simp [hC.ne']
+    ring
+  have hmin_scaled : min q r / 16 ≤ min (q / 16) (r / 4) := by
+    apply le_min
+    · exact div_le_div_of_nonneg_right (min_le_left q r) (by norm_num)
+    · calc
+        min q r / 16 ≤ r / 16 :=
+          div_le_div_of_nonneg_right (min_le_right q r) (by norm_num)
+        _ ≤ r / 4 := by nlinarith [hr_nonneg]
+  have harg :
+      -(1 / (4 * (C / 16))) *
+        min (t ^ 2 / ((2 * K) ^ 4 * F ^ 2)) (t / ((2 * K) ^ 2 * O)) ≤
+      -(1 / (4 * C)) *
+        min (t ^ 2 / (K ^ 4 * F ^ 2)) (t / (K ^ 2 * O)) := by
+    rw [hq_scaled, hr_scaled, hcoef]
+    change -(4 / C) * min (q / 16) (r / 4) ≤ -(1 / (4 * C)) * min q r
+    have hneg : -(4 / C) ≤ 0 := by
+      have hpos : 0 ≤ 4 / C := by positivity
+      linarith
+    calc
+      -(4 / C) * min (q / 16) (r / 4)
+          ≤ -(4 / C) * (min q r / 16) :=
+            mul_le_mul_of_nonpos_left hmin_scaled hneg
+      _ = -(1 / (4 * C)) * min q r := by
+          field_simp [hC.ne']
+          ring
+  exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr harg) (by norm_num)
+
+/-- For independent mean-zero coordinates with finite MGF-defined ψ₂ scales, the
+Hanson–Wright tail holds at their positive maximum scale `K`, with explicit comparisons
+on `C` and positive Frobenius and operator norms. -/
+theorem hanson_wright_inequality_hdp_explicit {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K C t : ℝ} (hK_def : K = maxSubGaussianPsi2Norm X μ) (hK : 0 < K)
+    (hC : 0 < C) (hC_domain : 4 * exp 1 ≤ C)
+    (hC_diag_quad : 8 * exp 1 ^ 3 ≤ C)
+    (hC_offdiag_domain : 16 * exp 1 ≤ C ^ 2)
+    (hC_offdiag_quad : 64 * exp 1 ^ 2 ≤ C)
+    (hF : 0 < frobeniusNorm A) (hOp : 0 < operatorNorm A)
+    (h_indep : iIndepFun X μ)
+    (hX_center : ∀ i, ∫ ω, X i ω ∂μ = 0)
+    (hX_finite : ∀ i, HasFiniteSubGaussianPsi2Norm (X i) μ)
+    (ht : 0 ≤ t) :
+    (μ {ω | t ≤ |centeredQuadraticForm μ A X ω|}).toReal ≤
+      2 * exp (-(1 / (4 * C)) *
+        min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+          (t / (K ^ 2 * operatorNorm A))) := by
+  have hX_center_used : ∀ i, ∫ ω, X i ω ∂μ = 0 := hX_center
+  have hX_subG_K :
+      ∀ i, HasSubgaussianMGF (X i) ⟨K ^ 2, sq_nonneg K⟩ μ := by
+    intro i
+    have hnorm_le : subGaussianPsi2Norm (X i) μ ≤ K := by
+      rw [hK_def]
+      exact subGaussianPsi2Norm_le_maxSubGaussianPsi2Norm (X := X) (μ := μ) i
+    exact hasSubgaussianMGF_of_subGaussianPsi2Norm_le (hX_finite i) hnorm_le
+  exact
+    hanson_wright_inequality (μ := μ) (A := A) (X := X) (K := K) (C := C)
+      (t := t) hK hC hC_domain hC_diag_quad hC_offdiag_domain
+      hC_offdiag_quad hF hOp h_indep hX_subG_K ht
+
+/-- For independent mean-zero coordinates with finite MGF-defined ψ₂ scales and
+positive maximum scale `K`, there is an absolute constant `c > 0` giving the two-sided
+Hanson–Wright tail for every `t ≥ 0` and any finite real square matrix. -/
+theorem hanson_wright_inequality_hdp {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} {X : Fin n → Ω → ℝ}
+    {K : ℝ} (hK_def : K = maxSubGaussianPsi2Norm X μ) (hK : 0 < K)
+    (h_indep : iIndepFun X μ)
+    (hX_center : ∀ i, ∫ ω, X i ω ∂μ = 0)
+    (hX_finite : ∀ i, HasFiniteSubGaussianPsi2Norm (X i) μ) :
+    ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, 0 ≤ t →
+      (μ {ω | t ≤ |centeredQuadraticForm μ A X ω|}).toReal ≤
+        2 * exp (-c *
+          min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+            (t / (K ^ 2 * operatorNorm A))) := by
+  let C0 : ℝ := 64 * exp 1 ^ 2
+  have hexp_pos : 0 < exp 1 := exp_pos 1
+  have hexp_ge_one : 1 ≤ exp 1 := one_le_exp (by norm_num : (0 : ℝ) ≤ 1)
+  have hexp_le_eight : exp 1 ≤ 8 := by
+    nlinarith [exp_one_lt_three.le]
+  have hC0_pos : 0 < C0 := by
+    dsimp [C0]
+    positivity
+  have hC0_domain : 4 * exp 1 ≤ C0 := by
+    dsimp [C0]
+    have hmul := mul_le_mul_of_nonneg_left hexp_ge_one
+      (by positivity : 0 ≤ 4 * exp 1)
+    nlinarith
+  have hC0_diag_quad : 8 * exp 1 ^ 3 ≤ C0 := by
+    dsimp [C0]
+    have hmul := mul_le_mul_of_nonneg_left hexp_le_eight
+      (by positivity : 0 ≤ 8 * exp 1 ^ 2)
+    nlinarith
+  have hC0_ge_offdiag : 16 * exp 1 ≤ C0 := by
+    dsimp [C0]
+    have hmul := mul_le_mul_of_nonneg_left hexp_ge_one
+      (by positivity : 0 ≤ 16 * exp 1)
+    nlinarith
+  have hC0_ge_one : 1 ≤ C0 := by
+    dsimp [C0]
+    nlinarith [hexp_ge_one, sq_nonneg (exp 1)]
+  have hC0_sq_ge : C0 ≤ C0 ^ 2 := by
+    have hC0_nonneg : 0 ≤ C0 := hC0_pos.le
+    have hmul := mul_le_mul hC0_ge_one (le_refl C0) hC0_nonneg hC0_nonneg
+    simpa [pow_two] using hmul
+  have hC0_offdiag_domain : 16 * exp 1 ≤ C0 ^ 2 :=
+    hC0_ge_offdiag.trans hC0_sq_ge
+  have hC0_offdiag_quad : 64 * exp 1 ^ 2 ≤ C0 := by
+    dsimp [C0]
+    rfl
+  refine ⟨1 / (4 * C0), by positivity, ?_⟩
+  intro t ht
+  by_cases hF : 0 < frobeniusNorm A
+  · by_cases hOp : 0 < operatorNorm A
+    · simpa [one_div] using
+        hanson_wright_inequality_hdp_explicit (μ := μ) (A := A) (X := X)
+          (K := K) (C := C0) (t := t) hK_def hK hC0_pos hC0_domain
+          hC0_diag_quad hC0_offdiag_domain hC0_offdiag_quad hF hOp
+          h_indep hX_center hX_finite ht
+    · have hOp_nonneg : 0 ≤ operatorNorm A := by
+        unfold operatorNorm
+        exact norm_nonneg _
+      have hOp_zero : operatorNorm A = 0 := le_antisymm (le_of_not_gt hOp) hOp_nonneg
+      have hfirst_nonneg :
+          0 ≤ t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2) := by positivity
+      have hsecond_zero : t / (K ^ 2 * operatorNorm A) = 0 := by
+        rw [hOp_zero, mul_zero, div_zero]
+      have hmin :
+          min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+              (t / (K ^ 2 * operatorNorm A)) = 0 := by
+        rw [hsecond_zero, min_eq_right hfirst_nonneg]
+      calc
+        (μ {ω | t ≤ |centeredQuadraticForm μ A X ω|}).toReal ≤ (1 : ℝ) :=
+          ENNReal.toReal_mono ENNReal.one_ne_top prob_le_one
+        _ ≤ 2 * exp (-(1 / (4 * C0)) *
+            min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+              (t / (K ^ 2 * operatorNorm A))) := by
+            rw [hmin]
+            norm_num
+  · have hF_nonneg : 0 ≤ frobeniusNorm A := by
+      unfold frobeniusNorm
+      exact sqrt_nonneg _
+    have hF_zero : frobeniusNorm A = 0 := le_antisymm (le_of_not_gt hF) hF_nonneg
+    have hOp_nonneg : 0 ≤ operatorNorm A := by
+      unfold operatorNorm
+      exact norm_nonneg _
+    have hfirst_zero :
+        t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2) = 0 := by
+      rw [hF_zero]
+      simp
+    have hsecond_nonneg : 0 ≤ t / (K ^ 2 * operatorNorm A) :=
+      div_nonneg ht (mul_nonneg (sq_nonneg K) hOp_nonneg)
+    have hmin :
+        min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+            (t / (K ^ 2 * operatorNorm A)) = 0 := by
+      rw [hfirst_zero, min_eq_left hsecond_nonneg]
+    calc
+      (μ {ω | t ≤ |centeredQuadraticForm μ A X ω|}).toReal ≤ (1 : ℝ) :=
+        ENNReal.toReal_mono ENNReal.one_ne_top prob_le_one
+      _ ≤ 2 * exp (-(1 / (4 * C0)) *
+          min (t ^ 2 / (K ^ 4 * frobeniusNorm A ^ 2))
+            (t / (K ^ 2 * operatorNorm A))) := by
+          rw [hmin]
+          norm_num
+
+end HansonWright

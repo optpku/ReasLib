@@ -12,6 +12,8 @@ public import ReasLib.Analysis.InnerProductSpace.WeakConvergence
 import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Topology.Order.LiminfLimsup
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
 import ReasLib.Topology.Semicontinuity.EReal
 
@@ -129,6 +131,21 @@ theorem weakLowerSemicontinuous_norm :
   refine weakLowerSemicontinuous_of_convex_sublevels continuous_norm.lowerSemicontinuous ?_
   intro c
   simpa [Set.preimage] using (convexOn_univ_norm (E := H)).convex_le c
+
+/-- A sequence in a real Hilbert space converges in norm to `p` if and only if it
+converges weakly to `p` and the extended-real limsup of its norms is at most `‖p‖`. -/
+theorem InnerProductSpace.weakSeqTendsto_and_limsup_norm_le_iff_tendsto
+    [CompleteSpace H] (x : ℕ → H) (p : H) :
+    weakSeqTendsto x p ∧ Filter.limsup (fun n ↦ (‖x n‖ : EReal)) Filter.atTop ≤
+      (‖p‖ : EReal) ↔ Filter.Tendsto x Filter.atTop (nhds p) := by
+  rw [InnerProductSpace.tendsto_iff_tendsto_weakly_and_tendsto_norm x p,
+    ← weakSeqTendsto_iff]
+  constructor
+  · rintro ⟨hx, hsup⟩
+    have hinf := weakLowerSemicontinuous_iff.mp weakLowerSemicontinuous_norm hx
+    exact ⟨hx, EReal.tendsto_coe.mp (tendsto_of_le_liminf_of_limsup_le hinf hsup)⟩
+  · rintro ⟨hx, hnorm⟩
+    exact ⟨hx, (EReal.tendsto_coe.mpr hnorm).limsup_eq.le⟩
 
 /-- For any center `d` in a real inner product space, the translated squared norm
 `y ↦ ‖y - d‖ ^ 2` is sequentially weakly lower semicontinuous. -/

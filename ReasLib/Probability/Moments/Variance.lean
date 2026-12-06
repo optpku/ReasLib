@@ -136,4 +136,13 @@ theorem variance_sum_eq_sum_variance_of_pairwise_uncorrelated {m : ℕ}
     exact h_uncorr (fun hij ↦ hji hij.symm)
   rw [hoffdiag, add_zero]
 
+/-- For square-integrable real random variables on a finite measure space,
+`Var(Y) ≥ 2 Cov(Y,T) - Var(T)` follows from the nonnegativity of `Var(Y - T)`. -/
+lemma variance_ge_two_cov_sub_variance {Ω' : Type*} [MeasurableSpace Ω'] {μ : Measure Ω'}
+    [IsFiniteMeasure μ] {Y T : Ω' → ℝ} (hY : MemLp Y 2 μ) (hT : MemLp T 2 μ) :
+    variance Y μ ≥ 2 * covariance Y T μ - variance T μ := by
+  have h := variance_nonneg (Y - T) μ
+  rw [variance_sub hY hT] at h
+  linarith
+
 end ProbabilityTheory

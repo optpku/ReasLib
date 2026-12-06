@@ -1,13 +1,15 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # Linearity and monotone convergence for lower integrals
@@ -176,3 +178,17 @@ lemma ae_bddAbove_range_of_nonneg_mono_integral_bounded {μ : Measure Ω}
   exact (ENNReal.ofReal_le_iff_le_toReal hω.ne).1 (le_iSup (fun m ↦ g m ω) n)
 
 end MeasureTheory
+
+open MeasureTheory in
+open scoped ENNReal in
+/-- If `f` is bounded pointwise by `M` on `(a, b]`, its lower integral over that interval
+with respect to volume is at most the interval length times `M`. -/
+lemma setLIntegral_Ioc_le_length_mul_sup {f : ℝ → ℝ≥0∞} {a b : ℝ} {M : ℝ≥0∞}
+    (hf : ∀ x ∈ Set.Ioc a b, f x ≤ M) :
+    ∫⁻ x in Set.Ioc a b, f x ≤ ENNReal.ofReal (b - a) * M := by
+  calc ∫⁻ x in Set.Ioc a b, f x
+      ≤ ∫⁻ x in Set.Ioc a b, M := setLIntegral_mono' measurableSet_Ioc hf
+    _ = M * volume (Set.Ioc a b) := by
+          rw [lintegral_const, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
+    _ = M * ENNReal.ofReal (b - a) := by congr 1; rw [Real.volume_Ioc]
+    _ = ENNReal.ofReal (b - a) * M := mul_comm _ _

@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -12,6 +13,8 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Function.UnifTight
 public import ReasLib.MeasureTheory.Function.ConvergenceInMeasure
+import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.TFAE
 
 /-!
@@ -42,6 +45,124 @@ universe u v
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {E : Type v} [NormedAddCommGroup E]
+
+/-- By Hölder’s inequality, if almost everywhere strongly measurable real functions
+converge in the extended L² seminorm to an L² limit, their squares converge in the L¹ seminorm. -/
+public theorem tendsto_eLpNorm_sq_sub_of_tendsto_L2
+    (f : Ω → ℝ) (g : ℕ → Ω → ℝ) (μ : Measure Ω)
+    (hg_meas : ∀ k, AEStronglyMeasurable (g k) μ) (hf_mem : MemLp f 2 μ)
+    (h_tend : Tendsto (fun k => eLpNorm (f - g k) 2 μ) atTop (nhds 0)) :
+    Tendsto (fun k => eLpNorm (fun x => (g k x)^2 - (f x)^2) (1 : ENNReal) μ) atTop (nhds 0) := by
+  have h_holder : ∀ k,
+      eLpNorm (fun x => (g k x)^2 - (f x)^2) (1 : ENNReal) μ ≤
+        eLpNorm (fun x => g k x - f x) 2 μ * eLpNorm (fun x => g k x + f x) 2 μ := by
+    intro k
+    have h_meas1 : AEStronglyMeasurable (fun x => g k x - f x) μ :=
+      (hg_meas k).sub hf_mem.aestronglyMeasurable
+    have h_meas2 : AEStronglyMeasurable (fun x => g k x + f x) μ :=
+      (hg_meas k).add hf_mem.aestronglyMeasurable
+    have h_bound :
+        ∀ᵐ x ∂μ,
+          ‖(g k x - f x) * (g k x + f x)‖ ≤
+            (1 : ℝ) * ‖g k x - f x‖ * ‖g k x + f x‖ := by
+      refine Eventually.of_forall ?_
+      intro x
+      simp [norm_mul]
+    have h_holder' := (eLpNorm_le_eLpNorm_mul_eLpNorm_of_nnnorm (p := 2) (q := 2) (r := 1)
+        h_meas1 h_meas2 (fun a b => a * b) 1 h_bound)
+    have h_eq : (fun x => (g k x)^2 - (f x)^2) =
+        fun x => (g k x - f x) * (g k x + f x) := by
+      ext x
+      ring
+    simpa [h_eq, mul_comm, mul_left_comm, mul_assoc] using h_holder'
+  have h_tend' : Tendsto (fun k => eLpNorm (fun x => g k x - f x) 2 μ) atTop (nhds 0) := by
+    refine h_tend.congr' ?_
+    filter_upwards with k
+    calc
+      eLpNorm (f - g k) 2 μ
+          = eLpNorm (fun x => f x - g k x) 2 μ := by
+              rfl
+      _ = eLpNorm (fun x => -(f x - g k x)) 2 μ := by
+              symm
+              exact eLpNorm_neg (fun x => f x - g k x) (2 : ENNReal) μ
+      _ = eLpNorm (fun x => g k x - f x) 2 μ := by
+              simp
+  have h_eventually_small : ∀ᶠ k in atTop, eLpNorm (fun x => g k x - f x) 2 μ ≤ 1 := by
+    have := (ENNReal.tendsto_nhds_zero.mp h_tend') 1 (by simp)
+    filter_upwards [this] with k hk
+    exact hk
+  have h_bound_add : ∀ᶠ k in atTop,
+      eLpNorm (fun x => g k x + f x) 2 μ ≤
+        1 + 2 * eLpNorm f 2 μ := by
+    filter_upwards [h_eventually_small] with k hk
+    have h_meas1 : AEStronglyMeasurable (fun x => g k x - f x) μ :=
+      (hg_meas k).sub hf_mem.aestronglyMeasurable
+    have h_meas2 : AEStronglyMeasurable (fun x => (2 : ℝ) * f x) μ :=
+      hf_mem.aestronglyMeasurable.const_mul (2 : ℝ)
+    have h_tri := eLpNorm_add_le h_meas1 h_meas2 (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    have h_eq : (fun x => g k x + f x) = fun x => (g k x - f x) + (2 : ℝ) * f x := by
+      funext x
+      ring
+    have h_scale : eLpNorm (fun x => (2 : ℝ) * f x) 2 μ = 2 * eLpNorm f 2 μ := by
+      have h_scale' :
+          eLpNorm ((2 : ℝ) • f) 2 μ = ‖(2 : ℝ)‖ₑ * eLpNorm f 2 μ := by
+        simpa using
+          (eLpNorm_const_smul (c := (2 : ℝ)) (f := f) (p := (2 : ℝ≥0∞)) (μ := μ))
+      have h_norm : (‖(2 : ℝ)‖ₑ : ℝ≥0∞) = 2 := by
+        rw [Real.enorm_eq_ofReal (by norm_num : (0 : ℝ) ≤ 2)]
+        norm_num
+      have h_eq : (fun x => (2 : ℝ) * f x) = (2 : ℝ) • f := by
+        funext x
+        simp
+      simpa [h_eq, h_norm] using h_scale'
+    have h_tri' : eLpNorm (fun x => g k x + f x) 2 μ ≤
+        eLpNorm (fun x => g k x - f x) 2 μ + 2 * eLpNorm f 2 μ := by
+      have h_tri'' :
+          eLpNorm (fun x => (g k x - f x) + (2 : ℝ) * f x) 2 μ ≤
+            eLpNorm (fun x => g k x - f x) 2 μ + eLpNorm (fun x => (2 : ℝ) * f x) 2 μ := by
+        have h_add :
+            ((fun x => g k x - f x) + fun x => (2 : ℝ) * f x) =
+              fun x => (g k x - f x) + (2 : ℝ) * f x := by
+          funext x
+          rfl
+        simpa [h_add] using h_tri
+      simpa [h_eq, h_scale] using h_tri''
+    have h_bound :
+        eLpNorm (fun x => g k x - f x) 2 μ + 2 * eLpNorm f 2 μ ≤
+          1 + 2 * eLpNorm f 2 μ := by
+      simpa [add_comm, add_left_comm, add_assoc] using
+        (add_le_add_right hk (2 * eLpNorm f 2 μ))
+    exact le_trans h_tri' h_bound
+  have h_mul_tend :
+      Tendsto (fun k => (1 + 2 * eLpNorm f 2 μ) * eLpNorm (fun x => g k x - f x) 2 μ)
+        atTop (nhds 0) := by
+    have hf_ne : eLpNorm f 2 μ ≠ ∞ := by
+      exact ne_of_lt hf_mem.eLpNorm_lt_top
+    have h_const_ne : (1 + 2 * eLpNorm f 2 μ) ≠ ∞ := by
+      apply ENNReal.add_ne_top.2
+      constructor
+      · simp
+      · exact ENNReal.mul_ne_top (by simp) hf_ne
+    have h_tend_mul :=
+      ENNReal.Tendsto.const_mul h_tend' (Or.inr h_const_ne)
+    simpa [mul_zero] using h_tend_mul
+  refine
+    (tendsto_of_tendsto_of_tendsto_of_le_of_le' (tendsto_const_nhds) h_mul_tend ?_ ?_)
+  · filter_upwards with k
+    exact (by simp)
+  · filter_upwards [h_bound_add] with k hk
+    have h_le := h_holder k
+    have h_mul :
+        eLpNorm (fun x => g k x - f x) 2 μ * eLpNorm (fun x => g k x + f x) 2 μ ≤
+          eLpNorm (fun x => g k x - f x) 2 μ * (1 + 2 * eLpNorm f 2 μ) := by
+      have h_mul' :=
+        mul_le_mul_right hk (eLpNorm (fun x => g k x - f x) 2 μ)
+      simpa [mul_comm] using h_mul'
+    have h_mul' :
+        eLpNorm (fun x => g k x - f x) 2 μ * eLpNorm (fun x => g k x + f x) 2 μ ≤
+          (1 + 2 * eLpNorm f 2 μ) * eLpNorm (fun x => g k x - f x) 2 μ := by
+      simpa [mul_comm] using h_mul
+    exact le_trans h_le h_mul'
 
 /-- For `1 ≤ p`, a sequence `fₙ : Ω → E` converges to `f` in `L^p(μ)` when each
 `fₙ` and `f` belongs to `ℒ^p(μ)` and the associated classes in the canonical space
@@ -107,6 +228,19 @@ theorem TendstoInLp.tendstoInMeasure (h : TendstoInLp p μ fSeq f) :
 end
 
 variable {Ω : Type u} [MeasurableSpace Ω]
+
+/-- For a nonzero exponent `p`, if each `f n` and `g` are almost everywhere strongly
+measurable and the extended `Lᵖ(μ)` seminorm of `f n - g` tends to zero, there is a
+strictly increasing subsequence along which `f n` converges pointwise to `g`
+`μ`-almost everywhere. -/
+public theorem exists_seq_tendsto_ae_of_tendsto_eLpNorm
+    {E : Type v} [NormedAddCommGroup E] {μ : Measure Ω} {p : ℝ≥0∞}
+    {f : ℕ → Ω → E} {g : Ω → E} (hp : p ≠ 0)
+    (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hg : AEStronglyMeasurable g μ)
+    (hfg : Tendsto (fun n ↦ eLpNorm (f n - g) p μ) atTop (𝓝 0)) :
+    ∃ ns : ℕ → ℕ, StrictMono ns ∧
+      ∀ᵐ x ∂μ, Tendsto (fun i ↦ f (ns i) x) atTop (𝓝 (g x)) :=
+  (tendstoInMeasure_of_tendsto_eLpNorm hp hf hg hfg).exists_seq_tendsto_ae
 
 /-- For `1 ≤ p`, a sequence of real-valued `L^p(μ)` functions has a limit in `L^p(μ)` if and
 only if its associated sequence in the canonical space `Lp ℝ p μ` is Cauchy. Completeness of

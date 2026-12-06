@@ -337,6 +337,25 @@ public theorem WeakSpace.isBounded_range_of_tendsto
   rw [(InnerProductSpace.toDual ℝ H).norm_map] at hTn
   exact hTn
 
+/-- If `x` converges weakly to `x₀` and `u` converges in norm to `u₀` in a real
+Hilbert space, then `⟪x n, u n⟫_ℝ` converges to `⟪x₀, u₀⟫_ℝ`. -/
+public theorem weakSeqTendsto.tendsto_inner_of_tendsto
+    {x u : ℕ → H} {x₀ u₀ : H}
+    (hx : weakSeqTendsto x x₀) (hu : Tendsto u atTop (𝓝 u₀)) :
+    Tendsto (fun n ↦ ⟪x n, u n⟫_ℝ) atTop (𝓝 ⟪x₀, u₀⟫_ℝ) := by
+  obtain ⟨M, hM⟩ := isBounded_iff_forall_norm_le.mp
+    (WeakSpace.isBounded_range_of_tendsto (weakSeqTendsto_iff.mp hx))
+  have hNorm := tendsto_iff_norm_sub_tendsto_zero.mp hu
+  have hBound : Tendsto (fun n ↦ M * ‖u n - u₀‖) atTop (𝓝 0) := by
+    simpa only [mul_zero] using hNorm.const_mul M
+  have hError : Tendsto (fun n ↦ ⟪x n, u n - u₀⟫_ℝ) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun n ↦ ?_) hBound
+    rw [Real.norm_eq_abs]
+    exact (abs_real_inner_le_norm _ _).trans
+      (mul_le_mul_of_nonneg_right (hM _ (Set.mem_range_self n)) (norm_nonneg _))
+  have hFixed := weakSeqTendsto_iff_forall_inner_tendsto.mp hx u₀
+  simpa only [inner_sub_right, sub_add_cancel, zero_add] using hError.add hFixed
+
 /-- For a sequence converging weakly to zero and a finite family of test vectors, there is an
 index beyond `N` where all the tested inner products have absolute value less than `δ`. -/
 private lemma exists_far_index_with_small_inner_family (x : ℕ → H)

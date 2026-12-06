@@ -1,7 +1,10 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren
+The natural absolute-power derivative proofs are released under the MIT license
+as described in LICENSES/LeanRLTheory.LICENSE.
+SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren, Shangtong Zhang, LeanRLTheory
 -/
 
 module
@@ -20,12 +23,18 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Data.Real.Sign
+import Mathlib.Tactic.GRewrite
+import Mathlib.Tactic.Linarith
+
 /-!
 # Real powers, roots, and the absolute cube
 
 Real powers are jointly continuous in the positive base and real exponent.
 Every nonnegative real has a unique nonnegative root of each positive natural
 degree, and the root function has an explicit derivative at positive arguments.
+Natural absolute powers of degree at least two have an explicit second derivative.
 The absolute cube has derivatives `3 * x * |x|` and `6 * |x|`, and the
 second derivative fails to be differentiable at zero.
 
@@ -227,6 +236,133 @@ theorem rpow_sq_three_halves_of_pos {x : ℝ} (hx : 0 < x) :
     _ = x ^ 3 := by
       rw [show (2 : ℝ) * (3 / 2 : ℝ) = ((3 : ℕ) : ℝ) by norm_num]
       exact Real.rpow_natCast x 3
+
+end Real
+
+namespace Real
+
+open Asymptotics
+
+/-- Away from zero, the absolute value agrees locally with a signed linear map. -/
+public lemma abs_eq_sign_mul_nhds
+  {x : ℝ} (hx : x ≠ 0) :
+  (fun y => |y|) =ᶠ[𝓝 x] fun y => x.sign * y := by
+  have hfx : 0 < |x| := by simp [abs_pos.mpr hx]
+  apply Metric.eventually_nhds_iff.mpr
+  use |x| / 2
+  constructor
+  linarith
+  intro y hy
+  simp
+  simp [dist] at hy
+  by_cases hx0 : 0 < x
+  case pos =>
+    simp [Real.sign_of_pos hx0]
+    simp [abs_of_pos hx0] at hy
+    rw [←abs_neg, neg_sub] at hy
+    have : x - y ≤ |x - y| := by
+      apply le_abs_self
+    linarith
+  case neg =>
+    simp at hx0
+    have : x < 0 := by apply lt_of_le_of_ne hx0 hx
+    simp [Real.sign_of_neg this]
+    simp [abs_of_neg this] at hy
+    have := le_abs_self (y - x)
+    linarith
+
+/-- For a natural degree `n ≥ 2`, the first derivative of the absolute power,
+`x ↦ n * |x| ^ (n - 2) * x`, has derivative `n * (n - 1) * |x| ^ (n - 2)`
+at every real `x`. -/
+theorem hasDerivAt_abs_pow_derivative {x : ℝ} {n : ℕ} (hn : 2 ≤ n) :
+  HasDerivAt (fun x : ℝ => n * |x| ^ (n - 2) * x)
+    (n * (n - 1) * |x| ^ (n - 2)) x := by
+  by_cases hx : x ≠ 0
+  case pos =>
+    have this : (fun y : ℝ => n * |y| ^ (n - 2) * y) =ᶠ[𝓝 x]
+        (fun y : ℝ => n * (x.sign * y) ^ (n - 2) * y) := by
+      filter_upwards [abs_eq_sign_mul_nhds hx] with y hy
+      change |y| = x.sign * y at hy
+      rw [hy]
+    apply HasDerivAt.congr_of_eventuallyEq (h₁ := this)
+    have hfun : (fun y : ℝ => n * (x.sign * y) ^ (n - 2) * y) =
+        (fun y : ℝ => n * (x.sign ^ (n - 2) * y ^ (n - 1))) := by
+      funext y
+      rw [mul_pow, mul_assoc, mul_assoc, ← pow_succ, show n - 2 + 1 = n - 1 by omega]
+    rw [hfun]
+    have := (((hasDerivAt_id' x).pow (n - 1)).const_mul
+      (x.sign ^ (n - 2))).const_mul (n : ℝ)
+    simp at this
+    apply HasDerivAt.congr_deriv this
+    by_cases hx0 : 0 < x
+    case pos =>
+      simp [Real.sign_of_pos hx0, abs_of_pos hx0]
+      rw [mul_assoc]
+      have : n - 1 - 1 = n - 2 := by omega
+      rw [this]
+      simp
+      apply Or.inl
+      apply Or.inl
+      have : 1 ≤ n := by linarith
+      simp [this]
+    case neg =>
+      simp at hx0
+      have : x < 0 := by apply lt_of_le_of_ne hx0 hx
+      simp [Real.sign_of_neg this, abs_of_neg this]
+      conv_rhs =>
+        rw [mul_assoc, neg_pow]
+      have : n - 1 - 1 = n - 2 := by omega
+      rw [this]
+      simp
+      apply Or.inl
+      rw [←mul_assoc, mul_comm (a := (-1) ^ (n - 2)), mul_assoc]
+      simp
+      apply Or.inl
+      have : 1 ≤ n := by linarith
+      simp [this]
+  case neg =>
+    by_cases hn₁ : n = 2
+    case pos =>
+      simp [hn₁]
+      have := (hasDerivAt_id' x).const_mul 2
+      apply HasDerivAt.congr_deriv this
+      linarith
+    have hn₂ : 2 < n := by
+      apply lt_of_le_of_ne hn
+      by_contra h
+      exact hn₁ h.symm
+    simp at hx
+    simp [hx]
+    apply hasDerivAt_iff_isLittleO.mpr
+    simp
+    apply isLittleO_iff.mpr
+    simp
+    intro c hc
+    apply Metric.eventually_nhds_iff.mpr
+    rw [zero_pow (by omega)]
+    simp
+    refine ⟨?ε, ?hεpos, ?hε⟩
+    case ε => exact (c / n) ^ (1 / ((n : ℝ) - 2))
+    case hεpos => positivity
+    case hε =>
+      intro y hy
+      apply mul_le_mul_of_nonneg_right
+      grw [hy]
+      rw [←Real.rpow_mul_natCast, Nat.cast_sub]
+      simp
+      rw [inv_mul_cancel₀]
+      simp
+      rw [←mul_div_assoc, mul_div_cancel_left₀]
+      simp
+      linarith
+      apply ne_of_gt
+      simp
+      exact hn₂
+      linarith
+      apply div_nonneg
+      linarith
+      simp
+      apply abs_nonneg
 
 end Real
 

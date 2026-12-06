@@ -1,21 +1,24 @@
 /-
-Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 the contributors to this file and Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Topology.ContinuousOn
 
 /-!
-# Ambient continuity from a within-set derivative
+# Continuity and Fréchet derivatives
 
 A map between real normed spaces with a Fréchet derivative within a neighborhood
 of a point is continuous at that point in the ambient space. The within-set
 derivative gives continuity along the set, and the neighborhood hypothesis
-upgrades it to ordinary continuity.
+upgrades it to ordinary continuity. For a real-valued function on the real line,
+continuity of the scalar derivative also gives continuity of the Fréchet derivative.
 -/
 
 public section
@@ -37,3 +40,11 @@ theorem HasFDerivWithinAt.continuousAt_of_mem_nhds
   -- Fréchet differentiability gives continuity within `C`, and the neighborhood hypothesis
   -- upgrades that local continuity to ordinary continuity at `x`.
   simpa using hT.continuousWithinAt.continuousAt hC
+
+/-- A function `f : ℝ → ℝ` with continuous scalar derivative has continuous Fréchet derivative. -/
+theorem continuous_fderiv_of_continuous_deriv (f : ℝ → ℝ)
+    (h_deriv : Continuous (fun x => deriv f x)) :
+    Continuous (fun x => fderiv ℝ f x) := by
+  simpa only [Function.comp_def, ContinuousLinearMap.toSpanSingletonLIE_apply,
+    toSpanSingleton_deriv] using
+    (ContinuousLinearMap.toSpanSingletonLIE ℝ ℝ).continuous.comp h_deriv

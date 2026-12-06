@@ -1,12 +1,15 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Xuanzhi Ren
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Authors: ReasLib, lean-stat-learning-theory, Xuanzhi Ren, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 module
 
 public import ReasLib.Probability.Distributions.Rademacher
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.Tactic.NormNum
@@ -19,8 +22,9 @@ public import ReasLib.Probability.PMF.Uniform
 The real Rademacher law assigns mass one half to each of `-1` and `1`.
 It can be obtained from the integer Rademacher law by casting to `ℝ`,
 or from the uniform Boolean law by mapping the two values to signs.
-The identity has mean zero and variance one under this law, and every
-real random variable with this law belongs to `L²`.
+Its characteristic function is cosine. The identity has mean zero, second moment one,
+and variance one under this law.
+Every real random variable with this law is almost surely a sign and belongs to `L²`.
 -/
 
 public section
@@ -66,6 +70,35 @@ theorem rademacherRealMeasure_eq :
     Measure.map_dirac' hmeas, Measure.map_dirac' hmeas]
   simp
 
+/-- The characteristic function of the Rademacher measure: φ(t) = cos(t).
+This follows from: φ(t) = (1/2)e^{it} + (1/2)e^{-it} = cos(t). -/
+theorem charFun_rademacherRealMeasure (t : ℝ) : charFun rademacherRealMeasure t = Real.cos t := by
+  rw [charFun_apply_real, rademacherRealMeasure_eq, add_comm]
+  rw [integral_add_measure, integral_smul_measure, integral_smul_measure]
+  · rw [integral_dirac, integral_dirac]
+    simp only [ENNReal.toReal_inv, ENNReal.toReal_ofNat, one_div, Complex.ofReal_neg,
+      Complex.ofReal_one, neg_mul, mul_neg, mul_one]
+    -- Goal: 2⁻¹ • exp(-it) + 2⁻¹ • exp(it) = cos(t) where 2⁻¹ : ℝ
+    calc
+      (2 : ℝ)⁻¹ • Complex.exp (-(↑t * Complex.I)) + (2 : ℝ)⁻¹ • Complex.exp (↑t * Complex.I)
+          = Complex.ofReal ((2 : ℝ)⁻¹) * Complex.exp (-(↑t * Complex.I)) +
+              Complex.ofReal ((2 : ℝ)⁻¹) * Complex.exp (↑t * Complex.I) := by
+            exact congrArg₂ (fun x y : ℂ => x + y)
+              (RCLike.real_smul_eq_coe_mul ((2 : ℝ)⁻¹) (Complex.exp (-(↑t * Complex.I))))
+              (RCLike.real_smul_eq_coe_mul ((2 : ℝ)⁻¹) (Complex.exp (↑t * Complex.I)))
+      _ = ↑(Real.cos t) := by
+        rw [add_comm, ← mul_add]
+        -- Use Complex.two_cos: 2 * cos x = exp(x*I) + exp(-x*I)
+        rw [Complex.ofReal_inv]
+        have h := Complex.two_cos (↑t)
+        rw [neg_mul] at h
+        rw [← h]
+        simp only [Complex.ofReal_ofNat]
+        rw [show ((2 : ℂ))⁻¹ * ((2 : ℂ) * Complex.cos ↑t) = Complex.cos ↑t by field_simp]
+        exact (Complex.ofReal_cos t).symm
+  · exact Integrable.smul_measure (integrable_dirac (by simp : ‖_‖ₑ < ⊤)) (by simp)
+  · exact Integrable.smul_measure (integrable_dirac (by simp : ‖_‖ₑ < ⊤)) (by simp)
+
 /-- The symmetric two-point law on `ℝ` is the pushforward of the uniform Boolean law under
 the sign map `true ↦ 1`, `false ↦ -1`. -/
 theorem rademacherRealMeasure_eq_uniformBoolMap :
@@ -83,6 +116,31 @@ instance instIsProbabilityMeasureRademacherRealMeasure :
     IsProbabilityMeasure rademacherRealMeasure :=
   Measure.isProbabilityMeasure_map (measurable_of_countable ((↑) : ℤ → ℝ)).aemeasurable
 
+/-- The symmetric Rademacher law on `ℝ` as a bundled probability measure. -/
+@[expose] def rademacherRealProbMeasure : ProbabilityMeasure ℝ :=
+  ⟨rademacherRealMeasure, inferInstance⟩
+
+/-- A real function has the Rademacher law exactly when its pushforward measure is the
+symmetric Rademacher measure. The pushforward equality also gives almost-everywhere
+measurability because the Rademacher measure is nonzero. -/
+theorem hasLaw_rademacherRealMeasure_iff_map_eq {P : Measure Ω} {X : Ω → ℝ} :
+    HasLaw X rademacherRealMeasure P ↔ P.map X = rademacherRealMeasure := by
+  refine ⟨HasLaw.map_eq, fun h ↦ ⟨AEMeasurable.of_map_ne_zero ?_, h⟩⟩
+  rw [h]
+  exact IsProbabilityMeasure.ne_zero rademacherRealMeasure
+
+/-- A real random variable with the symmetric Rademacher law takes values in
+`{1, -1}` almost surely. -/
+theorem ae_eq_one_or_neg_one_of_hasLaw_rademacherRealMeasure {P : Measure Ω} {X : Ω → ℝ}
+    (hX : HasLaw X rademacherRealMeasure P) : ∀ᵐ ω ∂P, X ω = 1 ∨ X ω = -1 := by
+  have hmeas : MeasurableSet {x : ℝ | x = 1 ∨ x = -1} :=
+    (measurableSet_singleton (1 : ℝ)).union (measurableSet_singleton (-1 : ℝ))
+  apply (hX.ae_iff hmeas.mem).2
+  change ∀ᵐ x ∂rademacherRealMeasure, x = 1 ∨ x = -1
+  rw [rademacherRealMeasure_eq, ae_add_measure_iff]
+  have hhalf : (1 / 2 : ℝ≥0∞) ≠ 0 := ne_of_gt (ENNReal.half_pos (by simp))
+  constructor <;> rw [Measure.ae_ennreal_smul_measure_iff hhalf, ae_dirac_iff hmeas] <;> simp
+
 /-- The identity random variable on the real Rademacher law is square
 integrable because it is almost surely bounded by `1` in absolute value. -/
 private theorem memLp_two_id_rademacherRealMeasure :
@@ -93,6 +151,16 @@ private theorem memLp_two_id_rademacherRealMeasure :
     rw [rademacherRealMeasure_eq]
     simp
   exact memLp_of_bounded hbound aestronglyMeasurable_id 2
+
+/-- The identity is integrable under the real Rademacher law. -/
+theorem integrable_id_rademacherRealMeasure :
+    Integrable (id : ℝ → ℝ) rademacherRealMeasure :=
+  memLp_two_id_rademacherRealMeasure.integrable (by norm_num)
+
+/-- The square of the identity is integrable under the real Rademacher law. -/
+theorem integrable_sq_rademacherRealMeasure :
+    Integrable (fun x : ℝ ↦ x ^ 2) rademacherRealMeasure :=
+  memLp_two_id_rademacherRealMeasure.integrable_sq
 
 /-- The real-valued symmetric Rademacher law has mean zero. -/
 theorem integral_id_rademacherRealMeasure :
@@ -134,6 +202,22 @@ theorem variance_id_rademacherRealMeasure :
   rw [integral_add_measure hsqPos hsqNeg, integral_smul_measure, integral_smul_measure,
     integral_dirac, integral_dirac]
   norm_num
+
+/-- The raw second moment of the real Rademacher law is one. -/
+theorem integral_sq_rademacherRealMeasure : ∫ x : ℝ, x ^ 2 ∂rademacherRealMeasure = 1 := by
+  have h := variance_id_rademacherRealMeasure
+  rw [variance_eq_sub memLp_two_id_rademacherRealMeasure, integral_id_rademacherRealMeasure] at h
+  simpa using h
+
+/-- A real random variable with the symmetric Rademacher law has mean zero. -/
+theorem integral_eq_zero_of_hasLaw_rademacherRealMeasure {P : Measure Ω} {X : Ω → ℝ}
+    (hX : HasLaw X rademacherRealMeasure P) : P[X] = 0 :=
+  hX.integral_eq.trans integral_id_rademacherRealMeasure
+
+/-- A real random variable with the symmetric Rademacher law has raw second moment one. -/
+theorem integral_sq_eq_one_of_hasLaw_rademacherRealMeasure {P : Measure Ω} {X : Ω → ℝ}
+    (hX : HasLaw X rademacherRealMeasure P) : ∫ ω, X ω ^ 2 ∂P = 1 :=
+  (hX.integral_comp (aestronglyMeasurable_id.pow 2)).trans integral_sq_rademacherRealMeasure
 
 /-- A real random variable with the symmetric Rademacher law is square integrable. -/
 theorem memLp_two_of_hasLaw_rademacherRealMeasure

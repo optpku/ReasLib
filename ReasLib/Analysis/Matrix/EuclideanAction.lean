@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -28,7 +29,9 @@ The `Matrix.toEuclideanLin` formulas relate matrix multiplication to
 composition and transpose to the adjoint identity over the reals.
 Orthogonal and unitary matrices act isometrically. For diagonal matrices,
 the squared output norm is a weighted sum of squared coordinates,
-which gives norm bounds and supports the Gram matrix identities.
+which gives norm bounds. Over real or complex scalars, Euclidean actions
+carry the two Gram products to adjoint compositions and conjugated outer
+products to rank-one operators.
 
 The module also gives formulas for quadratic forms and scalar shifts,
 shows that injectivity makes the real Gram matrix positive definite,
@@ -491,5 +494,39 @@ theorem l2_opNorm_rankOneProjectorComplement_le_one
       ((1 : Matrix (Fin d) (Fin d) ℝ) - (dotProduct s s)⁻¹ • Matrix.vecMulVec s s)).symm.trans_le hbound
 
 end
+
+end Matrix
+
+namespace Matrix
+
+variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
+
+/-- The Euclidean linear map associated to `Aᴴ * A` is `A† ∘ A`. -/
+theorem conjTranspose_mul_self_toEuclideanLin [DecidableEq m] (A : Matrix m n 𝕜) :
+    (Aᴴ * A).toEuclideanLin = LinearMap.adjoint A.toEuclideanLin ∘ₗ A.toEuclideanLin := by
+  rw [← Matrix.toEuclideanLin_conjTranspose_eq_adjoint A]
+  simpa [Matrix.toEuclideanLin_eq_toLin_orthonormal] using Matrix.toLin_mul
+    (v₁ := (EuclideanSpace.basisFun n 𝕜).toBasis)
+    (v₂ := (EuclideanSpace.basisFun m 𝕜).toBasis)
+    (v₃ := (EuclideanSpace.basisFun n 𝕜).toBasis) Aᴴ A
+
+/-- The Euclidean linear map associated to `A * Aᴴ` is `A ∘ A†`. -/
+theorem mul_conjTranspose_toEuclideanLin [DecidableEq m] (A : Matrix m n 𝕜) :
+    (A * Aᴴ).toEuclideanLin = A.toEuclideanLin ∘ₗ LinearMap.adjoint A.toEuclideanLin := by
+  rw [← Matrix.toEuclideanLin_conjTranspose_eq_adjoint A]
+  simpa [Matrix.toEuclideanLin_eq_toLin_orthonormal] using Matrix.toLin_mul
+    (v₁ := (EuclideanSpace.basisFun m 𝕜).toBasis)
+    (v₂ := (EuclideanSpace.basisFun n 𝕜).toBasis)
+    (v₃ := (EuclideanSpace.basisFun m 𝕜).toBasis) A Aᴴ
+
+/-- The Euclidean linear map of `vecMulVec u (star v)` is the rank-one operator `u ⊗ v*`. -/
+theorem vecMulVec_star_toEuclideanLin_eq_rankOne
+    (u : EuclideanSpace 𝕜 m) (v : EuclideanSpace 𝕜 n) :
+    (Matrix.vecMulVec u (star v)).toEuclideanLin =
+      (InnerProductSpace.rankOne 𝕜 u v).toLinearMap := by
+  have h :=
+    congrArg Matrix.toEuclideanLin
+      (InnerProductSpace.symm_toEuclideanLin_rankOne (𝕜 := 𝕜) u v)
+  simpa using h.symm
 
 end Matrix

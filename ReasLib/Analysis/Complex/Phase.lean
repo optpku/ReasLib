@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: the contributors to this file
+Authors: ReasLib, MatDecompFormal, the contributors to this file, Zichen Wang, Wanli Ma
 -/
 
 module
@@ -54,6 +55,35 @@ theorem phaseFactor_mul_norm (z : ℂ) :
     have hnorm : (‖z‖ : ℂ) ≠ 0 := by
       exact_mod_cast (norm_ne_zero_iff.mpr hz)
     rw [phaseFactor, ite_eq_right hz, div_mul_cancel₀ _ hnorm]
+
+/-- The scalar phase of every complex number has norm one. -/
+lemma phaseFactor_norm (z : ℂ) : ‖phaseFactor z‖ = 1 := by
+  by_cases h : z = 0
+  · simp [phaseFactor, h]
+  · have hnR : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr h
+    simp [phaseFactor, h, hnR]
+
+/-- The scalar phase times the conjugate of the original number is its modulus. -/
+lemma phaseFactor_mul_star (z : ℂ) : phaseFactor z * star z = (‖z‖ : ℂ) := by
+  by_cases h : z = 0
+  · simp [phaseFactor, h]
+  · have hnR : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr h
+    have hnC : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hnR
+    calc
+      phaseFactor z * star z = (z / (‖z‖ : ℂ)) * star z := by simp [phaseFactor, h]
+      _ = (z * star z) / (‖z‖ : ℂ) := by ring
+      _ = ((‖z‖ : ℂ) ^ 2) / (‖z‖ : ℂ) := by
+        rw [show z * star z = (‖z‖ : ℂ) ^ 2 by
+          simpa [Complex.star_def] using Complex.mul_conj' z]
+      _ = (‖z‖ : ℂ) := by field_simp [hnC]
+
+/-- The conjugate phase times the original complex number is its modulus. -/
+lemma star_phaseFactor_mul (z : ℂ) : star (phaseFactor z) * z = (‖z‖ : ℂ) := by
+  simpa using congrArg star (phaseFactor_mul_star z)
+
+/-- The conjugate phase times the phase itself is one. -/
+lemma star_phaseFactor_mul_self (z : ℂ) : star (phaseFactor z) * phaseFactor z = 1 :=
+  Unitary.star_mul_self_of_mem (phaseFactor_mem_unitary z)
 
 /-- If `u ≠ 0` and the phases of `u * x` and `θ` agree, then `x` lies in the affine
 integer lattice with offset `θ / u` and spacing `2 * π / u`. -/

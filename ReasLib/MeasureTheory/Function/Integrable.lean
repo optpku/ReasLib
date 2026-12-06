@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -10,16 +11,18 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
 /-!
-# Positive integrable functions and geometric means
+# Positive integrable functions, geometric means and finite suprema
 
 Every σ-finite measure admits a real integrable function that is
 strictly positive almost everywhere. The weighted geometric mean of
 two almost everywhere nonnegative integrable real functions is also
 integrable for weights in `[0, 1]`, by the weighted arithmetic–geometric
-mean inequality.
+mean inequality. Pointwise suprema of nonempty finite families of integrable
+real-valued functions, and the corresponding suprema of absolute values, are integrable.
 -/
 
 public section
@@ -87,3 +90,47 @@ theorem integrable_weightedGeometricMean {Ω : Type u} [MeasurableSpace Ω]
       _ ≤ α * X ω + (1 - α) * Y ω := hω
 
 end MeasureTheory
+
+open MeasureTheory
+open scoped BigOperators
+
+/-- The pointwise supremum of a nonempty finite family of integrable real-valued
+functions is integrable. -/
+lemma integrable_ciSup_of_fintype {Ω : Type*} [MeasurableSpace Ω]
+    {ι : Type*} [Fintype ι] [Nonempty ι]
+    {Y : ι → Ω → ℝ} {μ : Measure Ω}
+    (h_int : ∀ i, Integrable (Y i) μ) :
+    Integrable (fun x => ⨆ i, Y i x) μ := by
+  refine' Integrable.mono' _ _ _
+  · exact fun x => ∑ i, |Y i x|
+  · exact integrable_finsetSum _ fun i _ => (h_int i).abs
+  · have h_aesm : ∀ i, AEStronglyMeasurable (fun x => Y i x) μ :=
+      fun i => (h_int i).aestronglyMeasurable
+    choose g hg using h_aesm
+    refine' ⟨fun x => ⨆ i, g i x, ?_, ?_⟩
+    · exact (Measurable.iSup fun i => (hg i).1.measurable).stronglyMeasurable
+    · filter_upwards [ae_all_iff.2 fun i => (hg i).2] with x hx using by
+        simp +decide [hx]
+  · filter_upwards [] with x
+    refine' abs_le.mpr ⟨?_, ?_⟩
+    · exact le_trans
+        (neg_le_neg
+          (Finset.single_le_sum (fun i _ => abs_nonneg (Y i x))
+            (Finset.mem_univ (Classical.arbitrary ι))))
+        (le_trans
+          (neg_le_of_abs_le
+            (le_rfl : |Y (Classical.arbitrary ι) x| ≤ |Y (Classical.arbitrary ι) x|))
+          (le_ciSup (Finite.bddAbove_range fun i => Y i x) (Classical.arbitrary ι)))
+    · convert ciSup_le fun i =>
+        show Y i x ≤ ∑ i, |Y i x| from
+          le_trans (le_abs_self _) (Finset.single_le_sum
+            (fun a _ => abs_nonneg (Y a x)) (Finset.mem_univ i)) using 1
+
+/-- The pointwise supremum of the absolute values of a nonempty finite family of
+integrable real-valued functions is integrable. -/
+lemma integrable_ciSup_abs_of_fintype {Ω : Type*} [MeasurableSpace Ω]
+    {ι : Type*} [Fintype ι] [Nonempty ι]
+    {Y : ι → Ω → ℝ} {μ : Measure Ω}
+    (h_int : ∀ i, Integrable (Y i) μ) :
+    Integrable (fun x => ⨆ i, |Y i x|) μ :=
+  integrable_ciSup_of_fintype (Y := fun i x => |Y i x|) (fun i => (h_int i).abs)

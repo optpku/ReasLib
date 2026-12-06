@@ -57,12 +57,12 @@ lemma mem_subdifferential_iff_le_oneSidedDirectionalDeriv_of_convexOn
       have ht_pos : 0 < t := ht
       have hsupport : f (x + t • d) ≥ f x + t * ξ d := by
         simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc, map_smul] using
-          (mem_subdifferential_iff f x ξ).1 hξ (x + t • d)
+          (mem_subdifferentialAt_iff f x ξ).1 hξ (x + t • d)
       have hquot : ξ d ≤ (f (x + t • d) - f x) / t :=
         (le_div_iff₀ ht_pos).2 (by linarith)
       simpa [g, slope_def_field] using hquot
   · intro hξ
-    rw [mem_subdifferential_iff]
+    rw [mem_subdifferentialAt_iff]
     intro y
     let d : X := y - x
     have hdir : ξ d ≤ oneSidedDirectionalDeriv f x d := hξ d

@@ -61,4 +61,23 @@ public theorem existsNonnegativeSolutionOfSetGcd_eq_one
   · rw [hcoprime]
     exact one_dvd m
 
+/-- An additively closed set of natural numbers contains every sufficiently
+large multiple of its set gcd, even if it omits zero. -/
+public theorem exists_ge_mem_of_setGcd_dvd (A : Set ℕ)
+    (hadd : ∀ ⦃a b⦄, a ∈ A → b ∈ A → a + b ∈ A) :
+    ∃ k : ℕ, ∀ n : ℕ, k ≤ n → Nat.setGcd A ∣ n → n ∈ A := by
+  obtain ⟨k, hk⟩ := Nat.exists_mem_closure_of_ge A
+  refine ⟨max k 1, fun n hn hdvd => ?_⟩
+  have hnclosure := hk n ((le_max_left k 1).trans hn) hdvd
+  have hmem : n ∈ A ∨ n = 0 := by
+    refine AddSubmonoid.closure_induction (motive := fun m _ => m ∈ A ∨ m = 0)
+      (fun _ hm => Or.inl hm) (Or.inr rfl) ?_ hnclosure
+    intro a b _ _ ha hb
+    rcases ha with ha | rfl
+    · rcases hb with hb | rfl
+      · exact Or.inl (hadd ha hb)
+      · exact Or.inl (by simpa only [Nat.add_zero] using ha)
+    · simpa only [Nat.zero_add] using hb
+  exact hmem.resolve_right (Nat.ne_of_gt ((le_max_right k 1).trans hn))
+
 end Nat

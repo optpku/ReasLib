@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Xuanzhi Ren
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Authors: ReasLib, lean-stat-learning-theory, Xuanzhi Ren, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -16,7 +17,10 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Exact upper tails of Rademacher sums
+# Moments and exact upper tails of Rademacher sums
+
+A normalized sum of symmetric signs is square integrable and has mean zero.
+For a nonempty, pairwise independent family of signs, it has variance one.
 
 For `n` independent symmetric signs, the sum is twice the number of
 positive signs minus `n`. For `x ≥ 0`, the probability that the sum is
@@ -28,13 +32,56 @@ sign patterns on the uniform Boolean cube.
 public section
 
 open MeasureTheory
-open scoped BigOperators ENNReal
+open scoped BigOperators ENNReal ProbabilityTheory
 
 noncomputable section
 
 namespace ProbabilityTheory
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ℕ → Ω → ℝ}
+
+/-- The sum of the first `n` real coordinates, scaled by the inverse square root of `n`.
+The sum is zero for `n = 0`. -/
+@[expose] def rademacherSum (ε : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) : ℝ :=
+  (Real.sqrt (n : ℝ))⁻¹ * ∑ i : Fin n, ε i ω
+
+/-- The normalized prefix sum is square integrable when each of its coordinates has the
+real Rademacher law under the probability measure `P`. -/
+theorem memLp_two_rademacherSum [IsProbabilityMeasure P] (n : ℕ)
+    (hX : ∀ i : Fin n, HasLaw (X i) rademacherRealMeasure P) :
+    MemLp (rademacherSum X n) 2 P :=
+  (memLp_finsetSum Finset.univ
+    (fun i _ ↦ memLp_two_of_hasLaw_rademacherRealMeasure P (hX i))).const_mul _
+
+/-- The normalized prefix sum has mean zero when each of its coordinates has the
+real Rademacher law under the probability measure `P`. -/
+theorem integral_rademacherSum_eq_zero [IsProbabilityMeasure P] (n : ℕ)
+    (hX : ∀ i : Fin n, HasLaw (X i) rademacherRealMeasure P) :
+    P[rademacherSum X n] = 0 := by
+  unfold rademacherSum
+  rw [integral_const_mul, integral_finsetSum Finset.univ]
+  · have hmean (i : Fin n) : P[X i] = 0 :=
+      integral_eq_zero_of_hasLaw_rademacherRealMeasure (hX i)
+    simp only [hmean, Finset.sum_const_zero, mul_zero]
+  · exact fun i _ ↦ (memLp_two_of_hasLaw_rademacherRealMeasure P (hX i)).integrable (by norm_num)
+
+/-- The normalized sum of a nonempty prefix has variance one if its coordinates have the
+real Rademacher law under `P` and are pairwise independent. -/
+theorem variance_rademacherSum_eq_one [IsProbabilityMeasure P] (n : ℕ) (hn : n ≠ 0)
+    (hX : ∀ i : Fin n, HasLaw (X i) rademacherRealMeasure P)
+    (hIndep : Pairwise (fun i j : Fin n ↦ IndepFun (X i) (X j) P)) :
+    Var[rademacherSum X n; P] = 1 := by
+  have hsum : Var[fun ω ↦ ∑ i : Fin n, X i ω; P] = (n : ℝ) := by
+    rw [← Finset.sum_fn Finset.univ (fun i : Fin n ↦ X i)]
+    rw [IndepFun.variance_sum
+      (fun i _ ↦ memLp_two_of_hasLaw_rademacherRealMeasure P (hX i))
+      (by simpa only [Finset.coe_univ, Set.pairwise_univ] using hIndep)]
+    have hvar (i : Fin n) : Var[X i; P] = 1 :=
+      (hX i).variance_eq.trans variance_id_rademacherRealMeasure
+    simp [hvar]
+  unfold rademacherSum
+  rw [variance_const_mul, inv_pow, Real.sq_sqrt (Nat.cast_nonneg n), hsum]
+  exact inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hn)
 
 /-- The `n`-fold Rademacher product law is the pushforward of the
 uniform Boolean cube under the coordinatewise sign map. -/

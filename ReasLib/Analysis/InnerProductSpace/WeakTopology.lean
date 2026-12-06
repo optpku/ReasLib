@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, fixed-point-iterations-in-lean, Yantao Li
 -/
 
 module
@@ -401,6 +401,12 @@ private theorem weakSpaceToWeakDual_rieszFromWeakDual (φ : WeakDual ℝ H) :
         ((InnerProductSpace.toDual ℝ H).symm (WeakDual.toStrongDual φ))) = φ
   rw [LinearIsometryEquiv.apply_symm_apply, WeakDual.toWeakDual_toStrongDual]
 
+/-- The real Fréchet–Riesz map is a linear equivalence from a Hilbert space with its weak
+topology to its continuous dual with the weak-star topology. -/
+@[expose] noncomputable def weakToWeakDual : WeakSpace ℝ H ≃ₗ[ℝ] WeakDual ℝ H :=
+  ((toWeakSpace ℝ H).symm.trans (InnerProductSpace.toDual ℝ H).toLinearEquiv).trans
+    StrongDual.toWeakDual
+
 /-- The Fréchet–Riesz equivalence identifies the weak topology on a real Hilbert space
 with the weak-star topology on its continuous dual. -/
 @[expose] noncomputable def weakSpaceHomeomorphWeakDual : WeakSpace ℝ H ≃ₜ WeakDual ℝ H :=
@@ -427,6 +433,27 @@ theorem weakSpaceHomeomorphWeakDual_symm_apply (φ : WeakDual ℝ H) :
     weakSpaceHomeomorphWeakDual.symm φ =
       toWeakSpace ℝ H ((InnerProductSpace.toDual ℝ H).symm (WeakDual.toStrongDual φ)) :=
   rfl
+
+/-- The Riesz homeomorphism sends a norm-closed ball to the weak-star preimage of the
+norm-closed ball centered at its Riesz image with the same radius. -/
+lemma weakHom_image_eq {x : H} {r : ℝ} :
+    weakSpaceHomeomorphWeakDual '' (Metric.closedBall x r : Set H) =
+      WeakDual.toStrongDual ⁻¹' Metric.closedBall (InnerProductSpace.toDual ℝ H x) r := by
+  have hmem (v : WeakSpace ℝ H) :
+      weakSpaceHomeomorphWeakDual v ∈
+          WeakDual.toStrongDual ⁻¹' Metric.closedBall (InnerProductSpace.toDual ℝ H x) r ↔
+        v ∈ (Metric.closedBall x r : Set H) := by
+    rw [Set.mem_preimage, weakSpaceHomeomorphWeakDual_apply,
+      StrongDual.toStrongDual_toWeakDual, Metric.mem_closedBall,
+      (InnerProductSpace.toDual ℝ H).dist_map]
+    rfl
+  ext y
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    exact (hmem v).2 hv
+  · intro hy
+    obtain ⟨v, rfl⟩ := weakSpaceHomeomorphWeakDual.surjective y
+    exact ⟨v, (hmem v).1 hy, rfl⟩
 
 private lemma rieszFromWeakDual_image_closedBall :
     rieszFromWeakDual ''

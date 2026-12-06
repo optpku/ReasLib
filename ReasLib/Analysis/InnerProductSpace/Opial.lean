@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Analysis.MetricSpace.Bounded
 public import ReasLib.Analysis.InnerProductSpace.WeakSequentialCompactness
+import ReasLib.Analysis.InnerProductSpace.NormSquare
 import ReasLib.Analysis.InnerProductSpace.WeakTopology
 import Mathlib.Tactic.Ring
 
@@ -36,6 +37,25 @@ universe u
 
 variable {H : Type u}
 
+/-- If the squared distances from `x` to `p` and `q` tend to `A` and `B` along `l`,
+then the inner products with `p - q` tend to `(B - A + ‖p‖ ^ 2 - ‖q‖ ^ 2) / 2`. -/
+theorem InnerProductSpace.tendsto_inner_sub_of_tendsto_norm_sub_sq
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    {ι : Type*} {l : Filter ι} {x : ι → H} {p q : H} {A B : ℝ}
+    (hp : Tendsto (fun i ↦ ‖x i - p‖ ^ 2) l (𝓝 A))
+    (hq : Tendsto (fun i ↦ ‖x i - q‖ ^ 2) l (𝓝 B)) :
+    Tendsto (fun i ↦ inner ℝ (x i) (p - q)) l (𝓝 ((B - A + ‖p‖ ^ 2 - ‖q‖ ^ 2) / 2)) := by
+  have hinner : (fun i ↦ inner ℝ (x i) (p - q)) =
+      (fun i ↦ (‖x i - q‖ ^ 2 - ‖x i - p‖ ^ 2 + (‖p‖ ^ 2 - ‖q‖ ^ 2)) / 2) := by
+    funext i
+    have hfour := four_point_sq_norm_sub_eq_two_mul_inner (x i) p 0 q
+    simp only [zero_sub, sub_zero, norm_neg] at hfour
+    calc
+      inner ℝ (x i) (p - q) = (2 * inner ℝ (x i) (p - q)) / 2 := by ring
+      _ = _ := by rw [← hfour]; ring
+  rw [hinner]
+  simpa only [add_sub_assoc] using (((hq.sub hp).add_const (‖p‖ ^ 2 - ‖q‖ ^ 2)).div_const 2)
+
 /-- If the distances from a sequence to each point of `C` converge, then for any
 `y, z ∈ C` its inner products with `y - z` converge. -/
 lemma inner_tendsto_of_tendsto_dist_to_two_points [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -45,31 +65,7 @@ lemma inner_tendsto_of_tendsto_dist_to_two_points [NormedAddCommGroup H] [InnerP
     ∃ l : ℝ, Tendsto (fun n ↦ inner ℝ (x n) (y - z)) atTop (𝓝 l) := by
   rcases hdist y hy with ⟨ly, hly⟩
   rcases hdist z hz with ⟨lz, hlz⟩
-  refine ⟨(lz ^ 2 - ly ^ 2 + ‖y‖ ^ 2 - ‖z‖ ^ 2) / 2, ?_⟩
-  have hTwoInnerEq :
-      (fun n ↦ 2 * inner ℝ (x n) (y - z)) =
-        (fun n ↦ ‖x n - z‖ ^ 2 - ‖x n - y‖ ^ 2 + ‖y‖ ^ 2 - ‖z‖ ^ 2) := by
-    funext n
-    -- Expand both squared distances and collect the inner-product terms.
-    rw [norm_sub_sq_real, norm_sub_sq_real, inner_sub_right]
-    ring_nf
-  have hTwoInner :
-      Tendsto (fun n ↦ 2 * inner ℝ (x n) (y - z)) atTop
-        (𝓝 (lz ^ 2 - ly ^ 2 + ‖y‖ ^ 2 - ‖z‖ ^ 2)) := by
-    rw [hTwoInnerEq]
-    have hConst :
-        Tendsto (fun _ : ℕ ↦ ‖y‖ ^ 2 - ‖z‖ ^ 2) atTop (𝓝 (‖y‖ ^ 2 - ‖z‖ ^ 2)) :=
-      tendsto_const_nhds
-    -- The polarization identity writes the coordinate as a linear combination of convergent
-    -- squared-distance sequences.
-    simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-      ((hlz.pow 2).sub (hly.pow 2)).add hConst
-  have hHalf :
-      Tendsto (fun n ↦ (1 / 2 : ℝ) * (2 * inner ℝ (x n) (y - z))) atTop
-        (𝓝 ((1 / 2 : ℝ) * (lz ^ 2 - ly ^ 2 + ‖y‖ ^ 2 - ‖z‖ ^ 2))) :=
-    hTwoInner.const_mul (1 / 2 : ℝ)
-  -- Dividing the convergent double-inner-product sequence by `2` gives the desired limit.
-  convert hHalf using 1 <;> ring_nf
+  exact ⟨_, InnerProductSpace.tendsto_inner_sub_of_tendsto_norm_sub_sq (hly.pow 2) (hlz.pow 2)⟩
 
 /-- If distances to each point of `C` converge and every weak subsequential limit belongs
 to `C`, then any two weak subsequential limits coincide. -/

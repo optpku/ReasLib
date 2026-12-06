@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Zichen Wang
+Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Authors: Zichen Wang, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -92,3 +93,11 @@ theorem pairwiseDisjoint_closedBall_of_radius_add_lt_dist
   exact closedBall_disjoint_closedBall (hsep hij)
 
 end Metric
+
+namespace Set
+
+/-- Two real sets are `δ`-separated if every cross-distance is at least `δ`. -/
+@[expose] def SeparatedBy (δ : ℝ) (I J : Set ℝ) : Prop :=
+  ∀ ⦃x : ℝ⦄, x ∈ I → ∀ ⦃y : ℝ⦄, y ∈ J → δ ≤ |x - y|
+
+end Set

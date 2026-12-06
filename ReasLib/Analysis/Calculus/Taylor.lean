@@ -26,7 +26,8 @@ Hessian quadratic form at an intermediate point. For functions of one
 real variable, the module defines the Taylor polynomial and gives the
 Lagrange remainder at arbitrary finite order. It also bounds the error of
 a scalar quadratic approximation using the oscillation of the second
-derivative.
+derivative and bounds the first-order error in terms of a global bound
+on the second derivative.
 
 For a twice continuously differentiable function on an open convex subset
 of a real normed space, a Hessian Lipschitz bound with constant `γ` relative
@@ -127,6 +128,53 @@ end
 section
 
 open Set
+
+/-- For a real `C²` function and distinct endpoints `a` and `b`, the first-order
+Taylor expansion at `a` has Lagrange remainder `f''(ξ) * (b - a)^2 / 2` at a
+point `ξ` strictly between the endpoints. -/
+theorem taylor_order_one_lagrange {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f)
+    {a b : ℝ} (hab : a ≠ b) :
+    ∃ ξ ∈ Set.uIoo a b,
+      f b = f a + deriv f a * (b - a) + (1 / 2) * deriv (deriv f) ξ * (b - a)^2 := by
+  obtain ⟨ξ, hξ, hrem⟩ :=
+    taylor_mean_remainder_lagrange_iteratedDeriv (n := 1) hab hf.contDiffOn
+  have hdiff : DifferentiableAt ℝ f a := (hf.differentiable two_ne_zero).differentiableAt
+  have huniq : UniqueDiffWithinAt ℝ (uIcc a b) a :=
+    uniqueDiffOn_uIcc hab a left_mem_uIcc
+  have htaylor : taylorWithinEval f 1 (uIcc a b) a b = f a + deriv f a * (b - a) := by
+    rw [taylorWithinEval_succ, taylor_within_zero_eval, iteratedDerivWithin_one,
+      hdiff.derivWithin huniq]
+    norm_num [smul_eq_mul]
+    ring
+  have hsecond : iteratedDeriv (1 + 1) f = deriv (deriv f) := by
+    rw [iteratedDeriv_succ, iteratedDeriv_one]
+  rw [htaylor, hsecond] at hrem
+  refine ⟨ξ, hξ, ?_⟩
+  calc
+    f b = f a + deriv f a * (b - a) +
+        deriv (deriv f) ξ * (b - a) ^ (1 + 1 : ℕ) / ((1 + 1 : ℕ).factorial : ℝ) :=
+      by simpa [add_comm] using eq_add_of_sub_eq hrem
+    _ = _ := by
+      norm_num [Nat.factorial]
+      ring
+
+/-- If the second derivative of a real `C²` function is bounded in absolute
+value by `K`, its first-order Taylor error from `a` to `b` is at most
+`(K / 2) * (b - a)^2`. -/
+theorem abs_taylor_order_one_remainder_le {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f) (K : ℝ)
+    (hK : ∀ x, |deriv (deriv f) x| ≤ K) (a b : ℝ) :
+    |f b - f a - deriv f a * (b - a)| ≤ K / 2 * (b - a)^2 := by
+  by_cases hab : a = b
+  · simp [hab]
+  obtain ⟨ξ, _, hξ⟩ := taylor_order_one_lagrange hf hab
+  calc
+    |f b - f a - deriv f a * (b - a)| =
+        |(1 / 2) * deriv (deriv f) ξ * (b - a)^2| := by rw [hξ]; ring_nf
+    _ = |deriv (deriv f) ξ| / 2 * (b - a)^2 := by
+      rw [abs_mul, abs_mul, abs_sq, abs_of_nonneg (by norm_num : 0 ≤ (1 / 2 : ℝ))]
+      ring
+    _ ≤ K / 2 * (b - a)^2 :=
+      mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right (hK ξ) (by norm_num)) (sq_nonneg _)
 
 /-- The Taylor polynomial of order `n` at `x0` is the finite sum of the ordinary
 iterated derivatives at `x0`, divided by their factorials and multiplied by powers of `X - x0`. -/
