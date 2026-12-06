@@ -145,8 +145,8 @@ lemma kktMatrix_mulVec_sumElim_iff
   kktMatrix_mulVec_sumElim_iff_ring G A rhs₁ rhs₂ x lam
 
 /-- If the range of `Z` equals the kernel of `Aᵀ`, then `Aᵀ Z = 0`. -/
-lemma transpose_mul_reducedBasis_eq_zero
-    (A : Matrix (Fin n) (Fin m) ℝ) (Z : Matrix (Fin n) (Fin k) ℝ) (hZ : IsReducedNullMatrix A Z) :
+lemma transpose_mul_reducedBasis_eq_zero {R : Type*} [Semiring R]
+    (A : Matrix (Fin n) (Fin m) R) (Z : Matrix (Fin n) (Fin k) R) (hZ : IsReducedNullMatrix A Z) :
     A.transpose * Z = 0 := by
   -- Test the product on each basis vector to turn the kernel condition into a matrix equality.
   apply Matrix.ext
@@ -161,6 +161,233 @@ lemma transpose_mul_reducedBasis_eq_zero
         exact Matrix.mulVec_mulVec (Pi.single j 1) A.transpose Z
       _ = 0 := hZ.mem_ker (Pi.single j 1)
   exact congrFun hColumn i
+
+section
+
+variable {𝕜 : Type*} [Field 𝕜]
+
+/-- A reduced-null-space matrix `Z` for `Aᵀ` has linear-map range equal to the kernel of `A`. -/
+lemma IsReducedNullMatrix.range_eq_ker_of_transpose
+    (A : Matrix (Fin m) (Fin n) 𝕜)
+    (Z : Matrix (Fin n) (Fin k) 𝕜)
+    (hZ : IsReducedNullMatrix Aᵀ Z) :
+    LinearMap.range (Matrix.toLin' Z) = LinearMap.ker (Matrix.toLin' A) := by
+  ext p
+  constructor
+  · rintro ⟨u, rfl⟩
+    rw [LinearMap.mem_ker]
+    simpa only [Matrix.toLin'_apply, Matrix.transpose_transpose] using hZ.mem_ker u
+  · intro hp
+    rw [LinearMap.mem_ker] at hp
+    obtain ⟨u, hu⟩ := hZ.eq_mulVec p (by
+      simpa only [Matrix.transpose_transpose, Matrix.toLin'_apply] using hp)
+    exact ⟨u, hu⟩
+
+/-- If `A` has full row rank and the `n - m` columns of `Z` span its kernel, then each
+vector in that kernel has unique reduced coordinates under `Z.mulVec`. -/
+lemma IsReducedNullMatrix.injective_mulVec_of_rank_eq
+    (A : Matrix (Fin m) (Fin n) 𝕜)
+    (Z : Matrix (Fin n) (Fin (n - m)) 𝕜)
+    (hA : Matrix.rank A = m)
+    (hZ : IsReducedNullMatrix Aᵀ Z) :
+    Function.Injective Z.mulVec := by
+  have hRangeEq : LinearMap.range (Matrix.toLin' Z) = LinearMap.ker (Matrix.toLin' A) :=
+    IsReducedNullMatrix.range_eq_ker_of_transpose A Z hZ
+  have hKerA : Module.finrank 𝕜 (LinearMap.ker (Matrix.toLin' A)) = n - m := by
+    rw [Matrix.toLin'_apply', finrank_matrix_kernel_eq_ambient_sub_rank, hA]
+  have hRangeZ : Module.finrank 𝕜 (LinearMap.range (Matrix.toLin' Z)) = n - m := by
+    rw [hRangeEq]
+    exact hKerA
+  have hRankZ : Matrix.rank Z = n - m := by
+    rw [Matrix.range_toLin'] at hRangeZ
+    rw [Matrix.rank_eq_finrank_span_cols]
+    exact hRangeZ
+  -- Once the range count matches the number of reduced coordinates, the rectangular injectivity
+  -- lemma closes the null-space coordinate map.
+  exact (Matrix.mulVec_injective_iff_rank_eq_card Z).mpr
+    (by simpa only [Fintype.card_fin] using hRankZ)
+
+/-- If `A` has full row rank and the `n - m` columns of `Z` span its kernel, then
+the range of `Aᵀ` is the kernel of `Zᵀ`, the orthogonal complement with respect to the
+coordinate dot product. -/
+lemma IsReducedNullMatrix.range_transpose_eq_ker_transpose_of_rank_eq
+    (A : Matrix (Fin m) (Fin n) 𝕜)
+    (Z : Matrix (Fin n) (Fin (n - m)) 𝕜)
+    (hA : Matrix.rank A = m)
+    (hZ : IsReducedNullMatrix Aᵀ Z) :
+    LinearMap.range (Matrix.toLin' Aᵀ) = LinearMap.ker (Matrix.toLin' Zᵀ) := by
+  have hAZ : A * Z = 0 := by
+    simpa only [Matrix.transpose_transpose] using transpose_mul_reducedBasis_eq_zero Aᵀ Z hZ
+  have hZTA : Zᵀ * Aᵀ = 0 := by
+    simpa [Matrix.transpose_mul] using congrArg Matrix.transpose hAZ
+  refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
+  · rintro p ⟨lam, rfl⟩
+    rw [LinearMap.mem_ker]
+    calc
+      Matrix.toLin' Zᵀ (Matrix.toLin' Aᵀ lam) = Zᵀ.mulVec (Aᵀ.mulVec lam) := by
+        simp [Matrix.toLin'_apply]
+      _ = (Zᵀ * Aᵀ).mulVec lam := by
+        exact Matrix.mulVec_mulVec lam Zᵀ Aᵀ
+      _ = 0 := by simp [hZTA]
+  · have hRangeAT : Module.finrank 𝕜 (LinearMap.range (Matrix.toLin' Aᵀ)) = m := by
+      rw [Matrix.range_toLin', ← Matrix.rank_eq_finrank_span_cols]
+      simpa [Matrix.rank_transpose] using hA
+    have hZInj : Function.Injective Z.mulVec :=
+      IsReducedNullMatrix.injective_mulVec_of_rank_eq A Z hA hZ
+    have hToLinZInj : Function.Injective (Matrix.toLin' Z) := by
+      intro u₁ u₂ hEq
+      exact hZInj (by simpa [Matrix.toLin'_apply] using hEq)
+    have hRangeZT : Module.finrank 𝕜 (LinearMap.range (Matrix.toLin' Zᵀ)) = n - m := by
+      have hRangeZ : Module.finrank 𝕜 (LinearMap.range (Matrix.toLin' Z)) = n - m := by
+        simpa using LinearMap.finrank_range_of_inj hToLinZInj
+      have hRankZ : Matrix.rank Z = n - m := by
+        rw [Matrix.range_toLin'] at hRangeZ
+        rw [Matrix.rank_eq_finrank_span_cols]
+        exact hRangeZ
+      rw [Matrix.range_toLin', ← Matrix.rank_eq_finrank_span_cols]
+      simpa [Matrix.rank_transpose] using hRankZ
+    have hdim : Module.finrank 𝕜 (Fin n → 𝕜) = n := by
+      simp
+    have hKerZT_sum :
+        Module.finrank 𝕜 (LinearMap.ker (Matrix.toLin' Zᵀ)) + (n - m) = n := by
+      simpa [add_comm, hRangeZT, hdim] using
+        LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' Zᵀ)
+    have hKerZT : Module.finrank 𝕜 (LinearMap.ker (Matrix.toLin' Zᵀ)) = m := by
+      have hmn : m ≤ n := by
+        rw [← hA]
+        exact Matrix.rank_le_width A
+      have hKerZT' :
+          Module.finrank 𝕜 (LinearMap.ker (Matrix.toLin' Zᵀ)) = n - (n - m) :=
+        Nat.eq_sub_of_add_eq hKerZT_sum
+      simpa [Nat.sub_sub_self hmn] using hKerZT'
+    exact hRangeAT.trans hKerZT.symm
+
+/-- Over a field, suppose the `m × n` matrix `A` has full row rank and the `n - m` columns
+of `Z` span its kernel. The KKT matrix `[[B, Aᵀ], [A, 0]] = kktMatrix B (-Aᵀ)` is
+nonsingular exactly when the reduced Hessian `Zᵀ B Z` is nonsingular for any square `B`. -/
+theorem kktMatrix_isUnit_iff_isUnit_reducedHessian
+    (B : Matrix (Fin n) (Fin n) 𝕜)
+    (A : Matrix (Fin m) (Fin n) 𝕜)
+    (Z : Matrix (Fin n) (Fin (n - m)) 𝕜)
+    (hA : Matrix.rank A = m)
+    (hZ : IsReducedNullMatrix Aᵀ Z) :
+    IsUnit (kktMatrix B (-Aᵀ)) ↔
+      IsUnit (Zᵀ * B * Z) := by
+  constructor
+  · intro hKKT
+    apply (Matrix.mulVec_injective_iff_isUnit).mp
+    intro u₁ u₂ hu
+    let u : Fin (n - m) → 𝕜 := u₁ - u₂
+    have huZero : (Zᵀ * B * Z).mulVec u = 0 := by
+      simp [u, Matrix.mulVec_sub, hu]
+    let p : Fin n → 𝕜 := Z.mulVec u
+    have hpCompressed : Zᵀ.mulVec (B.mulVec p) = 0 := by
+      -- Compress the reduced-Hessian kernel equation back to the primal-space vector `p = Z u`.
+      calc
+        Zᵀ.mulVec (B.mulVec p) = (Zᵀ * B * Z).mulVec u := by
+          dsimp [p]
+          rw [Matrix.mul_assoc]
+          symm
+          simp [Matrix.mulVec_mulVec]
+        _ = 0 := huZero
+    have hpMemKer : B.mulVec p ∈ LinearMap.ker (Matrix.toLin' Zᵀ) := by
+      rw [LinearMap.mem_ker]
+      simpa [Matrix.toLin'_apply] using hpCompressed
+    have hRangeEq : LinearMap.range (Matrix.toLin' Aᵀ) = LinearMap.ker (Matrix.toLin' Zᵀ) :=
+      IsReducedNullMatrix.range_transpose_eq_ker_transpose_of_rank_eq A Z hA hZ
+    have hNegMemRange : -B.mulVec p ∈ LinearMap.range (Matrix.toLin' Aᵀ) := by
+      simpa [hRangeEq] using Submodule.neg_mem (LinearMap.ker (Matrix.toLin' Zᵀ)) hpMemKer
+    obtain ⟨lam, hlam⟩ := hNegMemRange
+    have hLam : Aᵀ.mulVec lam = -B.mulVec p := by
+      simpa [Matrix.toLin'_apply] using hlam
+    have hPrimal : B.mulVec p + Aᵀ.mulVec lam = 0 := by
+      -- The range/ker complement produces the Lagrange multiplier that closes the primal block.
+      rw [hLam]
+      simp
+    have hDual : A.mulVec p = 0 := by
+      -- The reduced-null-space condition keeps `p` inside `ker A`.
+      dsimp [p]
+      simpa only [Matrix.transpose_transpose] using hZ.mem_ker u
+    have hSystem : SatisfiesEqualityConstrainedQpKKTSystem B (-Aᵀ) 0 0 p lam := by
+      constructor
+      · simpa only [Matrix.neg_mulVec, sub_neg_eq_add] using hPrimal
+      · simpa only [Matrix.transpose_neg, Matrix.transpose_transpose, Matrix.neg_mulVec,
+          neg_neg] using hDual
+    have hKernel : (kktMatrix B (-Aᵀ)).mulVec (Sum.elim p lam) = 0 :=
+      ((kktMatrix_mulVec_sumElim_iff_ring B (-Aᵀ) 0 0 p lam).mpr hSystem).trans
+        (by
+          funext i
+          cases i <;> rfl)
+    have hKKTInj : Function.Injective (kktMatrix B (-Aᵀ)).mulVec :=
+      (Matrix.mulVec_injective_iff_isUnit).2 hKKT
+    have hPairZero : Sum.elim p lam = 0 := hKKTInj (by simpa using hKernel)
+    have hpZero : p = 0 := by
+      exact funext fun i ↦ congrFun hPairZero (Sum.inl i)
+    have hZInj : Function.Injective Z.mulVec :=
+      IsReducedNullMatrix.injective_mulVec_of_rank_eq A Z hA hZ
+    have huEqZero : u = 0 := hZInj (by simpa [p] using hpZero)
+    simpa [u] using sub_eq_zero.mp huEqZero
+  · intro hReduced
+    apply (Matrix.mulVec_injective_iff_isUnit).mp
+    intro y₁ y₂ hy
+    let y : Sum (Fin n) (Fin m) → 𝕜 := y₁ - y₂
+    have hyZero : (kktMatrix B (-Aᵀ)).mulVec y = 0 := by
+      simp [y, Matrix.mulVec_sub, hy]
+    let p : Fin n → 𝕜 := y ∘ Sum.inl
+    let lam : Fin m → 𝕜 := y ∘ Sum.inr
+    have hyDecomp : y = Sum.elim p lam := by
+      funext i
+      cases i <;> rfl
+    have hBlock : (kktMatrix B (-Aᵀ)).mulVec (Sum.elim p lam) =
+        Sum.elim (0 : Fin n → 𝕜) (0 : Fin m → 𝕜) := by
+      rw [← hyDecomp, hyZero]
+      funext i
+      cases i <;> rfl
+    have hSystem := (kktMatrix_mulVec_sumElim_iff_ring B (-Aᵀ) 0 0 p lam).mp hBlock
+    have hPrimal : B.mulVec p + Aᵀ.mulVec lam = 0 := by
+      simpa only [Matrix.neg_mulVec, sub_neg_eq_add] using hSystem.primal_eq
+    have hDual : A.mulVec p = 0 := by
+      simpa only [Matrix.transpose_neg, Matrix.transpose_transpose, Matrix.neg_mulVec,
+        neg_neg] using hSystem.dual_eq
+    obtain ⟨u, hu⟩ := hZ.eq_mulVec p (by simpa only [Matrix.transpose_transpose] using hDual)
+    have hAZ : A * Z = 0 := by
+      simpa only [Matrix.transpose_transpose] using transpose_mul_reducedBasis_eq_zero Aᵀ Z hZ
+    have hZAT : Zᵀ * Aᵀ = 0 := by
+      simpa [Matrix.transpose_mul] using congrArg Matrix.transpose hAZ
+    have hCompressed : (Zᵀ * B * Z).mulVec u = 0 := by
+      -- Compress the primal block by `Zᵀ` and eliminate the mixed term with `Zᵀ Aᵀ = 0`.
+      calc
+        (Zᵀ * B * Z).mulVec u = Zᵀ.mulVec (B.mulVec (Z.mulVec u)) := by
+          rw [Matrix.mul_assoc]
+          simp [Matrix.mulVec_mulVec]
+        _ = Zᵀ.mulVec (B.mulVec p) := by simp [hu]
+        _ = Zᵀ.mulVec (-(Aᵀ.mulVec lam)) := by
+          rw [eq_neg_of_add_eq_zero_left hPrimal]
+        _ = -(Zᵀ.mulVec (Aᵀ.mulVec lam)) := by
+          rw [Matrix.mulVec_neg]
+        _ = -((Zᵀ * Aᵀ).mulVec lam) := by
+          simp [Matrix.mulVec_mulVec]
+        _ = 0 := by simp [hZAT]
+    have hReducedInj : Function.Injective (Zᵀ * B * Z).mulVec :=
+      (Matrix.mulVec_injective_iff_isUnit).2 hReduced
+    have huZero : u = 0 := hReducedInj (by simpa using hCompressed)
+    have hpZero : p = 0 := by
+      simpa [huZero] using hu.symm
+    have hAtransInj : Function.Injective Aᵀ.mulVec := by
+      apply (Matrix.mulVec_injective_iff_rank_eq_card Aᵀ).mpr
+      simpa only [Matrix.rank_transpose, Fintype.card_fin] using hA
+    have hLamZero : lam = 0 := by
+      apply hAtransInj
+      simpa [hpZero] using hPrimal
+    have hyEqZero : y = 0 := by
+      calc
+        y = Sum.elim p lam := hyDecomp
+        _ = 0 := by
+          funext i
+          cases i <;> simp [hpZero, hLamZero]
+    exact sub_eq_zero.mp (by simpa [y] using hyEqZero)
+
+end
 
 /-- Full column rank of `A` and a positive-definite reduced Hessian on the null space of
 `Aᵀ` force every vector in the kernel of the KKT matrix to vanish. -/

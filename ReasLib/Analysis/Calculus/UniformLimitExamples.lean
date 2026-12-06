@@ -11,6 +11,11 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import ReasLib.Analysis.SpecificLimits.FunctionSequences
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Uniform limits and differentiation
@@ -391,3 +396,426 @@ theorem sqrtShiftedSeq_uniformLimit_nondifferentiable_limit :
   ⟨tendstoUniformly_sqrtShiftedSeq.tendstoUniformlyOn,
     fun n hn => differentiableOn_sqrtShiftedSeq n hn,
     not_differentiableAt_abs_zero⟩
+
+section
+
+open Filter
+open scoped Topology BigOperators
+
+noncomputable section
+
+namespace Real
+
+/-- The sine sequence has frequency `n + 1` and amplitude `1 / (n + 1)` at stage `n`. -/
+def sineDivSuccSeq (n : ℕ) (x : ℝ) : ℝ :=
+  Real.sin ((Nat.succ n : ℝ) * x) / (Nat.succ n : ℝ)
+
+/-- The sine sequence has absolute value at most the reciprocal of its positive frequency. -/
+lemma abs_sineDivSuccSeq_le (n : ℕ) (x : ℝ) :
+    |sineDivSuccSeq n x| ≤ 1 / (Nat.succ n : ℝ) := by
+  have hnpos : 0 < (Nat.succ n : ℝ) := by
+    exact_mod_cast (Nat.succ_pos n)
+  have hsinle :
+      |Real.sin ((Nat.succ n : ℝ) * x)| ≤ (1 : ℝ) := by
+    simpa using (Real.abs_sin_le_one ((Nat.succ n : ℝ) * x))
+  have hinv_nonneg : 0 ≤ (Nat.succ n : ℝ)⁻¹ := by
+    exact inv_nonneg.mpr (le_of_lt hnpos)
+  have hmul :
+      |Real.sin ((Nat.succ n : ℝ) * x)| * (Nat.succ n : ℝ)⁻¹ ≤
+        (1 : ℝ) * (Nat.succ n : ℝ)⁻¹ :=
+    mul_le_mul_of_nonneg_right hsinle hinv_nonneg
+  have hdiv :
+      |Real.sin ((Nat.succ n : ℝ) * x)| / (Nat.succ n : ℝ) ≤
+        1 / (Nat.succ n : ℝ) := by
+    simpa [div_eq_mul_inv] using hmul
+  calc
+    |sineDivSuccSeq n x|
+        = |Real.sin ((Nat.succ n : ℝ) * x) / (Nat.succ n : ℝ)| := by
+          simp [sineDivSuccSeq]
+    _ = |Real.sin ((Nat.succ n : ℝ) * x)| / (Nat.succ n : ℝ) := by
+          have hnonneg : 0 ≤ (Nat.succ n : ℝ) := le_of_lt hnpos
+          rw [abs_div, abs_of_nonneg hnonneg]
+    _ ≤ 1 / (Nat.succ n : ℝ) := hdiv
+
+/-- The sine sequence converges uniformly to zero on the real line. -/
+lemma tendstoUniformly_sineDivSuccSeq_zero :
+    TendstoUniformly (fun n : ℕ => fun x : ℝ => sineDivSuccSeq n x)
+      (fun _ : ℝ => 0) atTop := by
+  refine (Metric.tendstoUniformly_iff).2 ?_
+  intro ε hε
+  rcases (exists_nat_one_div_lt (K := ℝ) hε) with ⟨N, hN⟩
+  refine (eventually_atTop.2 ?_)
+  refine ⟨N, ?_⟩
+  intro n hn x
+  have hbound : |sineDivSuccSeq n x| ≤ 1 / (Nat.succ n : ℝ) :=
+    abs_sineDivSuccSeq_le n x
+  have hmono : 1 / (Nat.succ n : ℝ) ≤ 1 / (Nat.succ N : ℝ) := by
+    have hle : (Nat.succ N : ℝ) ≤ (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_le_succ hn)
+    have hNpos : 0 < (Nat.succ N : ℝ) := by
+      exact_mod_cast (Nat.succ_pos N)
+    exact one_div_le_one_div_of_le hNpos hle
+  have hbound' :
+      |sineDivSuccSeq n x| ≤ 1 / (Nat.succ N : ℝ) :=
+    le_trans hbound hmono
+  have hlt : |sineDivSuccSeq n x| < ε :=
+    lt_of_le_of_lt hbound' (by simpa using hN)
+  simpa [Real.dist_eq] using hlt
+
+/-- The derivative of each reciprocal-amplitude sine is the cosine with the same frequency. -/
+lemma deriv_sineDivSuccSeq (n : ℕ) (x : ℝ) :
+    deriv (fun y : ℝ => sineDivSuccSeq n y) x =
+      Real.cos ((Nat.succ n : ℝ) * x) := by
+  have h_inner :
+      HasDerivAt (fun y : ℝ => (Nat.succ n : ℝ) * y) (Nat.succ n : ℝ) x := by
+    simpa using (hasDerivAt_const_mul (x := x) (c := (Nat.succ n : ℝ)))
+  have h_sin :
+      HasDerivAt (fun y : ℝ => Real.sin ((Nat.succ n : ℝ) * y))
+        (Real.cos ((Nat.succ n : ℝ) * x) * (Nat.succ n : ℝ)) x := by
+    exact (Real.hasDerivAt_sin ((Nat.succ n : ℝ) * x)).comp x h_inner
+  have h_mul :
+      HasDerivAt
+        (fun y : ℝ => Real.sin ((Nat.succ n : ℝ) * y) * (Nat.succ n : ℝ)⁻¹)
+        ((Real.cos ((Nat.succ n : ℝ) * x) * (Nat.succ n : ℝ)) *
+          (Nat.succ n : ℝ)⁻¹) x := by
+    simpa using h_sin.mul_const (Nat.succ n : ℝ)⁻¹
+  have hne : (Nat.succ n : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.succ_ne_zero n)
+  calc
+    deriv (fun y : ℝ => sineDivSuccSeq n y) x
+        = deriv (fun y : ℝ =>
+            Real.sin ((Nat.succ n : ℝ) * y) * (Nat.succ n : ℝ)⁻¹) x := by
+          simp [sineDivSuccSeq, div_eq_mul_inv]
+    _ = (Real.cos ((Nat.succ n : ℝ) * x) * (Nat.succ n : ℝ)) *
+          (Nat.succ n : ℝ)⁻¹ := h_mul.deriv
+    _ = Real.cos ((Nat.succ n : ℝ) * x) := by
+          simpa [mul_assoc] using
+            (mul_inv_cancel_right₀ hne (Real.cos ((Nat.succ n : ℝ) * x)))
+
+/-- The cosine derivatives at π alternate between −1 and 1, so they have no real limit. -/
+lemma not_exists_tendsto_deriv_sineDivSuccSeq_pi :
+    ¬ ∃ l : ℝ, Tendsto (fun n : ℕ => deriv (sineDivSuccSeq n) π) atTop (𝓝 l) := by
+  rintro ⟨l, hl⟩
+  have he : Tendsto (fun n : ℕ => 2 * n) atTop atTop :=
+    tendsto_atTop_mono (fun n => by simpa only [id_eq] using (show n ≤ 2 * n by omega))
+      tendsto_id
+  have ho : Tendsto (fun n : ℕ => 2 * n + 1) atTop atTop :=
+    tendsto_atTop_mono (fun n => by simpa only [id_eq] using (show n ≤ 2 * n + 1 by omega))
+      tendsto_id
+  have hv (n : ℕ) : deriv (sineDivSuccSeq n) π = (-1 : ℝ) ^ (n + 1) := by
+    rw [deriv_sineDivSuccSeq]
+    exact cos_nat_mul_pi (n + 1)
+  have h_even : Tendsto (fun _ : ℕ => (-1 : ℝ)) atTop (𝓝 l) := by
+    refine (hl.comp he).congr fun n => ?_
+    change deriv (sineDivSuccSeq (2 * n)) π = -1
+    rw [hv, pow_add, pow_mul]
+    simp
+  have h_odd : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 l) := by
+    refine (hl.comp ho).congr fun n => ?_
+    change deriv (sineDivSuccSeq (2 * n + 1)) π = 1
+    rw [hv, show 2 * n + 1 + 1 = 2 * (n + 1) by omega, pow_mul]
+    simp
+  have hn : (-1 : ℝ) = l := tendsto_const_nhds_iff.mp h_even
+  have hp : (1 : ℝ) = l := tendsto_const_nhds_iff.mp h_odd
+  linarith
+
+/-- The derivatives of the reciprocal-amplitude sines at π do not converge to zero. -/
+lemma not_tendsto_deriv_sineDivSuccSeq_pi_zero :
+    ¬ Tendsto (fun n : ℕ => deriv (fun y : ℝ => sineDivSuccSeq n y) Real.pi)
+      atTop (𝓝 0) := by
+  exact fun h => not_exists_tendsto_deriv_sineDivSuccSeq_pi ⟨0, h⟩
+
+/-- The derivatives of the reciprocal-amplitude sines at zero converge to one. -/
+lemma tendsto_deriv_sineDivSuccSeq_zero_one :
+    Tendsto (fun n : ℕ => deriv (fun y : ℝ => sineDivSuccSeq n y) 0) atTop (𝓝 1) := by
+  have h_eq : ∀ n : ℕ, deriv (fun y : ℝ => sineDivSuccSeq n y) 0 = (1 : ℝ) := by
+    intro n
+    calc
+      deriv (fun y : ℝ => sineDivSuccSeq n y) 0
+          = Real.cos ((Nat.succ n : ℝ) * 0) := deriv_sineDivSuccSeq n 0
+      _ = (1 : ℝ) := by simp
+  refine (tendsto_congr h_eq).2 ?_
+  simp
+
+/-- The quadratic reciprocal sequence has terms `1 / (1 + (n + 1) * x ^ 2)`. -/
+def quadraticReciprocalSeq (n : ℕ) (x : ℝ) : ℝ :=
+  1 / (1 + (Nat.succ n : ℝ) * x ^ 2)
+
+/-- At every nonzero real point the quadratic reciprocals converge to zero. -/
+lemma tendsto_quadraticReciprocalSeq_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
+    Tendsto (fun n : ℕ => quadraticReciprocalSeq n x) atTop (𝓝 0) := by
+  have hx2pos : 0 < x ^ 2 := by
+    simpa using (sq_pos_of_ne_zero (a := x) hx)
+  have h_div :
+      Tendsto (fun n : ℕ => (1 : ℝ) / (Nat.succ n : ℝ)) atTop (𝓝 (0 : ℝ)) := by
+    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  have h_mul :
+      Tendsto (fun n : ℕ => (1 / x ^ 2) * (1 / (Nat.succ n : ℝ))) atTop (𝓝 (0 : ℝ)) := by
+    have hconst : Tendsto (fun _ : ℕ => (1 / x ^ 2)) atTop (𝓝 (1 / x ^ 2)) :=
+      tendsto_const_nhds
+    have h := hconst.mul h_div
+    simpa using h
+  have hnonneg : ∀ n, 0 ≤ quadraticReciprocalSeq n x := by
+    intro n
+    have hx2nonneg : 0 ≤ x ^ 2 := by
+      exact sq_nonneg x
+    have hpos_n : 0 ≤ (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_pos n).le
+    have hnonneg' : 0 ≤ 1 + (Nat.succ n : ℝ) * x ^ 2 := by
+      have hmul : 0 ≤ (Nat.succ n : ℝ) * x ^ 2 := by
+        exact mul_nonneg hpos_n hx2nonneg
+      linarith
+    simpa [quadraticReciprocalSeq] using (one_div_nonneg.mpr hnonneg')
+  have hle : ∀ n, quadraticReciprocalSeq n x ≤ (1 / x ^ 2) * (1 / (Nat.succ n : ℝ)) := by
+    intro n
+    have hx2pos' : 0 < x ^ 2 := hx2pos
+    have hpos_n : 0 < (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_pos n)
+    have hpos_mul : 0 < (Nat.succ n : ℝ) * x ^ 2 := by
+      exact mul_pos hpos_n hx2pos'
+    have hle' :
+        (Nat.succ n : ℝ) * x ^ 2 ≤ 1 + (Nat.succ n : ℝ) * x ^ 2 := by linarith
+    have hdiv_le :
+        1 / (1 + (Nat.succ n : ℝ) * x ^ 2) ≤ 1 / ((Nat.succ n : ℝ) * x ^ 2) :=
+      one_div_le_one_div_of_le hpos_mul hle'
+    have hrewrite :
+        1 / ((Nat.succ n : ℝ) * x ^ 2) =
+          (1 / (Nat.succ n : ℝ)) * (1 / x ^ 2) := by
+      symm
+      simpa using (one_div_mul_one_div (a := (Nat.succ n : ℝ)) (b := x ^ 2))
+    calc
+      quadraticReciprocalSeq n x
+          = 1 / (1 + (Nat.succ n : ℝ) * x ^ 2) := by rfl
+      _ ≤ 1 / ((Nat.succ n : ℝ) * x ^ 2) := hdiv_le
+      _ = (1 / (Nat.succ n : ℝ)) * (1 / x ^ 2) := hrewrite
+      _ = (1 / x ^ 2) * (1 / (Nat.succ n : ℝ)) := by
+          simp [mul_comm]
+  have h0 : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 (0 : ℝ)) := tendsto_const_nhds
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le h0 h_mul ?_ ?_
+  · intro n
+    exact hnonneg n
+  · intro n
+    exact hle n
+
+/-- At zero the quadratic reciprocals converge to one. -/
+lemma tendsto_quadraticReciprocalSeq_zero :
+    Tendsto (fun n : ℕ => quadraticReciprocalSeq n 0) atTop (𝓝 1) := by
+  have h_eq : ∀ n : ℕ, quadraticReciprocalSeq n 0 = (1 : ℝ) := by
+    intro n
+    simp [quadraticReciprocalSeq]
+  refine (tendsto_congr h_eq).2 ?_
+  simp
+
+/-- The derivative of each quadratic reciprocal is `-2 * (n + 1) * x / (1 + (n + 1) * x ^ 2)^2`. -/
+lemma deriv_quadraticReciprocalSeq (n : ℕ) (x : ℝ) :
+    deriv (fun y : ℝ => quadraticReciprocalSeq n y) x =
+      (-2 * (Nat.succ n : ℝ) * x) / (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+  have h_pow :
+      HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
+    simpa using (hasDerivAt_pow (n := 2) (x := x))
+  have h_mul :
+      HasDerivAt (fun y : ℝ => (Nat.succ n : ℝ) * y ^ 2)
+        ((Nat.succ n : ℝ) * (2 * x)) x := by
+    simpa [mul_comm, mul_left_comm, mul_assoc] using h_pow.const_mul (Nat.succ n : ℝ)
+  have h_add :
+      HasDerivAt (fun y : ℝ => 1 + (Nat.succ n : ℝ) * y ^ 2)
+        ((Nat.succ n : ℝ) * (2 * x)) x := by
+    simpa using h_mul.const_add (1 : ℝ)
+  have hne : (1 + (Nat.succ n : ℝ) * x ^ 2) ≠ 0 := by
+    have hx2nonneg : 0 ≤ x ^ 2 := by exact sq_nonneg x
+    have hpos_n : 0 ≤ (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_pos n).le
+    have hpos : 0 < 1 + (Nat.succ n : ℝ) * x ^ 2 := by
+      have hmul : 0 ≤ (Nat.succ n : ℝ) * x ^ 2 := by
+        exact mul_nonneg hpos_n hx2nonneg
+      linarith
+    exact ne_of_gt hpos
+  have h_inv :
+      HasDerivAt (fun y : ℝ => (1 + (Nat.succ n : ℝ) * y ^ 2)⁻¹)
+        (-((Nat.succ n : ℝ) * (2 * x)) / (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2) x := by
+    simpa using (h_add.fun_inv hne)
+  calc
+    deriv (fun y : ℝ => quadraticReciprocalSeq n y) x
+        = deriv (fun y : ℝ => (1 + (Nat.succ n : ℝ) * y ^ 2)⁻¹) x := by
+          simp [quadraticReciprocalSeq, one_div]
+    _ = -((Nat.succ n : ℝ) * (2 * x)) / (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := h_inv.deriv
+    _ = (-2 * (Nat.succ n : ℝ) * x) / (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+          have hnum : -((↑n + 1 : ℝ) * (2 * x)) = -(2 * (↑n + 1 : ℝ) * x) := by
+            ring
+          simp [hnum]
+
+/-- The derivatives of the quadratic reciprocals converge pointwise to zero on the real line. -/
+lemma tendsto_deriv_quadraticReciprocalSeq_zero (x : ℝ) :
+    Tendsto (fun n : ℕ => deriv (fun y : ℝ => quadraticReciprocalSeq n y) x) atTop (𝓝 0) := by
+  by_cases hx : x = 0
+  · subst hx
+    have h_eq : ∀ n, deriv (fun y : ℝ => quadraticReciprocalSeq n y) 0 = 0 := by
+      intro n
+      simp [deriv_quadraticReciprocalSeq]
+    refine (tendsto_congr h_eq).2 ?_
+    simp
+  · have hx2pos : 0 < x ^ 2 := by
+      simpa using (sq_pos_of_ne_zero (a := x) hx)
+    set C : ℝ := (2 * |x|) / (x ^ 2) ^ 2
+    have h_div :
+        Tendsto (fun n : ℕ => (1 : ℝ) / (Nat.succ n : ℝ)) atTop (𝓝 (0 : ℝ)) := by
+      simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    have hC :
+        Tendsto (fun n : ℕ => C * (1 / (Nat.succ n : ℝ))) atTop (𝓝 (0 : ℝ)) := by
+      have hconst : Tendsto (fun _ : ℕ => C) atTop (𝓝 C) := tendsto_const_nhds
+      have h := hconst.mul h_div
+      simpa using h
+    have hbound :
+        ∀ n, dist (deriv (fun y : ℝ => quadraticReciprocalSeq n y) x) 0
+          ≤ C * (1 / (Nat.succ n : ℝ)) := by
+      intro n
+      have hA_pos : 0 < (Nat.succ n : ℝ) := by
+        exact_mod_cast (Nat.succ_pos n)
+      have hA_nonneg : 0 ≤ (Nat.succ n : ℝ) := le_of_lt hA_pos
+      have hpos_den : 0 < (1 + (Nat.succ n : ℝ) * x ^ 2) := by
+        have hmul : 0 ≤ (Nat.succ n : ℝ) * x ^ 2 := by
+          exact mul_nonneg hA_nonneg (sq_nonneg x)
+        linarith
+      have hpos_den_sq : 0 < (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+        exact pow_pos hpos_den 2
+      have habs_num :
+          |(-2 * (Nat.succ n : ℝ) * x)| = 2 * (Nat.succ n : ℝ) * |x| := by
+        calc
+          |(-2 * (Nat.succ n : ℝ) * x)| = |(-2)| * |(Nat.succ n : ℝ)| * |x| := by
+            simp [abs_mul, mul_assoc]
+          _ = 2 * (Nat.succ n : ℝ) * |x| := by
+            have h1 : |(-2 : ℝ)| = (2 : ℝ) := by simp
+            have h2 : |(Nat.succ n : ℝ)| = (Nat.succ n : ℝ) := by
+              exact abs_of_nonneg hA_nonneg
+            rw [h1, h2]
+      have hdist :
+          dist (deriv (fun y : ℝ => quadraticReciprocalSeq n y) x) 0
+            = (2 * (Nat.succ n : ℝ) * |x|) /
+              (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+        calc
+          dist (deriv (fun y : ℝ => quadraticReciprocalSeq n y) x) 0
+              = |deriv (fun y : ℝ => quadraticReciprocalSeq n y) x| := by
+                  simp
+          _ = |(-2 * (Nat.succ n : ℝ) * x) /
+              (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2| := by
+                  simp [deriv_quadraticReciprocalSeq]
+          _ = |(-2 * (Nat.succ n : ℝ) * x)| /
+              (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+                  simp [abs_div]
+          _ = (2 * (Nat.succ n : ℝ) * |x|) /
+              (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+                  rw [habs_num]
+      have hle_sq :
+          ((Nat.succ n : ℝ) * x ^ 2) ^ 2 ≤
+            (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+        have hle :
+            (Nat.succ n : ℝ) * x ^ 2 ≤
+              1 + (Nat.succ n : ℝ) * x ^ 2 := by linarith
+        have hnonneg : 0 ≤ (Nat.succ n : ℝ) * x ^ 2 := by
+          exact mul_nonneg hA_nonneg (sq_nonneg x)
+        have h := mul_le_mul hle hle hnonneg (by linarith)
+        simpa [pow_two] using h
+      have hnum_nonneg : 0 ≤ 2 * (Nat.succ n : ℝ) * |x| := by
+        have hxabs : 0 ≤ |x| := abs_nonneg x
+        nlinarith [hA_nonneg, hxabs]
+      have hpos_sq : 0 < ((Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+        have hpos_mul : 0 < (Nat.succ n : ℝ) * x ^ 2 := by
+          exact mul_pos hA_pos hx2pos
+        exact pow_pos hpos_mul 2
+      have hdiv_le :
+          (2 * (Nat.succ n : ℝ) * |x|) /
+              (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2
+            ≤ (2 * (Nat.succ n : ℝ) * |x|) /
+              ((Nat.succ n : ℝ) * x ^ 2) ^ 2 := by
+        exact div_le_div_of_nonneg_left hnum_nonneg hpos_sq hle_sq
+      have hrewrite :
+          (2 * (Nat.succ n : ℝ) * |x|) /
+              ((Nat.succ n : ℝ) * x ^ 2) ^ 2
+            = C * (1 / (Nat.succ n : ℝ)) := by
+        have hA_ne : (Nat.succ n : ℝ) ≠ 0 := by
+          exact_mod_cast (Nat.succ_ne_zero n)
+        have hx2_ne : x ^ 2 ≠ 0 := by
+          exact pow_ne_zero 2 hx
+        simp [C]
+        field_simp [hA_ne, hx2_ne, pow_two, mul_comm, mul_left_comm, mul_assoc]
+      calc
+        dist (deriv (fun y : ℝ => quadraticReciprocalSeq n y) x) 0
+            = (2 * (Nat.succ n : ℝ) * |x|) /
+              (1 + (Nat.succ n : ℝ) * x ^ 2) ^ 2 := hdist
+        _ ≤ (2 * (Nat.succ n : ℝ) * |x|) /
+              ((Nat.succ n : ℝ) * x ^ 2) ^ 2 := hdiv_le
+        _ = C * (1 / (Nat.succ n : ℝ)) := hrewrite
+    have hdist :
+        Tendsto (fun n : ℕ => dist (deriv (fun y : ℝ => quadraticReciprocalSeq n y) x) 0)
+          atTop (𝓝 (0 : ℝ)) := by
+      refine squeeze_zero ?_ ?_ hC
+      · intro n; exact dist_nonneg
+      · intro n; exact hbound n
+    exact (tendsto_iff_dist_tendsto_zero).2 hdist
+
+/-- The quadratic reciprocal derivatives fail to converge uniformly to zero on
+every nondegenerate closed interval containing zero. -/
+lemma not_tendstoUniformlyOn_deriv_quadraticReciprocalSeq_Icc {a b : ℝ}
+    (hab : a < b) (hzero : (0 : ℝ) ∈ Set.Icc a b) :
+    ¬ TendstoUniformlyOn (fun n x => deriv (quadraticReciprocalSeq n) x)
+      (fun _ : ℝ => 0) atTop (Set.Icc a b) := by
+  intro hu
+  let t (n : ℕ) : ℝ := 1 / (Nat.succ n : ℝ)
+  have ht (n : ℕ) : 0 < t n := by dsimp [t]; positivity
+  have hlim : Tendsto t atTop (𝓝 0) := by
+    simpa [t] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  have hlarge (n : ℕ) (x : ℝ) (hx : |x| = t n) :
+      (1 / 2 : ℝ) ≤ |deriv (quadraticReciprocalSeq n) x| := by
+    have hn : (1 : ℝ) ≤ (Nat.succ n : ℝ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
+    have hp : (0 : ℝ) < (Nat.succ n : ℝ) := by positivity
+    have hx2 : x ^ 2 = t n ^ 2 := by rw [← hx, sq_abs]
+    have hprod : (Nat.succ n : ℝ) * t n = 1 := by
+      dsimp [t]
+      field_simp
+    have ht1 : t n ≤ 1 := by
+      dsimp [t]
+      exact (div_le_one hp).2 hn
+    have hd : (Nat.succ n : ℝ) * x ^ 2 = t n := by
+      rw [hx2, pow_two, ← mul_assoc, hprod, one_mul]
+    rw [deriv_quadraticReciprocalSeq, abs_div, hd, abs_of_pos (by positivity : 0 < (1 + t n)^2)]
+    rw [abs_mul, abs_mul, abs_of_nonneg hp.le, hx, mul_assoc, hprod]
+    norm_num
+    exact (le_div_iff₀ (by positivity : 0 < (1 + t n)^2)).2 (by nlinarith [ht n])
+  let x (n : ℕ) := if 0 < b then t n else -t n
+  have hmem : ∀ᶠ n in atTop, x n ∈ Set.Icc a b := by
+    by_cases hb : 0 < b
+    · filter_upwards [hlim.eventually_lt_const hb] with n hn
+      simp only [x, if_pos hb, Set.mem_Icc]
+      exact ⟨hzero.1.trans (ht n).le, hn.le⟩
+    · have ha : a < 0 := hab.trans_le (le_of_not_gt hb)
+      filter_upwards [hlim.eventually_lt_const (neg_pos.mpr ha)] with n hn
+      simp only [x, if_neg hb, Set.mem_Icc]
+      exact ⟨by linarith, (neg_nonpos.mpr (ht n).le).trans hzero.2⟩
+  obtain ⟨n, hn, hm⟩ := ((Metric.tendstoUniformlyOn_iff.mp hu (1 / 2)
+    (by norm_num)).and hmem).exists
+  have hdist : |deriv (quadraticReciprocalSeq n) (x n)| < (1 / 2 : ℝ) := by
+    simpa [Real.dist_eq, abs_sub_comm] using hn (x n) hm
+  exact (not_lt_of_ge (hlarge n (x n) (by
+    dsimp [x]
+    split <;> simp [abs_of_pos (ht n)]))) hdist
+
+/-- The derivatives of the quadratic reciprocals fail to converge uniformly to zero on any interval straddling zero. -/
+lemma not_exists_tendstoUniformlyOn_deriv_quadraticReciprocalSeq :
+    ¬ ∃ a b : ℝ, a < 0 ∧ 0 < b ∧
+        TendstoUniformlyOn (fun n : ℕ => fun x : ℝ => deriv (fun y : ℝ => quadraticReciprocalSeq n y) x)
+          (fun _ : ℝ => 0) atTop (Set.Icc a b) := by
+  rintro ⟨a, b, ha, hb, hu⟩
+  exact not_tendstoUniformlyOn_deriv_quadraticReciprocalSeq_Icc
+    (ha.trans hb) ⟨ha.le, hb.le⟩ hu
+
+/-- The spike at zero is not differentiable at zero. -/
+theorem not_differentiableAt_zeroSpike :
+    ¬ DifferentiableAt ℝ zeroSpike 0 := by
+  intro hdiff
+  exact not_continuousAt_zeroSpike hdiff.continuousAt
+
+end Real
+
+end
+
+end

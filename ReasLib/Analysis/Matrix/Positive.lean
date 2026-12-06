@@ -9,6 +9,8 @@ module
 public import ReasLib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.InnerProductSpace.Positive
+import ReasLib.Analysis.Matrix.EuclideanAction
 
 /-!
 # Operator norms and quadratic forms of positive matrices
@@ -95,3 +97,49 @@ theorem Matrix.isGreatest_spectrum_l2_opNorm_of_nonneg
   refine ⟨A.l2_opNorm_mem_spectrum_of_nonneg hA, ?_⟩
   intro x hx
   exact (Real.le_norm_self x).trans (spectrum.norm_le_norm_of_mem hx)
+
+namespace Matrix
+
+universe u
+
+variable {n : Type u} [Fintype n] [DecidableEq n]
+
+/-- A positive-semidefinite real matrix induces a nonnegative quadratic form on
+Euclidean vectors. -/
+theorem inner_toEuclideanLin_nonneg_of_posSemidef
+    (A : Matrix n n ℝ) (hA : A.PosSemidef) (f : EuclideanSpace ℝ n) :
+    0 ≤ inner ℝ (A.toEuclideanLin f) f := by
+  -- Reuse the positive-operator characterization of positive semidefinite matrices.
+  exact (Matrix.isPositive_toEuclideanLin_iff.mpr hA).inner_nonneg_left f
+
+/-- If `A - c • 1` is positive semidefinite, the quadratic form of `A` is bounded below
+by `c * ‖f‖ ^ 2` at each Euclidean vector `f`. -/
+theorem inner_toEuclideanLin_ge_normSq_of_sub_posSemidef
+    (A : Matrix n n ℝ) (c : ℝ)
+    (hshift : (A - c • (1 : Matrix n n ℝ)).PosSemidef)
+    (f : EuclideanSpace ℝ n) :
+    c * ‖f‖ ^ 2 ≤ inner ℝ (A.toEuclideanLin f) f := by
+  have hnonneg :
+      0 ≤ inner ℝ ((A - c • (1 : Matrix n n ℝ)).toEuclideanLin f) f :=
+    Matrix.inner_toEuclideanLin_nonneg_of_posSemidef _ hshift f
+  -- Expand the shifted quadratic form and rearrange.
+  rw [lowerShift_toEuclideanLin_apply, inner_sub_left, real_inner_smul_left,
+    real_inner_self_eq_norm_sq] at hnonneg
+  exact sub_nonneg.mp hnonneg
+
+/-- If `c • 1 - A` is positive semidefinite, the quadratic form of `A` is bounded above
+by `c * ‖f‖ ^ 2` at each Euclidean vector `f`. -/
+theorem inner_toEuclideanLin_le_normSq_of_sub_posSemidef
+    (A : Matrix n n ℝ) (c : ℝ)
+    (hshift : (c • (1 : Matrix n n ℝ) - A).PosSemidef)
+    (f : EuclideanSpace ℝ n) :
+    inner ℝ (A.toEuclideanLin f) f ≤ c * ‖f‖ ^ 2 := by
+  have hnonneg :
+      0 ≤ inner ℝ ((c • (1 : Matrix n n ℝ) - A).toEuclideanLin f) f :=
+    Matrix.inner_toEuclideanLin_nonneg_of_posSemidef _ hshift f
+  -- Expand the shifted quadratic form and rearrange.
+  rw [upperShift_toEuclideanLin_apply, inner_sub_left, real_inner_smul_left,
+    real_inner_self_eq_norm_sq] at hnonneg
+  exact sub_nonneg.mp hnonneg
+
+end Matrix

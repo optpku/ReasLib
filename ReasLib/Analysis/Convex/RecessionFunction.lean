@@ -7,6 +7,7 @@ Authors: the contributors to this file
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
+public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Data.EReal.Operations
 
 /-!
@@ -147,6 +148,37 @@ noncomputable def recessionFunctionEReal {F : Type*} [AddCommGroup F] (f : F →
     F → EReal :=
   fun y => sSup {r : EReal | ∃ x ∈ effective_domain f, r = f (x + y) - f x}
 
+/-- The recession function is the supremum of all increments in direction `y`.
+Points outside the effective domain contribute `⊥`. -/
+theorem recessionFunctionEReal_eq_sSup_unrestricted {F : Type*} [AddCommGroup F]
+    (f : F → EReal) (y : F) :
+    recessionFunctionEReal f y = sSup {r : EReal | ∃ x, r = f (x + y) - f x} := by
+  unfold recessionFunctionEReal
+  apply le_antisymm
+  · refine sSup_le ?_
+    rintro _ ⟨x, _, rfl⟩
+    exact le_sSup ⟨x, rfl⟩
+  · refine sSup_le ?_
+    rintro _ ⟨x, rfl⟩
+    by_cases hx : f x = ⊤
+    · rw [hx, EReal.sub_top]
+      exact bot_le
+    · exact le_sSup ⟨x, mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hx), rfl⟩
+
+/-- A translation that takes a point of the effective domain outside the domain
+forces the recession function to be positive infinity in that direction. -/
+theorem recessionFunctionEReal_eq_top_of_exists_not_mem {F : Type*} [AddCommGroup F]
+    (f : F → EReal) {y : F}
+    (h : ∃ x ∈ effective_domain f, x + y ∉ effective_domain f) :
+    recessionFunctionEReal f y = ⊤ := by
+  obtain ⟨x, hx, hxy⟩ := h
+  have hx' := ne_of_lt (mem_effective_domain.mp hx)
+  have hxy' : f (x + y) = ⊤ := by
+    by_contra hne
+    exact hxy (mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hne))
+  have hdiff : f (x + y) - f x = ⊤ := by rw [hxy', EReal.top_sub hx']
+  exact top_unique (le_sSup ⟨x, hx, hdiff.symm⟩)
+
 /-- The recession function is bounded above by `c` at `y` exactly when each
 increment in direction `y` from the effective domain is at most `c`. -/
 theorem recessionFunctionEReal_le_iff {F : Type*} [AddCommGroup F]
@@ -159,6 +191,21 @@ theorem recessionFunctionEReal_le_iff {F : Type*} [AddCommGroup F]
     exact h _ ⟨x, hx, rfl⟩
   · rintro h _ ⟨x, hx, rfl⟩
     exact h x hx
+
+/-- If `f 0 = 0`, the increment from the origin bounds `f` above by its recession function. -/
+theorem le_recessionFunctionEReal_of_zero {F : Type*} [AddCommGroup F]
+    (f : F → EReal) (hf0 : f 0 = 0) (x : F) :
+    f x ≤ recessionFunctionEReal f x := by
+  have h0 : (0 : F) ∈ effective_domain f := by
+    simp [mem_effective_domain, hf0]
+  have h := (recessionFunctionEReal_le_iff f x _).mp le_rfl 0 h0
+  simpa only [zero_add, hf0, sub_zero] using h
+
+/-- The recession function is nonnegative if `f` is nonnegative and `f 0 = 0`. -/
+theorem recessionFunctionEReal_nonneg_of_nonneg_zero {F : Type*} [AddCommGroup F]
+    {f : F → EReal} (hf_nonneg : ∀ x, 0 ≤ f x) (hf0 : f 0 = 0) (x : F) :
+    0 ≤ recessionFunctionEReal f x :=
+  (hf_nonneg x).trans (le_recessionFunctionEReal_of_zero f hf0 x)
 
 /-- The recession cone associated to an extended-real-valued function is the
 zero sublevel set of its recession function. -/
@@ -183,3 +230,75 @@ theorem recessionConeEReal_step {F : Type*} [AddCommGroup F] (g : F → EReal) {
     g (x + y) ≤ g x ∧ x + y ∈ effective_domain g := by
   have hle := EReal.sub_nonpos.mp ((mem_recessionConeEReal_iff g y).mp hy x hx)
   exact ⟨hle, lt_of_le_of_lt hle hx⟩
+
+/-- An additive equivalence transports recession membership to the function composed with
+its inverse. -/
+theorem mem_recessionConeEReal_iff_addEquiv
+    {E₁ F₁ : Type*} [AddCommGroup E₁] [AddCommGroup F₁]
+    (e : E₁ ≃+ F₁) (g : E₁ → EReal) (y : E₁) :
+    y ∈ recessionConeEReal (F := E₁) g ↔
+      e y ∈ recessionConeEReal (F := F₁) (fun z : F₁ => g (e.symm z)) := by
+  constructor
+  · intro hy
+    refine (mem_recessionConeEReal_iff (fun z => g (e.symm z)) (e y)).2 ?_
+    intro z hz
+    have hy' := (mem_recessionConeEReal_iff g y).1 hy (e.symm z) hz
+    simpa only [map_add, e.symm_apply_apply] using hy'
+  · intro hy
+    refine (mem_recessionConeEReal_iff g y).2 ?_
+    intro x hx
+    have hx' : e x ∈ effective_domain (fun z => g (e.symm z)) := by
+      simpa only [mem_effective_domain, e.symm_apply_apply] using hx
+    have hy' := (mem_recessionConeEReal_iff (fun z => g (e.symm z)) (e y)).1 hy (e x) hx'
+    simpa only [map_add, e.symm_apply_apply] using hy'
+
+/-- Under an additive equivalence, the image of the recession cone is the recession cone
+of the function composed with the inverse equivalence. -/
+theorem recessionConeEReal_image_addEquiv
+    {E₁ F₁ : Type*} [AddCommGroup E₁] [AddCommGroup F₁]
+    (e : E₁ ≃+ F₁) (g : E₁ → EReal) :
+    e '' recessionConeEReal (F := E₁) g =
+      recessionConeEReal (F := F₁) (fun z : F₁ => g (e.symm z)) := by
+  ext z
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact (mem_recessionConeEReal_iff_addEquiv
+      e g y).1 hy
+  · intro hz
+    refine ⟨e.symm z, ?_, by simp⟩
+    have hz' :
+        z ∈ recessionConeEReal (F := F₁) (fun z : F₁ => g (e.symm z)) := by
+      simpa using hz
+    -- Apply the transport lemma to `e.symm` and simplify.
+    simpa using
+      (mem_recessionConeEReal_iff_addEquiv
+        e.symm (fun z : F₁ => g (e.symm z)) z).1 hz'
+
+/-- A recession direction `y` satisfies `g y ≤ g 0` when zero belongs to the effective domain. -/
+theorem le_at_zero_of_mem_recessionConeEReal {F : Type*} [AddCommGroup F] (g : F → EReal)
+    {y : F} (hy : y ∈ recessionConeEReal (F := F) g) (h0dom : (0 : F) ∈ effective_domain g) :
+    g y ≤ g 0 := by
+  simpa only [zero_add] using (recessionConeEReal_step g hy h0dom).1
+
+/-- Recession directions of a subadditive function with `g 0 = 0` are exactly its zero sublevel. -/
+theorem recessionConeEReal_eq_zeroSublevel_of_subadd {F : Type*} [AddCommGroup F]
+    (g : F → EReal) (hg0 : g 0 = 0) (hg_subadd : ∀ x y, g (x + y) ≤ g x + g y) :
+    recessionConeEReal (F := F) g = {y : F | g y ≤ (0 : EReal)} := by
+  classical
+  ext y
+  constructor
+  · intro hy
+    have h0dom : (0 : F) ∈ effective_domain g := by
+      simp [mem_effective_domain, hg0]
+    simpa only [Set.mem_setOf_eq, hg0] using
+      (le_at_zero_of_mem_recessionConeEReal g hy h0dom)
+  · intro hy
+    refine (mem_recessionConeEReal_iff g y).2 ?_
+    intro x hx
+    have hxy : g (x + y) ≤ g x + g y := hg_subadd x y
+    have hxy' : g x + g y ≤ g x + (0 : EReal) := by
+      -- `g y ≤ 0` implies `g x + g y ≤ g x + 0`.
+      simpa [add_comm, add_left_comm, add_assoc] using (add_le_add_right hy (g x))
+    have hxy'' : g (x + y) ≤ g x + (0 : EReal) := hxy.trans hxy'
+    have hle : g (x + y) ≤ g x := by simpa using hxy''
+    exact (EReal.sub_nonpos).2 hle

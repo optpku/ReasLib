@@ -275,4 +275,70 @@ theorem incomparable_iff
       A₁ G₁ b₁ A₂ G₂ b₂ hSameRepresentedSet hFirstDifferenceNonempty
       hSecondDifferenceNonempty
 
+variable {n p m' : ℕ}
+
+/-- A relaxation set `P'` is a perfect formulation for `S` when its mixed-integer points
+are exactly `S` and both sets have the same attained maxima for every mixed linear objective. -/
+structure Perfect
+    (S P' : Set (MixedRealPoint n p)) : Prop where
+  mixedIntegerSet_eq : S = mixed_integer_points P'
+  isGreatest_iff :
+    ∀ (c : Fin n → ℝ) (h : Fin p → ℝ) (z : ℝ),
+      IsGreatest (mixed_linear_objective c h '' S) z ↔
+        IsGreatest (mixed_linear_objective c h '' P') z
+
+/-- Construct `Perfect S P'` from equality with the mixed-integer points of `P'`
+and equivalence of attained greatest values for every mixed linear objective. -/
+def Perfect.ofIff
+    (S P' : Set (MixedRealPoint n p))
+    (hMixedIntegerSet : S = mixed_integer_points P')
+    (hIsGreatest :
+      ∀ (c : Fin n → ℝ) (h : Fin p → ℝ) (z : ℝ),
+        IsGreatest (mixed_linear_objective c h '' S) z ↔
+          IsGreatest (mixed_linear_objective c h '' P') z) :
+    Perfect S P' :=
+  { mixedIntegerSet_eq := hMixedIntegerSet
+    isGreatest_iff := hIsGreatest }
+
+/-- A relaxation is perfect exactly when its mixed-integer points equal `S` and it agrees
+with `S` on the attained greatest values of every mixed linear objective. -/
+theorem perfect_iff
+    (S P' : Set (MixedRealPoint n p)) :
+    Perfect S P' ↔
+      S = mixed_integer_points P' ∧
+        ∀ (c : Fin n → ℝ) (h : Fin p → ℝ) (z : ℝ),
+          IsGreatest (mixed_linear_objective c h '' S) z ↔
+            IsGreatest (mixed_linear_objective c h '' P') z := by
+  constructor
+  · intro hPerfect
+    exact ⟨hPerfect.mixedIntegerSet_eq, hPerfect.isGreatest_iff⟩
+  · rintro ⟨hMixedIntegerSet, hObjectives⟩
+    exact Perfect.ofIff S P' hMixedIntegerSet hObjectives
+
+/-- A rational system `A' x + G' y ≤ b'` is perfect for `S` when its nonnegative rational
+mixed-polyhedron relaxation is a perfect formulation of `S`. -/
+def PerfectRationalSystem
+    (S : Set (MixedRealPoint n p))
+    (A' : Matrix (Fin m') (Fin n) ℚ)
+    (G' : Matrix (Fin m') (Fin p) ℚ)
+    (b' : Fin m' → ℚ) : Prop :=
+  Perfect S (nonnegative_rational_mixed_polyhedron A' G' b')
+
+/-- A rational system is perfect for `S` exactly when its rational mixed-integer feasible set
+equals `S` and its nonnegative relaxation agrees with `S` on the attained greatest values of
+every mixed linear objective. -/
+theorem perfectRationalSystem_iff
+    (S : Set (MixedRealPoint n p))
+    (A' : Matrix (Fin m') (Fin n) ℚ)
+    (G' : Matrix (Fin m') (Fin p) ℚ)
+    (b' : Fin m' → ℚ) :
+    PerfectRationalSystem S A' G' b' ↔
+      S = rationalMixedIntegerLinearSet A' G' b' ∧
+        ∀ (c : Fin n → ℝ) (h : Fin p → ℝ) (z : ℝ),
+          IsGreatest (mixed_linear_objective c h '' S) z ↔
+            IsGreatest
+              (mixed_linear_objective c h '' (nonnegative_rational_mixed_polyhedron A' G' b'))
+              z := by
+  rw [PerfectRationalSystem, perfect_iff, ← rationalMixedIntegerLinearSet_eq_mixed_integer_points]
+
 end MixedIntegerFormulation

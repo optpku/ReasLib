@@ -363,6 +363,38 @@ theorem convexOn_iff_convex_effective_epigraph
       ConvexOn ℝ (dom f) (withTopRealPart f) ↔
         Convex ℝ {p : X × ℝ | p.1 ∈ dom f ∧ withTopRealPart f p.1 ≤ p.2})
 
+
+/-- The epigraph of an extended-real-valued function `f : X → WithTop ℝ`, viewed as a subset of
+`X × ℝ`. -/
+def epigraph {X : Type*} (f : X → WithTop ℝ) : Set (X × ℝ) :=
+  { p | f p.1 ≤ (p.2 : WithTop ℝ) }
+
+/-- Convexity of an extended-real-valued function `f : X → WithTop ℝ`, defined as convexity of its
+epigraph in `X × ℝ`. -/
+def IsConvex {X : Type*} [AddCommGroup X] [Module ℝ X] (f : X → WithTop ℝ) : Prop :=
+  Convex ℝ (WithTopConvexAnalysis.epigraph f)
+
+/-- The real-height epigraph is the constrained epigraph over the entire space. -/
+theorem epigraph_eq_constrainedEpigraph_univ {X : Type*} (f : X → WithTop ℝ) :
+    epigraph f = constrainedEpigraph Set.univ f := by
+  ext p
+  simp [epigraph]
+
+/-- The real-height epigraph is unchanged by restricting the inputs to the effective domain. -/
+theorem epigraph_eq_effectiveEpigraph {X : Type*} (f : X → WithTop ℝ) :
+    epigraph f = effectiveEpigraph f := by
+  ext p
+  change f p.1 ≤ (p.2 : WithTop ℝ) ↔ p.1 ∈ withTopEffectiveDomain f ∧ f p.1 ≤ (p.2 : WithTop ℝ)
+  exact ⟨fun h => ⟨lt_of_le_of_lt h (WithTop.coe_lt_top p.2), h⟩, And.right⟩
+
+/-- A function has a convex real-height epigraph exactly when its real part is convex on its
+effective domain. -/
+theorem isConvex_iff_convexOn {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (f : X → WithTop ℝ) :
+    IsConvex f ↔ ConvexOn ℝ (withTopEffectiveDomain f) (withTopRealPart f) := by
+  rw [IsConvex, epigraph_eq_effectiveEpigraph]
+  exact (convexOn_iff_convex_effective_epigraph f).symm
+
 end WithTopConvexAnalysis
 
 /-- Restricting the feasible set from `Q` to a subset `Q₁` cuts the constrained epigraph by the

@@ -14,6 +14,8 @@ public import ReasLib.Probability.Process.Filtration
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import ReasLib.Analysis.Convex.Abs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Basic martingale and submartingale lemmas
@@ -111,6 +113,15 @@ universe u v
 variable {ι : Type u} {Ω : Type v} [Preorder ι]
 variable {m0 : MeasurableSpace Ω}
 variable {ℱ : Filtration ι m0} {μ : Measure Ω}
+
+/-- Sampling a martingale along a monotone time map gives a martingale for the reindexed
+filtration and the same measure. -/
+public theorem reindex {κ E : Type*} [Preorder κ] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {X : ι → Ω → E} (hX : Martingale X ℱ μ) (τ : κ → ι) (hτ : Monotone τ) :
+    Martingale (X ∘ τ) (ℱ.reindex τ hτ) μ := by
+  refine ⟨fun j ↦ ?_, fun i j hij ↦ ?_⟩
+  · exact hX.stronglyAdapted (τ j)
+  · exact hX.condExp_ae_eq (hτ hij)
 
 /-- Taking the positive part of a globally convex real function preserves convexity. -/
 private lemma convexOn_posPart_comp {φ : ℝ → ℝ} (hφ : ConvexOn ℝ Set.univ φ) :
@@ -352,6 +363,110 @@ section
 
 variable {Ω : Type v} {m0 : MeasurableSpace Ω}
 variable {𝒢 : Filtration ℕ m0} {μ : Measure Ω} {X : ℕ → Ω → ℝ}
+
+section Centering
+
+open scoped NNReal Topology
+
+variable {ℱ : Filtration ℕ m0}
+
+/-- The centered process subtracts the initial value from each value along the same
+sample path. -/
+@[expose]
+public def centeredProcess (X : ℕ → Ω → ℝ) : ℕ → Ω → ℝ :=
+  fun n ω ↦ X n ω - X 0 ω
+
+/-- The centered process is zero at time zero. -/
+@[simp] public lemma centeredProcess_zero (X : ℕ → Ω → ℝ) :
+    centeredProcess X 0 = 0 := by
+  -- the centering subtracts the initial value from itself at time `0`.
+  ext ω
+  simp [centeredProcess]
+
+/-- Subtracting the initial value preserves each one-step increment. -/
+public lemma centeredProcess_sub_eq (X : ℕ → Ω → ℝ) (n : ℕ) :
+    centeredProcess X (n + 1) - centeredProcess X n = fun ω ↦ X (n + 1) ω - X n ω := by
+  -- the initial offset cancels in the consecutive difference.
+  ext ω
+  simp [centeredProcess]
+
+/-- Subtracting the initial random value of a real martingale gives a martingale for
+the same sigma-finite filtration and measure. -/
+public lemma Martingale.centered [SigmaFiniteFiltration μ ℱ]
+    (hX : Martingale X ℱ μ) :
+    Martingale (centeredProcess X) ℱ μ := by
+  -- subtract the constant path `X 0` from the original martingale.
+  simpa [centeredProcess] using!
+    hX.sub (martingale_const_fun ℱ μ (hX.stronglyMeasurable 0) (hX.integrable 0))
+
+/-- If a real process has increments bounded in absolute value by `R` almost surely,
+its centered value at time `n` is bounded in absolute value by `n * R` almost surely. -/
+public lemma centeredProcess_abs_le_of_bdd_difference
+    {R : ℝ≥0} (hbdd : ∀ᵐ ω ∂μ, ∀ n, |X (n + 1) ω - X n ω| ≤ R) :
+    ∀ n, ∀ᵐ ω ∂μ, |centeredProcess X n ω| ≤ n * R := by
+  intro n
+  induction n with
+  | zero =>
+      -- the centered process vanishes at time `0`.
+      filter_upwards with ω
+      simp [centeredProcess]
+  | succ n ih =>
+      -- the next centered value is the previous one plus one bounded increment.
+      filter_upwards [ih, ae_all_iff.1 hbdd n] with ω hω hnω
+      have habs :
+          |centeredProcess X n ω + (X (n + 1) ω - X n ω)| ≤
+            |centeredProcess X n ω| + |X (n + 1) ω - X n ω| := by
+        refine abs_le.2 ?_
+        constructor <;> linarith [neg_abs_le (centeredProcess X n ω),
+          le_abs_self (centeredProcess X n ω), neg_abs_le (X (n + 1) ω - X n ω),
+          le_abs_self (X (n + 1) ω - X n ω)]
+      calc
+        |centeredProcess X (n + 1) ω|
+            = |centeredProcess X n ω + (X (n + 1) ω - X n ω)| := by
+                simp [centeredProcess]
+        _ ≤ |centeredProcess X n ω| + |X (n + 1) ω - X n ω| := habs
+        _ ≤ n * R + R := add_le_add hω hnω
+        _ ≤ ((n : ℝ) + 1) * R := by
+              nlinarith
+        _ = (((n + 1 : ℕ) : ℝ) * (R : ℝ)) := by
+              norm_num
+
+/-- On a probability space, a real martingale with almost surely uniformly bounded
+increments has square-integrable centered values at each deterministic time. -/
+public lemma Martingale.memLp_two_centered_of_bdd_difference [SigmaFiniteFiltration μ ℱ]
+    [IsProbabilityMeasure μ] (hX : Martingale X ℱ μ)
+    {R : ℝ≥0} (hbdd : ∀ᵐ ω ∂μ, ∀ n, |X (n + 1) ω - X n ω| ≤ R) :
+    ∀ n, MemLp (centeredProcess X n) 2 μ := by
+  intro n
+  let hCentered : Martingale (centeredProcess X) ℱ μ :=
+    hX.centered
+  -- the stagewise deterministic bound from the bounded increments puts the
+  -- centered path into every `Lᵖ`, in particular into `L²`.
+  refine MemLp.of_bound (((hCentered.stronglyMeasurable n).mono (ℱ.le n)).aestronglyMeasurable)
+    (n * R) ?_
+  simpa [Real.norm_eq_abs] using centeredProcess_abs_le_of_bdd_difference (X := X) hbdd n
+
+/-- A real path converges to a finite limit if and only if its centered path does. -/
+public lemma centeredProcess_exists_tendsto_iff (X : ℕ → Ω → ℝ) (ω : Ω) :
+    (∃ c : ℝ, Tendsto (fun n ↦ centeredProcess X n ω) atTop (𝓝 c)) ↔
+      ∃ c : ℝ, Tendsto (fun n ↦ X n ω) atTop (𝓝 c) := by
+  constructor
+  · rintro ⟨c, hc⟩
+    refine ⟨c + X 0 ω, ?_⟩
+    -- add back the constant initial value to recover the original martingale.
+    have hconst : Tendsto (fun _ : ℕ ↦ X 0 ω) atTop (𝓝 (X 0 ω)) := tendsto_const_nhds
+    refine Tendsto.congr' ?_ (hc.add hconst)
+    exact Filter.Eventually.of_forall fun n ↦ by
+      simp [centeredProcess, sub_eq_add_neg, add_left_comm, add_comm]
+  · rintro ⟨c, hc⟩
+    refine ⟨c - X 0 ω, ?_⟩
+    -- subtract the same constant from the limit and from every stage.
+    have hconst : Tendsto (fun _ : ℕ ↦ X 0 ω) atTop (𝓝 (X 0 ω)) := tendsto_const_nhds
+    refine Tendsto.congr' ?_ (hc.sub hconst)
+    exact Filter.Eventually.of_forall fun n ↦ by
+      simp [centeredProcess]
+
+end Centering
 
 /-- If the expectation of a discrete-time supermartingale at time `T` is at least its
 initial expectation, then the conditional expectation of its terminal value given the

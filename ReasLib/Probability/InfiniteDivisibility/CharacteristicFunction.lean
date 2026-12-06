@@ -9,10 +9,10 @@ module
 public import ReasLib.Probability.InfiniteDivisibility
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
-import ReasLib.MeasureTheory.Measure.CharacteristicFunction
+public import ReasLib.MeasureTheory.Measure.CharacteristicFunction
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
 
 /-!
@@ -47,6 +47,40 @@ probability law on `ℝ`. -/
 @[expose] def IsInfinitelyDivisibleCFP (φ : ℝ → ℂ) : Prop :=
   ∀ n : ℕ+, ∃ φn : ℝ → ℂ,
     IsCFP φn ∧ φ = fun t ↦ φn t ^ (n : ℕ)
+
+/-- Every characteristic function on `ℝ` is continuous. -/
+theorem IsCFP.continuous {χ : ℝ → ℂ} (hχ : IsCFP χ) :
+    Continuous χ := by
+  rcases hχ with ⟨μ, rfl⟩
+  -- Proof comment: characteristic functions are globally continuous on `ℝ`.
+  simpa using (MeasureTheory.continuous_charFun (μ := (μ : Measure ℝ)))
+
+/-- Every characteristic function on `ℝ` is normalized by `χ(0)=1`.
+-/
+theorem IsCFP.zero_eq_one {χ : ℝ → ℂ} (hχ : IsCFP χ) :
+    χ 0 = 1 := by
+  rcases hχ with ⟨μ, rfl⟩
+  -- Proof comment: characteristic functions evaluate to the total mass at the origin.
+  simp [MeasureTheory.charFun_zero]
+
+/-- Every characteristic-function value lies in the closed unit disk.
+-/
+theorem IsCFP.norm_le_one {χ : ℝ → ℂ} (hχ : IsCFP χ) (t : ℝ) :
+    ‖χ t‖ ≤ 1 := by
+  rcases hχ with ⟨μ, rfl⟩
+  -- Proof comment: characteristic functions of probability laws have norm at most one.
+  simpa using (MeasureTheory.norm_charFun_le_one (μ := (μ : Measure ℝ)) t)
+
+/-- If `φ` has an exact characteristic-function root of every positive integer order,
+then `φ` is infinitely divisible. -/
+theorem isInfinitelyDivisibleCFP_of_pow_eq {φ : ℝ → ℂ} {φs : ℕ+ → ℝ → ℂ}
+    (hcfp : ∀ n : ℕ+, IsCFP (φs n))
+    (hpow : ∀ n : ℕ+, ∀ t : ℝ, (φs n t) ^ (n : ℕ) = φ t) :
+    IsInfinitelyDivisibleCFP φ := by
+  intro n
+  refine ⟨φs n, hcfp n, ?_⟩
+  funext t
+  exact (hpow n t).symm
 
 namespace MeasureTheory.ProbabilityMeasure
 
@@ -110,49 +144,10 @@ theorem tendsto_charFun_pow_of_eventually_pow_eq
     exact congrFun hn t
   exact Tendsto.congr' hEventually.symm tendsto_const_nhds
 
-/-- The canonical embedding `ℝ → EuclideanSpace ℝ (Fin 1)`. -/
-private noncomputable def realToEuclidean1 : ℝ → EuclideanSpace ℝ (Fin 1) :=
-  fun t ↦ EuclideanSpace.single 0 t
-
-/-- The unique coordinate map `EuclideanSpace ℝ (Fin 1) → ℝ`. -/
-private def euclidean1ToReal : EuclideanSpace ℝ (Fin 1) → ℝ := fun x ↦ x 0
-
-/-- The canonical embedding `ℝ → EuclideanSpace ℝ (Fin 1)` is
-measurable. -/
-private lemma measurable_realToEuclidean1 : Measurable realToEuclidean1 := by
-  have hsingle : Continuous fun t : ℝ ↦ (Pi.single (0 : Fin 1) t : Fin 1 → ℝ) := by
-    refine _root_.continuous_pi ?_
-    intro i
-    fin_cases i
-    simpa using (continuous_id' : Continuous fun t : ℝ ↦ t)
-  change Measurable (WithLp.toLp 2 ∘ fun t : ℝ ↦ (Pi.single (0 : Fin 1) t : Fin 1 → ℝ))
-  exact ((PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 1 => ℝ)).comp hsingle).measurable
-
-/-- The canonical embedding is a.e.-measurable for every real
-measure. -/
-private lemma aemeasurable_realToEuclidean1 (μ : Measure ℝ) :
-    AEMeasurable realToEuclidean1 μ :=
-  measurable_realToEuclidean1.aemeasurable
-
-/-- Pushing a real probability law along `realToEuclidean1` preserves its characteristic
-function after reading the unique coordinate. -/
-private lemma charFun_map_realToEuclidean1 (μ : ProbabilityMeasure ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
-    charFun (μ.map realToEuclidean1 : Measure (EuclideanSpace ℝ (Fin 1))) x =
-      charFun (μ : Measure ℝ) (euclidean1ToReal x) := by
-  change
-    charFun (Measure.map realToEuclidean1 (μ : Measure ℝ)) x =
-      charFun (μ : Measure ℝ) (euclidean1ToReal x)
-  rw [MeasureTheory.charFun_apply, MeasureTheory.charFun_apply_real,
-    MeasureTheory.integral_map (aemeasurable_realToEuclidean1 (μ : Measure ℝ)) (by fun_prop)]
-  apply integral_congr_ae
-  filter_upwards with t
-  have hinner : inner ℝ (EuclideanSpace.single (0 : Fin 1) t) x = euclidean1ToReal x * t := by
-    simpa [euclidean1ToReal, mul_comm] using
-      (EuclideanSpace.inner_single_left (i := (0 : Fin 1)) t x)
-  simp only [realToEuclidean1, hinner, Complex.ofReal_mul]
+end MeasureTheory.ProbabilityMeasure
 
 /-- If `χ` is a CFP, then `t ↦ χ t * conj (χ t)` is again a CFP. -/
-private lemma isCFPMulConj {χ : ℝ → ℂ} (hχ : IsCFP χ) :
+theorem IsCFP.mul_conj {χ : ℝ → ℂ} (hχ : IsCFP χ) :
     IsCFP (fun t ↦ χ t * conj (χ t)) := by
   rcases hχ with ⟨μ, rfl⟩
   let ν : ProbabilityMeasure ℝ :=
@@ -179,19 +174,20 @@ private lemma isCFPMulConj {χ : ℝ → ℂ} (hχ : IsCFP χ) :
 
 /-- The doubled-frequency real-part defect of a CFP on `ℝ` is
 controlled by the standard factor `4` bound. -/
-private lemma oneSubReIsCFPTwoMulLeFourMul {χ : ℝ → ℂ}
+theorem IsCFP.one_sub_re_two_mul_le {χ : ℝ → ℂ}
     (hχ : IsCFP χ) (t : ℝ) :
     1 - Complex.re (χ (2 * t)) ≤ 4 * (1 - Complex.re (χ t)) := by
   rcases hχ with ⟨μ, rfl⟩
-  let ν := μ.map realToEuclidean1
+  let ν := pushRealToEuclidean1 μ
   have hraw :
       1 - Complex.re (charFun (ν : Measure (EuclideanSpace ℝ (Fin 1)))
           ((2 : ℝ) • realToEuclidean1 t)) ≤
         4 * (1 - Complex.re (charFun (ν : Measure (EuclideanSpace ℝ (Fin 1)))
           (realToEuclidean1 t))) := by
-    simpa only [ν, ProbabilityMeasure.toMeasure_map] using
+    simpa only [ν, pushRealToEuclidean1, ProbabilityMeasure.toMeasure_map] using
       (MeasureTheory.one_sub_re_charFun_two_smul_le_four_mul
-        (P := (μ : Measure ℝ)) (X := realToEuclidean1) measurable_realToEuclidean1
+        (P := (μ : Measure ℝ)) (X := realToEuclidean1)
+        EuclideanSpace.Scalar.continuous_realToEuclidean1.measurable
         (realToEuclidean1 t))
   have htwo :
       charFun (ν : Measure (EuclideanSpace ℝ (Fin 1))) ((2 : ℝ) • realToEuclidean1 t) =
@@ -214,14 +210,11 @@ private lemma oneSubReIsCFPTwoMulLeFourMul {χ : ℝ → ℂ}
   rw [htwo, hone] at hraw
   simpa using hraw
 
-end MeasureTheory.ProbabilityMeasure
-
 /-- Doubling the frequency of a real characteristic function increases its squared-modulus
 defect by at most a factor of four. -/
 theorem IsCFP.one_sub_norm_sq_double_le {χ : ℝ → ℂ} (hχ : IsCFP χ) (t : ℝ) :
     1 - ‖χ (2 * t)‖ ^ 2 ≤ 4 * (1 - ‖χ t‖ ^ 2) := by
-  have h := ProbabilityMeasure.oneSubReIsCFPTwoMulLeFourMul
-    (ProbabilityMeasure.isCFPMulConj hχ) t
+  have h := hχ.mul_conj.one_sub_re_two_mul_le t
   simpa only [Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re] using h
 
 /-- Every infinitely divisible characteristic function on `ℝ` comes

@@ -6,7 +6,12 @@ Authors: ReasBook Team
 
 module
 
+public import ReasLib.Analysis.InnerProductSpace.ProdL2
+import ReasLib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Tactic.FieldSimp
+
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Tactic.Ring
 public import ReasLib.LinearAlgebra.Dual.Basis
@@ -15,6 +20,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import ReasLib.Analysis.Seminorm.PiLp
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import ReasLib.Analysis.InnerProductSpace.ClosedBall
 
 /-!
 # Coordinate geometry of real Euclidean spaces
@@ -133,6 +139,13 @@ theorem norm_le_l1Seminorm (v : EuclideanSpace ℝ (Fin n)) :
   refine Real.sqrt_le_iff.mpr ⟨Finset.sum_nonneg fun i _ ↦ norm_nonneg (v i), ?_⟩
   exact Finset.sum_sq_le_sq_sum_of_nonneg (s := Finset.univ)
     (f := fun i : Fin n ↦ ‖v i‖) (fun i _ ↦ norm_nonneg (v i))
+
+/-- The coordinate `ℓ₁` norm tends to `+∞` along the cocompact filter on real Euclidean space. -/
+theorem tendsto_l1Norm_cocompact_atTop :
+    Filter.Tendsto (l1Norm : EuclideanSpace ℝ (Fin n) → ℝ)
+      (Filter.cocompact (EuclideanSpace ℝ (Fin n))) Filter.atTop := by
+  refine Filter.tendsto_atTop_mono (fun c ↦ ?_) tendsto_norm_cocompact_atTop
+  exact norm_le_l1Seminorm c
 
 /-- The coordinate `ℓ₁` seminorm is a norm on `ℝⁿ`. -/
 instance l1Seminorm_isNorm (n : ℕ) : Seminorm.IsNorm (l1Seminorm n) :=
@@ -291,6 +304,53 @@ lemma EuclideanSpace.inner_toEuclidean_eq_dotProduct
         ((EuclideanSpace.equiv (Fin n) ℝ).symm y) =
       x ⬝ᵥ y := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
+
+namespace EuclideanSpace
+
+/-- The square root of the self-dot product is the norm of the corresponding Euclidean vector. -/
+theorem sqrt_dotProduct_self_eq_norm {n : ℕ} (x : Fin n → ℝ) :
+    Real.sqrt (dotProduct x x) =
+      ‖((EuclideanSpace.equiv (Fin n) ℝ).symm x : EuclideanSpace ℝ (Fin n))‖ := by
+  rw [← inner_toEuclidean_eq_dotProduct x x]
+  exact (norm_eq_sqrt_real_inner _).symm
+
+/-- Cauchy–Schwarz for the dot product of finite real coordinate vectors. -/
+theorem dotProduct_le_sqrt_mul_sqrt {n : ℕ} (x y : Fin n → ℝ) :
+    dotProduct x y ≤ Real.sqrt (dotProduct x x) * Real.sqrt (dotProduct y y) := by
+  simpa only [dotProduct, pow_two] using Real.sum_mul_le_sqrt_mul_sqrt Finset.univ x y
+
+/-- The dot product with a vector in the Euclidean unit ball is bounded above by the Euclidean
+norm of the direction vector. -/
+theorem dotProduct_le_sqrt_of_mem_unitBall {n : ℕ} (x y : Fin n → ℝ)
+    (hy : Real.sqrt (dotProduct y y) ≤ 1) :
+    dotProduct x y ≤ Real.sqrt (dotProduct x x) :=
+  (dotProduct_le_sqrt_mul_sqrt x y).trans (mul_le_of_le_one_right (Real.sqrt_nonneg _) hy)
+
+/-- Over the Euclidean unit ball, the dot product in direction `x` attains the Euclidean norm of
+`x` at the normalized vector, with the zero vector serving when `x = 0`. -/
+theorem exists_dotProduct_eq_sqrt_on_unitBall {n : ℕ} (x : Fin n → ℝ) :
+    ∃ y : Fin n → ℝ, Real.sqrt (dotProduct y y) ≤ 1 ∧
+      dotProduct x y = Real.sqrt (dotProduct x x) := by
+  by_cases hx : x = 0
+  · subst x
+    exact ⟨0, by simp, by simp⟩
+  · let e := EuclideanSpace.equiv (Fin n) ℝ
+    let u := e.symm x
+    have hu : u ≠ 0 := by
+      intro h
+      apply hx
+      simpa only [u, e.apply_symm_apply, map_zero] using congrArg e h
+    let y := e (NormedSpace.normalize u)
+    have hy : e.symm y = NormedSpace.normalize u := e.symm_apply_apply _
+    refine ⟨y, ?_, ?_⟩
+    · rw [sqrt_dotProduct_self_eq_norm]
+      change ‖e.symm y‖ ≤ 1
+      rw [hy, NormedSpace.norm_normalize hu]
+    · rw [← inner_toEuclidean_eq_dotProduct x y, sqrt_dotProduct_self_eq_norm]
+      change inner ℝ u (e.symm y) = ‖u‖
+      rw [hy, real_inner_normalize_right]
+
+end EuclideanSpace
 
 /-- In the canonical Euclidean realization of `ℝ^n`, orthogonality to a subspace is equivalent to
 vanishing dot product on each vector of that subspace. -/
@@ -630,3 +690,98 @@ lemma Matrix.transpose_apply_weights
       simp [Matrix.mulVec_transpose]
     _ = toLp 2 (∑ i : Fin m, coeff i • A i) := by
       rw [Matrix.vecMul_eq_sum]
+
+/-- The Euclidean unit ball on real coordinates is cut out by the bound on
+the square root of the self-dot product. -/
+@[expose] def piEuclideanUnitBall (n : ℕ) : Set (Fin n → ℝ) :=
+  {x | Real.sqrt (dotProduct x x) ≤ (1 : ℝ)}
+
+/-- Every vector can be written as its Euclidean norm times a unit-ball vector. -/
+lemma exists_unitBall_smul_eq {n : ℕ} (x : Fin n → ℝ) :
+    ∃ y ∈ piEuclideanUnitBall n, x = Real.sqrt (dotProduct x x) • y := by
+  by_cases hx : x = 0
+  · refine ⟨0, ?_, ?_⟩
+    · simp [piEuclideanUnitBall]
+    · simp [hx]
+  · set r : ℝ := Real.sqrt (dotProduct x x)
+    have hr0 : 0 ≤ r := Real.sqrt_nonneg _
+    have hrne : r ≠ 0 := by
+      intro hr0'
+      have hzero : dotProduct x x = 0 := by
+        have hsqrt : Real.sqrt (dotProduct x x) = 0 := by simpa [r] using hr0'
+        have hnonneg : 0 ≤ dotProduct x x := dotProduct_self_nonneg (v := x)
+        exact (Real.sqrt_eq_zero hnonneg).1 hsqrt
+      exact hx ((dotProduct_self_eq_zero (v := x)).1 hzero)
+    refine ⟨(r⁻¹) • x, ?_, ?_⟩
+    · have hdot :
+          dotProduct ((r⁻¹) • x) ((r⁻¹) • x) =
+            (r⁻¹) * (r⁻¹) * dotProduct x x := by
+        simp [dotProduct_smul, smul_eq_mul, mul_comm, mul_left_comm]
+      have hrr : r * r = dotProduct x x := by
+        have hrr := Real.mul_self_sqrt (dotProduct_self_nonneg (v := x))
+        simpa [r] using hrr
+      have hdot' : dotProduct ((r⁻¹) • x) ((r⁻¹) • x) ≤ (1 : ℝ) := by
+        have : (r⁻¹) * (r⁻¹) * dotProduct x x = (1 : ℝ) := by
+          calc
+            (r⁻¹) * (r⁻¹) * dotProduct x x
+                = (r⁻¹) * (r⁻¹) * (r * r) := by simp [hrr]
+            _ = (1 : ℝ) := by
+              field_simp [hrne]
+        simp [hdot, this]
+      have hsqrt :
+          Real.sqrt (dotProduct ((r⁻¹) • x) ((r⁻¹) • x)) ≤ (1 : ℝ) := by
+        refine (Real.sqrt_le_iff).2 ?_
+        refine ⟨by norm_num, ?_⟩
+        simpa using hdot'
+      simpa [piEuclideanUnitBall] using hsqrt
+    · simp [r, smul_smul, hrne]
+
+/-- The Euclidean unit ball is absorbing. -/
+lemma piEuclideanUnitBall_absorbing {n : ℕ} :
+    ∀ x : Fin n → ℝ, ∃ r : ℝ, 0 ≤ r ∧ ∃ y ∈ piEuclideanUnitBall n, x = r • y := by
+  intro x
+  rcases exists_unitBall_smul_eq (n := n) x with ⟨y, hyB, hxy⟩
+  refine ⟨Real.sqrt (dotProduct x x), Real.sqrt_nonneg _, y, hyB, hxy⟩
+
+/-- The coordinate equivalence unwraps the L² product of Euclidean space and
+the real line to a pair of raw coordinates and a real number. -/
+@[expose] noncomputable def eH_transport_to_H2 (n : ℕ) :
+    WithLp 2 (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] ((Fin n → ℝ) × ℝ) :=
+  (WithLp.prodContinuousLinearEquiv 2 ℝ (EuclideanSpace ℝ (Fin n)) ℝ).trans
+    (ContinuousLinearEquiv.prodCongr (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ))
+      (ContinuousLinearEquiv.refl ℝ ℝ))
+
+/-- The coordinate equivalence unwraps the Euclidean factor and preserves the real factor. -/
+theorem eH_transport_to_H2_apply {n : ℕ}
+    (p : WithLp 2 (EuclideanSpace ℝ (Fin n) × ℝ)) :
+    eH_transport_to_H2 n p = (WithLp.ofLp (WithLp.ofLp p).1, (WithLp.ofLp p).2) := rfl
+
+/-- The inverse coordinate equivalence wraps the Euclidean coordinates and then the pair. -/
+lemma eH_transport_to_H2_symm_apply {n : ℕ} (x : Fin n → ℝ) (r : ℝ) :
+    let eH := eH_transport_to_H2 n
+    eH.symm (x, r) = WithLp.toLp 2 (WithLp.toLp 2 x, r) := by
+  simp [eH_transport_to_H2, ContinuousLinearEquiv.symm_trans_apply,
+    ContinuousLinearEquiv.prodCongr_symm, ContinuousLinearEquiv.prodCongr_apply,
+    PiLp.coe_symm_continuousLinearEquiv, WithLp.prodContinuousLinearEquiv_symm_apply]
+
+/-- After coordinate transport, reflecting the Euclidean factor negates the dot product
+while leaving the product of the real coordinates unchanged. -/
+lemma inner_eH_symm_signflip {n : ℕ} (x xStar : Fin n → ℝ) (r μ : ℝ) :
+    inner (𝕜 := ℝ) ((eH_transport_to_H2 n).symm (x, r))
+        ((fun p : WithLp 2 (EuclideanSpace ℝ (Fin n) × ℝ) =>
+          WithLp.toLp 2 (- (WithLp.ofLp p).1, (WithLp.ofLp p).2))
+          ((eH_transport_to_H2 n).symm (xStar, μ))) =
+      - dotProduct x xStar + r * μ := by
+  classical
+  let H₂ := WithLp 2 (EuclideanSpace ℝ (Fin n) × ℝ)
+  let σ₂ : H₂ → H₂ := fun p => WithLp.toLp 2 (- (WithLp.ofLp p).1, (WithLp.ofLp p).2)
+  have hx : (eH_transport_to_H2 n).symm (x, r) =
+      WithLp.toLp 2 (WithLp.toLp 2 x, r) := by
+    simpa using (eH_transport_to_H2_symm_apply (n := n) (x := x) (r := r))
+  have hxStar : (eH_transport_to_H2 n).symm (xStar, μ) =
+      WithLp.toLp 2 (WithLp.toLp 2 xStar, μ) := by
+    simpa using (eH_transport_to_H2_symm_apply (n := n) (x := xStar) (r := μ))
+  have hdot :
+      inner (𝕜 := ℝ) (WithLp.toLp 2 x) (WithLp.toLp 2 xStar) = dotProduct x xStar := by
+    simpa using (EuclideanSpace.inner_toEuclidean_eq_dotProduct x xStar)
+  simp [hx, hxStar, WithLp.prod_inner_apply, inner_neg_right, hdot, add_comm, mul_comm]

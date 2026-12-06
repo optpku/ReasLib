@@ -11,6 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.Normed.Lp.PiLp
 import Mathlib.Tactic.Ext
 import Mathlib.Tactic.FinCases
+public import ReasLib.Algebra.Group.BlockUpdate
 
 /-!
 # Coordinate sums and squared distances in finite ℓ² products
@@ -273,3 +274,18 @@ theorem one_dimensional_total_variation_double_tail_norm_sq_split
       simp [sub_eq_add_neg, pow_two, add_assoc, add_comm]
 
 end
+
+/-- Updating one block by a displacement adds its dual representative to the sum of the dual
+representatives of the blocks. -/
+theorem sumDual_blockCoordinateUpdate
+    {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (w : ι → E) (i : ι) (d : E) :
+    (∑ j, (InnerProductSpace.toDualMap ℝ E (block_coordinate_update w i d j) :
+        Module.Dual ℝ E)) =
+      (InnerProductSpace.toDualMap ℝ E d : Module.Dual ℝ E) +
+        ∑ j, (InnerProductSpace.toDualMap ℝ E (w j) : Module.Dual ℝ E) := by
+  ext z
+  simp only [LinearMap.sum_apply, LinearMap.add_apply]
+  change (∑ j, inner ℝ (block_coordinate_update w i d j) z) =
+    inner ℝ d z + ∑ j, inner ℝ (w j) z
+  rw [← sum_inner, ← sum_inner, sum_block_coordinate_update, inner_add_left, add_comm]

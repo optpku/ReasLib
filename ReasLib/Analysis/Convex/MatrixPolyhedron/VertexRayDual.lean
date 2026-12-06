@@ -105,38 +105,6 @@ private lemma nonempty_of_affineSpan_eq_top
   rw [Set.not_nonempty_iff_eq_empty] at hP
   simp [hP] at hfull
 
-/-- If a linear inequality is bounded above by `β` at a point `x` and at
-every recession translate `x + a • r`, then the ray contribution `α · r` is nonpositive. -/
-private lemma dotProduct_nonpos_of_bound_at_point_and_translate
-    {n : ℕ}
-    {P : Set (Fin n → ℝ)}
-    {α r : Fin n → ℝ}
-    {β : ℝ}
-    (hP_nonempty : P.Nonempty)
-    (hvalid : is_valid_inequality P α β)
-    (hr : r ∈ recessionCone ℝ P) :
-    α ⬝ᵥ r ≤ 0 := by
-  obtain ⟨x0, hx0P⟩ := hP_nonempty
-  rw [mem_recessionCone_iff] at hr
-  -- If the recession slope were positive, a long enough recession step would violate validity.
-  by_contra hnot
-  have hslope_pos : 0 < α ⬝ᵥ r := lt_of_not_ge hnot
-  let a : ℝ := (β - α ⬝ᵥ x0 + 1) / (α ⬝ᵥ r)
-  have ha_nonneg : 0 ≤ a := by
-    dsimp [a]
-    have hx0_valid : α ⬝ᵥ x0 ≤ β := (is_valid_inequality_iff.mp hvalid) hx0P
-    refine div_nonneg ?_ hslope_pos.le
-    linarith
-  have hxa : x0 + a • r ∈ P := hr hx0P a ha_nonneg
-  have hvalid_a : α ⬝ᵥ (x0 + a • r) ≤ β := (is_valid_inequality_iff.mp hvalid) hxa
-  have hdot : α ⬝ᵥ (x0 + a • r) = α ⬝ᵥ x0 + a * (α ⬝ᵥ r) := by
-    simp [dotProduct_add, dotProduct_smul]
-  have ha_mul : a * (α ⬝ᵥ r) = β - α ⬝ᵥ x0 + 1 := by
-    dsimp [a]
-    field_simp [hslope_pos.ne']
-  rw [hdot, ha_mul] at hvalid_a
-  linarith
-
 /-- A valid inequality of a full-dimensional set satisfies the bounds at its listed
 extreme points and has nonpositive slope on each listed extreme recession ray. -/
 lemma mem_vertexRayDualCone_of_validInequality
@@ -168,7 +136,7 @@ lemma mem_vertexRayDualCone_of_validInequality
     have hray_mem_recession : Rᵀ j ∈ recessionCone ℝ P := by
       exact (hrays j).isExtremeRay.mem
     have hray_nonpos : α ⬝ᵥ Rᵀ j ≤ 0 := by
-      exact dotProduct_nonpos_of_bound_at_point_and_translate hP_nonempty hvalid hray_mem_recession
+      exact validIneq_nonpositive_on_recessionCone hP_nonempty hvalid hray_mem_recession
     simpa [Matrix.vecMul, dotProduct] using hray_nonpos
 
 /-- Every pair in `vertexRayDualCone V R` defines a valid inequality

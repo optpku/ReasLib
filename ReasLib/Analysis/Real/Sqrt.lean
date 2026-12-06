@@ -93,6 +93,51 @@ public lemma scalarBarrierObjective_eq_optimizer (d : ℝ) :
   field_simp [ht_ne]
   simpa [pow_two, add_comm] using ht_sq.symm
 
+namespace Real
+
+/-- For a nonnegative radius `a` and `|x| ≤ a`, the semicircle objective
+`x * s + √(a² - x²)` is bounded by `a * √(1 + s²)` for every real slope `s`. -/
+theorem semicircleObjective_le {a x s : ℝ} (ha : 0 ≤ a) (hx : |x| ≤ a) :
+    x * s + Real.sqrt (a ^ 2 - x ^ 2) ≤ a * Real.sqrt (1 + s ^ 2) := by
+  rcases ha.eq_or_lt with rfl | ha_pos
+  · have hx_zero : x = 0 := abs_eq_zero.mp (le_antisymm hx (abs_nonneg x))
+    simp [hx_zero]
+  · have hscaled := scalarBarrierObjective_le |s| (|x| / a) (abs_nonneg s)
+      (div_nonneg (abs_nonneg x) ha_pos.le) ((div_le_one ha_pos).2 hx)
+    have hrad : a ^ 2 - x ^ 2 = a ^ 2 * (1 - (|x| / a) ^ 2) := by
+      rw [div_pow, sq_abs]
+      field_simp [ha_pos.ne']
+    have hprod : a * (|x| / a * |s|) = |x| * |s| := by
+      field_simp [ha_pos.ne']
+    calc
+      x * s + Real.sqrt (a ^ 2 - x ^ 2) ≤ |x| * |s| + Real.sqrt (a ^ 2 - x ^ 2) :=
+        add_le_add (by simpa only [abs_mul] using le_abs_self (x * s)) le_rfl
+      _ = a * (|x| / a * |s| + Real.sqrt (1 - (|x| / a) ^ 2)) := by
+        rw [hrad, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha_pos.le, mul_add, hprod]
+      _ ≤ a * Real.sqrt (1 + s ^ 2) := by
+        simpa only [sq_abs, add_comm] using mul_le_mul_of_nonneg_left hscaled ha_pos.le
+
+/-- For a nonnegative radius `a` and any real slope `s`, the point
+`a * s / √(1 + s²)` lies in `[-a, a]` and attains `a * √(1 + s²)` in the semicircle objective. -/
+theorem exists_semicircleObjective_eq (a s : ℝ) (ha : 0 ≤ a) :
+    ∃ x : ℝ, |x| ≤ a ∧ x * s + Real.sqrt (a ^ 2 - x ^ 2) = a * Real.sqrt (1 + s ^ 2) := by
+  let t := Real.sqrt (1 + s ^ 2)
+  have ht : 0 < t := Real.sqrt_pos.2 (by positivity)
+  have hs : |s| ≤ t := Real.abs_le_sqrt (by linarith)
+  refine ⟨a * (s / t), ?_, ?_⟩
+  · rw [abs_mul, abs_of_nonneg ha, abs_div, abs_of_pos ht]
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left ((div_le_one ht).2 hs) ha
+  · have hrad : a ^ 2 - (a * (s / t)) ^ 2 = a ^ 2 * (1 - (s / t) ^ 2) := by ring
+    have hunit : s / t * s + Real.sqrt (1 - (s / t) ^ 2) = t := by
+      simpa only [t, add_comm] using scalarBarrierObjective_eq_optimizer s
+    rw [hrad, Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha]
+    calc
+      a * (s / t) * s + a * Real.sqrt (1 - (s / t) ^ 2) =
+          a * (s / t * s + Real.sqrt (1 - (s / t) ^ 2)) := by rw [mul_add, mul_assoc]
+      _ = a * t := by rw [hunit]
+
+end Real
+
 /-- For positive λ and x, the radical `(-1 + √(1 + 12 λ x)) / (6 λ)` satisfies `3 λ r² + r - x = 0`. -/
 theorem nonnegative_cubic_candidate_root_eq
     (lam x : ℝ) (hlam : 0 < lam) (hx : 0 < x) :

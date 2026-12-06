@@ -28,7 +28,7 @@ the general vector-space structure.
 public section
 
 /-- A real-valued function is affine on a set if it agrees there with an affine map. -/
-def AffineOnSet
+@[expose, reducible] def AffineOnSet
     (X : Type*) [AddCommGroup X] [Module ℝ X]
     (C : Set X) (f : X → ℝ) : Prop :=
   ∃ a : X →ᵃ[ℝ] ℝ, Set.EqOn f a C
@@ -48,9 +48,8 @@ structure OrdinaryConvexProgram
   g_convexOn : ∀ i, ConvexOn ℝ C (g i)
   h_affineOn : ∀ j, AffineOnSet X C (h j)
 
-/-- The book's coordinate presentation of an ordinary convex program on `ℝⁿ`, with `r`
-inequality constraints and `m-r` equality constraints. This wrapper keeps the textbook indexing
-convention while the canonical semantic core is `OrdinaryConvexProgram`. -/
+/-- An ordinary convex program on `ℝⁿ` with `r` inequality constraints and `m - r`
+equality constraints, where `r ≤ m`. -/
 structure BookOrdinaryConvexProgram (n m r : ℕ) where
   constraintSet : Set (Fin n → ℝ)
   objective : (Fin n → ℝ) → ℝ
@@ -64,8 +63,9 @@ structure BookOrdinaryConvexProgram (n m r : ℕ) where
   equalityConstraint_affineOn :
     ∀ i : Fin (m - r), AffineOnSet (Fin n → ℝ) constraintSet (equalityConstraint i)
 
-/-- The canonical ordinary-convex-program core attached to the book's coordinate presentation. -/
-def BookOrdinaryConvexProgram.asOrdinaryConvexProgram {n m r : ℕ}
+/-- View a coordinate convex program as an ordinary convex program with separate inequality and
+equality index types. -/
+@[expose] def BookOrdinaryConvexProgram.asOrdinaryConvexProgram {n m r : ℕ}
     (P : BookOrdinaryConvexProgram n m r) :
     OrdinaryConvexProgram (Fin n → ℝ) (Fin r) (Fin (m - r)) where
   C := P.constraintSet

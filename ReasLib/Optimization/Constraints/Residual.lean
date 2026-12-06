@@ -104,6 +104,46 @@ theorem ereal_positive_part_constraint_vector_norm_le
   nlinarith [hSq, norm_nonneg (ereal_positive_part_constraint_vector g x),
     norm_nonneg (ereal_constraint_vector g x)]
 
+/-- The affine linearized constraint vector `c + Aᵀ d`. -/
+def linearizedResidual
+    (c : EuclideanSpace ℝ (Fin m)) (A : Matrix (Fin n) (Fin m) ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin m) :=
+  c + Matrix.toEuclideanLin A.transpose d
+
+/-- The whole affine residual vector is the sum of the residual `c` and the
+Jacobian-transpose action `Aᵀ d`. -/
+theorem linearizedResidual_eq
+    (c : EuclideanSpace ℝ (Fin m)) (A : Matrix (Fin n) (Fin m) ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) :
+    linearizedResidual c A d = c + Matrix.toEuclideanLin A.transpose d :=
+  rfl
+
+/-- Each coordinate of the affine residual is the corresponding sum in `c + Aᵀ d`. -/
+@[simp] theorem linearizedResidual_apply
+    (c : EuclideanSpace ℝ (Fin m)) (A : Matrix (Fin n) (Fin m) ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) (i : Fin m) :
+    linearizedResidual c A d i = c i + (Matrix.toEuclideanLin A.transpose d) i :=
+  rfl
+
+/-- Scaling both the residual vector and the step scales the affine residual by the same factor. -/
+theorem linearizedResidual_smul
+    (ck : EuclideanSpace ℝ (Fin m)) (Ak : Matrix (Fin n) (Fin m) ℝ) (θ : ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) :
+    linearizedResidual (θ • ck) Ak (θ • d) =
+      θ • linearizedResidual ck Ak d := by
+  simp only [linearizedResidual, map_smul, smul_add]
+
+/-- For nonzero `θ`, dividing the step by `θ` in the unscaled system divides the scaled affine
+residual by `θ`. -/
+theorem linearizedResidual_inv_smul
+    (ck : EuclideanSpace ℝ (Fin m)) (Ak : Matrix (Fin n) (Fin m) ℝ) (θ : ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) (hθ : θ ≠ 0) :
+    linearizedResidual ck Ak (θ⁻¹ • d) =
+      θ⁻¹ • linearizedResidual (θ • ck) Ak d := by
+  have hc : θ⁻¹ • (θ • ck) = ck := by
+    rw [smul_smul, inv_mul_cancel₀ hθ, one_smul]
+  simpa only [hc] using (linearizedResidual_smul (θ • ck) Ak θ⁻¹ d)
+
 end
 end ReasLib.Optimization.Constraints
 

@@ -4,10 +4,10 @@ module
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@5bf5af722d85bd5c98368c41c4066124a15e8fd3:ReasBook/Papers/TR_LALM_theory/README.md (formalization contributor).
 -/
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.StoppedAttempt
+public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedRecord
 
 /-!
 # Finite observables for stopped corrected LALM attempts
@@ -56,16 +56,6 @@ variable {confidence : ℝ} {K : ℕ}
 variable {X : Set (EuclideanSpace ℝ (Fin n))}
 variable {Q B b : ℕ+}
 
-/-- The finite-horizon record type for a stopped scheduled attempt. It contains all
-latent samples in each of the `K` rows, primal and multiplier paths through index
-`K`, and base steps at indices below `K`. -/
-abbrev stoppedAttemptFiniteObservableType
-    (Ξ : Type u) (n m K : ℕ) :=
-  (Fin K → ℕ → Ξ) ×
-    (Fin (K + 1) → EuclideanSpace ℝ (Fin n)) ×
-      (Fin (K + 1) → EuclideanSpace ℝ (Fin m)) ×
-        (Fin K → EuclideanSpace ℝ (Fin n))
-
 /-- The finite-horizon observable records every latent sample in each in-horizon
 row, the stopped primal and multiplier paths through the terminal index, and the
 in-horizon base steps. -/
@@ -101,13 +91,6 @@ theorem stoppedAttemptFiniteObservable_multiplier
       StoppedAttempt.multiplier attempt k ω := by
   unfold stoppedAttemptFiniteObservable
   simp only [Fin.ofNat_eq_cast, Fin.val_natCast, Nat.mod_eq_of_lt hk]
-
-/-- A record succeeds when its primal coordinates at indices `1` through `K`
-lie in `X`. Membership depends only on those primal coordinates. -/
-def successRecord
-    (K : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))) :
-    Set (stoppedAttemptFiniteObservableType Ξ n m K) :=
-  {z | ∀ k : Fin K, z.2.1 k.succ ∈ X}
 
 omit [MeasurableSpace Ξ] in
 /-- Membership in a finite success record means that
@@ -157,6 +140,21 @@ theorem measurableSet_successRecord
   rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun k ↦
     hX.preimage ((measurable_pi_apply k.succ).comp measurable_snd.fst)
+
+namespace StoppedAttemptAnalysis
+
+/-- A sample's finite stopped-attempt observable lies in the success record
+exactly when the attempt stays active through the horizon on that sample. -/
+theorem finiteObservable_mem_successRecord_iff
+    (attempt : StoppedAttempt h oracle ℙ x₀ multiplier₀ params Q B b
+      confidence K X) (ω : Ω) :
+    stoppedAttemptFiniteObservable attempt ω ∈
+        successRecord (Ξ := Ξ) (n := n) (m := m) K X ↔
+      ω ∈ successEvent attempt := by
+  rw [stoppedAttemptFiniteObservable_mem_successRecord_iff,
+    successEvent_eq_stoppedAttempt]
+
+end StoppedAttemptAnalysis
 
 /-- The finite stopped-attempt observable is measurable in the
 underlying probability space. -/

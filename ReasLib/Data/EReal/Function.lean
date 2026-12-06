@@ -45,6 +45,11 @@ namespace Function
 
 variable {E : Type u}
 
+/-- A pointwise nonnegative extended-real-valued function never takes the value `⊥`. -/
+theorem forall_ne_bot_of_nonneg {f : E → EReal} (hf : ∀ x, 0 ≤ f x) :
+    ∀ x, f x ≠ ⊥ :=
+  fun x ↦ ne_bot_of_gt (EReal.bot_lt_zero.trans_le (hf x))
+
 /-- The canonical extended-real-valued lift of a real-valued potential. -/
 abbrev toEReal (ω : E → ℝ) : E → EReal :=
   Real.toEReal ∘ ω
@@ -204,6 +209,15 @@ def strictRealSublevelSet (f : X → EReal) (a : ℝ) : Set X :=
 @[simp] theorem mem_strictRealSublevelSet {f : X → EReal} {a : ℝ} {x : X} :
     x ∈ strictRealSublevelSet f a ↔ f x < (a : EReal) :=
   Iff.rfl
+
+/-- The strict negative sublevel set of an extended-real-valued function is contained in its
+nonpositive sublevel set. -/
+theorem strictRealSublevelSet_zero_subset_realSublevelSet (f : X → EReal) :
+    strictRealSublevelSet f 0 ⊆ realSublevelSet f 0 := by
+  intro x hx
+  rw [mem_strictRealSublevelSet] at hx
+  rw [mem_realSublevelSet]
+  exact le_of_lt hx
 
 /-- The real-height epigraph is the preimage of the canonical `EReal` epigraph under the
 height inclusion `ℝ → EReal`. -/

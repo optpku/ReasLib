@@ -125,3 +125,240 @@ theorem regularizedLeastSquaresHessian_apply (n : ℕ) (K : Matrix (Fin n) (Fin 
       K.transpose * K + α • (1 : Matrix (Fin n) (Fin n) ℝ) := rfl
 
 end Matrix
+
+section
+
+open scoped BigOperators
+
+variable {n m : ℕ}
+
+/-- For a residual map `r : ℝ^n → ℝ^m`, the nonlinear
+least-squares objective is `x ↦ (1 / 2) * r(x)ᵀ r(x)`. -/
+def nonlinearLeastSquaresObjective
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  (1 / 2 : ℝ) *
+    dotProduct (EuclideanSpace.equiv (Fin m) ℝ (r x)) (EuclideanSpace.equiv (Fin m) ℝ (r x))
+
+/-- The nonlinear least-squares objective is the half sum of squared residual coordinates. -/
+theorem nonlinearLeastSquaresObjective_eq_half_sum
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    nonlinearLeastSquaresObjective r x =
+      (1 / 2 : ℝ) * ∑ i : Fin m, (EuclideanSpace.equiv (Fin m) ℝ (r x) i) ^ (2 : ℕ) := by
+  simp [nonlinearLeastSquaresObjective, dotProduct, pow_two]
+
+/-- Canonical norm-square form of the nonlinear least-squares objective
+`x ↦ (1 / 2) * ‖r(x)‖²`. -/
+theorem nonlinearLeastSquaresObjective_eq_half_norm_sq
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    nonlinearLeastSquaresObjective r x = ((1 : ℝ) / 2) * ‖r x‖ ^ (2 : ℕ) := by
+  calc
+    nonlinearLeastSquaresObjective r x
+        = (1 / 2 : ℝ) * ∑ i : Fin m, (EuclideanSpace.equiv (Fin m) ℝ (r x) i) ^ (2 : ℕ) :=
+          nonlinearLeastSquaresObjective_eq_half_sum r x
+    _ = ((1 : ℝ) / 2) * ‖r x‖ ^ (2 : ℕ) := by
+      simpa using
+        congrArg (fun t : ℝ ↦ ((1 : ℝ) / 2) * t) (EuclideanSpace.real_norm_sq_eq (r x)).symm
+
+/-- If the residual vanishes at `xStar`, then `xStar` is a global minimizer of the canonical
+nonlinear least-squares objective on the whole space. -/
+theorem nonlinearLeastSquaresObjective_isMinOn_univ_of_residual_eq_zero
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (xStar : EuclideanSpace ℝ (Fin n)) (hResidualZero : r xStar = 0) :
+    IsMinOn (nonlinearLeastSquaresObjective r) Set.univ xStar := by
+  rw [isMinOn_univ_iff]
+  intro x
+  have hxStar :
+      nonlinearLeastSquaresObjective r xStar = 0 := by
+    simp [nonlinearLeastSquaresObjective_eq_half_norm_sq, hResidualZero]
+  have hnonneg : 0 ≤ nonlinearLeastSquaresObjective r x := by
+    rw [nonlinearLeastSquaresObjective_eq_half_norm_sq]
+    positivity
+  simpa [hxStar] using hnonneg
+
+/-- If the residual map `r` is `Cⁿ`, then the nonlinear least-squares objective
+`nonlinearLeastSquaresObjective r` is also `Cⁿ`. -/
+theorem ContDiff.nonlinearLeastSquaresObjective
+    {k : WithTop ℕ∞} {r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)} (hr : ContDiff ℝ k r) :
+    ContDiff ℝ k (_root_.nonlinearLeastSquaresObjective r) := by
+  rw [contDiff_iff_contDiffAt]
+  intro x
+  exact ((contDiff_const.mul (hr.norm_sq (𝕜 := ℝ))).contDiffAt).congr_of_eventuallyEq
+    (Filter.Eventually.of_forall fun y ↦
+      _root_.nonlinearLeastSquaresObjective_eq_half_norm_sq r y)
+
+/-- The nonlinear residual system holds at `x` when `r_i(x) = 0` for every coordinate `i`. -/
+def solvesResidualSystem
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : Prop :=
+  ∀ i : Fin m, EuclideanSpace.equiv (Fin m) ℝ (r x) i = 0
+
+/-- The residual system holds exactly when the residual coordinate function is zero. -/
+theorem solvesResidualSystem_iff_residualCoords_eq_zero
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    solvesResidualSystem r x ↔ EuclideanSpace.equiv (Fin m) ℝ (r x) = 0 := by
+  constructor
+  · intro h
+    ext i
+    exact h i
+  · intro h i
+    simpa using congrFun h i
+
+/-- Solving the residual system is equivalent to the residual vector being zero. -/
+theorem solvesResidualSystem_iff_residual_eq_zero
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    solvesResidualSystem r x ↔ r x = 0 := by
+  rw [solvesResidualSystem_iff_residualCoords_eq_zero]
+  constructor
+  · intro h
+    apply (EuclideanSpace.equiv (Fin m) ℝ).injective
+    simpa using h
+  · intro h
+    simp [h]
+
+/-- In the data-fitting model with samples
+`(t i, y i)`, the residual coordinates are `φ (t_i) x - y_i`. -/
+def fittingResidual (φ : ℝ → EuclideanSpace ℝ (Fin n) → ℝ) (t y : Fin m → ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin m) :=
+  (EuclideanSpace.equiv (Fin m) ℝ).symm fun i ↦ φ (t i) x - y i
+
+/-- The coordinates of `fittingResidual φ t y x` are exactly the fitting errors
+`φ (t_i) x - y_i`. -/
+theorem fittingResidual_apply
+    (φ : ℝ → EuclideanSpace ℝ (Fin n) → ℝ) (t y : Fin m → ℝ)
+    (x : EuclideanSpace ℝ (Fin n)) (i : Fin m) :
+    EuclideanSpace.equiv (Fin m) ℝ (fittingResidual φ t y x) i = φ (t i) x - y i := by
+  simp [fittingResidual]
+
+end
+
+section
+
+open Matrix
+open scoped BigOperators
+
+variable {m n : ℕ}
+
+/-- The Jacobian matrix `J(x)` of the residual map `r` is the matrix of its Fréchet
+derivative at `x` in the standard Euclidean bases. -/
+abbrev residualJacobianMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin m) (Fin n) ℝ :=
+  LinearMap.toMatrix
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    (EuclideanSpace.basisFun (Fin m) ℝ).toBasis
+    (fderiv ℝ r x).toLinearMap
+
+/-- The residual Jacobian in standard Euclidean coordinates acts on a vector as the
+Fréchet derivative of the residual map at the base point. -/
+theorem residualJacobianMatrix_apply_eq_fderiv
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x v : EuclideanSpace ℝ (Fin n)) :
+    (residualJacobianMatrix r x).toEuclideanLin v = fderiv ℝ r x v := by
+  rw [Matrix.toEuclideanLin_eq_toLin_orthonormal, residualJacobianMatrix, Matrix.toLin_toMatrix]
+  rfl
+
+/-- The gradient formula for the half-squared least-squares objective gives the Euclidean
+vector `J(x)ᵀ r(x)` by applying the transposed residual Jacobian to the residual. -/
+def leastSquaresGradient
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=
+  ((residualJacobianMatrix r x)ᵀ).toEuclideanLin (r x)
+
+/-- The least-squares gradient is the Euclidean vector with coordinates
+`J(x)ᵀ.mulVec (r x).ofLp`. -/
+theorem leastSquaresGradient_eq_toLp_mulVec
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    leastSquaresGradient r x =
+      WithLp.toLp 2 (((residualJacobianMatrix r x)ᵀ).mulVec (r x).ofLp) := by
+  exact Matrix.toLpLin_apply 2 2 ((residualJacobianMatrix r x)ᵀ) (r x)
+
+/-- For a supplied Jacobian field `J` and residual map `r`, the Gauss–Newton vector at
+`x` is `J(x)ᵀ r(x)`. -/
+def leastSquaresGradientOfJacobian
+    (J : EuclideanSpace ℝ (Fin n) → Matrix (Fin m) (Fin n) ℝ)
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=
+  ((J x)ᵀ).toEuclideanLin (r x)
+
+/-- At `x`, the supplied-Jacobian gradient is the Euclidean action of
+the transposed matrix `J x` on the residual `r x`. -/
+theorem leastSquaresGradientOfJacobian_apply
+    (J : EuclideanSpace ℝ (Fin n) → Matrix (Fin m) (Fin n) ℝ)
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    leastSquaresGradientOfJacobian J r x =
+      ((J x)ᵀ).toEuclideanLin (r x) :=
+  rfl
+
+/-- If `J` agrees everywhere with the residual Jacobian of `r`, the supplied-Jacobian
+gradient agrees with the least-squares gradient at each point `x`. -/
+theorem leastSquaresGradientOfJacobian_eq_leastSquaresGradient
+    (J : EuclideanSpace ℝ (Fin n) → Matrix (Fin m) (Fin n) ℝ)
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (hJ : ∀ x : EuclideanSpace ℝ (Fin n), J x = residualJacobianMatrix r x)
+    (x : EuclideanSpace ℝ (Fin n)) :
+    leastSquaresGradientOfJacobian J r x = leastSquaresGradient r x := by
+  simp [leastSquaresGradientOfJacobian, leastSquaresGradient, hJ x]
+
+/-- Taking `J` to be the residual Jacobian of `r` gives the least-squares gradient at `x`. -/
+@[simp] theorem leastSquaresGradientOfJacobian_residualJacobianMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) :
+    leastSquaresGradientOfJacobian (residualJacobianMatrix r) r x = leastSquaresGradient r x :=
+  rfl
+
+/-- The Hessian matrix of the scalar residual coordinate `y ↦ r_i(y)` is the matrix
+of the Fréchet derivative of its gradient at `x` in the standard Euclidean basis. -/
+abbrev residualCoordinateHessianMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (i : Fin m) (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
+  LinearMap.toMatrix
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    (fderiv ℝ (gradient (fun y : EuclideanSpace ℝ (Fin n) ↦
+      EuclideanSpace.equiv (Fin m) ℝ (r y) i)) x).toLinearMap
+
+/-- The least-squares correction matrix `S(x) = ∑ i, r_i(x) • ∇² r_i(x)` sums the
+coordinate Hessian matrices weighted by their residual values at `x`. -/
+def leastSquaresCorrectionMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
+  ∑ i : Fin m, EuclideanSpace.equiv (Fin m) ℝ (r x) i • residualCoordinateHessianMatrix r i x
+
+/-- The least-squares Hessian formula `G(x) = J(x)ᵀ J(x) + S(x)` adds the residual-weighted
+correction to the Gauss–Newton matrix. -/
+def leastSquaresHessianMatrix
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
+  (residualJacobianMatrix r x)ᵀ * residualJacobianMatrix r x +
+    leastSquaresCorrectionMatrix r x
+
+scoped[LeastSquares] notation:max "J[" r "](" x ")" => residualJacobianMatrix r x
+scoped[LeastSquares] notation:max "g[" r "](" x ")" => leastSquaresGradient r x
+scoped[LeastSquares] notation:max "S[" r "](" x ")" => leastSquaresCorrectionMatrix r x
+scoped[LeastSquares] notation:max "G[" r "](" x ")" => leastSquaresHessianMatrix r x
+
+open scoped LeastSquares
+
+/-- If the residual vanishes at `x`, then the least-squares gradient formula
+`J(x)ᵀ r(x)` gives zero. -/
+theorem leastSquaresGradient_eq_zero_of_residual_eq_zero
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) (hResidualZero : r x = 0) :
+    g[r](x) = 0 := by
+  simp [leastSquaresGradient, hResidualZero]
+
+/-- If the residual vanishes at `x`, then the residual-weighted correction matrix vanishes. -/
+theorem leastSquaresCorrectionMatrix_eq_zero_of_residual_eq_zero
+    (r : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
+    (x : EuclideanSpace ℝ (Fin n)) (hResidualZero : r x = 0) :
+    S[r](x) = 0 := by
+  simp [leastSquaresCorrectionMatrix, hResidualZero]
+
+end

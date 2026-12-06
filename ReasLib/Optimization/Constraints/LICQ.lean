@@ -48,6 +48,15 @@ theorem licqAt_iff (c : ι → H → ℝ) (active : H → Set ι) (f : H) :
     LicqAt c active f ↔
       LinearIndepOn ℝ (fun i ↦ gradient (c i) f) (active f) := Iff.rfl
 
+/-- If LICQ holds at `f`, every constraint whose index belongs to `active f`
+is differentiable at `f`. -/
+theorem LicqAt.differentiableAt_of_mem
+    {c : ι → H → ℝ} {active : H → Set ι} {f : H} {i : ι}
+    (h : LicqAt c active f) (hi : i ∈ active f) : DifferentiableAt ℝ (c i) f := by
+  by_contra hdiff
+  exact ((licqAt_iff c active f).mp h).ne_zero hi
+    (gradient_eq_zero_of_not_differentiableAt hdiff)
+
 /-- A point `f` is regular for `c` when LICQ holds for the constraints with `c i f = 0`. -/
 abbrev IsRegularPoint (c : ι → H → ℝ) (f : H) : Prop :=
   LicqAt c (ActiveSet.active c) f

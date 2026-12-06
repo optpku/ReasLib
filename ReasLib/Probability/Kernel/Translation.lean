@@ -9,6 +9,7 @@ module
 public import ReasLib.Probability.Kernel.MapWithInput
 public import Mathlib.MeasureTheory.Group.Convolution
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
+public import Mathlib.Probability.Kernel.Invariance
 
 /-!
 # Translation kernels and convolution
@@ -73,6 +74,17 @@ theorem translate_comp_measure (μ ν : Measure E) [SFinite μ] [SFinite ν] :
     ← Measure.compProd_eq_comp_prod μ (Kernel.const E ν),
     Measure.compProd_const]
 
+/-- Left translation of an s-finite measure invariant under the translation kernel of
+an s-finite step measure preserves invariance under that kernel. -/
+theorem Invariant.map_add_translate {μ ν : Measure E} [SFinite μ] [SFinite ν]
+    (hμ : Invariant (translate ν) μ) (a : E) :
+    Invariant (translate ν) (μ.map (fun x ↦ a + x)) := by
+  have hconv : μ ∗ ν = μ := by
+    rw [← translate_comp_measure]
+    exact hμ.def
+  change translate ν ∘ₘ (μ.map fun x ↦ a + x) = μ.map (fun x ↦ a + x)
+  rw [← Measure.dirac_conv, translate_comp_measure, Measure.conv_assoc, hconv]
+
 /-- Composing the constant kernel with s-finite value `μ` and the translation kernel of an
 s-finite measure `ν` gives the constant kernel with value `μ ∗ ν`. -/
 theorem translate_comp_const (μ ν : Measure E) [SFinite μ] [SFinite ν] :
@@ -119,6 +131,25 @@ theorem translate_pow_apply_eq_dirac_conv_zero (μ : Measure E) [SFinite μ] (n 
         (translate_pow_sFinite μ n y) inferInstance
     rw [hstep x, hstep 0, ih x]
     exact @Measure.conv_assoc E _ _ _ _ _ _ (translate_pow_sFinite μ n 0) inferInstance
+
+/-- The `n`-step origin law followed by one translation step is its convolution
+with the step measure. -/
+theorem translate_pow_succ_apply_zero (μ : Measure E) [SFinite μ] (n : ℕ) :
+    (translate μ ^ (n + 1)) 0 = (translate μ ^ n) 0 ∗ μ := by
+  rw [Nat.add_comm n 1, Kernel.pow_add, pow_one, Kernel.comp_apply]
+  exact @translate_comp_measure E _ _ _ ((translate μ ^ n) 0) μ
+    (translate_pow_sFinite μ n 0) inferInstance
+
+/-- The `n`-step translation kernel at `x` assigns to `{y}` the origin law's
+mass at the displacement `y - x`. -/
+theorem translate_pow_apply_singleton {G : Type*} [AddCommGroup G] [MeasurableSpace G]
+    [MeasurableAdd₂ G] [MeasurableSingletonClass G]
+    (μ : Measure G) [SFinite μ] (n : ℕ) (x y : G) :
+    (translate μ ^ n) x {y} = (translate μ ^ n) 0 {y - x} := by
+  rw [translate_pow_apply_eq_dirac_conv_zero μ n x]
+  have hfinite := translate_pow_sFinite μ n (0 : G)
+  rw [← @translate_apply G _ _ _ _ hfinite x]
+  exact @translate_apply_singleton G _ _ _ _ ((translate μ ^ n) 0) hfinite x y
 
 /-- On a measurable additive commutative group, every diagonal singleton mass of the
 `n`-step translation kernel equals its diagonal mass at zero. -/

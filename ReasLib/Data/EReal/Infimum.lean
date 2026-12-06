@@ -209,6 +209,13 @@ lemma erealReal_sub_iInf_eq_iSup_sub {ι : Sort*} (r : ℝ) (φ : ι → EReal) 
 
 namespace EReal
 
+/-- A set of extended real numbers whose infimum is a finite real number is nonempty. -/
+theorem nonempty_of_sInf_eq_coe {S : Set EReal} {r : ℝ}
+    (hr : sInf S = (r : EReal)) : S.Nonempty := by
+  by_contra h
+  rw [Set.not_nonempty_iff_eq_empty.mp h, sInf_empty] at hr
+  exact EReal.coe_ne_top r hr.symm
+
 /-- Coercing an `sInf` of `ℝ≥0∞` values to `EReal` agrees with taking
 the `sInf` after coercion. -/
 theorem sInf_image_coe_ennreal (S : Set ENNReal) :
@@ -233,6 +240,24 @@ theorem sInf_image_coe_ennreal (S : Set ENNReal) :
         _ ≤ ((sInf S : ENNReal) : EReal) := by
           exact_mod_cast hzENNReal
   exact hImage.sInf_eq
+
+/-- For a finite extended-real cutoff and a nonnegative real multiplier, the
+infimum of the weighted real thresholds satisfying the cutoff is attained at
+the cutoff itself. Inadmissible thresholds contribute positive infinity. -/
+theorem iInf_threshold_add_mul_of_finite
+    (a : EReal) (ha_bot : a ≠ ⊥) (ha_top : a < ⊤)
+    (lam : ℝ) (hlam : 0 ≤ lam) :
+    (⨅ u : ℝ, (if a ≤ (u : EReal) then 0 else ⊤) + ((u * lam : ℝ) : EReal)) =
+      (lam : EReal) * a := by
+  have hcoe : (a.toReal : EReal) = a := EReal.coe_toReal ha_top.ne ha_bot
+  rw [← hcoe]
+  refine le_antisymm ((iInf_le _ a.toReal).trans ?_) (le_iInf fun u => ?_)
+  · simp [EReal.coe_mul, mul_comm]
+  · by_cases hu : (a.toReal : EReal) ≤ (u : EReal)
+    · rw [if_pos hu, zero_add, ← EReal.coe_mul, mul_comm lam]
+      exact EReal.coe_le_coe (mul_le_mul_of_nonneg_right (EReal.coe_le_coe_iff.mp hu) hlam)
+    · rw [if_neg hu, EReal.top_add_coe]
+      exact le_top
 
 end EReal
 

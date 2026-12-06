@@ -14,6 +14,8 @@ public import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
 public import ReasLib.Analysis.Fourier.PositiveDefinite
+public import ReasLib.Analysis.InnerProductSpace.ScalarCoordinate
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
@@ -1303,3 +1305,33 @@ theorem ProbabilityMeasure.uniformContinuous_charFun
   exact heq.uniformContinuous_of_mem ⟨↑μ, ⟨μ, by simp, rfl⟩, rfl⟩
 
 end MeasureTheory
+
+open MeasureTheory
+
+/-- The canonical embedding `ℝ → ℝ¹` is a.e.-measurable for every
+measure. -/
+private lemma aemeasurable_realToEuclidean1 (μ : Measure ℝ) : AEMeasurable realToEuclidean1 μ :=
+  EuclideanSpace.Scalar.continuous_realToEuclidean1.measurable.aemeasurable
+
+/-- Push a real probability law to `EuclideanSpace ℝ (Fin 1)` along
+the canonical embedding. -/
+@[expose] noncomputable def pushRealToEuclidean1 (μ : ProbabilityMeasure ℝ) :
+    ProbabilityMeasure (EuclideanSpace ℝ (Fin 1)) :=
+  μ.map EuclideanSpace.Scalar.continuous_realToEuclidean1.measurable.aemeasurable
+
+/-- Pushing a real probability law along `realToEuclidean1` preserves its characteristic
+function after reading the unique coordinate. -/
+lemma charFun_map_realToEuclidean1 (μ : ProbabilityMeasure ℝ) (x : EuclideanSpace ℝ (Fin 1)) :
+    charFun (pushRealToEuclidean1 μ : Measure (EuclideanSpace ℝ (Fin 1))) x =
+      charFun (μ : Measure ℝ) (euclidean1ToReal x) := by
+  change
+    charFun (Measure.map realToEuclidean1 (μ : Measure ℝ)) x =
+      charFun (μ : Measure ℝ) (euclidean1ToReal x)
+  rw [MeasureTheory.charFun_apply, MeasureTheory.charFun_apply_real,
+    MeasureTheory.integral_map (aemeasurable_realToEuclidean1 (μ : Measure ℝ)) (by fun_prop)]
+  apply integral_congr_ae
+  filter_upwards with t
+  have hinner : inner ℝ (EuclideanSpace.single (0 : Fin 1) t) x = euclidean1ToReal x * t := by
+    simpa [euclidean1ToReal, mul_comm] using
+      (EuclideanSpace.inner_single_left (i := (0 : Fin 1)) t x)
+  simp only [realToEuclidean1, hinner, Complex.ofReal_mul]

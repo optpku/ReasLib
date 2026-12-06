@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
 -/
 
 module
@@ -1201,6 +1200,11 @@ theorem castMatrix_apply {ι : Type u} {κ : Type v} (K : Matrix ι κ ℚ) (i :
   -- Entrywise casting is the definition of the real matrix.
   rfl
 
+/-- The entrywise rational-to-real cast of a symmetric matrix is symmetric. -/
+theorem castMatrix_isSymm {ι : Type u} (M : Matrix ι ι ℚ) (symm : M.IsSymm) :
+    (castMatrix M).IsSymm := by
+  exact symm.map (fun x : ℚ ↦ (x : ℝ))
+
 /-- A valid negative-direction lag entry stays nonnegative after casting to `ℝ`. -/
 theorem lagMinusValue_cast_nonneg {ℓ : ℕ} {c : RationalCase ℓ} (valid : Valid c)
     (b : Block) (i : Fin ℓ) : (0 : ℝ) ≤ lagMinusValue c b i := by
@@ -1566,8 +1570,9 @@ theorem cast_lowerMatrix {ℓ : ℕ} {c : RationalCase ℓ} (valid : Valid c)
         (realLowerMatrix_isSymm _ _ _ _
           ((storageMatrix_isSymm c e (valid.terminal_symm e)).map (fun x : ℚ ↦ (x : ℝ))))
 
-/-- Rational polarization matrices are symmetric. -/
-private lemma rationalMatrixOfQuadratic_isSymm {ι : Type u} [Fintype ι]
+/-- The rational polarization matrix of any function on rational coordinate vectors is
+symmetric. -/
+lemma matrixOfQuadratic_isSymm {ι : Type u} [Fintype ι]
     [DecidableEq ι] (Q : (ι → ℚ) → ℚ) : (matrixOfQuadratic Q).IsSymm := by
   -- Swapping the two basis vectors commutes their pointwise sum and the two subtractions.
   rw [Matrix.IsSymm.ext_iff]
@@ -1581,9 +1586,9 @@ private lemma rationalMatrixOfQuadratic_isSymm {ι : Type u} [Fintype ι]
   rw [congrArg Q basis_comm]
   ring
 
-/-- After casting, an exact `LDLᵀ` factorization evaluates as a real pivot-weighted sum of
-squares. -/
-private lemma castLdl_quadratic_eq_sum_squares {k : ℕ}
+/-- For a symmetric rational matrix with nonzero exact LDLᵀ pivots, the real quadratic
+contraction is a sum of squares weighted by those pivots. -/
+lemma castLdl_quadratic_eq_sum_squares {k : ℕ}
     (K : Matrix (Fin k × Fin 2) (Fin k × Fin 2) ℚ) (symm : K.IsSymm)
     (nonzero : ∀ i, (ldl K).pivot i ≠ 0) (x : Fin k × Fin 2 → ℝ) :
     (∑ i, ∑ j, castMatrix K i j * x i * x j) =
@@ -1623,14 +1628,15 @@ private lemma castLdl_quadratic_eq_sum_squares {k : ℕ}
       intro j hj
       ring
 
-/-- Positive exact pivots make the entrywise real cast positive semidefinite. -/
-private lemma castMatrix_posSemidef_of_positivePivots {k : ℕ} {threshold : ℚ}
+/-- If the exact LDLᵀ pivots of a symmetric rational matrix exceed a nonnegative threshold,
+its entrywise real cast is positive semidefinite. -/
+lemma castMatrix_posSemidef_of_positivePivots {k : ℕ} {threshold : ℚ}
     {K : Matrix (Fin k × Fin 2) (Fin k × Fin 2) ℚ} (symm : K.IsSymm)
     (threshold_nonneg : 0 ≤ threshold) (pivots : PositivePivots threshold K) :
     (castMatrix K).PosSemidef := by
   -- Expand a real matrix-vector contraction and apply the cast LDL sum-of-squares identity.
   refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
-    (Matrix.isHermitian_iff_isSymm.mpr (symm.map (fun x : ℚ ↦ (x : ℝ)))) ?_
+    (Matrix.isHermitian_iff_isSymm.mpr (castMatrix_isSymm K symm)) ?_
   intro x
   have contraction : dotProduct (star x) (Matrix.mulVec (castMatrix K) x) =
       ∑ i, ∑ j, castMatrix K i j * x i * x j := by
@@ -1675,9 +1681,10 @@ theorem zeta_cast_pos {ℓ : ℕ} {c : RationalCase ℓ} (valid : Valid c) :
   -- Ordered rational casts preserve strict positivity.
   exact_mod_cast valid.zeta_pos
 
-/-- Vanishing row sums in both constant modes reduce a real quadratic contraction to its centered
-principal restriction. -/
-private lemma realQuadratic_eq_principal_of_rowSums_zero {ℓ : ℕ}
+/-- For a symmetric real matrix with vanishing row sums in each scalar coordinate, subtracting
+the final pair from every pair reduces the quadratic contraction to the principal restriction
+that omits the final pair. -/
+lemma realQuadratic_eq_principal_of_rowSums_zero {ℓ : ℕ}
     (M : Matrix (Fin (ℓ + 2) × Fin 2) (Fin (ℓ + 2) × Fin 2) ℝ)
     (symm : M.IsSymm)
     (rowKernel : ∀ (p : Fin (ℓ + 2) × Fin 2) (a : Fin 2),
@@ -1795,9 +1802,10 @@ private lemma realQuadratic_eq_principal_of_rowSums_zero {ℓ : ℕ}
       rw [Fin.sum_univ_castSucc]
       simp only [sub_self, mul_zero, Finset.sum_const_zero, add_zero]
 
-/-- An exact constant-mode kernel and positive principal pivots make the entrywise real cast
-positive semidefinite. -/
-private lemma castMatrix_posSemidef_of_kernel_and_principalPivots {ℓ : ℕ}
+/-- The real cast of a symmetric rational matrix is positive semidefinite if the matrix
+annihilates both constant modes and the exact pivots of the principal restriction omitting
+the final pair exceed a nonnegative threshold. -/
+lemma castMatrix_posSemidef_of_kernel_and_principalPivots {ℓ : ℕ}
     {threshold : ℚ}
     {K : Matrix (Fin (ℓ + 2) × Fin 2) (Fin (ℓ + 2) × Fin 2) ℚ}
     (symm : K.IsSymm) (kernel : K * constantModes (ℓ + 2) = 0)
@@ -1822,7 +1830,7 @@ private lemma castMatrix_posSemidef_of_kernel_and_principalPivots {ℓ : ℕ}
     push_cast at castEntry
     simpa only [castMatrix_apply, Rat.cast_zero] using castEntry
   refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
-    (Matrix.isHermitian_iff_isSymm.mpr (symm.map (fun x : ℚ ↦ (x : ℝ)))) ?_
+    (Matrix.isHermitian_iff_isSymm.mpr (castMatrix_isSymm K symm)) ?_
   intro x
   have contraction : dotProduct (star x) (Matrix.mulVec (castMatrix K) x) =
       ∑ p, ∑ q, castMatrix K p q * x p * x q := by
@@ -1835,7 +1843,7 @@ private lemma castMatrix_posSemidef_of_kernel_and_principalPivots {ℓ : ℕ}
     ring
   rw [contraction,
     realQuadratic_eq_principal_of_rowSums_zero (castMatrix K)
-      (symm.map (fun x : ℚ ↦ (x : ℝ))) rowKernel]
+      (castMatrix_isSymm K symm) rowKernel]
   let centered : Fin (ℓ + 1) × Fin 2 → ℝ :=
     fun i ↦ x (i.1.castSucc, i.2) - x (Fin.last (ℓ + 1), i.2)
   have nonnegative := principalPSD.dotProduct_mulVec_nonneg centered
@@ -1862,7 +1870,7 @@ theorem endpointDescent_posSemidef {ℓ : ℕ} {c : RationalCase ℓ} (valid : V
   -- canonical real descent matrix.
   have exactSymm : (descentMatrix c e).IsSymm := by
     rw [descentMatrix]
-    exact rationalMatrixOfQuadratic_isSymm _
+    exact matrixOfQuadratic_isSymm _
   have castPSD : (castMatrix (descentMatrix c e)).PosSemidef :=
     castMatrix_posSemidef_of_kernel_and_principalPivots exactSymm
       (valid.descent_kernel e) (by norm_num) (valid.descent_pivots e)
@@ -1878,7 +1886,7 @@ theorem endpointLower_posSemidef {ℓ : ℕ} {c : RationalCase ℓ} (valid : Val
   -- canonical real matrix.
   have exactSymm : (lowerMatrix c e).IsSymm := by
     rw [lowerMatrix]
-    exact rationalMatrixOfQuadratic_isSymm _
+    exact matrixOfQuadratic_isSymm _
   have castPSD : (castMatrix (lowerMatrix c e)).PosSemidef :=
     castMatrix_posSemidef_of_positivePivots exactSymm (by norm_num) (valid.lower_pivots e)
   rw [cast_lowerMatrix valid e] at castPSD

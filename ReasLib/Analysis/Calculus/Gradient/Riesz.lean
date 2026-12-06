@@ -48,3 +48,42 @@ theorem DifferentiableWithinAt.existsUnique_inner_fderivWithin
   refine ⟨gradientWithin f C x, hgradient, ?_⟩
   intro g hg
   exact ext_inner_left ℝ fun y ↦ (hg y).symm.trans (hgradient y)
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- `HasGradientVectorAt f g x` records that the derivative of `f` at `x` is represented by the
+vector `g` through the Riesz map `InnerProductSpace.toDualMap ℝ E`. This predicate requires no
+completeness and agrees with `HasGradientAt` on complete spaces. -/
+@[expose] def HasGradientVectorAt (f : E → ℝ) (g x : E) : Prop :=
+  HasFDerivAt f (InnerProductSpace.toDualMap ℝ E g) x
+
+/-- A gradient-vector witness gives the corresponding Fréchet derivative. -/
+theorem HasGradientVectorAt.hasFDerivAt {f : E → ℝ} {g x : E}
+    (h : HasGradientVectorAt f g x) :
+    HasFDerivAt f (InnerProductSpace.toDualMap ℝ E g) x :=
+  h
+
+/-- A gradient-vector witness implies differentiability. -/
+theorem HasGradientVectorAt.differentiableAt {f : E → ℝ} {g x : E}
+    (h : HasGradientVectorAt f g x) :
+    DifferentiableAt ℝ f x :=
+  h.hasFDerivAt.differentiableAt
+
+end
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+
+/-- On complete inner-product spaces, `HasGradientVectorAt` is exactly the usual
+`HasGradientAt` predicate. -/
+theorem hasGradientAt_iff_hasGradientVectorAt {f : E → ℝ} {g x : E} :
+    HasGradientAt f g x ↔ HasGradientVectorAt f g x := by
+  rw [HasGradientVectorAt]
+  simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply (𝕜 := ℝ) (E := E) g] using
+    (hasGradientAt_iff_hasFDerivAt :
+      HasGradientAt f g x ↔ HasFDerivAt f (InnerProductSpace.toDual ℝ E g) x)
+
+end

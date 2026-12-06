@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.WithTopFunction
@@ -110,7 +115,6 @@ theorem subgradient_nonneg_on_sublevelSet_of_mem_subdifferential
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f9674e6420188b5921fdbff7917aaf0e10cfa8a0:ReasBook/Books/IntroductoryLecturesOnConvexOptimization_Nesterov_2004/README.md (Contributors).
 -/
 
 /-- Every subgradient `g ∈ ∂ f(x0)` of a `WithTop ℝ`-valued function is a supporting vector

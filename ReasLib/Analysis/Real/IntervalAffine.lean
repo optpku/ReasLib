@@ -18,6 +18,7 @@ public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
@@ -443,8 +444,8 @@ lemma sum_interval_decomposition_zero
         · linarith [hz.2]
       linarith
 
-/-- Existence of an affine comparison map with linear part `x ↦ c * x` is equivalent to the
-source-facing intercept form `x ↦ c * x + d`. -/
+/-- A function agrees on a set with an affine map of slope `c` if and only if it has the
+scalar formula `x ↦ c * x + d` there for some intercept `d`. -/
 theorem exists_affineMap_eqOn_iff {f : ℝ → ℝ} {s : Set ℝ} {c : ℝ} :
     (∃ g : ℝ →ᵃ[ℝ] ℝ, g.linear = (LinearMap.id : ℝ →ₗ[ℝ] ℝ).smulRight c ∧ s.EqOn f g) ↔
       ∃ d : ℝ, s.EqOn f (fun x ↦ c * x + d) := by
@@ -676,3 +677,89 @@ theorem interval_lemma_affine_with_common_slope
   rcases (exists_affineMap_eqOn_iff (f := f) (s := Icc (a₁ + b₁) (a₂ + b₂)) (c := c)).2
     hAB_intercept with ⟨gAB, hgAB, hEqAB⟩
   exact ⟨c, gA, gB, gAB, hgA, hEqA, hgB, hEqB, hgAB, hEqAB⟩
+
+namespace Real
+
+/-- Two functions given by affine formulas of the same slope on a closed interval agree throughout
+the interval if they agree at one point in it. -/
+theorem eqOn_Icc_of_same_affine_slope
+    {φ ψ : ℝ → ℝ} {a b anchor sigma dφ dψ : ℝ}
+    (hanchor : anchor ∈ Set.Icc a b)
+    (hφ : Set.EqOn φ (fun x ↦ sigma * x + dφ) (Set.Icc a b))
+    (hψ : Set.EqOn ψ (fun x ↦ sigma * x + dψ) (Set.Icc a b))
+    (hvalue : φ anchor = ψ anchor) :
+    Set.EqOn φ ψ (Set.Icc a b) := by
+  have hd : dφ = dψ := by
+    -- Matching the two affine models at the anchor point identifies the intercept.
+    have hφ_anchor := hφ hanchor
+    have hψ_anchor := hψ hanchor
+    linarith
+  intro x hx
+  -- Once the intercepts coincide, both affine descriptions are literally the same function.
+  rw [hφ hx, hψ hx, hd]
+
+/-- Two real affine formulas that agree at two strictly ordered points have the same slope. -/
+theorem affine_slope_eq_of_eq_at_two_points
+    {c d sigma e x y : ℝ} (hxy : x < y)
+    (hx : c * x + d = sigma * x + e) (hy : c * y + d = sigma * y + e) :
+    c = sigma := by
+  -- Subtract the endpoint identities and cancel their nonzero separation.
+  have hmul : (c - sigma) * (y - x) = 0 := by
+    linear_combination hy - hx
+  have hsep : y - x ≠ 0 := sub_ne_zero.mpr hxy.ne'
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_right hsep)
+
+/-- Affine formulas on the nested intervals `[x, q]` for `q₀ < q < m`, with `x < q₀ < m`,
+combine into one affine formula on `[x, m)`. -/
+theorem exists_affine_formula_on_Ico_of_nested_Icc
+    {φ : ℝ → ℝ} {x q₀ m : ℝ} (hxq₀ : x < q₀) (hq₀m : q₀ < m)
+    (hlocal :
+      ∀ q : ℝ, q₀ < q → q < m →
+        ∃ c d : ℝ, Set.EqOn φ (fun u ↦ c * u + d) (Set.Icc x q)) :
+    ∃ c d : ℝ, Set.EqOn φ (fun u ↦ c * u + d) (Set.Ico x m) := by
+  let q₁ : ℝ := (q₀ + m) / 2
+  have hq₀q₁ : q₀ < q₁ := by
+    dsimp [q₁]
+    linarith
+  have hq₁m : q₁ < m := by
+    dsimp [q₁]
+    linarith
+  rcases hlocal q₁ hq₀q₁ hq₁m with ⟨c, d, hbase⟩
+  refine ⟨c, d, ?_⟩
+  intro u hu
+  by_cases huq₁ : u ≤ q₁
+  · -- The initial affine chart already covers this point.
+    exact hbase ⟨hu.1, huq₁⟩
+  · -- A larger chart overlaps the initial one at two points, so their slopes and intercepts agree.
+    let q : ℝ := (u + m) / 2
+    have huq : u < q := by
+      dsimp [q]
+      linarith [hu.2]
+    have hqm : q < m := by
+      dsimp [q]
+      linarith [hu.2]
+    have hq₀q : q₀ < q := by
+      linarith [hq₀q₁, lt_of_not_ge huq₁, huq]
+    rcases hlocal q hq₀q hqm with ⟨c', d', hext⟩
+    have hx_base : x ∈ Set.Icc x q₁ := ⟨le_rfl, (hxq₀.trans hq₀q₁).le⟩
+    have hq₀_base : q₀ ∈ Set.Icc x q₁ := ⟨hxq₀.le, hq₀q₁.le⟩
+    have hx_ext : x ∈ Set.Icc x q := ⟨le_rfl, (hxq₀.trans hq₀q).le⟩
+    have hq₀_ext : q₀ ∈ Set.Icc x q := ⟨hxq₀.le, hq₀q.le⟩
+    have hx_eq : c' * x + d' = c * x + d := by
+      calc
+        c' * x + d' = φ x := (hext hx_ext).symm
+        _ = c * x + d := hbase hx_base
+    have hq₀_eq : c' * q₀ + d' = c * q₀ + d := by
+      calc
+        c' * q₀ + d' = φ q₀ := (hext hq₀_ext).symm
+        _ = c * q₀ + d := hbase hq₀_base
+    have hc : c' = c := by
+      exact affine_slope_eq_of_eq_at_two_points hxq₀ hx_eq hq₀_eq
+    have hd : d' = d := by
+      rw [hc] at hx_eq
+      linarith [hx_eq]
+    calc
+      φ u = c' * u + d' := hext ⟨hu.1, huq.le⟩
+      _ = c * u + d := by rw [hc, hd]
+
+end Real

@@ -71,6 +71,61 @@ theorem mem_face_set_iff {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Set (ι
     x ∈ face_set P c δ ↔ x ∈ P ∧ c ⬝ᵥ x = δ := by
   simp [face_set, linear_hyperplane]
 
+/-- Intersecting the equality section of `P` with a subset `Q ⊆ P` gives the equality
+section of `Q` for the same linear equation. -/
+lemma inter_face_set_eq_of_subset
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {P Q : Set (ι → ℝ)}
+    {c : ι → ℝ}
+    {δ : ℝ}
+    (hQP : Q ⊆ P) :
+    Q ∩ face_set P c δ = face_set Q c δ := by
+  ext x
+  rw [Set.mem_inter_iff, mem_face_set_iff, mem_face_set_iff]
+  constructor
+  · rintro ⟨hxQ, hxFace⟩
+    exact ⟨hxQ, hxFace.2⟩
+  · rintro ⟨hxQ, hxEq⟩
+    exact ⟨hxQ, ⟨hQP hxQ, hxEq⟩⟩
+
+/-- Two points on the same equality face have zero dot product against
+the exposing vector after subtraction. -/
+lemma dotProduct_sub_eq_zero_of_mem_face_set
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {P : Set (ι → ℝ)} {d x y : ι → ℝ} {ε : ℝ}
+    (hx : x ∈ face_set P d ε) (hy : y ∈ face_set P d ε) :
+    d ⬝ᵥ (x - y) = 0 := by
+  -- Unpack the two face equalities and subtract them once instead of repeating this algebra.
+  have hx_eq : d ⬝ᵥ x = ε := (mem_face_set_iff.mp hx).2
+  have hy_eq : d ⬝ᵥ y = ε := (mem_face_set_iff.mp hy).2
+  rw [dotProduct_sub, hx_eq, hy_eq]
+  simp
+
+/-- Multiplying a defining inequality by a nonzero scalar does not
+change its equality face. -/
+lemma face_set_smul_eq_of_ne_zero
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {P : Set (ι → ℝ)} {c : ι → ℝ} {δ lam : ℝ}
+    (hlam : lam ≠ 0) :
+    face_set P (lam • c) (lam * δ) = face_set P c δ := by
+  ext x
+  rw [mem_face_set_iff, mem_face_set_iff]
+  constructor
+  · rintro ⟨hxP, hxEq⟩
+    refine ⟨hxP, ?_⟩
+    have hscaled : lam * (c ⬝ᵥ x) = lam * δ := by
+      calc
+        lam * (c ⬝ᵥ x) = (lam • c) ⬝ᵥ x := by
+          simpa [smul_eq_mul] using (smul_dotProduct lam c x).symm
+        _ = lam * δ := hxEq
+    exact mul_left_cancel₀ hlam hscaled
+  · rintro ⟨hxP, hxEq⟩
+    refine ⟨hxP, ?_⟩
+    calc
+      (lam • c) ⬝ᵥ x = lam * (c ⬝ᵥ x) := by
+        simpa [smul_eq_mul] using (smul_dotProduct lam c x)
+      _ = lam * δ := by rw [hxEq]
+
 /-- The equality section of the lower inequality `δ ≤ γ ⬝ᵥ x` is the same as that of the
 upper inequality `(-γ) ⬝ᵥ x ≤ -δ`. -/
 theorem face_set_neg_eq {k : ℕ}
@@ -164,6 +219,22 @@ lemma isExposed_face_set_of_valid_inequality {ι : Type*} [Fintype ι] [Decidabl
   · rw [Set.not_nonempty_iff_eq_empty.mp h_face_nonempty]
     exact isExposed_empty
 
+/-- If `c ⬝ᵥ x ≤ δ` is valid on `P` and `Q ⊆ P`, the intersection of `Q` with
+the equality section of `P` is an exposed face of `Q`. -/
+lemma isExposed_inter_face_set_of_valid_inequality
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {P Q : Set (ι → ℝ)}
+    {c : ι → ℝ}
+    {δ : ℝ}
+    (hQP : Q ⊆ P)
+    (hvalid : is_valid_inequality P c δ) :
+    IsExposed ℝ Q (Q ∩ face_set P c δ) := by
+  have hvalidQ : is_valid_inequality Q c δ :=
+    hvalid.mono hQP
+  -- Rewrite the restricted face into the canonical `face_set` owner on `Q`.
+  rw [inter_face_set_eq_of_subset hQP]
+  exact isExposed_face_set_of_valid_inequality hvalidQ
+
 /-- An exposed face of `P` in `Fin n → ℝ` is exactly either the empty set or the equality
 section of a valid inequality `c ⬝ᵥ x ≤ δ` on `P`. -/
 theorem isExposed_iff_eq_empty_or_eq_face_set {n : ℕ} {P F : Set (Fin n → ℝ)} :
@@ -203,3 +274,33 @@ def is_proper_face {n : ℕ} (P F : Set (Fin n → ℝ)) : Prop :=
 theorem is_proper_face_iff {n : ℕ} {P F : Set (Fin n → ℝ)} :
     is_proper_face P F ↔ IsExposed ℝ P F ∧ F.Nonempty ∧ F ⊂ P := by
   rfl
+
+/-- A supporting hyperplane is the boundary of a half-space containing `C` and meeting `C`
+at its boundary. In coordinates, it has the form
+`H = {x | x ⬝ᵥ b = β}` with `b ≠ 0`, such that `x ⬝ᵥ b ≤ β` for every `x ∈ C` and
+`x ⬝ᵥ b = β` for at least one `x ∈ C`. -/
+def Rockafellar.IsSupportingHyperplane (n : Nat) (C H : Set (Fin n → Real)) : Prop :=
+  ∃ (b : Fin n → Real) (β : Real),
+    b ≠ 0 ∧
+      H = {x : Fin n → Real | x ⬝ᵥ b = β} ∧
+        (∀ x, x ∈ C → x ⬝ᵥ b ≤ β) ∧ ∃ x, x ∈ C ∧ x ⬝ᵥ b = β
+
+/-- The coordinate presentation of supporting hyperplanes agrees with the library predicate. -/
+theorem Rockafellar.isSupportingHyperplane_iff {n : Nat} (C H : Set (Fin n → Real)) :
+    is_supporting_hyperplane C H ↔ Rockafellar.IsSupportingHyperplane n C H := by
+  classical
+  unfold Rockafellar.IsSupportingHyperplane is_supporting_hyperplane face_set linear_hyperplane
+  simp_rw [is_valid_inequality_iff]
+  constructor
+  · rintro ⟨b, β, hb, hle, ⟨x, hx, heq⟩, hH⟩
+    exact ⟨b, β, hb, by simpa only [dotProduct_comm b] using hH,
+      fun y hy => by simpa only [dotProduct_comm b] using hle hy,
+      x, hx, by simpa only [Set.mem_setOf_eq, dotProduct_comm b] using heq⟩
+  · rintro ⟨b, β, hb, hH, hle, x, hx, heq⟩
+    exact ⟨b, β, hb, (fun y hy => by simpa only [dotProduct_comm b] using hle y hy),
+      ⟨x, hx, by simpa only [Set.mem_setOf_eq, dotProduct_comm b] using heq⟩,
+      by simpa only [dotProduct_comm b] using hH⟩
+
+/-- A supporting hyperplane is nontrivial if it does not contain the whole supported set. -/
+def IsNontrivialSupportingHyperplane (n : Nat) (C H : Set (Fin n → Real)) : Prop :=
+  Rockafellar.IsSupportingHyperplane n C H ∧ ¬ C ⊆ H

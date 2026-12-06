@@ -23,6 +23,7 @@ relator to have length strictly greater than `1 / lambda`.
 * Roger C. Lyndon and Paul E. Schupp, *Combinatorial Group Theory* (1977), Chapter 5.
 -/
 
+
 universe u
 
 set_option autoImplicit false

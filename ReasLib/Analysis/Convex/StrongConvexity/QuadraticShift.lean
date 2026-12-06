@@ -136,6 +136,16 @@ lemma quadraticShiftCorrection_eq
   rw [hnorm, real_inner_comm x y]
   ring
 
+/-- Subtracting the quadratic correction from real endpoint values converts quadratic
+lower support by `g` at `x` into affine lower support by `g - c • x`. -/
+theorem sub_half_mul_norm_sq_supporting_iff {c fx fy : ℝ} {x y g : E} :
+    fy - (c / 2) * ‖y‖ ^ (2 : ℕ) ≥
+        fx - (c / 2) * ‖x‖ ^ (2 : ℕ) + inner ℝ (g - c • x) (y - x) ↔
+      fy ≥ fx + inner ℝ g (y - x) + (c / 2) * ‖y - x‖ ^ (2 : ℕ) := by
+  have hcorrection := quadraticShiftCorrection_eq (x := x) (y := y) (σ := c)
+  rw [inner_sub_left]
+  constructor <;> intro h <;> linarith
+
 /-- Subtracting (σ / 2)‖·‖² turns quadratic lower support by a Euclidean subgradient u at x
 into affine lower support by u − σ • x on the effective domain. -/
 lemma Euclidean.quadraticLowerBound.shiftedSupport

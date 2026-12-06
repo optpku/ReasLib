@@ -9,6 +9,8 @@ module
 public import ReasLib.Analysis.Convex.Cone
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Dual.Defs
+public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
+public import ReasLib.Analysis.Convex.FunctionOn
 
 /-!
 # Barrier cones and support functions
@@ -83,3 +85,13 @@ theorem Set.mem_barrierCone_iff (C : Set E) (φ : Module.Dual ℝ E) :
   Iff.rfl
 
 end
+
+/-- The directions with bounded dot products on a set are the effective domain of its
+extended-real coordinate support function. -/
+theorem Set.coordinateBarrierCone_eq_effectiveDomain_support {n : ℕ}
+    (C : Set (Fin n → ℝ)) :
+    Set.coordinateBarrierCone n C = effectiveDomain Set.univ (SupportFunction.coordinate C) := by
+  rw [effectiveDomain_eq]
+  ext p
+  simp only [Set.mem_setOf_eq, Set.mem_univ, true_and, Set.mem_coordinateBarrierCone_iff]
+  exact (SupportFunction.coordinate_lt_top_iff C p).symm

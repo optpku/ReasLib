@@ -19,6 +19,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import ReasLib.Probability.Martingale.Basic
+import ReasLib.MeasureTheory.Function.L2
 
 /-!
 # The Petersburg martingale on a geometric waiting-time space
@@ -796,6 +797,10 @@ at time `n`. -/
       rcases MeasurableSpace.measurableSet_comap.1 hs with ⟨t, ht, rfl⟩
       exact measurable_down (filtration.le n t ht) }
 
+/-- The Petersburg gain on the lifted waiting-time space, evaluated at `ULift.down ω`. -/
+@[expose] def liftedGain : ℕ → ULift.{u} ℕ → ℝ :=
+  fun n ω ↦ gain n (ULift.down ω)
+
 /-- The complement of the Petersburg gain evaluated on the waiting time `ULift.down ω`. -/
 @[expose] def liftedComplement : ℕ → ULift.{u} ℕ → ℝ :=
   fun n ω ↦ complement n (ULift.down ω)
@@ -866,6 +871,23 @@ private theorem martingale_liftedComplement :
             (setIntegral_map_equiv (μ := measure) MeasurableEquiv.ulift.symm
               (liftedComplement (n + 1)) (ULift.down ⁻¹' t)).symm
 
+/-- The lifted Petersburg gain is a martingale under the lifted geometric law and filtration. -/
+theorem martingale_liftedGain :
+    Martingale liftedGain liftedFiltration liftedMeasure.{u} := by
+  have hGain : (fun (_ : ℕ) (_ : ULift.{u} ℕ) ↦ (1 : ℝ)) - liftedComplement = liftedGain := by
+    funext n ω
+    simp [Pi.sub_apply, liftedComplement, complement, liftedGain]
+  rw [← hGain]
+  exact (martingale_const liftedFiltration liftedMeasure (1 : ℝ)).sub
+    martingale_liftedComplement
+
+/-- Every time slice of the lifted Petersburg gain is square-integrable under the lifted
+geometric law. -/
+theorem integrable_liftedGain_sq (n : ℕ) :
+    Integrable (fun ω ↦ (liftedGain n ω) ^ 2) liftedMeasure.{u} := by
+  exact (integrable_map_equiv (μ := measure) MeasurableEquiv.ulift.symm
+    (fun ω : ULift.{u} ℕ ↦ (liftedGain n ω) ^ 2)).2 (integrable_gain_sq n)
+
 /-- The lifted complement is nonnegative at every time and sample. -/
 private theorem liftedComplement_nonneg :
     0 ≤ liftedComplement.{u} := by
@@ -913,6 +935,256 @@ theorem exists_nonneg_martingale_integral_one_ae_tendsto_zero :
   refine ⟨martingale_liftedComplement, liftedComplement_nonneg, ?_⟩
   exact ⟨integral_liftedComplement,
     liftedComplement_ae_tendsto_zero⟩
+
+/-- The lifted upper tail `{ω | n ≤ ω.down}` has mass `(1 / 2)^n`. -/
+private theorem liftedMeasure_Ici (n : ℕ) :
+    liftedMeasure.{u} {ω : ULift.{u} ℕ | n ≤ ULift.down ω} = (1 / 2 : ENNReal) ^ n := by
+  -- Push the tail event back to `ℕ` along `ULift.up`.
+  rw [liftedMeasure, Measure.map_apply measurable_up]
+  · simpa using! measure_Ici n
+  · exact measurable_down measurableSet_Ici
+
+/-- The lifted tail masses expressed as real-valued measures. -/
+private theorem liftedMeasureReal_Ici (n : ℕ) :
+    liftedMeasure.real {ω : ULift.{u} ℕ | n ≤ ULift.down ω} = (1 / 2 : ℝ) ^ n := by
+  rw [Measure.real_def, liftedMeasure_Ici]
+  norm_num
+
+/-- Along every sample path the lifted process is eventually constant
+equal to `1`. -/
+private theorem liftedGain_tendsto_one (ω : ULift.{u} ℕ) :
+    Tendsto (fun n ↦ liftedGain n ω) atTop (𝓝 (1 : ℝ)) := by
+  have hEventually :
+      (fun n ↦ liftedGain n ω) =ᶠ[atTop] fun _ : ℕ ↦ (1 : ℝ) := by
+    refine Filter.eventually_atTop.2 ⟨ULift.down ω + 1, ?_⟩
+    intro n hn
+    have hlt : ULift.down ω < n := lt_of_lt_of_le (Nat.lt_succ_self _) hn
+    simp [liftedGain, gain, hlt]
+  -- After time `ULift.down ω + 1`, the path has stabilized at the constant value `1`.
+  exact Tendsto.congr' hEventually.symm (show Tendsto (fun _ : ℕ ↦ (1 : ℝ)) atTop (𝓝 (1 : ℝ)) from
+    tendsto_const_nhds)
+
+/-- The absolute difference `|Xₙ - 1|` is the tail indicator
+`2^n 𝟙_{ω.down ≥ n}`. -/
+private theorem liftedGain_norm_sub_one_eq_indicator (n : ℕ) :
+    (fun ω ↦ ‖liftedGain n ω - 1‖) =
+      Set.indicator {ω : ULift.{u} ℕ | n ≤ ULift.down ω} (fun _ : ULift.{u} ℕ ↦ (2 : ℝ) ^ n) := by
+  funext ω
+  by_cases hω : ULift.down ω < n
+  · have hnot : ¬ n ≤ ULift.down ω := Nat.not_le.mpr hω
+    have hvalue : liftedGain n ω - 1 = 0 := by
+      simp [liftedGain, gain, hω]
+    rw [hvalue]
+    simp [Set.indicator, Set.mem_setOf_eq, hnot]
+  · have hle : n ≤ ULift.down ω := Nat.not_lt.mp hω
+    have hvalue : liftedGain n ω - 1 = -((2 : ℝ) ^ n) := by
+      simp [liftedGain, gain, hω]
+    rw [hvalue]
+    simp [Set.indicator, Set.mem_setOf_eq, hle]
+
+/-- The `L¹` norm of `Xₙ - 1` is exactly `1`. -/
+private theorem liftedGain_sub_one_eLpNorm_one (n : ℕ) :
+    eLpNorm (fun ω ↦ liftedGain n ω - 1) 1 liftedMeasure.{u} = 1 := by
+  have hInt :
+      Integrable (fun ω ↦ liftedGain n ω - 1) liftedMeasure.{u} := by
+    have hconst : Integrable (fun _ : ULift.{u} ℕ ↦ (1 : ℝ)) liftedMeasure.{u} :=
+      integrable_const 1
+    exact (martingale_liftedGain.integrable n).sub hconst
+  -- Rewrite the `L¹` seminorm as the integral of the absolute value and evaluate it on the tail.
+  calc
+    eLpNorm (fun ω ↦ liftedGain n ω - 1) 1 liftedMeasure.{u} =
+        ENNReal.ofReal (∫ ω, ‖liftedGain n ω - 1‖ ∂liftedMeasure.{u}) := by
+          rw [eLpNorm_one_eq_lintegral_enorm]
+          exact (ofReal_integral_norm_eq_lintegral_enorm hInt).symm
+    _ = ENNReal.ofReal
+          (liftedMeasure.real {ω : ULift.{u} ℕ | n ≤ ULift.down ω} * (2 : ℝ) ^ n) := by
+          refine congrArg ENNReal.ofReal ?_
+          rw [liftedGain_norm_sub_one_eq_indicator]
+          have hSet : {ω : ULift.{u} ℕ | n ≤ ULift.down ω} = ULift.down ⁻¹' Set.Ici n := by
+            ext ω
+            simp [Set.mem_Ici]
+          rw [hSet]
+          rw [integral_indicator_const ((2 : ℝ) ^ n) (measurable_down measurableSet_Ici)
+            (μ := liftedMeasure.{u})]
+          rw [smul_eq_mul]
+    _ = ENNReal.ofReal ((1 / 2 : ℝ) ^ n * (2 : ℝ) ^ n) := by
+          rw [liftedMeasureReal_Ici]
+    _ = 1 := by
+          have hpow : (1 / 2 : ℝ) ^ n * (2 : ℝ) ^ n = 1 := by
+            rw [← mul_pow]
+            norm_num
+          rw [hpow]
+          norm_num
+
+/-- The lifted process is uniformly bounded in `L¹` by `2`. -/
+private theorem liftedGain_eLpNorm_one_le_two (n : ℕ) :
+    eLpNorm (liftedGain n) 1 liftedMeasure.{u} ≤ 2 := by
+  have hMeasSub :
+      AEStronglyMeasurable (fun ω ↦ liftedGain n ω - 1) liftedMeasure.{u} :=
+    (martingale_liftedGain.integrable n).aestronglyMeasurable.sub aestronglyMeasurable_const
+  have hMeasConst :
+      AEStronglyMeasurable (fun _ : ULift.{u} ℕ ↦ (1 : ℝ)) liftedMeasure.{u} :=
+    aestronglyMeasurable_const
+  -- Bound `‖Xₙ‖₁` by the triangle inequality around the constant limit candidate `1`.
+  calc
+    eLpNorm (liftedGain n) 1 liftedMeasure.{u} =
+        eLpNorm ((fun ω ↦ liftedGain n ω - 1) + fun _ : ULift.{u} ℕ ↦ (1 : ℝ))
+          1 liftedMeasure.{u} := by
+            refine eLpNorm_congr_ae (.of_forall fun ω ↦ ?_)
+            change liftedGain n ω = (liftedGain n ω - 1) + 1
+            ring
+    _ ≤ eLpNorm (fun ω ↦ liftedGain n ω - 1) 1 liftedMeasure.{u} +
+          eLpNorm (fun _ : ULift.{u} ℕ ↦ (1 : ℝ)) 1 liftedMeasure.{u} := by
+            exact eLpNorm_add_le hMeasSub hMeasConst le_rfl
+    _ = 1 + 1 := by
+          rw [liftedGain_sub_one_eLpNorm_one]
+          simp [eLpNorm_one_eq_lintegral_enorm]
+    _ = 2 := by norm_num
+
+/-- Squaring `Xₙ - 1` produces the tail indicator `4^n
+𝟙_{ω.down ≥ n}`. -/
+private theorem liftedGain_sub_one_sq_eq_indicator (n : ℕ) :
+    (fun ω ↦ (liftedGain n ω - 1) ^ 2) =
+      Set.indicator {ω : ULift.{u} ℕ | n ≤ ULift.down ω} (fun _ : ULift.{u} ℕ ↦ (4 : ℝ) ^ n) := by
+  funext ω
+  by_cases hω : ULift.down ω < n
+  · have hnot : ¬ n ≤ ULift.down ω := Nat.not_le.mpr hω
+    have hvalue : liftedGain n ω - 1 = 0 := by
+      simp [liftedGain, gain, hω]
+    rw [hvalue]
+    simp [Set.indicator, Set.mem_setOf_eq, hnot]
+  · have hle : n ≤ ULift.down ω := Nat.not_lt.mp hω
+    have hvalue : liftedGain n ω - 1 = -((2 : ℝ) ^ n) := by
+      simp [liftedGain, gain, hω]
+    rw [hvalue]
+    have hsquare : (-((2 : ℝ) ^ n)) ^ 2 = (4 : ℝ) ^ n := by
+      calc
+        (-((2 : ℝ) ^ n)) ^ 2 = (((2 : ℝ) ^ n) ^ 2) := by ring
+        _ = (4 : ℝ) ^ n := by
+          rw [← pow_mul, Nat.mul_comm, pow_mul]
+          norm_num
+    simpa [Set.indicator, Set.mem_setOf_eq, hle] using hsquare
+
+/-- The squared `L²` distance from `Xₙ` to `1` is exactly `2^n`. -/
+private theorem liftedGain_sub_one_secondMoment (n : ℕ) :
+    liftedMeasure.{u}[fun ω ↦ (liftedGain n ω - 1) ^ 2] = (2 : ℝ) ^ n := by
+  -- Evaluate the squared tail indicator on the tail event.
+  calc
+    liftedMeasure.{u}[fun ω ↦ (liftedGain n ω - 1) ^ 2] =
+        liftedMeasure.real {ω : ULift.{u} ℕ | n ≤ ULift.down ω} * (4 : ℝ) ^ n := by
+          rw [liftedGain_sub_one_sq_eq_indicator]
+          have hSet : {ω : ULift.{u} ℕ | n ≤ ULift.down ω} = ULift.down ⁻¹' Set.Ici n := by
+            ext ω
+            simp [Set.mem_Ici]
+          rw [hSet]
+          rw [integral_indicator_const ((4 : ℝ) ^ n) (measurable_down measurableSet_Ici)
+            (μ := liftedMeasure.{u})]
+          rw [smul_eq_mul]
+    _ = (1 / 2 : ℝ) ^ n * (4 : ℝ) ^ n := by
+          rw [liftedMeasureReal_Ici]
+    _ = (2 : ℝ) ^ n := by
+          rw [← mul_pow]
+          norm_num
+
+/-- The `L²` distance from `Xₙ` to `1` is bounded below by `1`. -/
+private theorem liftedGain_sub_one_eLpNorm_two_ge_one (n : ℕ) :
+    (1 : ℝ≥0∞) ≤ eLpNorm (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u} := by
+  have hInt :
+      Integrable (fun ω ↦ (liftedGain n ω - 1) ^ 2) liftedMeasure.{u} := by
+    rw [liftedGain_sub_one_sq_eq_indicator]
+    exact (integrable_const ((4 : ℝ) ^ n)).indicator (measurable_down measurableSet_Ici)
+  have hMem :
+      MemLp (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u} := by
+    exact (memLp_two_iff_integrable_sq
+      ((martingale_liftedGain.integrable n).aestronglyMeasurable.sub
+        aestronglyMeasurable_const)).2 hInt
+  have hNorm :
+      eLpNorm (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u} =
+        ENNReal.ofReal (Real.sqrt ((2 : ℝ) ^ n)) := by
+    calc
+      eLpNorm (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u} =
+          ENNReal.ofReal
+            (ENNReal.toReal
+              (eLpNorm (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u})) := by
+            exact (ENNReal.ofReal_toReal hMem.eLpNorm_ne_top).symm
+      _ = ENNReal.ofReal
+            (lpNorm (fun ω ↦ liftedGain n ω - 1) 2 liftedMeasure.{u}) := by
+            rw [toReal_eLpNorm hMem.aestronglyMeasurable]
+      _ = ENNReal.ofReal
+            (Real.sqrt
+              (liftedMeasure.{u}[fun ω ↦ (liftedGain n ω - 1) ^ 2])) := by
+            rw [lpNorm_two_eq_sqrt_integral_sq hMem]
+      _ = ENNReal.ofReal (Real.sqrt ((2 : ℝ) ^ n)) := by
+            rw [liftedGain_sub_one_secondMoment]
+  rw [hNorm]
+  rw [show (1 : ℝ≥0∞) = ENNReal.ofReal (1 : ℝ) by norm_num]
+  exact ENNReal.ofReal_le_ofReal <| by
+    have hpow : (1 : ℝ) ≤ (2 : ℝ) ^ n := by
+      exact one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2)
+    have hsqrt : 1 ≤ Real.sqrt ((2 : ℝ) ^ n) := by
+      rw [← Real.sqrt_one]
+      exact Real.sqrt_le_sqrt hpow
+    simpa using hsqrt
+
+/-- In every universe, there is a filtered probability space carrying a real discrete-time
+martingale whose time slices belong to `L²` and which converges almost surely to its canonical
+limit process but fails to converge to that process in `L²`. -/
+theorem _root_.MeasureTheory.exists_martingale_ae_tendsto_not_tendstoInLp_two :
+    ∃ (Ω : Type u) (m0 : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)
+      (ℱ : Filtration ℕ m0) (X : ℕ → Ω → ℝ),
+        Martingale X ℱ μ ∧
+          (∀ n, MemLp (X n) 2 μ) ∧
+          (∀ᵐ ω ∂μ, Tendsto (fun n ↦ X n ω) atTop (𝓝 (ℱ.limitProcess X μ ω))) ∧
+          ¬ TendstoInLp 2 μ X (ℱ.limitProcess X μ) := by
+  let μ := liftedMeasure.{u}
+  let ℱ := liftedFiltration.{u}
+  let X := liftedGain.{u}
+  have hX : Martingale X ℱ μ := martingale_liftedGain
+  have hX_memLp_two : ∀ n, MemLp (X n) 2 μ := fun n ↦
+    (memLp_two_iff_integrable_sq (hX.integrable n).aestronglyMeasurable).2
+      (integrable_liftedGain_sq n)
+  have h_ae_tendsto_limit :
+      ∀ᵐ ω ∂μ, Tendsto (fun n ↦ X n ω) atTop (𝓝 (ℱ.limitProcess X μ ω)) := by
+    -- The uniform `L¹` bound gives almost-sure convergence to the canonical limit.
+    exact hX.submartingale.ae_tendsto_limitProcess (R := 2)
+      (fun n ↦ by simpa using liftedGain_eLpNorm_one_le_two.{u} n)
+  have h_limit_one : ℱ.limitProcess X μ =ᵐ[μ] fun _ ↦ (1 : ℝ) := by
+    -- Almost-sure uniqueness identifies the canonical limit with the pathwise limit.
+    filter_upwards [Eventually.of_forall liftedGain_tendsto_one, h_ae_tendsto_limit]
+      with ω hω_one hω_limit
+    exact tendsto_nhds_unique hω_limit hω_one
+  have h_not_tendsto :
+      ¬ Tendsto (fun n ↦ eLpNorm (X n - ℱ.limitProcess X μ) 2 μ) atTop (𝓝 0) := by
+    have h_dist_eq (n : ℕ) :
+        eLpNorm (X n - ℱ.limitProcess X μ) 2 μ =
+          eLpNorm (fun ω ↦ X n ω - 1) 2 μ := by
+      -- Replace the canonical limit process by its almost-sure representative `1`.
+      refine eLpNorm_congr_ae ?_
+      exact EventuallyEq.sub EventuallyEq.rfl h_limit_one
+    have h_dist_ge_one :
+        ∀ n, (1 : ℝ≥0∞) ≤ eLpNorm (X n - ℱ.limitProcess X μ) 2 μ := by
+      intro n
+      calc
+        (1 : ℝ≥0∞) ≤ eLpNorm (fun ω ↦ X n ω - 1) 2 μ :=
+          liftedGain_sub_one_eLpNorm_two_ge_one n
+        _ = eLpNorm (X n - ℱ.limitProcess X μ) 2 μ := (h_dist_eq n).symm
+    intro h_tendsto
+    have h_eventually_lt_one :
+        ∀ᶠ n in atTop, eLpNorm (X n - ℱ.limitProcess X μ) 2 μ < 1 := by
+      exact h_tendsto (Iio_mem_nhds (by simp : (0 : ℝ≥0∞) < 1))
+    have h_eventually_ge_one :
+        ∀ᶠ n in atTop, (1 : ℝ≥0∞) ≤ eLpNorm (X n - ℱ.limitProcess X μ) 2 μ :=
+      Filter.Eventually.of_forall h_dist_ge_one
+    have hFalse : ∀ᶠ n : ℕ in atTop, False := by
+      filter_upwards [h_eventually_lt_one, h_eventually_ge_one] with n hn_lt hn_ge
+      exact (not_lt_of_ge hn_ge) hn_lt
+    rcases (show ∃ a : ℕ, ∀ b : ℕ, b < a from by simpa using hFalse) with ⟨a, ha⟩
+    exact (Nat.lt_irrefl a) (ha a)
+  have h_not_tendstoInLp : ¬ TendstoInLp 2 μ X (ℱ.limitProcess X μ) := by
+    intro h_tendsto
+    exact h_not_tendsto h_tendsto.tendsto_eLpNorm
+  exact ⟨ULift.{u} ℕ, inferInstance, μ, inferInstance, ℱ, X, hX, hX_memLp_two, h_ae_tendsto_limit,
+    h_not_tendstoInLp⟩
 
 end ProbabilityTheory.Petersburg.WaitingTime
 

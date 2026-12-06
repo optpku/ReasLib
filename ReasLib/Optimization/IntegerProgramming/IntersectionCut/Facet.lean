@@ -155,23 +155,6 @@ private lemma normalizedDataOfNontrivialFacetWithPeriods
       mul_le_mul_of_nonneg_left (hfacet.nontrivialValid.valid hs) (inv_nonneg.mpr hδ_pos.le)
     simpa [smul_dotProduct, ne_of_gt hδ_pos] using hscaled
 
-/-- Moving along one coefficient axis realizes the corresponding ambient ray. -/
-private lemma cornerPoint_smul_single
-    (xbar : Fin n → ℝ)
-    (rays : Fin k → Fin n → ℝ)
-    (j : Fin k)
-    (t : ℝ) :
-    corner_point xbar rays (t • Pi.single j (1 : ℝ)) = xbar + t • rays j := by
-  classical
-  -- Collapse the finite ray sum to its unique nonzero coordinate.
-  rw [corner_point_def]
-  congr 1
-  rw [Finset.sum_eq_single j]
-  · simp
-  · intro i hi hij
-    simp [hij]
-  · simp
-
 /-- If a set contains all corner points from a nonnegative coefficient sublevel at one, its
 intersection-cut coefficients are bounded above by the corresponding sublevel coefficients. -/
 private lemma intersectionCutCoeff_le_of_raySublevel_mem
@@ -201,7 +184,7 @@ private lemma intersectionCutCoeff_le_of_raySublevel_mem
         linarith [ENNReal.toReal_nonneg (a := b)]
       refine ⟨ENNReal.ofReal (b.toReal + 1), ?_, ?_⟩
       · refine ⟨b.toReal + 1, ⟨ht_nonneg, ?_⟩, rfl⟩
-        rw [← cornerPoint_smul_single xbar rays j]
+        rw [← IntersectionCut.cornerPoint_smul_single xbar rays j]
         apply hsublevel
         · intro i
           by_cases hij : i = j
@@ -226,7 +209,7 @@ private lemma intersectionCutCoeff_le_of_raySublevel_mem
     have ht_pos : 0 < t := inv_pos.mpr haj_pos
     have ht_admissible : t ∈ ray_admissible_parameters C xbar rays j := by
       refine ⟨ht_nonneg, ?_⟩
-      rw [← cornerPoint_smul_single xbar rays j]
+      rw [← IntersectionCut.cornerPoint_smul_single xbar rays j]
       apply hsublevel
       · intro i
         by_cases hij : i = j

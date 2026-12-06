@@ -106,6 +106,22 @@ theorem mem_effective_domain_comp_iff {H : Type u} {K : Type v}
     x ∈ effective_domain f ↔ f x ≠ ⊤ := by
   rw [mem_effective_domain, lt_top_iff_ne_top]
 
+namespace ERealFunction
+
+/-- The effective domain of a bifunction consists of the inputs whose slices have
+nonempty effective domain. -/
+def bifunctionDomain {U X : Type*} (F : U → X → EReal) : Set U :=
+  {u | (effective_domain (F u)).Nonempty}
+
+/-- An input belongs to the bifunction domain exactly when its slice attains a value
+different from positive infinity. -/
+@[simp] theorem mem_bifunctionDomain {U X : Type*} {F : U → X → EReal} {u : U} :
+    u ∈ bifunctionDomain F ↔ ∃ x, F u x ≠ ⊤ := by
+  change (∃ x, x ∈ effective_domain (F u)) ↔ _
+  simp only [mem_effective_domain_iff_ne_top]
+
+end ERealFunction
+
 /-- A point lies outside the effective domain exactly when the value is positive infinity. -/
 @[simp] theorem not_mem_effective_domain_iff {f : E → EReal} {x : E} :
     x ∉ effective_domain f ↔ f x = ⊤ := by

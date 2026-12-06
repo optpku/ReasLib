@@ -75,6 +75,41 @@ theorem toReal_spectralRadius_le_iff_order_bounds
     simpa only [ENNReal.toReal_ofReal hτ] using
       (ENNReal.toReal_le_toReal radius_ne_top ENNReal.ofReal_ne_top).mpr radius_le
 
+/-- If all indexed eigenvalues of a real Hermitian matrix lie in a closed interval,
+its differences from the lower and upper scalar matrices are positive semidefinite
+in the corresponding order. -/
+theorem scalarBounds_of_eigenvalues_mem_Icc
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Matrix ι ι ℝ}
+    (hR : R.IsHermitian) {lambdaMin lambdaMax : ℝ}
+    (hBounds : ∀ i : ι, hR.eigenvalues i ∈ Set.Icc lambdaMin lambdaMax) :
+    (R - lambdaMin • (1 : Matrix ι ι ℝ)).PosSemidef ∧
+      (lambdaMax • (1 : Matrix ι ι ℝ) - R).PosSemidef := by
+  have hSpec (x : ℝ) (hx : x ∈ spectrum ℝ R) : x ∈ Set.Icc lambdaMin lambdaMax := by
+    rw [hR.spectrum_real_eq_range_eigenvalues] at hx
+    obtain ⟨i, rfl⟩ := hx
+    exact hBounds i
+  constructor
+  · simpa only [Matrix.le_iff, Algebra.algebraMap_eq_smul_one] using
+      (algebraMap_le_iff_le_spectrum hR.isSelfAdjoint).2 (fun x hx ↦ (hSpec x hx).1)
+  · simpa only [Matrix.le_iff, Algebra.algebraMap_eq_smul_one] using
+      (le_algebraMap_iff_spectrum_le hR.isSelfAdjoint).2 (fun x hx ↦ (hSpec x hx).2)
+
+/-- Scalar semidefinite bounds on a real Hermitian matrix enclose each indexed
+eigenvalue in the closed interval between the two scalar bounds. -/
+theorem eigenvalue_mem_Icc_of_scalarBounds
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ}
+    (hA : A.IsHermitian) {lambdaMin lambdaMax : ℝ}
+    (hLower : (A - lambdaMin • (1 : Matrix ι ι ℝ)).PosSemidef)
+    (hUpper : (lambdaMax • (1 : Matrix ι ι ℝ) - A).PosSemidef) (i : ι) :
+    hA.eigenvalues i ∈ Set.Icc lambdaMin lambdaMax := by
+  have hLower' : algebraMap ℝ (Matrix ι ι ℝ) lambdaMin ≤ A := by
+    simpa only [Matrix.le_iff, Algebra.algebraMap_eq_smul_one] using hLower
+  have hUpper' : A ≤ algebraMap ℝ (Matrix ι ι ℝ) lambdaMax := by
+    simpa only [Matrix.le_iff, Algebra.algebraMap_eq_smul_one] using hUpper
+  have hi := hA.eigenvalues_mem_spectrum_real i
+  exact ⟨(algebraMap_le_iff_le_spectrum hA.isSelfAdjoint).1 hLower' _ hi,
+    (le_algebraMap_iff_spectrum_le hA.isSelfAdjoint).1 hUpper' _ hi⟩
+
 end Matrix.IsHermitian
 
 namespace RealSymmetricMatrixSpace

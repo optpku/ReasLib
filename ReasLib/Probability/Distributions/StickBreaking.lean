@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Order.Interval.Finset.Fin
 
 /-!
 # Finite stick breaking
@@ -60,6 +61,95 @@ theorem finiteStickBreaking_apply {n : ℕ} (v : Fin (n + 1) → ℝ) (i : Fin (
       (∏ j ∈ Finset.univ.filter (fun j : Fin (n + 1) ↦ j < i), (1 - v j)) * v i := by
   -- The coordinate formula is the definition of `finiteStickBreaking`.
   rfl
+
+/-- After dropping the head coordinate, the successor coordinates of
+the extended input agree with the extended shifted tail input. -/
+private theorem appendTerminalOne_succ_eq_tail {m : ℕ} (v : Fin (m + 1) → ℝ)
+    (i : Fin (m + 1)) :
+    appendTerminalOne v i.succ =
+      appendTerminalOne (fun j : Fin m ↦ v j.succ) i := by
+  -- Proof comment: nonterminal tail coordinates are read from the shifted input, while the
+  -- terminal coordinate is `1` on both sides.
+  rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
+  · calc
+      appendTerminalOne v j.castSucc.succ = v j.succ := by
+        change Fin.lastCases (1 : ℝ) v j.castSucc.succ = v j.succ
+        rw [show j.castSucc.succ = j.succ.castSucc by rw [Fin.succ_castSucc]]
+        rw [Fin.lastCases_castSucc]
+      _ = appendTerminalOne (fun k : Fin m ↦ v k.succ) j.castSucc := by
+        change v j.succ = Fin.lastCases (1 : ℝ) (fun k : Fin m ↦ v k.succ) j.castSucc
+        rw [Fin.lastCases_castSucc]
+  · calc
+      appendTerminalOne v (Fin.last m).succ = (1 : ℝ) := by
+        change Fin.lastCases (1 : ℝ) v (Fin.last (m + 1)) = (1 : ℝ)
+        rw [Fin.lastCases_last]
+      _ = appendTerminalOne (fun j : Fin m ↦ v j.succ) (Fin.last m) := by
+        change (1 : ℝ) = Fin.lastCases (1 : ℝ) (fun j : Fin m ↦ v j.succ) (Fin.last m)
+        rw [Fin.lastCases_last]
+
+/-- The predecessor residual product below a successor coordinate
+splits into the head residual factor and the shifted tail predecessor product. -/
+private theorem stickBreakingPredecessorProd_succ {m : ℕ} (v : Fin (m + 1) → ℝ)
+    (i : Fin (m + 1)) :
+    ∏ j ∈ Finset.univ.filter (fun j : Fin (m + 2) ↦ j < i.succ), (1 - appendTerminalOne v j)
+      =
+        (1 - v 0) *
+          ∏ j ∈ Finset.univ.filter (fun j : Fin (m + 1) ↦ j < i),
+            (1 - appendTerminalOne (fun k : Fin m ↦ v k.succ) j) := by
+  let succEmb : Fin (m + 1) ↪ Fin (m + 2) := ⟨Fin.succ, Fin.succ_injective _⟩
+  have hfull :
+      Finset.univ.filter (fun j : Fin (m + 2) ↦ j < i.succ) = Finset.Iio i.succ := by
+    ext j
+    simp [Finset.mem_Iio]
+  have htail :
+      Finset.univ.filter (fun j : Fin (m + 1) ↦ j < i) = Finset.Iio i := by
+    ext j
+    simp [Finset.mem_Iio]
+  have hsplit :
+      Finset.Iio i.succ = insert 0 ((Finset.Iio i).map succEmb) := by
+    ext j
+    refine Fin.cases ?_ ?_ j
+    · simp
+    · intro j
+      simp [succEmb]
+  have hzero :
+      (0 : Fin (m + 2)) ∉ (Finset.Iio i).map succEmb := by
+    simp [succEmb]
+  have hzero_apply : appendTerminalOne v 0 = v 0 := by
+    change Fin.lastCases (1 : ℝ) v ((0 : Fin (m + 1)).castSucc) = v 0
+    rw [Fin.lastCases_castSucc]
+  -- Proof comment: the predecessor set of a successor index is `{0}` together with the successor
+  -- image of the tail predecessor set.
+  rw [hfull, hsplit, Finset.prod_insert hzero, Finset.prod_map, htail]
+  rw [hzero_apply]
+  refine congrArg ((1 - v 0) * ·) ?_
+  refine Finset.prod_congr rfl ?_
+  intro j hj
+  simpa [succEmb] using appendTerminalOne_succ_eq_tail (v := v) j
+
+/-- After adjoining a terminal break of `1`, the first mass is the first break, and the
+remaining masses are the tail stick-breaking masses scaled by the first residual. -/
+theorem finiteStickBreaking_appendTerminalOne_cons {m : ℕ} (v : Fin (m + 1) → ℝ) :
+    finiteStickBreaking (appendTerminalOne v) =
+      Fin.cons (v 0)
+        (fun i ↦ (1 - v 0) *
+          finiteStickBreaking (appendTerminalOne (fun j : Fin m ↦ v j.succ)) i) := by
+  ext j
+  refine Fin.cases ?_ ?_ j
+  · -- Proof comment: the first stick-breaking mass is exactly the head proportion.
+    rw [finiteStickBreaking_apply]
+    change (∏ j ∈ Finset.univ.filter (fun j : Fin (m + 2) ↦ j < 0), (1 - appendTerminalOne v j)) *
+        appendTerminalOne v 0 = v 0
+    have hhead : appendTerminalOne v 0 = v 0 := by
+      change Fin.lastCases (1 : ℝ) v ((0 : Fin (m + 1)).castSucc) = v 0
+      rw [Fin.lastCases_castSucc]
+    rw [hhead]
+    simp
+  · intro i
+    -- Split the predecessor product into the head residual and the shifted tail product.
+    rw [finiteStickBreaking_apply, Fin.cons_succ, finiteStickBreaking_apply]
+    rw [stickBreakingPredecessorProd_succ (v := v) i, appendTerminalOne_succ_eq_tail (v := v) i,
+      mul_assoc]
 
 /-- The sequence of finite stick-breaking masses obtained by appending a terminal break of
 value `1` to `v` and padding the masses after coordinate `n` with zeros. -/

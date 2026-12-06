@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ze Yuan, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
 -/
 
 module
@@ -63,4 +62,15 @@ def ContinuousMap.normalizeToSphere {X V : Type*} [TopologicalSpace X]
     C(X, Metric.sphere (0 : V) 1) where
   toFun x := NormedSpace.normalizeToSphere (f x) (hf x)
   continuous_toFun := NormedSpace.continuous_normalizeToSphere f hf
+
+/-- A family of vectors converging to a nonzero vector in a real normed space
+converges after normalization to the normalization of its limit. -/
+theorem Filter.Tendsto.normalize_of_ne_zero
+    {α V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {F : Filter α} {u : α → V} {v : V}
+    (hu : Filter.Tendsto u F (nhds v)) (hv : v ≠ 0) :
+    Filter.Tendsto (fun x ↦ NormedSpace.normalize (u x)) F (nhds (NormedSpace.normalize v)) := by
+  have hInv : Filter.Tendsto (fun x ↦ ‖u x‖⁻¹) F (nhds ‖v‖⁻¹) :=
+    hu.norm.inv₀ (norm_ne_zero_iff.mpr hv)
+  exact hInv.smul hu
 

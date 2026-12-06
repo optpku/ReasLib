@@ -21,6 +21,12 @@ import ReasLib.Topology.Algebra.Module.AffineSubspace
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import ReasLib.Analysis.Normed.ClosedBall
+import ReasLib.Topology.MetricSpace.InfDist
+import ReasLib.Analysis.Convex.RecessionCone.Bounded
+import ReasLib.Analysis.Convex.RecessionCone.MinkowskiSum
+public import ReasLib.Analysis.Convex.RecessionCone.Basic
+import Mathlib.Tactic.Ring
 
 /-!
 # Hyperplane separation in real coordinate spaces
@@ -1008,3 +1014,596 @@ theorem exists_hyperplaneSeparatesProperly_iff_disjoint_intrinsicInterior (n : N
     exact
       exists_properSeparation_of_zero_notMem_intrinsicInterior_sub n C₁ C₂ hC₁ne hC₂ne
         hC₁conv hC₂conv h0not
+
+/-- Given `b ≠ 0`, there is a unit-ball vector whose dot product with `b` is positive. -/
+private lemma exists_mem_unitBall_and_dotProduct_pos {n : Nat} {b : Fin n → Real} :
+    b ≠ 0 →
+      ∃ v : Fin n → Real,
+        v ∈ ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real)) ∧ 0 < v ⬝ᵥ b := by
+  intro hb0
+  rcases Function.ne_iff.mp hb0 with ⟨j, hj⟩
+  let a : Real := if 0 ≤ b j then 1 else -1
+  let v : Fin n → Real := Pi.single j a
+  have hvB : v ∈ ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real)) := by
+    have ha : ‖a‖ ≤ (1 : Real) := by
+      by_cases h : 0 ≤ b j <;> simp [a, h]
+    have hvnorm : ‖v‖ = ‖a‖ := by
+      simpa [v] using
+        (Pi.norm_single (ι := Fin n) (G := fun _ : Fin n => Real) (i := j) (y := a))
+    simpa [hvnorm, v] using ha
+  have hvdot : v ⬝ᵥ b = |b j| := by
+    have : v ⬝ᵥ b = a * b j := by simp [v]
+    by_cases h : 0 ≤ b j
+    · have ha : a = 1 := by simp [a, h]
+      simp [this, ha, abs_of_nonneg h]
+    · have hneg : b j < 0 := lt_of_not_ge h
+      have ha : a = -1 := by simp [a, h]
+      simp [this, ha, abs_of_neg hneg]
+  refine ⟨v, hvB, ?_⟩
+  simpa [hvdot] using (mul_pos (show (0 : Real) < 1 by norm_num) (abs_pos.2 hj))
+
+/-- If a `δ`-thickening of `S` is contained in a *closed* half-space `{x | x ⬝ᵥ b ≤ β}`, then
+`S` is contained in the corresponding *open* half-space `{x | x ⬝ᵥ b < β}` (for `δ > 0`). -/
+private lemma strictify_halfspace_le_of_thickening {n : Nat} {S : Set (Fin n → Real)}
+    {b : Fin n → Real} {β δ : Real} (hb0 : b ≠ 0) (hδ : 0 < δ)
+    (hS : S + (δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real))) ⊆
+      {x : Fin n → Real | x ⬝ᵥ b ≤ β}) :
+    S ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} := by
+  classical
+  intro x hx
+  rcases exists_mem_unitBall_and_dotProduct_pos (n := n) (b := b) hb0 with ⟨v, hvB, hvpos⟩
+  let w : Fin n → Real := δ • v
+  have hw : w ∈ δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real)) := by
+    exact ⟨v, hvB, rfl⟩
+  have hwpos : 0 < w ⬝ᵥ b := by
+    simpa [w, smul_dotProduct] using (mul_pos hδ hvpos)
+  by_contra hxlt
+  have hxge : β ≤ x ⬝ᵥ b := le_of_not_gt hxlt
+  have hmem : x + w ∈ S + (δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real))) :=
+    ⟨x, hx, w, hw, rfl⟩
+  have hle : (x + w) ⬝ᵥ b ≤ β := hS hmem
+  have : β < (x + w) ⬝ᵥ b := by
+    have : β < x ⬝ᵥ b + w ⬝ᵥ b := by linarith
+    simpa [dotProduct_add] using this
+  exact (lt_irrefl β) (lt_of_lt_of_le this hle)
+
+/-- If a `δ`-thickening of `S` is contained in a *closed* half-space `{x | β ≤ x ⬝ᵥ b}`, then
+`S` is contained in the corresponding *open* half-space `{x | β < x ⬝ᵥ b}` (for `δ > 0`). -/
+private lemma strictify_halfspace_ge_of_thickening {n : Nat} {S : Set (Fin n → Real)}
+    {b : Fin n → Real} {β δ : Real} (hb0 : b ≠ 0) (hδ : 0 < δ)
+    (hS : S + (δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real))) ⊆
+      {x : Fin n → Real | β ≤ x ⬝ᵥ b}) :
+    S ⊆ {x : Fin n → Real | β < x ⬝ᵥ b} := by
+  classical
+  intro x hx
+  rcases exists_mem_unitBall_and_dotProduct_pos (n := n) (b := b) hb0 with ⟨v, hvB, hvpos⟩
+  let w : Fin n → Real := δ • v
+  have hw : w ∈ δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real)) := by
+    exact ⟨v, hvB, rfl⟩
+  have hnegw :
+      (-w) ∈ δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real)) := by
+    refine ⟨-v, ?_, by simp [w]⟩
+    simpa [norm_neg] using hvB
+  have hwpos : 0 < w ⬝ᵥ b := by
+    simpa [w, smul_dotProduct] using (mul_pos hδ hvpos)
+  by_contra hxgt
+  have hxle : x ⬝ᵥ b ≤ β := le_of_not_gt hxgt
+  have hmem :
+      x + (-w) ∈ S + (δ • ({x : Fin n → Real | ‖x‖ ≤ (1 : Real)} : Set (Fin n → Real))) :=
+    ⟨x, hx, -w, hnegw, rfl⟩
+  have hge : β ≤ (x + (-w)) ⬝ᵥ b := hS hmem
+  have : (x + (-w)) ⬝ᵥ b < β := by
+    have : x ⬝ᵥ b - w ⬝ᵥ b < β := by linarith
+    simpa [dotProduct_add, dotProduct_neg, sub_eq_add_neg] using this
+  exact (lt_irrefl β) (lt_of_le_of_lt hge this)
+
+/-- Two nonempty convex sets in real coordinate space are strongly separated by a
+hyperplane exactly when their thickenings of some common positive radius are disjoint. -/
+lemma exists_hyperplaneSeparatesStrongly_iff_disjoint_thickenings (n : Nat)
+    (C₁ C₂ : Set (Fin n → Real)) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
+    (hC₁conv : Convex Real C₁) (hC₂conv : Convex Real C₂) :
+    (∃ H, HyperplaneSeparatesStrongly n H C₁ C₂) ↔
+      ∃ ε : Real, 0 < ε ∧
+        let B : Set (Fin n → Real) := {x : Fin n → Real | ‖x‖ ≤ (1 : Real)}
+        Disjoint (C₁ + (ε • B)) (C₂ + (ε • B)) := by
+  classical
+  let B : Set (Fin n → Real) := {x : Fin n → Real | ‖x‖ ≤ (1 : Real)}
+  have hB : {x : Fin n → Real | ‖x‖ ≤ (1 : Real)} = Metric.closedBall (0 : Fin n → Real) 1 := by
+    ext x
+    exact mem_closedBall_zero_iff.symm
+  constructor
+  · rintro ⟨H, hH⟩
+    rcases hH with ⟨_, _, b, β, hb0, hHdef, ε, hεpos, hcases⟩
+    refine ⟨ε, hεpos, ?_⟩
+    have hcases' :
+        ((C₁ + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+              C₂ + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b}) ∨
+          (C₂ + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+              C₁ + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b})) := by
+      simpa [B] using hcases
+    have hhalf :
+        Disjoint {x : Fin n → Real | x ⬝ᵥ b < β} {x : Fin n → Real | β < x ⬝ᵥ b} := by
+      refine Set.disjoint_left.2 ?_
+      intro x hx1 hx2
+      exact (lt_irrefl β) (lt_trans hx2 hx1)
+    cases hcases' with
+    | inl h =>
+        exact (hhalf.mono h.1 h.2)
+    | inr h =>
+        -- swap the disjoint half-spaces
+        simpa [disjoint_comm] using (hhalf.mono h.1 h.2)
+  · rintro ⟨ε, hεpos, hdisj⟩
+    have hεnonneg : 0 ≤ ε := le_of_lt hεpos
+    -- Proper separation of the `ε`-thickenings.
+    let A₁ : Set (Fin n → Real) := C₁ + (ε • B)
+    let A₂ : Set (Fin n → Real) := C₂ + (ε • B)
+    have hA₁ne : A₁.Nonempty := by
+      rcases hC₁ne with ⟨x, hx⟩
+      have h0B : (0 : Fin n → Real) ∈ ε • B := by
+        refine ⟨0, by simp [B], by simp⟩
+      exact ⟨x, ⟨x, hx, 0, h0B, by simp⟩⟩
+    have hA₂ne : A₂.Nonempty := by
+      rcases hC₂ne with ⟨x, hx⟩
+      have h0B : (0 : Fin n → Real) ∈ ε • B := by
+        refine ⟨0, by simp [B], by simp⟩
+      exact ⟨x, ⟨x, hx, 0, h0B, by simp⟩⟩
+    have hBconv : Convex Real B := by
+      -- `B` is a centered closed ball.
+      simpa only [B, hB] using
+        (convex_closedBall (0 : Fin n → Real) (1 : Real))
+    have hεBconv : Convex Real (ε • B) := hBconv.smul ε
+    have hA₁conv : Convex Real A₁ := hC₁conv.add hεBconv
+    have hA₂conv : Convex Real A₂ := hC₂conv.add hεBconv
+    have hriDisj : Disjoint (intrinsicInterior Real A₁) (intrinsicInterior Real A₂) := by
+      exact hdisj.mono intrinsicInterior_subset intrinsicInterior_subset
+    have hProper :
+        ∃ H, HyperplaneSeparatesProperly n H A₁ A₂ := by
+      exact
+        (exists_hyperplaneSeparatesProperly_iff_disjoint_intrinsicInterior n A₁ A₂ hA₁ne hA₂ne
+              hA₁conv hA₂conv).2
+          hriDisj
+    rcases hProper with ⟨H, hHproper⟩
+    rcases hyperplaneSeparatesProperly_oriented n H A₁ A₂ hHproper with
+      ⟨b, β, hb0, hH, hA₁β, hA₂β, hnot⟩
+    -- Shrink the thickening radius to `ε/2` and strictify.
+    let ε' : Real := ε / 2
+    have hε'pos : 0 < ε' := by
+      dsimp [ε']
+      nlinarith [hεpos]
+    have hε'nonneg : 0 ≤ ε' := le_of_lt hε'pos
+    have hA₁thick : (C₁ + (ε' • B)) + (ε' • B) ⊆ A₁ := by
+      intro z hz
+      rcases hz with ⟨y, hy, t, ht, rfl⟩
+      rcases hy with ⟨x, hx, u, hu, rfl⟩
+      refine ⟨x, hx, u + t, ?_, by simp [add_assoc]⟩
+      -- `u + t ∈ ε•B` because `u,t ∈ ε'•B` and `ε = ε' + ε'`.
+      have hu' : u ∈ Metric.closedBall (0 : Fin n → Real) ε' := by
+        simpa only [B, hB, smul_unitClosedBall_of_nonneg hε'nonneg] using hu
+      have ht' : t ∈ Metric.closedBall (0 : Fin n → Real) ε' := by
+        simpa only [B, hB, smul_unitClosedBall_of_nonneg hε'nonneg] using ht
+      have hsum : u + t ∈ Metric.closedBall (0 : Fin n → Real) ε := by
+        have : Metric.closedBall (0 : Fin n → Real) ε' + Metric.closedBall (0 : Fin n → Real) ε' =
+            Metric.closedBall (0 : Fin n → Real) (ε' + ε') := by
+          simpa using
+            (closedBall_add_closedBall (E := (Fin n → Real)) (hε := hε'nonneg) (hδ := hε'nonneg)
+              (a := (0 : Fin n → Real)) (b := (0 : Fin n → Real)))
+        have hmem : u + t ∈
+            Metric.closedBall (0 : Fin n → Real) ε' + Metric.closedBall (0 : Fin n → Real) ε' :=
+          ⟨u, hu', t, ht', rfl⟩
+        have : u + t ∈ Metric.closedBall (0 : Fin n → Real) (ε' + ε') := by
+          simpa [this] using hmem
+        have hrad : ε' + ε' = ε := by
+          dsimp [ε']
+          ring
+        simpa [hrad] using this
+      simpa only [B, hB, smul_unitClosedBall_of_nonneg hεnonneg] using hsum
+    have hA₂thick : (C₂ + (ε' • B)) + (ε' • B) ⊆ A₂ := by
+      intro z hz
+      rcases hz with ⟨y, hy, t, ht, rfl⟩
+      rcases hy with ⟨x, hx, u, hu, rfl⟩
+      refine ⟨x, hx, u + t, ?_, by simp [add_assoc]⟩
+      have hu' : u ∈ Metric.closedBall (0 : Fin n → Real) ε' := by
+        simpa only [B, hB, smul_unitClosedBall_of_nonneg hε'nonneg] using hu
+      have ht' : t ∈ Metric.closedBall (0 : Fin n → Real) ε' := by
+        simpa only [B, hB, smul_unitClosedBall_of_nonneg hε'nonneg] using ht
+      have hsum : u + t ∈ Metric.closedBall (0 : Fin n → Real) ε := by
+        have : Metric.closedBall (0 : Fin n → Real) ε' + Metric.closedBall (0 : Fin n → Real) ε' =
+            Metric.closedBall (0 : Fin n → Real) (ε' + ε') := by
+          simpa using
+            (closedBall_add_closedBall (E := (Fin n → Real)) (hε := hε'nonneg) (hδ := hε'nonneg)
+              (a := (0 : Fin n → Real)) (b := (0 : Fin n → Real)))
+        have hmem : u + t ∈
+            Metric.closedBall (0 : Fin n → Real) ε' + Metric.closedBall (0 : Fin n → Real) ε' :=
+          ⟨u, hu', t, ht', rfl⟩
+        have : u + t ∈ Metric.closedBall (0 : Fin n → Real) (ε' + ε') := by
+          simpa [this] using hmem
+        have hrad : ε' + ε' = ε := by
+          dsimp [ε']
+          ring
+        simpa [hrad] using this
+      simpa only [B, hB, smul_unitClosedBall_of_nonneg hεnonneg] using hsum
+    have hC₁open : C₁ + (ε' • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b} := by
+      refine strictify_halfspace_ge_of_thickening (n := n) (S := C₁ + (ε' • B)) (b := b)
+        (β := β) (δ := ε') hb0 hε'pos ?_
+      intro x hx
+      have hx' : x ∈ A₁ := hA₁thick hx
+      exact hA₁β x hx'
+    have hC₂open : C₂ + (ε' • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} := by
+      refine strictify_halfspace_le_of_thickening (n := n) (S := C₂ + (ε' • B)) (b := b)
+        (β := β) (δ := ε') hb0 hε'pos ?_
+      intro x hx
+      have hx' : x ∈ A₂ := hA₂thick hx
+      exact hA₂β x hx'
+    refine ⟨H, ?_⟩
+    refine ⟨hC₁ne, hC₂ne, b, β, hb0, hH, ε', hε'pos, ?_⟩
+    -- match the orientation in the definition (`C₂` on the left, `C₁` on the right).
+    dsimp [B]
+    exact Or.inr ⟨hC₂open, hC₁open⟩
+
+/-- Let `C₁` and `C₂` be non-empty convex sets in `ℝ^n`. In order that there exist a
+hyperplane separating `C₁` and `C₂` strongly, it is necessary and sufficient that
+
+`inf { ‖x₁ - x₂‖ | x₁ ∈ C₁, x₂ ∈ C₂ } > 0`,
+
+in other words that `0 ∉ closure (C₁ - C₂)`. -/
+theorem exists_hyperplaneSeparatesStrongly_iff_inf_sub_norm_pos (n : Nat)
+    (C₁ C₂ : Set (Fin n → Real)) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
+    (hC₁conv : Convex Real C₁) (hC₂conv : Convex Real C₂) :
+    (∃ H, HyperplaneSeparatesStrongly n H C₁ C₂) ↔
+      0 < sInf (Set.image2 (fun x₁ x₂ : Fin n → Real => ‖x₁ - x₂‖) C₁ C₂) := by
+  -- Strong separation ↔ disjoint thickenings ↔ positive distance infimum.
+  have h₁ :
+      (∃ H, HyperplaneSeparatesStrongly n H C₁ C₂) ↔
+        ∃ ε : Real, 0 < ε ∧
+          let B : Set (Fin n → Real) := {x : Fin n → Real | ‖x‖ ≤ (1 : Real)}
+          Disjoint (C₁ + (ε • B)) (C₂ + (ε • B)) :=
+    exists_hyperplaneSeparatesStrongly_iff_disjoint_thickenings n C₁ C₂ hC₁ne hC₂ne
+      hC₁conv hC₂conv
+  have h₂ :
+      (∃ ε : Real, 0 < ε ∧
+          let B : Set (Fin n → Real) := {x : Fin n → Real | ‖x‖ ≤ (1 : Real)}
+          Disjoint (C₁ + (ε • B)) (C₂ + (ε • B))) ↔
+        0 < sInf (Set.image2 (fun x₁ x₂ : Fin n → Real => ‖x₁ - x₂‖) C₁ C₂) :=
+    exists_disjoint_thickenings_iff_sInf_norm_sub_pos C₁ C₂ hC₁ne hC₂ne
+  exact h₁.trans h₂
+
+/-- Let `C₁` and `C₂` be non-empty convex sets in `ℝ^n`. There exists a
+hyperplane separating `C₁` and `C₂` strongly if and only if `0 ∉ closure (C₁ - C₂)`. -/
+theorem exists_hyperplaneSeparatesStrongly_iff_zero_not_mem_closure_sub (n : Nat)
+    (C₁ C₂ : Set (Fin n → Real)) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
+    (hC₁conv : Convex Real C₁) (hC₂conv : Convex Real C₂) :
+    (∃ H, HyperplaneSeparatesStrongly n H C₁ C₂) ↔
+      (0 : Fin n → Real) ∉ closure (C₁ - C₂) := by
+  -- Combine the infimum-distance form with the standard metric characterization of `closure`.
+  have h :=
+    exists_hyperplaneSeparatesStrongly_iff_inf_sub_norm_pos (n := n) (C₁ := C₁) (C₂ := C₂) hC₁ne
+      hC₂ne hC₁conv hC₂conv
+  have h' :=
+    sInf_norm_sub_pos_iff_zero_not_mem_closure_sub C₁ C₂ hC₁ne hC₂ne
+  exact h.trans h'
+
+/-- Let `C₁` and `C₂` be non-empty disjoint closed convex sets in `ℝ^n`
+having no common directions of recession. Then there exists a hyperplane separating `C₁` and
+`C₂` strongly. -/
+theorem exists_strongSeparation_of_noCommonRecession
+    (n : Nat) (C₁ C₂ : Set (Fin n → Real)) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
+    (hC₁closed : IsClosed C₁) (hC₂closed : IsClosed C₂) (hC₁conv : Convex Real C₁)
+    (hC₂conv : Convex Real C₂) (hdisj : Disjoint C₁ C₂)
+    (hrec : ∀ y, y ≠ (0 : Fin n → Real) → y ∈ Set.rayRecessionCone ℝ C₁ → y ∈ Set.rayRecessionCone ℝ C₂ →
+      False) :
+    ∃ H, HyperplaneSeparatesStrongly n H C₁ C₂ := by
+  have h0not : (0 : Fin n → Real) ∉ closure (C₁ - C₂) := by
+    have h0not' : (0 : Fin n → Real) ∉ (C₁ - C₂) := hdisj.zero_notMem_sub_set
+    have hClosed : IsClosed (C₁ - C₂) :=
+      isClosed_sub_of_noCommonRecessionDirections n C₁ C₂ hC₁ne hC₂ne hC₁closed hC₂closed hC₁conv
+        hC₂conv hrec
+    simpa [hClosed.closure_eq] using h0not'
+  exact
+    (exists_hyperplaneSeparatesStrongly_iff_zero_not_mem_closure_sub (n := n) (C₁ := C₁) (C₂ := C₂)
+          hC₁ne hC₂ne hC₁conv hC₂conv).2
+      h0not
+
+/-- If one of two sets is bounded, then their closures have no common nonzero recession direction. -/
+private lemma noCommonRecessionDirections_closure_of_bounded_side {n : Nat} {C₁ C₂ : Set (Fin n → Real)}
+    (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
+    (hbounded : Bornology.IsBounded C₁ ∨ Bornology.IsBounded C₂) :
+    ∀ y, y ≠ (0 : Fin n → Real) → y ∈ Set.rayRecessionCone ℝ (closure C₁) →
+      y ∈ Set.rayRecessionCone ℝ (closure C₂) → False := by
+  classical
+  cases hbounded with
+  | inl hC₁bdd =>
+      have hC₁bdd' : Bornology.IsBounded (closure C₁) := hC₁bdd.closure
+      have hrec0 : Set.rayRecessionCone ℝ (closure C₁) ⊆ {0} :=
+        recessionCone_subset_singleton_of_bounded (C := closure C₁) hC₁ne.closure hC₁bdd'
+      intro y hy0 hy₁ _hy₂
+      have : y = (0 : Fin n → Real) := by
+        have hy' : y ∈ ({0} : Set (Fin n → Real)) := hrec0 hy₁
+        simpa [Set.mem_singleton_iff] using hy'
+      exact hy0 this
+  | inr hC₂bdd =>
+      have hC₂bdd' : Bornology.IsBounded (closure C₂) := hC₂bdd.closure
+      have hrec0 : Set.rayRecessionCone ℝ (closure C₂) ⊆ {0} :=
+        recessionCone_subset_singleton_of_bounded (C := closure C₂) hC₂ne.closure hC₂bdd'
+      intro y hy0 _hy₁ hy₂
+      have : y = (0 : Fin n → Real) := by
+        have hy' : y ∈ ({0} : Set (Fin n → Real)) := hrec0 hy₂
+        simpa [Set.mem_singleton_iff] using hy'
+      exact hy0 this
+
+/-- Strong hyperplane separation is monotone under shrinking the separated sets. -/
+lemma hyperplaneSeparatesStrongly_mono_sets {n : Nat} {H A₁ A₂ B₁ B₂ : Set (Fin n → Real)}
+    (hH : HyperplaneSeparatesStrongly n H A₁ A₂) (hB₁ : B₁ ⊆ A₁) (hB₂ : B₂ ⊆ A₂)
+    (hB₁ne : B₁.Nonempty) (hB₂ne : B₂.Nonempty) :
+    HyperplaneSeparatesStrongly n H B₁ B₂ := by
+  classical
+  rcases hH with ⟨_hA₁ne, _hA₂ne, b, β, hb0, hHdef, ε, hεpos, hcases⟩
+  refine ⟨hB₁ne, hB₂ne, b, β, hb0, hHdef, ε, hεpos, ?_⟩
+  let B : Set (Fin n → Real) := {x : Fin n → Real | ‖x‖ ≤ (1 : Real)}
+  have hcases' :
+      ((A₁ + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+            A₂ + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b}) ∨
+        (A₂ + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+          A₁ + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b})) := by
+    simpa [B] using hcases
+  have hthick₁ : B₁ + (ε • B) ⊆ A₁ + (ε • B) := by
+    intro x hx
+    rcases hx with ⟨x₁, hx₁, u, hu, rfl⟩
+    exact ⟨x₁, hB₁ hx₁, u, hu, rfl⟩
+  have hthick₂ : B₂ + (ε • B) ⊆ A₂ + (ε • B) := by
+    intro x hx
+    rcases hx with ⟨x₂, hx₂, u, hu, rfl⟩
+    exact ⟨x₂, hB₂ hx₂, u, hu, rfl⟩
+  have hcasesB :
+      ((B₁ + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+            B₂ + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b}) ∨
+        (B₂ + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+          B₁ + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b})) := by
+    cases hcases' with
+    | inl h =>
+        refine Or.inl ?_
+        refine ⟨?_, ?_⟩
+        · intro x hx
+          exact h.1 (hthick₁ hx)
+        · intro x hx
+          exact h.2 (hthick₂ hx)
+    | inr h =>
+        refine Or.inr ?_
+        refine ⟨?_, ?_⟩
+        · intro x hx
+          exact h.1 (hthick₂ hx)
+        · intro x hx
+          exact h.2 (hthick₁ hx)
+  simpa [B] using hcasesB
+
+/-- Let `C₁` and `C₂` be non-empty convex sets in `ℝ^n` whose closures are
+disjoint. If either set is bounded, there exists a hyperplane separating `C₁` and `C₂`
+strongly. -/
+theorem exists_hyperplaneSeparatesStrongly_of_disjoint_closure_convex_of_bounded (n : Nat)
+    (C₁ C₂ : Set (Fin n → Real)) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
+    (hC₁conv : Convex Real C₁) (hC₂conv : Convex Real C₂)
+    (hdisj : Disjoint (closure C₁) (closure C₂))
+    (hbounded : Bornology.IsBounded C₁ ∨ Bornology.IsBounded C₂) :
+    ∃ H, HyperplaneSeparatesStrongly n H C₁ C₂ := by
+  have hrec :
+      ∀ y, y ≠ (0 : Fin n → Real) → y ∈ Set.rayRecessionCone ℝ (closure C₁) →
+        y ∈ Set.rayRecessionCone ℝ (closure C₂) → False :=
+    noCommonRecessionDirections_closure_of_bounded_side (C₁ := C₁) (C₂ := C₂) hC₁ne hC₂ne hbounded
+  rcases
+      exists_strongSeparation_of_noCommonRecession
+        (n := n) (C₁ := closure C₁) (C₂ := closure C₂) hC₁ne.closure hC₂ne.closure isClosed_closure
+        isClosed_closure hC₁conv.closure hC₂conv.closure hdisj hrec with
+    ⟨H, hH⟩
+  refine ⟨H, ?_⟩
+  exact
+    hyperplaneSeparatesStrongly_mono_sets (n := n) (H := H) (A₁ := closure C₁) (A₂ := closure C₂)
+      (B₁ := C₁) (B₂ := C₂) hH subset_closure subset_closure hC₁ne hC₂ne
+
+/-- If `a ∉ C` and `C` is a nonempty closed convex set in `ℝ^n`, then there exists a continuous
+linear functional that strictly separates `a` from `C`. -/
+lemma exists_strongDual_strict_sep_point_of_not_mem_isClosed_convex {n : Nat}
+    {a : Fin n → Real} {C : Set (Fin n → Real)} (hCconv : Convex Real C) (hCclosed : IsClosed C)
+    (hCne : C.Nonempty) (ha : a ∉ C) :
+    ∃ l : StrongDual ℝ (Fin n → Real), ∀ y ∈ C, l y < l a := by
+  obtain ⟨l, β, hC, haβ⟩ := geometric_hahn_banach_closed_point hCconv hCclosed ha
+  exact ⟨l, fun y hy => (hC y hy).trans haβ⟩
+
+/-- A point outside a nonempty convex set can be properly separated from it by a hyperplane. -/
+lemma cor11_5_2_exists_hyperplaneSeparatesProperly_point {n : Nat} {C : Set (Fin n → Real)}
+    {a : Fin n → Real} (hCne : C.Nonempty) (hCconv : Convex Real C) (ha : a ∉ C) :
+    ∃ H, HyperplaneSeparatesProperly n H ({a} : Set (Fin n → Real)) C := by
+  classical
+  have hdisj :
+      Disjoint (intrinsicInterior Real ({a} : Set (Fin n → Real))) (intrinsicInterior Real C) :=
+    disjoint_intrinsicInterior_singleton_of_notMem (n := n) (a := a) (C := C) ha
+  have hiff :=
+    exists_hyperplaneSeparatesProperly_iff_disjoint_intrinsicInterior (n := n)
+      (C₁ := ({a} : Set (Fin n → Real))) (C₂ := C)
+      (hC₁ne := Set.singleton_nonempty a) (hC₂ne := hCne)
+      (hC₁conv := convex_singleton a) (hC₂conv := hCconv)
+  exact hiff.2 hdisj
+
+/-- If a hyperplane properly separates `{a}` on the left from `C` on the right, then
+`C` is contained in a closed half-space `{x | x ⬝ᵥ b ≤ β}` with nonzero normal `b`. -/
+lemma HyperplaneSeparatesProperly.exists_closedHalfspace_superset_right {n : Nat} {C : Set (Fin n → Real)}
+    {a : Fin n → Real} {H : Set (Fin n → Real)}
+    (hsep : HyperplaneSeparatesProperly n H ({a} : Set (Fin n → Real)) C) :
+    ∃ (b : Fin n → Real) (β : Real), b ≠ 0 ∧ C ⊆ {x : Fin n → Real | x ⬝ᵥ b ≤ β} := by
+  classical
+  rcases hyperplaneSeparatesProperly_oriented n H ({a} : Set (Fin n → Real)) C hsep with
+    ⟨b, β, hb0, _hH, _hSingleton, hCβ, _hnot⟩
+  refine ⟨b, β, hb0, ?_⟩
+  intro x hx
+  exact hCβ x hx
+
+/-- Every proper convex subset `C` of positive-dimensional real coordinate space is
+contained in a closed half-space. Equivalently, some nonzero `b` defines a linear
+functional `x ↦ x ⬝ᵥ b` that is bounded above on `C`. -/
+theorem exists_closedHalfspace_superset_of_convex_ne_univ (n : Nat) (C : Set (Fin n → Real))
+    (hn : 0 < n) (hCconv : Convex Real C) (hCne : C ≠ (Set.univ : Set (Fin n → Real))) :
+    ∃ (b : Fin n → Real) (β : Real), b ≠ 0 ∧ C ⊆ {x : Fin n → Real | x ⬝ᵥ b ≤ β} := by
+  classical
+  by_cases hCempty : C = ∅
+  · -- Any nontrivial half-space contains `∅`.
+    let i0 : Fin n := ⟨0, hn⟩
+    refine ⟨Pi.single i0 (1 : Real), 0, ?_, by simp [hCempty]⟩
+    intro hb0
+    have h1 := congrArg (fun f : Fin n → Real => f i0) hb0
+    simp [Pi.single_eq_same] at h1
+  · have hCne' : C.Nonempty := Set.nonempty_iff_ne_empty.2 hCempty
+    rcases ((Set.ne_univ_iff_exists_notMem (s := C)).1 hCne) with ⟨a, haC⟩
+    rcases
+        cor11_5_2_exists_hyperplaneSeparatesProperly_point (n := n) (C := C) (a := a) hCne'
+          hCconv haC with
+      ⟨H, hsep⟩
+    exact hsep.exists_closedHalfspace_superset_right
+
+/-- `HyperplaneSeparatesProperly` is symmetric in the two sets. -/
+lemma HyperplaneSeparatesProperly.symm {n : Nat} {H C₁ C₂ : Set (Fin n → Real)} :
+    HyperplaneSeparatesProperly n H C₁ C₂ → HyperplaneSeparatesProperly n H C₂ C₁ := by
+  rintro ⟨hsep, hnot⟩
+  rcases hsep with ⟨hC₁ne, hC₂ne, b, β, hb0, hH, hcases⟩
+  refine ⟨?_, ?_⟩
+  · refine ⟨hC₂ne, hC₁ne, b, β, hb0, hH, ?_⟩
+    cases hcases with
+    | inl h =>
+        exact Or.inr h
+    | inr h =>
+        exact Or.inl h
+  · intro hboth
+    exact hnot (by simpa [and_comm] using hboth)
+
+/-- If `a ∉ K` for a nonempty closed convex set `K`, then there is a dot-product functional
+strictly separating `a` from `K` in the sense `x ⬝ᵥ b ≤ β < a ⬝ᵥ b`. -/
+lemma exists_strict_dotProduct_separator_of_notMem {n : Nat}
+    {K : Set (Fin n → Real)} (hKne : K.Nonempty) (hKclosed : IsClosed K) (hKconv : Convex Real K)
+    {a : Fin n → Real} (ha : a ∉ K) :
+    ∃ (b : Fin n → Real) (β : Real),
+      b ≠ 0 ∧ (∀ x ∈ K, x ⬝ᵥ b ≤ β) ∧ β < a ⬝ᵥ b := by
+  classical
+  have hdisj0 : Disjoint ({a} : Set (Fin n → Real)) K := by
+    refine Set.disjoint_left.2 ?_
+    intro x hxA hxK
+    have hx : x = a := by simpa [Set.mem_singleton_iff] using hxA
+    subst hx
+    exact ha hxK
+  have hdisj : Disjoint (closure ({a} : Set (Fin n → Real))) (closure K) := by
+    simpa [closure_singleton, hKclosed.closure_eq] using hdisj0
+  have hbounded : Bornology.IsBounded ({a} : Set (Fin n → Real)) ∨ Bornology.IsBounded K :=
+    Or.inl
+      (show Bornology.IsBounded ({a} : Set (Fin n → Real)) from
+        (Bornology.isBounded_singleton (x := a)))
+  rcases
+      exists_hyperplaneSeparatesStrongly_of_disjoint_closure_convex_of_bounded (n := n)
+        ({a} : Set (Fin n → Real)) K (Set.singleton_nonempty a) hKne (convex_singleton a) hKconv
+        hdisj hbounded with
+    ⟨H, hHstrong⟩
+  rcases hHstrong with ⟨_hAne, _hKne, b, β, hb0, _hHdef, ε, hεpos, hcases⟩
+  let B : Set (Fin n → Real) := {x : Fin n → Real | ‖x‖ ≤ (1 : Real)}
+  have hcases' :
+      (({a} + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+            K + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b}) ∨
+        (K + (ε • B) ⊆ {x : Fin n → Real | x ⬝ᵥ b < β} ∧
+          {a} + (ε • B) ⊆ {x : Fin n → Real | β < x ⬝ᵥ b})) := by
+    simpa [B] using hcases
+  have h0B : (0 : Fin n → Real) ∈ B := by simp [B]
+  have h0smulB : (0 : Fin n → Real) ∈ (ε • B) := by
+    refine ⟨0, h0B, by simp⟩
+  have ha_mem_add : a ∈ ({a} : Set (Fin n → Real)) + (ε • B) := by
+    refine ⟨a, by simp, 0, h0smulB, by simp⟩
+  have hK_mem_add : ∀ x ∈ K, x ∈ K + (ε • B) := by
+    intro x hxK
+    refine ⟨x, hxK, 0, h0smulB, by simp⟩
+  cases hcases' with
+  | inr h =>
+      refine ⟨b, β, hb0, ?_, ?_⟩
+      · intro x hxK
+        have hxlt : x ⬝ᵥ b < β := h.1 (hK_mem_add x hxK)
+        exact le_of_lt hxlt
+      · exact h.2 ha_mem_add
+  | inl h =>
+      refine ⟨-b, -β, ?_, ?_, ?_⟩
+      · simpa using neg_ne_zero.mpr hb0
+      · intro x hxK
+        have hxgt : β < x ⬝ᵥ b := h.2 (hK_mem_add x hxK)
+        have hxlt : x ⬝ᵥ (-b) < -β := by
+          simpa [dotProduct_neg] using (neg_lt_neg hxgt)
+        exact le_of_lt hxlt
+      · have halt : a ⬝ᵥ b < β := h.1 ha_mem_add
+        have : -β < a ⬝ᵥ (-b) := by
+          simpa [dotProduct_neg] using (neg_lt_neg halt)
+        exact this
+
+/-- If a properly separating hyperplane contains the right set, there is a nonzero
+normal and level with a strict left witness above the level and every right point
+at the level and in the lower closed half-space. -/
+lemma exists_oriented_of_properSeparation_contains_right
+    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
+    (hContainsRight :
+      ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ C₂ ⊆ H) :
+    ∃ b : Fin n → ℝ, ∃ β : ℝ,
+      b ≠ 0 ∧
+        (∃ x : Fin n → ℝ, x ∈ C₁ ∧ β < x ⬝ᵥ b) ∧
+          (∀ y : Fin n → ℝ, y ∈ C₂ → y ⬝ᵥ b = β) ∧
+            (∀ y : Fin n → ℝ, y ∈ C₂ → y ⬝ᵥ b ≤ β) := by
+  rcases hContainsRight with ⟨H, hHsep, hC₂subsetH⟩
+  rcases hyperplaneSeparatesProperly_oriented n H C₁ C₂ hHsep with
+    ⟨b, β, hb0, hHdef, hC₁ge, hC₂le, hnotBoth⟩
+  have hC₁notSubsetH : ¬ C₁ ⊆ H := by
+    intro hC₁subsetH
+    exact hnotBoth ⟨hC₁subsetH, hC₂subsetH⟩
+  rcases Set.not_subset.mp hC₁notSubsetH with ⟨x, hxC₁, hxNotH⟩
+  have hxNe : x ⬝ᵥ b ≠ β := by
+    intro hxEq
+    have hxH : x ∈ H := by
+      simpa [hHdef, hxEq]
+    exact hxNotH hxH
+  have hxGt : β < x ⬝ᵥ b := by
+    exact lt_of_le_of_ne (hC₁ge x hxC₁) (by simpa [eq_comm] using hxNe)
+  have hC₂eqLevel : ∀ y : Fin n → ℝ, y ∈ C₂ → y ⬝ᵥ b = β := by
+    intro y hyC₂
+    have hyH : y ∈ H := hC₂subsetH hyC₂
+    simpa [hHdef] using hyH
+  exact ⟨b, β, hb0, ⟨x, hxC₁, hxGt⟩, hC₂eqLevel, hC₂le⟩
+
+/-- For a hyperplane with nonzero normal containing the right set and missing some
+left point, one can orient the normal and level so that a left point lies strictly
+above the level and the right set remains on the hyperplane. -/
+lemma exists_oriented_level_of_subset_right_not_subset_left
+    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
+    {b : Fin n → ℝ} {β : ℝ}
+    (hb0 : b ≠ 0)
+    (hC₂subsetLevel : C₂ ⊆ {y : Fin n → ℝ | y ⬝ᵥ b = β})
+    (hC₁notSubsetLevel : ¬ C₁ ⊆ {y : Fin n → ℝ | y ⬝ᵥ b = β}) :
+    ∃ b' : Fin n → ℝ, ∃ β' : ℝ,
+      b' ≠ 0 ∧
+        (∃ x : Fin n → ℝ, x ∈ C₁ ∧ β' < x ⬝ᵥ b') ∧
+          (∀ y : Fin n → ℝ, y ∈ C₂ → y ⬝ᵥ b' = β') ∧
+            C₂ ⊆ {y : Fin n → ℝ | y ⬝ᵥ b' = β'} ∧
+              ¬ C₁ ⊆ {y : Fin n → ℝ | y ⬝ᵥ b' = β'} := by
+  rcases Set.not_subset.mp hC₁notSubsetLevel with ⟨x, hxC₁, hxNotLevel⟩
+  have hxNe : x ⬝ᵥ b ≠ β := by
+    intro hxEq
+    exact hxNotLevel hxEq
+  rcases lt_or_gt_of_ne hxNe with hxLt | hxGt
+  · refine ⟨-b, -β, ?_, ?_, ?_, ?_, ?_⟩
+    · simpa using (neg_ne_zero.mpr hb0)
+    · refine ⟨x, hxC₁, ?_⟩
+      have : -β < -(x ⬝ᵥ b) := by simpa using (neg_lt_neg hxLt)
+      simpa [dotProduct_neg] using this
+    · intro y hyC₂
+      have hyEq : y ⬝ᵥ b = β := hC₂subsetLevel hyC₂
+      simpa [dotProduct_neg, hyEq]
+    · intro y hyC₂
+      have hyEq : y ⬝ᵥ b = β := hC₂subsetLevel hyC₂
+      simpa [dotProduct_neg, hyEq]
+    · intro hC₁subsetNegLevel
+      have hxEqNeg : x ⬝ᵥ (-b) = -β := hC₁subsetNegLevel hxC₁
+      have hxEq : x ⬝ᵥ b = β := by
+        have : -(x ⬝ᵥ b) = -β := by simpa [dotProduct_neg] using hxEqNeg
+        exact neg_injective this
+      have : x ⬝ᵥ b < x ⬝ᵥ b := by simpa [hxEq] using hxLt
+      exact (lt_irrefl (x ⬝ᵥ b)) this
+  · refine ⟨b, β, hb0, ?_, ?_, hC₂subsetLevel, hC₁notSubsetLevel⟩
+    · exact ⟨x, hxC₁, hxGt⟩
+    · intro y hyC₂
+      exact hC₂subsetLevel hyC₂

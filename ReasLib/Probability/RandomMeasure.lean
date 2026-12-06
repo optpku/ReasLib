@@ -9,6 +9,7 @@ module
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Compactness.SigmaCompact
 public import ReasLib.MeasureTheory.Measure.BoundedlyFinite
 
 /-!
@@ -270,5 +271,28 @@ alias isBoundedlyFiniteRandomMeasure_weightedRandomMeasureSeries_iff_ae_lt_top_o
   IsBoundedlyFiniteRandomMeasure.weightedSeries_iff_ae_lt_top
 
 end BoundedlyFinite
+
+end ProbabilityTheory
+
+/-- A measure finite on each piece of a compact exhaustion is locally finite. -/
+theorem MeasureTheory.Measure.isLocallyFiniteMeasure_of_compactExhaustion
+    {E : Type v} [MeasurableSpace E] [TopologicalSpace E]
+    (μ : Measure E) (K : CompactExhaustion E) (hμ : ∀ n, μ (K n) < ⊤) :
+    IsLocallyFiniteMeasure μ := by
+  refine ⟨fun x ↦ ?_⟩
+  rcases K.exists_mem_nhds x with ⟨n, hn⟩
+  exact ⟨K n, hn, hμ n⟩
+
+namespace ProbabilityTheory
+
+/-- A family of measures that is almost surely finite on every piece of a given compact
+exhaustion is almost surely locally finite. -/
+theorem ae_isLocallyFiniteMeasure_of_compactExhaustion
+    {Ω : Type u} [MeasurableSpace Ω] {E : Type v} [MeasurableSpace E] [TopologicalSpace E]
+    {P : Measure Ω} {X : Ω → Measure E} (K : CompactExhaustion E)
+    (hX : ∀ n, ∀ᵐ ω ∂P, X ω (K n) < ⊤) :
+    ∀ᵐ ω ∂P, IsLocallyFiniteMeasure (X ω) := by
+  filter_upwards [ae_all_iff.2 hX] with ω hω
+  exact (X ω).isLocallyFiniteMeasure_of_compactExhaustion K hω
 
 end ProbabilityTheory

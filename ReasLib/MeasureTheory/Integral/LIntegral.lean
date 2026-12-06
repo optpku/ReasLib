@@ -7,6 +7,7 @@ Authors: ReasBook Team
 module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 /-!
 # Linearity and monotone convergence for lower integrals
@@ -139,5 +140,39 @@ theorem setLIntegral_monotone_iSup_of_subtype (μ : Measure X) {Ω : Set X}
             exact setLIntegral_eq_lintegral_subtype μ hΩ (f k)
 
 end
+
+open scoped ENNReal in
+/-- An almost surely nonnegative and increasing sequence of integrable real
+functions with uniformly bounded integrals has almost surely bounded paths. -/
+lemma ae_bddAbove_range_of_nonneg_mono_integral_bounded {μ : Measure Ω}
+    {f : ℕ → Ω → ℝ} (hInt : ∀ n, Integrable (f n) μ)
+    (hNonneg : ∀ n, 0 ≤ᵐ[μ] f n)
+    (hMono : ∀ᵐ ω ∂μ, Monotone fun n => f n ω)
+    (C : ℝ) (hC : ∀ n, (∫ ω, f n ω ∂μ) ≤ C) :
+    ∀ᵐ ω ∂μ, BddAbove (Set.range fun n ↦ f n ω) := by
+  let g : ℕ → Ω → ENNReal := fun n ω ↦ ENNReal.ofReal (f n ω)
+  have hGMeas : ∀ n, AEMeasurable (g n) μ := by
+    intro n
+    exact (hInt n).1.aemeasurable.ennreal_ofReal
+  have hGMono : ∀ᵐ ω ∂μ, Monotone fun n => g n ω := by
+    filter_upwards [hMono] with ω hω n m hnm
+    exact ENNReal.ofReal_le_ofReal (hω hnm)
+  have hLint :
+      ∀ n, ∫⁻ ω, g n ω ∂μ ≤ ENNReal.ofReal C := by
+    intro n
+    rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal (hInt n) (hNonneg n)]
+    exact ENNReal.ofReal_le_ofReal (hC n)
+  have hSupInt :
+      ∫⁻ ω, ⨆ n, g n ω ∂μ ≤ ENNReal.ofReal C := by
+    rw [MeasureTheory.lintegral_iSup' hGMeas hGMono]
+    exact iSup_le hLint
+  have hSupFinite :
+      ∀ᵐ ω ∂μ, (⨆ n, g n ω) < ⊤ := by
+    exact MeasureTheory.ae_lt_top' (AEMeasurable.iSup hGMeas)
+      (ne_top_of_le_ne_top (by simp) hSupInt)
+  filter_upwards [hSupFinite] with ω hω
+  refine ⟨(⨆ n, g n ω).toReal, ?_⟩
+  rintro y ⟨n, rfl⟩
+  exact (ENNReal.ofReal_le_iff_le_toReal hω.ne).1 (le_iSup (fun m ↦ g m ω) n)
 
 end MeasureTheory

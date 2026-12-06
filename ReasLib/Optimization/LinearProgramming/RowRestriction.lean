@@ -14,6 +14,7 @@ public import ReasLib.Analysis.Convex.MatrixPolyhedron
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Optimization.LinearProgramming.ImplicitEquality
 import Mathlib.Order.Preorder.Finite
+import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Row restriction and irredundancy
@@ -56,6 +57,45 @@ abbrev rowSubvector
     (B : Finset (Fin m)) :
     {i // i ∈ B} → ℝ :=
   b ∘ Subtype.val
+
+/-- Extending coefficients on the selected rows `B` by zero preserves their left matrix product. -/
+theorem vecMul_zeroExtend_eq_rowSubmatrix
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (B : Finset (Fin m))
+    (v : {i // i ∈ B} → ℝ) :
+    (fun i : Fin m ↦ if hi : i ∈ B then v ⟨i, hi⟩ else 0) ᵥ* A =
+      v ᵥ* rowSubmatrix A B := by
+  -- Expand the ambient sum, discard the zero coefficients, and identify the attached sum.
+  ext j
+  simp only [Matrix.vecMul, dotProduct, rowSubmatrix, Matrix.submatrix_apply, id_eq]
+  simpa only [dite_mul, zero_mul, Finset.univ_eq_attach B] using
+    (Finset.sum_attach_eq_sum_dite B (fun i : {i // i ∈ B} ↦ v i * A i.1 j)).symm
+
+/-- Restricting and canonically reindexing both vectors to `B` preserves their dot product
+when the first vector vanishes outside `B`. -/
+theorem dotProduct_restrictRows_eq_of_zero_off
+    (B : Finset (Fin m))
+    (w g : Fin m → ℝ)
+    (hw_zero : ∀ i : Fin m, i ∉ B → w i = 0) :
+    (fun k : Fin B.card ↦ w ((Finset.equivFin B).symm k).1) ⬝ᵥ
+        (fun k : Fin B.card ↦ g ((Finset.equivFin B).symm k).1) =
+      w ⬝ᵥ g := by
+  -- Undo the equivalence, then restore the omitted zero summands outside `B`.
+  change
+    Finset.sum Finset.univ
+      (fun k : Fin B.card ↦
+        w ((Finset.equivFin B).symm k).1 * g ((Finset.equivFin B).symm k).1) =
+      Finset.sum Finset.univ (fun i : Fin m ↦ w i * g i)
+  calc
+    _ = Finset.sum B.attach (fun i ↦ w i.1 * g i.1) := by
+          simpa using (Finset.equivFin B).symm.sum_comp
+            (fun i : {i // i ∈ B} ↦ w i.1 * g i.1)
+    _ = Finset.sum B (fun i : Fin m ↦ w i * g i) := by
+          simpa using Finset.sum_attach B (fun i : Fin m ↦ w i * g i)
+    _ = Finset.sum Finset.univ (fun i : Fin m ↦ w i * g i) := by
+          refine Finset.sum_subset (Finset.subset_univ B) ?_
+          intro i _hi hiB
+          rw [hw_zero i hiB, zero_mul]
 
 /-- The row-restricted polyhedron of `A x ≤ b`, obtained by keeping only the inequalities indexed by
 `B`. -/
@@ -271,3 +311,67 @@ lemma exists_equivalent_row_irredundant_representation
     · exact hx_other q hqi
   -- Removing the retained row produces a point satisfying every other row and violating this one.
   exact ⟨x, hx_other, lt_of_not_ge hi_not_le⟩
+
+/-- Deleting row `j` via `Fin.succAbove` keeps exactly the inequalities
+indexed by rows different from `j`. -/
+private lemma mem_deleteRow_mulVec_le_iff
+    {m k : ℕ}
+    {A : Matrix (Fin (m + 1)) (Fin k) ℝ}
+    {b : Fin (m + 1) → ℝ}
+    (j : Fin (m + 1))
+    (x : Fin k → ℝ) :
+    Matrix.mulVec (A.submatrix (Fin.succAbove j) id) x ≤ b ∘ Fin.succAbove j ↔
+      ∀ i : Fin (m + 1), i ≠ j → (Matrix.mulVec A x) i ≤ b i := by
+  constructor
+  · intro hx i hij
+    rcases (Fin.eq_self_or_eq_succAbove j i) with rfl | ⟨r, rfl⟩
+    · exact False.elim (hij rfl)
+    · -- A row away from `j` is exactly one of the deleted-system rows.
+      simpa [Matrix.mulVec] using hx r
+  · intro hx r
+    -- Every row in the deleted system comes from an ambient row different from `j`.
+    simpa [Matrix.mulVec] using hx (j.succAbove r) (Fin.succAbove_ne j r)
+
+/-- Deleting a row that is redundant leaves the feasible region unchanged. -/
+private lemma deleteNonirredundantRow_preservesPolyhedron
+    {m k : ℕ}
+    {A : Matrix (Fin (m + 1)) (Fin k) ℝ}
+    {b : Fin (m + 1) → ℝ}
+    (j : Fin (m + 1))
+    (hj : ¬ is_irredundant_row A b j) :
+    primal_feasible_region (A.submatrix (Fin.succAbove j) id) (b ∘ Fin.succAbove j) =
+      primal_feasible_region A b := by
+  ext x
+  constructor
+  · intro hx
+    have hdeleted :
+        ∀ i : Fin (m + 1), i ≠ j → (Matrix.mulVec A x) i ≤ b i :=
+      (mem_deleteRow_mulVec_le_iff j x).1 ((mem_primal_feasible_region_iff _ _ _).1 hx)
+    apply (mem_primal_feasible_region_iff _ _ _).2
+    intro i
+    by_cases hij : i = j
+    · subst i
+      -- A violation would witness irredundancy of the deleted row.
+      have hnot_strict : ¬ (b j < (Matrix.mulVec A x) j) := by
+        intro hj_strict
+        exact hj ⟨x, hdeleted, hj_strict⟩
+      exact le_of_not_gt hnot_strict
+    · exact hdeleted i hij
+  · intro hx
+    -- Feasibility for the full system obviously restricts to the deleted subsystem.
+    apply (mem_primal_feasible_region_iff _ _ _).2
+    exact (mem_deleteRow_mulVec_le_iff j x).2 fun i _ ↦
+      ((mem_primal_feasible_region_iff _ _ _).1 hx) i
+
+/-- Every nonempty feasible region has a finite equivalent inequality presentation in which
+each nonimplicit row is irredundant. -/
+lemma exists_irredundant_presentation_of_nonempty_polyhedron
+    {m k : ℕ}
+    {A : Matrix (Fin m) (Fin k) ℝ}
+    {b : Fin m → ℝ}
+    (h_nonempty : (primal_feasible_region A b).Nonempty) :
+    ∃ m' : ℕ, ∃ A' : Matrix (Fin m') (Fin k) ℝ, ∃ b' : Fin m' → ℝ,
+      primal_feasible_region A' b' = primal_feasible_region A b ∧
+        ∀ i : Fin m', ¬ is_implicit_equality A' b' i → is_irredundant_row A' b' i := by
+  obtain ⟨A', b', hEq, hminimal⟩ := exists_equivalent_row_irredundant_representation A b
+  exact ⟨m, A', b', hEq, hminimal⟩

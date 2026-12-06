@@ -12,10 +12,6 @@ public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import ReasLib.MeasureTheory.Measure.Measurability
 
-import Mathlib.Data.NNRat.Encodable
-import Mathlib.MeasureTheory.Constructions.Cylinders
-import ReasLib.MeasureTheory.Measure.Uniqueness
-
 /-!
 # Borel probability laws on continuous path space
 
@@ -30,6 +26,10 @@ of path laws implies weak convergence of each finite-dimensional marginal.
 
 * Achim Klenke, *Probability Theory: A Comprehensive Course*, Chapter 21.
 -/
+
+import Mathlib.Data.NNRat.Encodable
+import Mathlib.MeasureTheory.Constructions.Cylinders
+import ReasLib.MeasureTheory.Measure.Uniqueness
 
 public section
 

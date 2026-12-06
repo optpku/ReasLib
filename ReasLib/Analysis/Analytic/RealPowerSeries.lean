@@ -11,6 +11,8 @@ public import ReasLib.Analysis.SpecialFunctions.Pow
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Complex.AbelLimit
+public import Mathlib.Analysis.Analytic.ChangeOrigin
+public import Mathlib.Analysis.SpecificLimits.Normed
 
 public import ReasLib.Analysis.Real.Interval
 public import Mathlib.Analysis.Analytic.OfScalars
@@ -1685,3 +1687,221 @@ theorem FormalPowerSeriesCenteredAt.abel_theorem {a R : ℝ}
       dsimp [d]
       exact helperForTheorem_4_3_1_termRewrite_left (a := a) (R := R) hRpos f x n
     simpa [d, hRewriteFun] using hComp
+
+section
+
+open Filter MeasureTheory
+open scoped Topology BigOperators
+
+noncomputable section
+
+namespace Real
+
+private lemma ofReal_abs_sub_lt_radius_of_summable_Ioo {a ρ x : ℝ}
+    (p : FormalPowerSeriesCenteredAt a)
+    (h : ∀ y ∈ Set.Ioo (a - ρ) (a + ρ),
+      Summable (fun n => p.coeff n * (y - a) ^ n))
+    (hx : x ∈ Set.Ioo (a - ρ) (a + ρ)) :
+    ENNReal.ofReal |x - a| < p.radiusOfConvergence := by
+  obtain ⟨r, hxr, hrρ⟩ := exists_between (show |x - a| < ρ from
+    abs_lt.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩)
+  have hr : 0 < r := (abs_nonneg _).trans_lt hxr
+  have hy : a + r ∈ Set.Ioo (a - ρ) (a + ρ) := ⟨by linarith, by linarith⟩
+  have hle := p.ofReal_abs_sub_le_radius_of_summable (h _ hy)
+  rw [add_sub_cancel_left, abs_of_pos hr] at hle
+  exact ((ENNReal.ofReal_lt_ofReal_iff hr).2 hxr).trans_le hle
+
+/-- A centered power series summable throughout a closed interval converges uniformly on each strictly smaller centered closed interval of positive radius. -/
+theorem tendstoUniformlyOn_powerSeries_of_summable_Icc {a : ℝ} {c : ℕ → ℝ} {ρ r : ℝ}
+    (hr : 0 < r) (hrρ : r < ρ)
+    (hconv : ∀ x ∈ Set.Icc (a - ρ) (a + ρ),
+      Summable fun n => c n * (x - a) ^ n) :
+    TendstoUniformlyOn
+      (fun N x => Finset.sum (Finset.range N) (fun n => c n * (x - a) ^ n))
+      (fun x => tsum fun n => c n * (x - a) ^ n) atTop (Set.Icc (a - r) (a + r)) := by
+  let p : FormalPowerSeriesCenteredAt a := ⟨c⟩
+  have hρ : 0 < ρ := hr.trans hrρ
+  have hy : a + ρ ∈ Set.Icc (a - ρ) (a + ρ) := ⟨by linarith, le_rfl⟩
+  have hle := p.ofReal_abs_sub_le_radius_of_summable (hconv _ hy)
+  rw [add_sub_cancel_left, abs_of_pos hρ] at hle
+  exact (p.uniformly_converges_on_compact_subintervals hr
+    (((ENNReal.ofReal_lt_ofReal_iff hρ).2 hrρ).trans_le hle)).1
+
+/-- A centered power series summable throughout an open interval has a continuous sum there. -/
+theorem continuousOn_tsum_powerSeries_of_summable_Ioo {a : ℝ} {c : ℕ → ℝ} {ρ : ℝ}
+    (hconv : ∀ x ∈ Set.Ioo (a - ρ) (a + ρ),
+      Summable fun n => c n * (x - a) ^ n) :
+    ContinuousOn (fun x => tsum fun n => c n * (x - a) ^ n) (Set.Ioo (a - ρ) (a + ρ)) := by
+  let p : FormalPowerSeriesCenteredAt a := ⟨c⟩
+  intro x hx
+  exact (p.continuousAt (ofReal_abs_sub_lt_radius_of_summable_Ioo p hconv hx)).continuousWithinAt
+
+/-- The interval integral of the sum of a centered power series from its center equals the sum of the termwise primitives inside the given open interval of convergence. -/
+theorem intervalIntegral_tsum_powerSeries_of_summable_Ioo {a ρ : ℝ} {c : ℕ → ℝ}
+    (hρ : 0 < ρ)
+    (hconv : ∀ x ∈ Set.Ioo (a - ρ) (a + ρ),
+      Summable fun n => c n * (x - a) ^ n) :
+    ∀ x ∈ Set.Ioo (a - ρ) (a + ρ),
+      (∫ t in a..x, tsum fun n => c n * (t - a) ^ n) =
+        tsum fun n => (c n) / (Nat.succ n : ℝ) * (x - a) ^ (Nat.succ n) := by
+  intro x hx
+  let p : FormalPowerSeriesCenteredAt a := ⟨c⟩
+  have ha : a ∈ Set.Ioo (a - ρ) (a + ρ) := ⟨by linarith, by linarith⟩
+  have hpos : 0 < p.radiusOfConvergence := by
+    simpa using ofReal_abs_sub_lt_radius_of_summable_Ioo p hconv ha
+  have hsub : Set.uIcc a x ⊆
+      {y : ℝ | ENNReal.ofReal |y - a| < p.radiusOfConvergence} := by
+    intro y hy
+    exact ofReal_abs_sub_lt_radius_of_summable_Ioo p hconv
+      ⟨(lt_min ha.1 hx.1).trans_le hy.1, hy.2.trans_lt (max_lt ha.2 hx.2)⟩
+  convert p.term_by_term_integration_of_power_series hpos hsub using 1
+  apply tsum_congr
+  intro n
+  simp only [p, sub_self, zero_pow (Nat.succ_ne_zero n), sub_zero]
+  simp only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one, pow_succ]
+  ring
+
+private lemma scalar_derivSeries_apply {a : ℝ} (p : FormalPowerSeriesCenteredAt a)
+    (x : ℝ) (n : ℕ) :
+    ((ContinuousLinearMap.apply ℝ ℝ) (1 : ℝ)).compFormalMultilinearSeries
+      (FormalMultilinearSeries.ofScalars ℝ p.coeff).derivSeries n (fun _ => x - a) =
+      (Nat.succ n : ℝ) * p.coeff (Nat.succ n) * (x - a) ^ n := by
+  have hs := p.derivSeries_partialSum_eq
+  have hn := congrFun (congrFun hs (n + 1)) x
+  have hp := congrFun (congrFun hs n) x
+  simp only [FormalMultilinearSeries.partialSum, Finset.sum_range_succ] at hn
+  simp only [FormalMultilinearSeries.partialSum] at hp
+  rw [hp] at hn
+  simpa only [Nat.cast_succ] using (add_left_cancel hn)
+
+/-- Inside the given open interval of convergence, a centered power series is differentiable, and the shifted derivative series is summable and gives the derivative. -/
+theorem deriv_tsum_powerSeries_of_summable_Ioo {a ρ : ℝ} {c : ℕ → ℝ}
+    (hconv : ∀ x ∈ Set.Ioo (a - ρ) (a + ρ),
+      Summable fun n => c n * (x - a) ^ n) :
+    ∀ x ∈ Set.Ioo (a - ρ) (a + ρ),
+      DifferentiableAt ℝ (fun y : ℝ => tsum fun n => c n * (y - a) ^ n) x ∧
+        deriv (fun y : ℝ => tsum fun n => c n * (y - a) ^ n) x =
+          (tsum fun n => (Nat.succ n : ℝ) * c (Nat.succ n) * (x - a) ^ n) ∧
+        Summable fun n => (Nat.succ n : ℝ) * c (Nat.succ n) * (x - a) ^ n := by
+  intro x hx
+  let p : FormalPowerSeriesCenteredAt a := ⟨c⟩
+  let q := FormalMultilinearSeries.ofScalars ℝ p.coeff
+  have hxR := ofReal_abs_sub_lt_radius_of_summable_Ioo p hconv hx
+  have hpos : 0 < p.radiusOfConvergence := (bot_le : (0 : ENNReal) ≤ _).trans_lt hxR
+  have hxB : x ∈ Metric.eball a q.radius := by
+    simpa [Metric.mem_eball, edist_dist, Real.dist_eq, q,
+      FormalPowerSeriesCenteredAt.radiusOfConvergence] using hxR
+  have hq : HasFPowerSeriesOnBall (fun y => q.sum (y - a)) q a q.radius := by
+    simpa [zero_add] using (q.hasFPowerSeriesOnBall hpos).comp_sub a
+  have hdiff := (hq.analyticAt_of_mem hxB).differentiableAt
+  have hs := (p.hasFPowerSeriesOnBall_deriv hpos).hasSum_sub hxB
+  have hs' : HasSum (fun n => (Nat.succ n : ℝ) * c (Nat.succ n) * (x - a) ^ n)
+      (deriv (fun y => q.sum (y - a)) x) := by
+    simpa only [scalar_derivSeries_apply] using hs
+  have hsum : (fun y => q.sum (y - a)) = fun y => ∑' n, c n * (y - a) ^ n :=
+    funext p.sum_eq
+  rw [hsum] at hdiff hs'
+  exact ⟨hdiff, hs'.tsum_eq.symm, hs'.summable⟩
+
+/-- The zero-constant termwise primitive of a centered power series has
+convergence radius at least that of the original series. -/
+theorem radiusOfConvergence_le_primitive {a : ℝ} (c : ℕ → ℝ) :
+    (FormalPowerSeriesCenteredAt.mk (a := a) c).radiusOfConvergence ≤
+      (FormalPowerSeriesCenteredAt.mk (a := a)
+        (fun | 0 => 0 | n + 1 => c n / (Nat.succ n : ℝ))).radiusOfConvergence := by
+  let p : FormalPowerSeriesCenteredAt a := ⟨c⟩
+  let q : FormalPowerSeriesCenteredAt a := ⟨fun | 0 => 0 | n + 1 => c n / (Nat.succ n : ℝ)⟩
+  apply ENNReal.le_of_forall_nnreal_lt
+  intro r hr
+  have hreal : ENNReal.ofReal |(a + (r : ℝ)) - a| = (r : ENNReal) := by
+    simp [abs_of_nonneg r.coe_nonneg]
+  have hs := p.converges_absolutely_inside_radius (x := a + (r : ℝ)) (hreal.symm ▸ hr)
+  have hmajor : Summable (fun n => (r : ℝ) * |c n * (r : ℝ) ^ n|) := by
+    simpa [p] using hs.mul_left (r : ℝ)
+  have htail : Summable (fun n => |q.coeff (n + 1) * (r : ℝ) ^ (n + 1)|) := by
+    apply Summable.of_nonneg_of_le (fun _ => abs_nonneg _) _ hmajor
+    intro n
+    have hn : (1 : ℝ) ≤ (Nat.succ n : ℝ) := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
+    calc
+      |q.coeff (n + 1) * (r : ℝ) ^ (n + 1)| =
+          (|c n| / (Nat.succ n : ℝ)) * (r : ℝ) ^ n * (r : ℝ) := by
+        change |(c n / (Nat.succ n : ℝ)) * (r : ℝ) ^ (n + 1)| = _
+        rw [pow_succ, abs_mul, abs_div, abs_mul, abs_of_nonneg r.coe_nonneg,
+          abs_of_nonneg (pow_nonneg r.coe_nonneg _), abs_of_nonneg (zero_le_one.trans hn),
+          mul_assoc]
+      _ ≤ |c n| * (r : ℝ) ^ n * (r : ℝ) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (div_le_self (abs_nonneg _) hn)
+            (pow_nonneg r.coe_nonneg _)) r.coe_nonneg
+      _ = (r : ℝ) * |c n * (r : ℝ) ^ n| := by
+        rw [abs_mul, abs_of_nonneg (pow_nonneg r.coe_nonneg _)]
+        ring
+  have hsum : Summable (fun n => q.coeff n * (a + (r : ℝ) - a) ^ n) := by
+    simp only [add_sub_cancel_left]
+    apply Summable.of_norm
+    simp only [Real.norm_eq_abs]
+    exact (summable_nat_add_iff (f := fun n => |q.coeff n * (r : ℝ) ^ n|) 1).mp htail
+  exact hreal ▸ q.ofReal_abs_sub_le_radius_of_summable hsum
+
+/-- The shifted derivative coefficients of a centered power series have
+exactly the convergence radius of the original series. -/
+theorem radiusOfConvergence_derivative {a : ℝ} (c : ℕ → ℝ) :
+    (FormalPowerSeriesCenteredAt.mk (a := a)
+        (fun n => (Nat.succ n : ℝ) * c (Nat.succ n))).radiusOfConvergence =
+      (FormalPowerSeriesCenteredAt.mk (a := a) c).radiusOfConvergence := by
+  let p : FormalPowerSeriesCenteredAt a := ⟨c⟩
+  let q : FormalPowerSeriesCenteredAt a := ⟨fun n => (Nat.succ n : ℝ) * c (Nat.succ n)⟩
+  change q.radiusOfConvergence = p.radiusOfConvergence
+  apply le_antisymm
+  · have hp := radiusOfConvergence_le_primitive (a := a) q.coeff
+    let Q : FormalPowerSeriesCenteredAt a :=
+      ⟨fun | 0 => 0 | n + 1 => q.coeff n / (Nat.succ n : ℝ)⟩
+    refine hp.trans (ENNReal.le_of_forall_nnreal_lt fun r hr => ?_)
+    have hreal : ENNReal.ofReal |(a + (r : ℝ)) - a| = (r : ENNReal) := by
+      simp [abs_of_nonneg r.coe_nonneg]
+    have hs := Q.converges_absolutely_inside_radius (x := a + (r : ℝ)) (hreal.symm ▸ hr)
+    have hcoeff (n : ℕ) : Q.coeff (n + 1) = p.coeff (n + 1) := by
+      change ((Nat.succ n : ℝ) * c (Nat.succ n)) / (Nat.succ n : ℝ) = c (Nat.succ n)
+      rw [mul_comm, mul_div_cancel_right₀ _ (by positivity)]
+    have ht : Summable (fun n => |p.coeff (n + 1) * (r : ℝ) ^ (n + 1)|) := by
+      simpa only [add_sub_cancel_left, hcoeff] using
+        (summable_nat_add_iff
+          (f := fun n => |Q.coeff n * ((a + (r : ℝ)) - a) ^ n|) 1).mpr hs
+    have hsum : Summable (fun n => p.coeff n * (a + (r : ℝ) - a) ^ n) := by
+      simp only [add_sub_cancel_left]
+      apply Summable.of_norm
+      simp only [Real.norm_eq_abs]
+      exact (summable_nat_add_iff (f := fun n => |p.coeff n * (r : ℝ) ^ n|) 1).mp ht
+    exact hreal ▸ p.ofReal_abs_sub_le_radius_of_summable hsum
+  · apply ENNReal.le_of_forall_nnreal_lt
+    intro r hr
+    have hreal : ENNReal.ofReal |(a + (r : ℝ)) - a| = (r : ENNReal) := by
+      simp [abs_of_nonneg r.coe_nonneg]
+    let P := FormalMultilinearSeries.ofScalars ℝ p.coeff
+    have hpos : 0 < p.radiusOfConvergence := (bot_le : (0 : ENNReal) ≤ _).trans_lt hr
+    have hx : a + (r : ℝ) ∈ Metric.eball a P.radius := by
+      simpa [Metric.mem_eball, edist_dist, Real.dist_eq, P,
+        FormalPowerSeriesCenteredAt.radiusOfConvergence, hreal] using hr
+    have hs := (p.hasFPowerSeriesOnBall_deriv hpos).hasSum_sub hx
+    have hsum : Summable (fun n => q.coeff n * ((a + (r : ℝ)) - a) ^ n) := by
+      simpa only [scalar_derivSeries_apply] using hs.summable
+    exact hreal ▸ q.ofReal_abs_sub_le_radius_of_summable hsum
+
+
+/-- The real factorial power series has infinite convergence radius. -/
+lemma radiusOfConvergence_factorial_powerSeries :
+    (FormalPowerSeriesCenteredAt.mk (a := (0 : ℝ))
+      (fun n => (1 : ℝ) / Nat.factorial n)).radiusOfConvergence = ⊤ := by
+  apply ENNReal.eq_top_of_forall_nnreal_le
+  intro r
+  let p : FormalPowerSeriesCenteredAt 0 := ⟨fun n => (1 : ℝ) / Nat.factorial n⟩
+  have hs : Summable (fun n => p.coeff n * ((r : ℝ) - 0) ^ n) := by
+    simpa [p, div_eq_mul_inv, mul_comm] using Real.summable_pow_div_factorial (r : ℝ)
+  change (r : ENNReal) ≤ p.radiusOfConvergence
+  simpa [abs_of_nonneg r.coe_nonneg] using p.ofReal_abs_sub_le_radius_of_summable hs
+
+end Real
+
+end
+
+end

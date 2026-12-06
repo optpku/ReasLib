@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -352,6 +353,50 @@ theorem affineSetDim_eq_neg_one_of_empty (n : Nat) (M : Set (Fin n → Real))
 /-- An affine set of dimension `1` is called a line. -/
 @[expose] def IsLine (n : Nat) (M : Set (Fin n -> Real)) : Prop :=
   ∃ hM : IsAffineSet n M, affineSetDim n M hM = 1
+
+/-- A line is nonempty. -/
+lemma nonempty_of_isLine {n : Nat} {L : Set (Fin n → Real)} (hL : IsLine n L) :
+    Set.Nonempty L := by
+  rcases hL with ⟨hAff, hdim⟩
+  by_contra hne
+  have hbad := hdim.symm.trans (affineSetDim_eq_neg_one_of_empty n L hAff hne)
+  exact (by decide : (1 : Int) ≠ -1) hbad
+
+/-- A translate of the span of a nonzero vector is a line. -/
+lemma isLine_of_translate_span_singleton {n : Nat} {y : Fin n → Real} (hy : y ≠ 0)
+    (x0 : Fin n → Real) :
+    IsLine n (SetTranslate n (Submodule.span Real {y} : Set (Fin n → Real)) x0) := by
+  let S := Submodule.span Real {y}
+  let M := SetTranslate n (S : Set (Fin n → Real)) x0
+  have hM : IsAffineSet n M := isAffineSet_translate n _ x0 (isAffineSet_of_submodule n S)
+  have hne : M.Nonempty := ⟨x0, 0, S.zero_mem, zero_add x0⟩
+  refine ⟨hM, ?_⟩
+  rw [affineSetDim_eq_finrank_of_parallel n M hM hne S ⟨x0, rfl⟩]
+  rw [show Module.finrank Real S = 1 from finrank_span_singleton hy]
+  rfl
+
+/-- A set is a line if and only if it is a translate of the span of a nonzero vector. -/
+theorem isLine_iff_exists_translate_span_singleton {n : Nat} {L : Set (Fin n → Real)} :
+    IsLine n L ↔
+      ∃ x₀ y : Fin n → ℝ, y ≠ 0 ∧
+        L = SetTranslate n (Submodule.span ℝ {y} : Set (Fin n → ℝ)) x₀ := by
+  constructor
+  · intro hL
+    have hne := nonempty_of_isLine hL
+    rcases hL with ⟨hAff, hdim⟩
+    obtain ⟨S, hparallel, _⟩ := parallel_submodule_unique_of_affine n L hAff hne
+    have hfin : Module.finrank ℝ S = 1 := by
+      rw [affineSetDim_eq_finrank_of_parallel n L hAff hne S hparallel.1] at hdim
+      exact Int.ofNat.inj hdim
+    have hS : S ≠ ⊥ := by
+      intro hbot
+      exact Nat.one_ne_zero (hfin.symm.trans ((Submodule.finrank_eq_zero (S := S)).2 hbot))
+    obtain ⟨y, hyS, hy⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hS
+    obtain ⟨x₀, hx₀⟩ := hparallel.1
+    rw [eq_span_singleton_of_mem_of_finrank_eq_one hfin hyS hy] at hx₀
+    exact ⟨x₀, y, hy, hx₀⟩
+  · rintro ⟨x₀, y, hy, rfl⟩
+    exact isLine_of_translate_span_singleton hy x₀
 
 /-- An affine set of dimension `2` is called a plane. -/
 @[expose] def ReasLib.IsAffinePlane (n : Nat) (M : Set (Fin n -> Real)) : Prop :=

@@ -15,6 +15,8 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Topology.Instances.EReal.Lemmas
 import Mathlib.Topology.Order.IsLUB
 import ReasLib.Data.EReal.Supremum
+public import ReasLib.Analysis.Convex.FunctionOn
+import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Extended-real support functions
@@ -518,3 +520,35 @@ theorem innerInfimumOn_closure_convexHull_eq (C : Set 𝓗) (u : 𝓗) :
 end
 
 end
+
+/-- Evaluating the dot product against a fixed vector gives an affine real function, whose
+coercion to `EReal` has convex epigraph. -/
+private lemma convexFunctionOn_ereal_dotProduct_fixed {n : Nat} (η : Fin n → ℝ) :
+    ConvexFunctionOn Set.univ (fun ξ => ((dotProduct ξ η : ℝ) : EReal)) := by
+  let l : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductBilin ℝ ℝ).flip η
+  exact convexFunctionOn_of_convexOn_real (LinearMap.convexOn l convex_univ)
+
+/-- In finite dot-product coordinates, the extended-real support function of any set is
+convex. Its value is the supremum of the pairings with points of the set. -/
+public theorem convexFunctionOn_supportFunctionEReal {n : Nat} (C : Set (Fin n → ℝ)) :
+    ConvexFunctionOn (Set.univ : Set (Fin n → ℝ))
+      (fun ξ => sSup {z : EReal | ∃ η ∈ C, z = ((dotProduct ξ η : ℝ) : EReal)}) := by
+  let f : C → (Fin n → ℝ) → EReal := fun η ξ => ((dotProduct ξ η : ℝ) : EReal)
+  have hsup (ξ : Fin n → ℝ) :
+      sSup {z : EReal | ∃ η ∈ C, z = ((dotProduct ξ η : ℝ) : EReal)} = ⨆ η, f η ξ := by
+    let l : (Fin n → ℝ) →ₗ[ℝ] ℝ := dotProductBilin ℝ ℝ ξ
+    have himage :
+        {z : EReal | ∃ η ∈ C, z = ((dotProduct ξ η : ℝ) : EReal)} =
+          (fun η => (l η : EReal)) '' C := by
+      ext z
+      exact ⟨fun ⟨η, hη, hz⟩ => ⟨η, hη, hz.symm⟩,
+        fun ⟨η, hη, hz⟩ => ⟨η, hη, hz.symm⟩⟩
+    have hrange : (fun η => (l η : EReal)) '' C = Set.range (fun η : C => f η ξ) := by
+      ext z
+      exact ⟨fun ⟨η, hη, hz⟩ => ⟨⟨η, hη⟩, hz⟩, fun ⟨η, hz⟩ => ⟨η, η.property, hz⟩⟩
+    calc
+      _ = SupportFunction.support_function C l := by
+        rw [SupportFunction.support_function_apply, himage]
+      _ = _ := by rw [SupportFunction.support_function_apply, hrange, sSup_range]
+  simp only [hsup]
+  exact convexFunctionOn_iSup (fun η => convexFunctionOn_ereal_dotProduct_fixed η.1)

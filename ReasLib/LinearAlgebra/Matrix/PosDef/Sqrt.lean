@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
 -/
 
 module
@@ -10,6 +9,7 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import ReasLib.Analysis.InnerProductSpace.Congruence
+public import Mathlib.Analysis.Matrix.Spectrum
 
 public section
 
@@ -81,6 +81,205 @@ theorem sqrtEquiv_symm_pushforward {A : Matrix n n ℝ} (hA : A.PosDef) :
         ((Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ)) A) = 1 := by
   rw [hA.sqrtEquiv_pushforward_one]
   exact ContinuousLinearEquiv.symm_pushforward_pushforward_one hA.sqrtEquiv
+
+/-- The square-root conjugate
+`CFC.sqrt Hk * G * CFC.sqrt Hk` is positive definite. -/
+theorem sqrtCongruence_posDef
+    {G Hk : Matrix n n ℝ} (hGpos : G.PosDef) (hHkpos : Hk.PosDef) :
+    (CFC.sqrt Hk * G * CFC.sqrt Hk).PosDef := by
+  have hS := hHkpos.cfcSqrt
+  have hSsymm := Matrix.isHermitian_iff_isSymm.mp hS.isHermitian
+  simpa only [Matrix.conjTranspose_eq_transpose_of_trivial, hSsymm.eq] using
+    hGpos.conjTranspose_mul_mul_same
+      (B := CFC.sqrt Hk) (Matrix.mulVec_injective_of_isUnit hS.isUnit)
+
+/-- Pointwise real-spectrum membership is preserved between
+`Hk * G` and its square-root conjugate `CFC.sqrt Hk * G * CFC.sqrt Hk`. -/
+theorem mem_spectrum_sqrtCongruence_iff
+    {G Hk : Matrix n n ℝ} (hHkpos : Hk.PosDef) (μ : ℝ) :
+    let S : Matrix n n ℝ := CFC.sqrt Hk
+    let T : Matrix n n ℝ := S * G * S
+    μ ∈ spectrum ℝ T ↔ μ ∈ spectrum ℝ (Hk * G) := by
+  dsimp
+  have hSunit := hHkpos.cfcSqrt.isUnit
+  let u : (Matrix n n ℝ)ˣ := hSunit.unit
+  have hu : (↑u : Matrix n n ℝ) = CFC.sqrt Hk := hSunit.unit_spec
+  have hSq : ((↑u : Matrix n n ℝ) ^ (2 : ℕ)) = Hk := by
+    -- The square root squares back to `Hk`.
+    simpa [hu, pow_two] using CFC.sq_sqrt Hk hHkpos.posSemidef.nonneg
+  have hSpec :
+      spectrum ℝ ((CFC.sqrt Hk) * G * (CFC.sqrt Hk)) = spectrum ℝ (Hk * G) := by
+    -- View `sqrt(Hk) * G * sqrt(Hk)` as the unit conjugate of `Hk * G`.
+    calc
+      spectrum ℝ ((CFC.sqrt Hk) * G * (CFC.sqrt Hk))
+          = spectrum ℝ ((↑u⁻¹ : Matrix n n ℝ) * (Hk * G) * (↑u : Matrix n n ℝ)) := by
+              congr 1
+              calc
+                (CFC.sqrt Hk) * G * (CFC.sqrt Hk)
+                    = (↑u : Matrix n n ℝ) * G * (↑u : Matrix n n ℝ) := by rw [hu]
+                _ = (↑u⁻¹ : Matrix n n ℝ) * ((((↑u : Matrix n n ℝ) ^ (2 : ℕ)) * G)) * (↑u : Matrix n n ℝ) := by
+                      calc
+                        (↑u : Matrix n n ℝ) * G * (↑u : Matrix n n ℝ)
+                            = (1 : Matrix n n ℝ) * ((↑u : Matrix n n ℝ) * G) * (↑u : Matrix n n ℝ) := by simp
+                        _ = ((↑u⁻¹ : Matrix n n ℝ) * (↑u : Matrix n n ℝ)) * ((↑u : Matrix n n ℝ) * G) *
+                              (↑u : Matrix n n ℝ) := by simp
+                        _ = (↑u⁻¹ : Matrix n n ℝ) * ((↑u : Matrix n n ℝ) * ((↑u : Matrix n n ℝ) * G)) *
+                              (↑u : Matrix n n ℝ) := by simp [mul_assoc]
+                        _ = (↑u⁻¹ : Matrix n n ℝ) * ((((↑u : Matrix n n ℝ) * (↑u : Matrix n n ℝ)) * G)) *
+                              (↑u : Matrix n n ℝ) := by simp [mul_assoc]
+                        _ = (↑u⁻¹ : Matrix n n ℝ) * ((((↑u : Matrix n n ℝ) ^ (2 : ℕ)) * G)) *
+                              (↑u : Matrix n n ℝ) := by simp [pow_two]
+                _ = (↑u⁻¹ : Matrix n n ℝ) * (Hk * G) * (↑u : Matrix n n ℝ) := by rw [hSq]
+      _ = spectrum ℝ (Hk * G) := by
+            simpa using
+              (spectrum.units_conjugate' (R := ℝ) (a := Hk * G) (u := u))
+  simp only [hSpec]
+
+/-- The inverse denominator `gkᵀ G⁻¹ gk` becomes
+`zᵀ T⁻¹ z` in the square-root conjugate coordinates. -/
+theorem sqrtCongruence_inverseForm
+    {G Hk : Matrix n n ℝ} {gk : EuclideanSpace ℝ n} (hGpos : G.PosDef) (hHkpos : Hk.PosDef) :
+    let S : Matrix n n ℝ := CFC.sqrt Hk
+    let T : Matrix n n ℝ := S * G * S
+    let z : n → ℝ := (Matrix.toEuclideanLin S gk).ofLp
+    dotProduct gk (Matrix.toEuclideanLin G⁻¹ gk) = z ⬝ᵥ (T⁻¹ *ᵥ z) := by
+  dsimp
+  have hSunit := hHkpos.cfcSqrt.isUnit
+  have hSdet := (Matrix.isUnit_iff_isUnit_det _).mp hSunit
+  have hSsymm := (Matrix.isHermitian_iff_isSymm.mp hHkpos.cfcSqrt.isHermitian).eq
+  have hSinvSymm : ((CFC.sqrt Hk)⁻¹).transpose = (CFC.sqrt Hk)⁻¹ := by
+    -- Symmetry is preserved by inversion.
+    simpa [hSsymm] using
+      (Matrix.transpose_nonsing_inv (A := CFC.sqrt Hk))
+  have hInv :
+      ((CFC.sqrt Hk) * G * (CFC.sqrt Hk))⁻¹ =
+        (CFC.sqrt Hk)⁻¹ * G⁻¹ * (CFC.sqrt Hk)⁻¹ := by
+    -- The inverse of the conjugated matrix is the conjugate of the inverse.
+    rw [mul_assoc, Matrix.mul_inv_rev, Matrix.mul_inv_rev]
+  let zVec : EuclideanSpace ℝ n := Matrix.toEuclideanLin (CFC.sqrt Hk) gk
+  have hRecover :
+      Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ zVec = gk := by
+    -- Applying the inverse square root to `z` recovers the original gradient vector.
+    simpa [zVec, Matrix.toEuclideanLin_apply, Matrix.mulVec_mulVec,
+      Matrix.nonsing_inv_mul _ hSdet, Matrix.one_mulVec]
+  have hCore :
+      dotProduct gk (Matrix.toEuclideanLin G⁻¹ gk) =
+        zVec.ofLp ⬝ᵥ ((((CFC.sqrt Hk) * G * (CFC.sqrt Hk))⁻¹) *ᵥ zVec.ofLp) := by
+    -- Transport the inverse quadratic form through the inverse square root.
+    rw [← hRecover, hInv]
+    calc
+      dotProduct (Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ zVec)
+          (Matrix.toEuclideanLin G⁻¹ (Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ zVec))
+        = ((CFC.sqrt Hk)⁻¹ *ᵥ zVec.ofLp) ⬝ᵥ (G⁻¹ *ᵥ (((CFC.sqrt Hk)⁻¹) *ᵥ zVec.ofLp)) := by
+            simp [zVec, Matrix.toEuclideanLin, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
+      _ = ((((CFC.sqrt Hk)⁻¹) *ᵥ zVec.ofLp) ᵥ* G⁻¹) ⬝ᵥ (((CFC.sqrt Hk)⁻¹) *ᵥ zVec.ofLp) := by
+            rw [Matrix.dotProduct_mulVec]
+      _ = (zVec.ofLp ᵥ* (((CFC.sqrt Hk)⁻¹).transpose * G⁻¹)) ⬝ᵥ
+            (((CFC.sqrt Hk)⁻¹) *ᵥ zVec.ofLp) := by
+              rw [Matrix.vecMul_mulVec]
+      _ = zVec.ofLp ⬝ᵥ (((((CFC.sqrt Hk)⁻¹).transpose * G⁻¹) * (CFC.sqrt Hk)⁻¹) *ᵥ zVec.ofLp) := by
+            rw [← Matrix.dotProduct_mulVec]
+            simp [Matrix.mulVec_mulVec, mul_assoc]
+      _ = zVec.ofLp ⬝ᵥ ((((CFC.sqrt Hk)⁻¹ * G⁻¹ * (CFC.sqrt Hk)⁻¹) *ᵥ zVec.ofLp)) := by
+            rw [hSinvSymm]
+  simpa [zVec] using hCore
+
+/-- The numerator `gkᵀ Hk gk` is the Euclidean square
+`zᵀ z` for `z = sqrt(Hk) gk`. -/
+theorem sqrtCongruence_normSq
+    {Hk : Matrix n n ℝ} {gk : EuclideanSpace ℝ n} (hHkpos : Hk.PosDef) :
+    let S : Matrix n n ℝ := CFC.sqrt Hk
+    let z : n → ℝ := (Matrix.toEuclideanLin S gk).ofLp
+    dotProduct gk (Matrix.toEuclideanLin Hk gk) = z ⬝ᵥ z := by
+  dsimp
+  have hSsymm := (Matrix.isHermitian_iff_isSymm.mp hHkpos.cfcSqrt.isHermitian).eq
+  have hSq : CFC.sqrt Hk * CFC.sqrt Hk = Hk := by
+    -- Expand `Hk` as the square of its positive square root.
+    simpa [pow_two] using CFC.sq_sqrt Hk hHkpos.posSemidef.nonneg
+  -- Move one `sqrt(Hk)` factor across the dot product and rewrite the remaining vector as `z`.
+  calc
+    dotProduct gk (Matrix.toEuclideanLin Hk gk)
+        = dotProduct gk (Hk *ᵥ gk.ofLp) := by rfl
+    _ = dotProduct gk (((CFC.sqrt Hk * CFC.sqrt Hk) *ᵥ gk.ofLp)) := by rw [hSq]
+    _ = dotProduct gk ((CFC.sqrt Hk) *ᵥ ((CFC.sqrt Hk) *ᵥ gk.ofLp)) := by
+          rw [Matrix.mulVec_mulVec]
+    _ = ((CFC.sqrt Hk) *ᵥ gk.ofLp) ⬝ᵥ ((CFC.sqrt Hk) *ᵥ gk.ofLp) := by
+          simpa [Matrix.toEuclideanLin, Matrix.toLpLin_apply, hSsymm] using
+            (Matrix.dotProduct_transpose_mulVec (A := CFC.sqrt Hk)
+              (x := gk.ofLp) (y := (CFC.sqrt Hk) *ᵥ gk.ofLp))
+    _ = ((Matrix.toEuclideanLin (CFC.sqrt Hk) gk).ofLp) ⬝ᵥ
+          ((Matrix.toEuclideanLin (CFC.sqrt Hk) gk).ofLp) := by
+          simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply]
+
+/-- The forward denominator
+`(Hk gk)ᵀ G (Hk gk)` becomes `zᵀ T z` in the square-root conjugate coordinates. -/
+theorem sqrtCongruence_forwardForm
+    {G Hk : Matrix n n ℝ} {gk : EuclideanSpace ℝ n} (hHkpos : Hk.PosDef) :
+    let S : Matrix n n ℝ := CFC.sqrt Hk
+    let T : Matrix n n ℝ := S * G * S
+    let z : n → ℝ := (Matrix.toEuclideanLin S gk).ofLp
+    dotProduct (Matrix.toEuclideanLin Hk gk)
+      (Matrix.toEuclideanLin G (Matrix.toEuclideanLin Hk gk)) = z ⬝ᵥ (T *ᵥ z) := by
+  dsimp
+  have hSsymm := (Matrix.isHermitian_iff_isSymm.mp hHkpos.cfcSqrt.isHermitian).eq
+  have hSq : CFC.sqrt Hk * CFC.sqrt Hk = Hk := by
+    -- Expand `Hk` as the square of its positive square root.
+    simpa [pow_two] using CFC.sq_sqrt Hk hHkpos.posSemidef.nonneg
+  let z0 : n → ℝ := (Matrix.toEuclideanLin (CFC.sqrt Hk) gk).ofLp
+  have hHkgk :
+      Matrix.toEuclideanLin Hk gk = Matrix.toEuclideanLin (CFC.sqrt Hk) (Matrix.toEuclideanLin (CFC.sqrt Hk) gk) := by
+    -- Rewrite the Newton-like image through two consecutive square-root actions.
+    ext i
+    simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply, hSq, Matrix.mulVec_mulVec]
+  -- Move one `sqrt(Hk)` factor across the dot product to obtain the `zᵀ T z` form.
+  calc
+    dotProduct (Matrix.toEuclideanLin Hk gk)
+        (Matrix.toEuclideanLin G (Matrix.toEuclideanLin Hk gk))
+      = dotProduct
+          (Matrix.toEuclideanLin (CFC.sqrt Hk) (Matrix.toEuclideanLin (CFC.sqrt Hk) gk))
+          (Matrix.toEuclideanLin G
+            (Matrix.toEuclideanLin (CFC.sqrt Hk) (Matrix.toEuclideanLin (CFC.sqrt Hk) gk))) := by
+            rw [hHkgk]
+    _ = z0 ⬝ᵥ (((CFC.sqrt Hk).transpose * G * CFC.sqrt Hk) *ᵥ z0) := by
+          -- Normalize the bilinear form through row-vector association before flattening `T`.
+          calc
+            dotProduct
+                (Matrix.toEuclideanLin (CFC.sqrt Hk) (Matrix.toEuclideanLin (CFC.sqrt Hk) gk))
+                (Matrix.toEuclideanLin G
+                  (Matrix.toEuclideanLin (CFC.sqrt Hk) (Matrix.toEuclideanLin (CFC.sqrt Hk) gk)))
+              = ((CFC.sqrt Hk) *ᵥ z0) ⬝ᵥ (G *ᵥ ((CFC.sqrt Hk) *ᵥ z0)) := by
+                  simp [z0, Matrix.toEuclideanLin, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
+            _ = (((CFC.sqrt Hk) *ᵥ z0) ᵥ* G) ⬝ᵥ ((CFC.sqrt Hk) *ᵥ z0) := by
+                  rw [Matrix.dotProduct_mulVec]
+            _ = (z0 ᵥ* ((CFC.sqrt Hk).transpose * G)) ⬝ᵥ ((CFC.sqrt Hk) *ᵥ z0) := by
+                  rw [Matrix.vecMul_mulVec]
+            _ = z0 ⬝ᵥ (((CFC.sqrt Hk).transpose * G * CFC.sqrt Hk) *ᵥ z0) := by
+                  rw [← Matrix.dotProduct_mulVec]
+                  simp [Matrix.mulVec_mulVec, mul_assoc]
+    _ = z0 ⬝ᵥ (((CFC.sqrt Hk) * G * CFC.sqrt Hk) *ᵥ z0) := by
+          rw [hSsymm]
+
+/-- Attained lower and upper bounds on the real spectrum of `Hk * G` are the extreme
+eigenvalues of the positive-definite representative `CFC.sqrt Hk * G * CFC.sqrt Hk`. -/
+theorem sqrtCongruence_eigenvalue_extrema
+    {G Hk : Matrix n n ℝ} (hHkpos : Hk.PosDef)
+    {lambda1 lambdaN : ℝ}
+    (hTpos : (CFC.sqrt Hk * G * CFC.sqrt Hk).PosDef)
+    (hlambda1 : lambda1 ∈ spectrum ℝ (Hk * G))
+    (hlambdaN : lambdaN ∈ spectrum ℝ (Hk * G))
+    (hSpectrum : spectrum ℝ (Hk * G) ⊆ Set.Icc lambdaN lambda1) :
+    IsGreatest
+        (Set.range (hTpos.isHermitian.eigenvalues))
+        lambda1 ∧
+      IsLeast
+        (Set.range (hTpos.isHermitian.eigenvalues))
+        lambdaN := by
+  have hMem (μ : ℝ) :
+      μ ∈ Set.range hTpos.isHermitian.eigenvalues ↔ μ ∈ spectrum ℝ (Hk * G) := by
+    rw [← hTpos.isHermitian.spectrum_real_eq_range_eigenvalues]
+    exact mem_spectrum_sqrtCongruence_iff hHkpos μ
+  exact ⟨⟨(hMem lambda1).2 hlambda1, fun _ hμ ↦ (hSpectrum ((hMem _).1 hμ)).2⟩,
+    ⟨(hMem lambdaN).2 hlambdaN, fun _ hμ ↦ (hSpectrum ((hMem _).1 hμ)).1⟩⟩
 
 end Matrix.PosDef
 

@@ -65,6 +65,34 @@ theorem literalDescent_castSucc_apply (i j : Fin 9 × Fin 2) :
   rcases j with ⟨j, b⟩
   fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
 
+/-- If the reconstructed storage matrix for the memory-eight ADMM certificate at
+the lower endpoint `187/100` equals the literal storage matrix, the reconstructed
+descent matrix equals the literal descent matrix. -/
+theorem descentMatrix_eq_literalDescent
+    (hP : storageMatrix caseThree .lower = literalP) :
+    descentMatrix caseThree .lower = literalDescent := by
+  ext i j
+  rw [descentMatrix_factored, hP, supplyMatrix_eq]
+  exact padded_sub_supply_eq_literalDescent i j
+
+/-- If the reconstructed storage matrix for the memory-eight ADMM certificate at
+the lower endpoint `187/100` equals the literal storage matrix, the reconstructed
+descent matrix annihilates both stacked constant modes and every unpivoted LDL
+pivot of its leading principal block strictly exceeds `1 / 10000000`. -/
+theorem descentMatrix_kernel_and_positivePivots
+    (hP : storageMatrix caseThree .lower = literalP) :
+    descentMatrix caseThree .lower * constantModes 10 = 0 ∧
+      PositivePivots (1 / 10000000) (descentPrincipal caseThree .lower) := by
+  constructor
+  · rw [descentMatrix_eq_literalDescent hP]
+    exact literalDescent_mul_constantModes
+  · have hPrincipal : descentPrincipal caseThree .lower = Lower.Descent.candidateK := by
+      ext i j
+      rw [descentPrincipal_apply, descentMatrix_eq_literalDescent hP]
+      exact literalDescent_castSucc_apply i j
+    rw [hPrincipal]
+    exact Lower.Descent.positivePivots
+
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
 
 namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Lower.MatrixBridge

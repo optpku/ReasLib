@@ -84,6 +84,15 @@ lemma normal_cone_eq_empty_of_not_mem (S : Set E) {x : E} (hx : x ∉ S) :
   ext y
   simp [normal_cone, hx]
 
+/-- Membership in the normal cone requires feasibility and a nonpositive value on
+every feasible displacement. -/
+lemma mem_normal_cone_iff {S : Set E} {x : E} {y : Module.Dual ℝ E} :
+    y ∈ normal_cone S x ↔ x ∈ S ∧ ∀ z ∈ S, y (z - x) ≤ 0 := by
+  by_cases hx : x ∈ S
+  · simp only [hx, true_and]
+    exact mem_normal_cone S hx y
+  · simp [normal_cone_eq_empty_of_not_mem S hx, hx]
+
 end
 
 /-- A vector `x*` is normal to a convex set `C` at a point `a ∈ C` if

@@ -89,6 +89,25 @@ noncomputable def metricTopSectionOperatorCertificate_of_boundedSectionContracti
     fixedSection_is_fixed := hfixed
     fixedSection_holonomic := holonomic }
 
+/-- Bounded top-section operator data, a supplied bounded fixed section, and independent
+holonomic predecessor data give a metric operator certificate at order `r`. -/
+noncomputable def MetricTopSectionOperatorCertificate.ofBoundedTopSectionData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    {r : ℕ}
+    (data : LocalCutoff.GraphTransform.BoundedTopSectionOperatorData
+      (X := X) (r - 1 + 1))
+    (fixedSection : BoundedContinuousFunction ℝ
+      ((ℝ [×(r - 1 + 1)]→L[ℝ] X)))
+    (hfixed : data.operator fixedSection = fixedSection)
+    (predecessor : LocalCutoff.GraphTransform.HolonomicTopSectionData
+      (ζ : ℝ → X) r) :
+    MetricTopSectionOperatorCertificate d ζ r :=
+  metricTopSectionOperatorCertificate_of_boundedSectionContraction
+    data.toSectionContractionCertificate
+    fixedSection hfixed predecessor
+
 /-!
 A holonomic fixed-section certificate supplies the metric contraction fields
 directly. Its fixed section, evaluated pointwise, supplies the holonomic value and
@@ -294,6 +313,28 @@ structure MetricContractionAndHolonomicData
   fixedSection_is_fixed : operator fixedSection = fixedSection
   predecessor : LocalCutoff.GraphTransform.HolonomicTopSectionData (ζ : ℝ → X) r
 
+/-- A bounded top-section operator and its contraction estimate, a supplied fixed section
+with its fixedness proof, and independent holonomic predecessor data form a metric
+contraction package at order `r`. -/
+noncomputable def MetricContractionAndHolonomicData.ofBoundedTopSectionData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    {r : ℕ}
+    (data : LocalCutoff.GraphTransform.BoundedTopSectionOperatorData
+      (X := X) (r - 1 + 1))
+    (fixedSection : BoundedContinuousFunction ℝ
+      ((ℝ [×(r - 1 + 1)]→L[ℝ] X)))
+    (hfixed : data.operator fixedSection = fixedSection)
+    (predecessor : LocalCutoff.GraphTransform.HolonomicTopSectionData
+      (ζ : ℝ → X) r) :
+    MetricContractionAndHolonomicData d ζ r :=
+  { operator := data.operator
+    contraction := data.toSectionContractionCertificate
+    fixedSection := fixedSection
+    fixedSection_is_fixed := hfixed
+    predecessor := predecessor }
+
 /-- Convert a contraction package into a metric operator certificate using its
 supplied contraction, fixed section, fixedness, and holonomic predecessor data. -/
 noncomputable def MetricContractionAndHolonomicData.toOperatorCertificate
@@ -424,6 +465,78 @@ theorem metricFixedGraph_contDiff_of_contraction_and_data
   exact metricFixedGraph_contDiff_of_finiteSmoothCertificate
     (metricFiniteSmoothCertificate_of_contraction_and_data h_bunching packages)
 
+/-- Real bunching bounds and the bounded top-section operators, fixed sections, and
+independent holonomic predecessor data at each positive order through `d.nu` give a
+finite-smooth certificate storing the supplied predecessor data. -/
+noncomputable def MetricFiniteSmoothCertificate.ofBoundedTopSectionData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (h_bunching : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+      (metricGraphTransformRate d.lower d.linearRate d.epsilon d.slope : ℝ) *
+        (d.lower : ℝ)⁻¹ ^ r < 1)
+    (data : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+      LocalCutoff.GraphTransform.BoundedTopSectionOperatorData
+        (X := X) (r - 1 + 1))
+    (fixedSection : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      BoundedContinuousFunction ℝ ((ℝ [×(r - 1 + 1)]→L[ℝ] X)))
+    (hfixed : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      (data r hr hrν).operator (fixedSection r hr hrν) = fixedSection r hr hrν)
+    (predecessor : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      LocalCutoff.GraphTransform.HolonomicTopSectionData (ζ : ℝ → X) r) :
+    MetricFiniteSmoothCertificate d ζ :=
+  metricFiniteSmoothCertificate_of_contraction_and_data h_bunching
+    (fun r hr hrν ↦ MetricContractionAndHolonomicData.ofBoundedTopSectionData
+      (data r hr hrν) (fixedSection r hr hrν) (hfixed r hr hrν)
+      (predecessor r hr hrν))
+
+/-- Real bunching bounds and bounded top-section operators with supplied fixed sections and
+independent holonomic predecessor data at every positive order through `d.nu` give
+global `ContDiff ℝ d.nu` regularity of the graph. -/
+theorem metricFixedGraph_contDiff_of_boundedTopSectionData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (h_bunching : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+      (metricGraphTransformRate d.lower d.linearRate d.epsilon d.slope : ℝ) *
+        (d.lower : ℝ)⁻¹ ^ r < 1)
+    (data : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+      LocalCutoff.GraphTransform.BoundedTopSectionOperatorData
+        (X := X) (r - 1 + 1))
+    (fixedSection : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      BoundedContinuousFunction ℝ ((ℝ [×(r - 1 + 1)]→L[ℝ] X)))
+    (hfixed : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      (data r hr hrν).operator (fixedSection r hr hrν) = fixedSection r hr hrν)
+    (predecessor : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      LocalCutoff.GraphTransform.HolonomicTopSectionData (ζ : ℝ → X) r) :
+    ContDiff ℝ d.nu (ζ : ℝ → X) := by
+  exact metricFixedGraph_contDiff_of_finiteSmoothCertificate
+    (MetricFiniteSmoothCertificate.ofBoundedTopSectionData h_bunching data fixedSection hfixed
+      predecessor)
+
+/-- Bounded top-section operators with supplied fixed sections and independent holonomic
+predecessor data through order `d.nu` give an orderwise holonomic certificate for the
+graph, using the continuous sections and derivative equations in the predecessor data. -/
+theorem metricFixedGraph_holonomicCertificate_of_boundedTopSectionData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (data : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+      LocalCutoff.GraphTransform.BoundedTopSectionOperatorData
+        (X := X) (r - 1 + 1))
+    (fixedSection : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      BoundedContinuousFunction ℝ ((ℝ [×(r - 1 + 1)]→L[ℝ] X)))
+    (hfixed : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      (data r hr hrν).operator (fixedSection r hr hrν) = fixedSection r hr hrν)
+    (predecessor : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+      LocalCutoff.GraphTransform.HolonomicTopSectionData (ζ : ℝ → X) r) :
+    MetricFixedGraphHolonomicCertificate d ζ := by
+  apply metricFixedGraph_holonomicCertificate_of_contraction_and_data
+  intro r hr hrν
+  exact MetricContractionAndHolonomicData.ofBoundedTopSectionData
+    (data r hr hrν) (fixedSection r hr hrν) (hfixed r hr hrν)
+    (predecessor r hr hrν)
+
 /-- An orderwise metric certificate records the strict real bunching inequality and a
 contraction package for each positive order through `d.nu`. Each package supplies a
 bounded fixed section and independent holonomic predecessor data. -/
@@ -481,6 +594,177 @@ theorem MetricOrderwiseCertificate.contDiff_and_topSections_eq_iteratedFDeriv
           iteratedFDeriv ℝ (r - 1 + 1) (ζ : ℝ → X) u := by
   exact metricFixedGraph_contDiff_and_topSections_eq_iteratedFDeriv
     certificate.toFiniteSmoothCertificate
+
+/-- At each positive order through `d.nu`, a metric top-section assembly supplies a
+bunching bound, an operator on bounded continuous sections with a pointwise distance
+estimate, and a bounded fixed section whose left curry gives the Fréchet derivative
+of the predecessor Taylor coefficient. -/
+structure MetricTopSectionAssembly
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    (d : MetricGraphTransformData X)
+    (ζ : SmallLipschitzGraph X d.radius d.slope) : Type u where
+  bunching : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+    (metricGraphTransformRate d.lower d.linearRate d.epsilon d.slope : ℝ) *
+      (d.lower : ℝ)⁻¹ ^ r < 1
+  candidateOperator : ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
+    (BoundedContinuousFunction ℝ ((ℝ [×(r - 1 + 1)]→L[ℝ] X))) →
+      (BoundedContinuousFunction ℝ ((ℝ [×(r - 1 + 1)]→L[ℝ] X)))
+  pointwiseContraction : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+    ∀ f g u,
+      dist ((candidateOperator r hr hrν) f u) ((candidateOperator r hr hrν) g u) ≤
+        (metricReservedTopFactor d r : ℝ) * dist f g
+  fixedSection : ∀ r : ℕ, ∀ _hr : 1 ≤ r, ∀ _hrν : r ≤ d.nu,
+    BoundedContinuousFunction ℝ ((ℝ [×(r - 1 + 1)]→L[ℝ] X))
+  fixedSection_is_fixed : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu,
+    (candidateOperator r hr hrν) (fixedSection r hr hrν) = fixedSection r hr hrν
+  predecessorDerivative : ∀ r : ℕ, ∀ hr : 1 ≤ r, ∀ hrν : r ≤ d.nu, ∀ u,
+    HasFDerivAt
+      (fun y ↦ (ftaylorSeries ℝ (ζ : ℝ → X) y) (r - 1))
+      ((fixedSection r hr hrν u).curryLeft) u
+
+/-- The bunching bound at an admissible order makes the prescribed nonnegative metric
+factor strictly less than one. -/
+theorem MetricTopSectionAssembly.factor_lt_one
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ)
+    (r : ℕ) (hr : 1 ≤ r) (hrν : r ≤ d.nu) :
+    metricReservedTopFactor d r < 1 := by
+  exact metricTopSectionBunchingFactor_lt_one_of_bunching
+    (assembly.bunching r hr hrν)
+
+/-- At an admissible order, the candidate and its pointwise estimate give bounded
+top-section operator data with the prescribed strict metric contraction factor. -/
+noncomputable def MetricTopSectionAssembly.candidateOperatorData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ)
+    (r : ℕ) (hr : 1 ≤ r) (hrν : r ≤ d.nu) :
+    LocalCutoff.GraphTransform.BoundedTopSectionOperatorData
+      (X := X) (r - 1 + 1) :=
+  { operator := assembly.candidateOperator r hr hrν
+    contractionFactor := metricReservedTopFactor d r
+    contractionFactor_lt_one := assembly.factor_lt_one r hr hrν
+    dist_apply_le := assembly.pointwiseContraction r hr hrν }
+
+/-- The supplied bounded fixed section is continuous and its predecessor derivative
+equation makes it a holonomic top section at the given order. -/
+noncomputable def MetricTopSectionAssembly.predecessorData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ)
+    (r : ℕ) (hr : 1 ≤ r) (hrν : r ≤ d.nu) :
+    LocalCutoff.GraphTransform.HolonomicTopSectionData (ζ : ℝ → X) r :=
+  { value := fun u ↦ assembly.fixedSection r hr hrν u
+    continuous_value := (assembly.fixedSection r hr hrν).continuous
+    derivative := assembly.predecessorDerivative r hr hrν }
+
+/-- At each admissible order, the candidate operator, its bounded fixed section and
+fixedness proof, and the predecessor derivative data give metric contraction and
+holonomicity data. -/
+noncomputable def MetricTopSectionAssembly.orderData
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    ∀ r : ℕ, 1 ≤ r → r ≤ d.nu → MetricContractionAndHolonomicData d ζ r :=
+  fun r hr hrν ↦ MetricContractionAndHolonomicData.ofBoundedTopSectionData
+    (assembly.candidateOperatorData r hr hrν)
+    (assembly.fixedSection r hr hrν)
+    (assembly.fixedSection_is_fixed r hr hrν)
+    (assembly.predecessorData r hr hrν)
+
+/-- At each admissible order, the supplied operator and fixed section give a metric
+operator certificate with the prescribed contraction factor and predecessor data. -/
+noncomputable def MetricTopSectionAssembly.operatorCertificates
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    ∀ r : ℕ, 1 ≤ r → r ≤ d.nu → MetricTopSectionOperatorCertificate d ζ r :=
+  fun r hr hrν ↦ MetricTopSectionOperatorCertificate.ofBoundedTopSectionData
+    (assembly.candidateOperatorData r hr hrν)
+    (assembly.fixedSection r hr hrν)
+    (assembly.fixedSection_is_fixed r hr hrν)
+    (assembly.predecessorData r hr hrν)
+
+/-- The bunching bounds and the contraction and holonomicity data at each admissible
+order form an orderwise metric certificate. -/
+noncomputable def MetricTopSectionAssembly.toOrderwiseCertificate
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    MetricOrderwiseCertificate d ζ :=
+  { bunching := assembly.bunching
+    orderData := assembly.orderData }
+
+/-- The orderwise certificate of an assembly gives a finite-smooth certificate whose
+top sections come from the supplied bounded fixed sections. -/
+noncomputable def MetricTopSectionAssembly.toFiniteSmoothCertificate
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    MetricFiniteSmoothCertificate d ζ :=
+  assembly.toOrderwiseCertificate.toFiniteSmoothCertificate
+
+/-- Evaluating a top section stored by the finite-smooth conversion gives the
+supplied bounded fixed section at the same order and center. -/
+theorem MetricTopSectionAssembly.toFiniteSmoothCertificate_topSection_value
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ)
+    (r : ℕ) (hr : 1 ≤ r) (hrν : r ≤ d.nu) (x : ℝ) :
+    (assembly.toFiniteSmoothCertificate.topSection r hr hrν).value x =
+      assembly.fixedSection r hr hrν x := by
+  rfl
+
+/-- The orderwise holonomic data give a holonomic certificate for the fixed graph
+independently of the bunching conclusion. -/
+theorem MetricTopSectionAssembly.toHolonomicCertificate
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    MetricFixedGraphHolonomicCertificate d ζ := by
+  exact assembly.toOrderwiseCertificate.toHolonomicCertificate
+
+/-- The supplied contraction and holonomic data with the bunching bounds yield
+global `ContDiff ℝ d.nu` regularity of the fixed graph. -/
+theorem MetricTopSectionAssembly.contDiff
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    ContDiff ℝ d.nu (ζ : ℝ → X) := by
+  exact assembly.toOrderwiseCertificate.contDiff
+
+/-- A metric top-section assembly gives global smoothness through `d.nu` and
+identifies each supplied fixed section at every real center with the corresponding
+iterated Fréchet derivative of the fixed graph. -/
+theorem MetricTopSectionAssembly.contDiff_and_fixedSection_eq_iteratedFDeriv
+    [CompleteSpace X] [FiniteDimensional ℝ X]
+    {d : MetricGraphTransformData X}
+    {ζ : SmallLipschitzGraph X d.radius d.slope}
+    (assembly : MetricTopSectionAssembly d ζ) :
+    ContDiff ℝ d.nu (ζ : ℝ → X) ∧
+      ∀ (r : ℕ) (hr : 1 ≤ r) (hrν : r ≤ d.nu) (u : ℝ),
+        assembly.fixedSection r hr hrν u =
+          iteratedFDeriv ℝ (r - 1 + 1) (ζ : ℝ → X) u := by
+  have hcont : ContDiff ℝ d.nu (ζ : ℝ → X) := assembly.contDiff
+  refine ⟨hcont, ?_⟩
+  intro r hr hrν u
+  have hprevNat : r - 1 ≤ d.nu := (Nat.sub_le r 1).trans hrν
+  have hprevOrder : ((r - 1 : ℕ) : WithTop ℕ∞) ≤ (d.nu : WithTop ℕ∞) := by
+    exact_mod_cast hprevNat
+  have hprev : ContDiff ℝ (r - 1) (ζ : ℝ → X) := hcont.of_le hprevOrder
+  exact (assembly.predecessorData r hr hrν).contDiff_succ_and_eq_iteratedFDeriv
+    hr hprev |>.2 u
 
 /-- At each positive order through `d.nu`, a bounded top-section contraction selects
 a canonical fixed section. The certificate separately supplies the derivative equation

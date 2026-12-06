@@ -261,3 +261,18 @@ public theorem affineSpan_eq_span_of_zero_mem_set
     (affineSpan 𝕜 s : Set E) = Submodule.span 𝕜 s := by
   exact congrArg (fun A : AffineSubspace 𝕜 E => (A : Set E))
     (affineSpan_eq_span_of_zero_mem (mem_affineSpan 𝕜 hzero))
+
+/-- If a linear functional vanishes on the direction of an affine subspace, then it is constant
+on that affine subspace. -/
+public lemma affineSubspace_subset_setOf_apply_eq_of_le_ker_direction
+    {V : Type*} [AddCommGroup V] [Module ℝ V] (A : AffineSubspace ℝ V) {x0 : V} (hx0 : x0 ∈ A)
+    (f : Module.Dual ℝ V) (hdir : A.direction ≤ LinearMap.ker f) :
+    (A : Set V) ⊆ {x : V | f x = f x0} := by
+  intro x hx
+  have hv : x -ᵥ x0 ∈ A.direction := A.vsub_mem_direction hx hx0
+  have hker : x -ᵥ x0 ∈ LinearMap.ker f := hdir hv
+  have hsub : f (x -ᵥ x0) = 0 := by
+    simpa [LinearMap.mem_ker] using hker
+  have : f x - f x0 = 0 := by
+    simpa [vsub_eq_sub, map_sub] using hsub
+  exact sub_eq_zero.mp this

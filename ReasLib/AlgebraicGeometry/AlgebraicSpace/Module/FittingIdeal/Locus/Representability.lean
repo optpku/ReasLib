@@ -26,6 +26,7 @@ sections and finite local freeness of a fixed rank, the conditions on pulled
 back modules used to describe Fitting loci by their functors of points.
 -/
 
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace

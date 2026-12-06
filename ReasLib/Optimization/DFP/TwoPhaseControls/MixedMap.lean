@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
 -/
 
 module
@@ -380,10 +379,31 @@ theorem mem_parameterSet (θ : ℝ × ℝ × ℝ) (β B : ℝ) :
       θ.1 ∈ Set.Icc (-β) β ∧ θ.2 ∈ Metric.closedBall (0 : ℝ × ℝ) B := by
   rfl
 
+/-- A fixed coefficient pair lies in the mixed parameter set for all sufficiently
+small signed controls. -/
+theorem eventually_mem_parameterSet {β B P J : ℝ}
+    (hβ : 0 < β) (hz : dist (P, J) (0, 0) ≤ B) :
+    ∀ᶠ ε in 𝓝[≠] (0 : ℝ), (ε, P, J) ∈ parameterSet β B := by
+  have habs_tendsto : Tendsto (fun ε : ℝ => |ε|) (𝓝 0) (𝓝 0) := by
+    have hcont : ContinuousAt (fun ε : ℝ => |ε|) 0 :=
+      continuous_abs.continuousAt
+    simpa [ContinuousAt] using hcont
+  have hsmall : ∀ᶠ ε in 𝓝[≠] (0 : ℝ), |ε| < β :=
+    (habs_tendsto.eventually (Iio_mem_nhds hβ)).filter_mono inf_le_left
+  filter_upwards [hsmall] with ε hε
+  rw [mem_parameterSet]
+  exact ⟨abs_le.mp hε.le, Metric.mem_closedBall.mpr hz⟩
+
 /-- Evaluation of the mixed canonical input. -/
 theorem input_apply (b P J r : ℝ) :
     input (b, P, J) r = (r, 2 + P * b * r, 1 + J * b * r) := by
   rfl
+
+/-- Evaluating the mixed input on a parameter-radius pair gives the three canonical coordinates. -/
+theorem input_apply_pair (z : (ℝ × ℝ × ℝ) × ℝ) :
+    input z.1 z.2 =
+      (z.2, 2 + z.1.2.1 * z.1.1 * z.2, 1 + z.1.2.2 * z.1.1 * z.2) := by
+  exact input_apply z.1.1 z.1.2.1 z.1.2.2 z.2
 
 /-- At zero control scale, the parameter corrections vanish and the canonical mixed
 input is the base shape `(r, 2, 1)` at every radius `r`. -/

@@ -273,6 +273,84 @@ theorem isTotallyUnimodular_flipRowSigns_iff
 
 end Exercise45
 
+section RowBlocks
+
+variable {ι κ R : Type*} [CommRing R]
+
+/-- Stacking two copies of a matrix preserves and reflects total unimodularity. -/
+theorem fromRows_self_isTotallyUnimodular_iff
+    (A : Matrix ι κ R) :
+    (Matrix.fromRows A A).IsTotallyUnimodular ↔ A.IsTotallyUnimodular := by
+  constructor
+  · intro hAA
+    exact hAA.submatrix Sum.inl id
+  · intro hA
+    -- `fromRows A A` is just a row-submatrix of `A` with repeated rows allowed.
+    have hdup : Matrix.fromRows A A = A.submatrix (Sum.elim id id) id := by
+      ext i j
+      cases i <;> simp
+    simpa [hdup] using hA.submatrix (Sum.elim id id) (id)
+
+/-- The sign attached to a duplicated row block records whether that row
+comes from `A` or from `-A`. -/
+private def duplicated_row_sign : ι ⊕ ι → SignType :=
+  Sum.elim (fun _ ↦ 1) (fun _ ↦ -1)
+
+/-- Every square submatrix of `fromRows A (-A)` is obtained from the
+corresponding square submatrix of `fromRows A A` by multiplying rows by signs. -/
+private theorem fromRows_self_neg_submatrix_eq_diagonal
+    (A : Matrix ι κ R) {k : Type*} [Fintype k] [DecidableEq k]
+    (f : k → ι ⊕ ι) (g : k → κ) :
+    (Matrix.fromRows A (-A)).submatrix f g =
+      Matrix.diagonal (fun i ↦ (duplicated_row_sign (f i) : R)) *
+        (Matrix.fromRows A A).submatrix f g := by
+  -- Each selected row is either unchanged or multiplied by `-1`.
+  ext i j
+  cases hfi : f i with
+  | inl r =>
+      simp [Matrix.diagonal_mul, duplicated_row_sign, hfi]
+  | inr r =>
+      simp [Matrix.diagonal_mul, duplicated_row_sign, hfi]
+
+/-- Stacking a matrix `A` above `-A` preserves and reflects total unimodularity. -/
+theorem fromRows_self_neg_isTotallyUnimodular_iff
+    (A : Matrix ι κ R) :
+    (Matrix.fromRows A (-A)).IsTotallyUnimodular ↔ A.IsTotallyUnimodular := by
+  constructor
+  · intro hA
+    exact hA.submatrix Sum.inl id
+  · intro hA
+    have hDup : (Matrix.fromRows A A).IsTotallyUnimodular :=
+      (fromRows_self_isTotallyUnimodular_iff A).2 hA
+    rw [Matrix.isTotallyUnimodular_iff] at hDup ⊢
+    intro k f g
+    -- Compare the chosen minor to the duplicated-row minor by a diagonal sign matrix.
+    have hsign :
+        (Matrix.diagonal (fun i ↦ (duplicated_row_sign (f i) : R))).det ∈
+          Set.range SignType.cast := by
+      refine ⟨∏ i, duplicated_row_sign (f i), ?_⟩
+      have hcast :
+          ((↑(∏ i, duplicated_row_sign (f i)) : R)) =
+            ∏ i, ↑(duplicated_row_sign (f i)) := by
+        classical
+        let u : Finset (Fin k) := Finset.univ
+        change ((↑(Finset.prod u (fun i ↦ duplicated_row_sign (f i))) : R)) =
+          Finset.prod u fun i ↦ ↑(duplicated_row_sign (f i))
+        clear_value u
+        induction u using Finset.induction_on with
+        | empty =>
+            simp
+        | insert a s ha ih =>
+            simp [ha, ih, SignType.coe_mul]
+      simpa [Matrix.det_diagonal] using hcast
+    rcases hsign with ⟨s₁, hs₁⟩
+    rcases hDup k f g with ⟨s₂, hs₂⟩
+    rw [fromRows_self_neg_submatrix_eq_diagonal, Matrix.det_mul]
+    refine ⟨s₁ * s₂, ?_⟩
+    simp [hs₁, hs₂, SignType.coe_mul]
+
+end RowBlocks
+
 end Matrix
 
 section ZeroOneNegOneEntries

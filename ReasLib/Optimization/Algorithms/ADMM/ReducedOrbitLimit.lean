@@ -7,6 +7,7 @@ Authors: Qiming Dai
 module
 
 public import ReasLib.Optimization.Problems.ADMM.SubgradientGraph
+public import ReasLib.Optimization.Algorithms.ADMM.ReducedTrajectory
 public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.Module
 
@@ -94,4 +95,73 @@ theorem reduced_objectives_tendsto {m : ℕ} {f g : (Fin m → ℝ) → EReal}
   · apply (tendsto_add_atTop_iff_nat 1).1
     exact subgradient_ereal_value_tendsto hsecond hsecondLimit hvs ((hqs.neg.sub hu).sub hvs)
 
+/-- For convergent reduced ADMM sequences satisfying both subgradient update laws,
+the extended-real gaps above the two supporting planes at the feasible limit tend
+to zero when the negated limiting multiplier supports both objectives. -/
+theorem reduced_orbit_tilted_values_tendsto_zero {m : ℕ} {f g : (Fin m → ℝ) → EReal}
+    {q v u : ℕ → Fin m → ℝ} {qBar vBar uBar : Fin m → ℝ}
+    (hfirst : ∀ k, IsSubgradientAt f (-v k - u k - q (k + 1)) (q (k + 1)))
+    (hsecond : ∀ k, IsSubgradientAt g (-q (k + 1) - u k - v (k + 1)) (v (k + 1)))
+    (hfeas : qBar + vBar = 0)
+    (hfBar : IsSubgradientAt f (-uBar) qBar) (hgBar : IsSubgradientAt g (-uBar) vBar)
+    (hq : Tendsto q atTop (nhds qBar)) (hv : Tendsto v atTop (nhds vBar))
+    (hu : Tendsto u atTop (nhds uBar)) :
+    Tendsto (fun k ↦ f (q k) - f qBar +
+      ((dotProduct uBar (q k - qBar) : ℝ) : EReal)) atTop (nhds 0) ∧
+    Tendsto (fun k ↦ g (v k) - g vBar +
+      ((dotProduct uBar (v k - vBar) : ℝ) : EReal)) atTop (nhds 0) := by
+  have hqs : Tendsto (fun k ↦ q (k + 1)) atTop (nhds qBar) :=
+    hq.comp (tendsto_add_atTop_nat 1)
+  have hvs : Tendsto (fun k ↦ v (k + 1)) atTop (nhds vBar) :=
+    hv.comp (tendsto_add_atTop_nat 1)
+  have hvBar : vBar = -qBar := eq_neg_of_add_eq_zero_right hfeas
+  have hnormalF : -vBar - uBar - qBar = -uBar := by
+    rw [hvBar]
+    module
+  have hnormalG : -qBar - uBar - vBar = -uBar := by
+    rw [hvBar]
+    module
+  have hF := tiltedERealValue_tendsto_zero hfBar hfirst hqs
+    (by simpa only [hnormalF] using (hv.neg.sub hu).sub hqs)
+  have hG := tiltedERealValue_tendsto_zero hgBar hsecond hvs
+    (by simpa only [hnormalG] using (hqs.neg.sub hu).sub hvs)
+  constructor
+  · apply (tendsto_add_atTop_iff_nat 1).1
+    simpa only [neg_dotProduct, EReal.coe_neg, sub_eq_add_neg, neg_neg] using hF
+  · apply (tendsto_add_atTop_iff_nat 1).1
+    simpa only [neg_dotProduct, EReal.coe_neg, sub_eq_add_neg, neg_neg] using hG
+
 end ADMM.ConvergenceProof
+
+namespace ADMM.FiniteMemory.ReducedTrajectory
+
+/-- For any reduced KKT limit, the two individual tilted objective values
+tend to zero. The assertion includes extended-real objectives at domain
+boundaries and does not assume objective continuity. -/
+theorem tilted_values_tendsto_zero {m : ℕ} {γ : ℝ}
+    {f g : (Fin m → ℝ) → EReal}
+    (z : ReducedTrajectory f g γ)
+    {qBar vBar uBar : Fin m → ℝ}
+    (hKKT : ReducedIsKKT f g qBar vBar uBar)
+    (hState : Tendsto (fun k ↦ (z.q k, z.v k, z.u k)) atTop
+      (nhds (qBar, vBar, uBar))) :
+    Tendsto (fun k ↦ f (z.q k) - f qBar +
+      ((dotProduct uBar (z.q k - qBar) : ℝ) : EReal)) atTop (nhds 0) ∧
+    Tendsto (fun k ↦ g (z.v k) - g vBar +
+      ((dotProduct uBar (z.v k - vBar) : ℝ) : EReal)) atTop (nhds 0) := by
+  obtain ⟨hfeas, hfBar, hgBar⟩ := hKKT
+  exact ADMM.ConvergenceProof.reduced_orbit_tilted_values_tendsto_zero
+    z.first z.second hfeas hfBar hgBar
+    hState.fst_nhds hState.snd_nhds.fst_nhds hState.snd_nhds.snd_nhds
+
+/-- A reduced KKT state limit forces the constraint residual to vanish. -/
+theorem residual_tendsto_zero {m : ℕ} {γ : ℝ}
+    {f g : (Fin m → ℝ) → EReal} (z : ReducedTrajectory f g γ)
+    {qBar vBar uBar : Fin m → ℝ}
+    (hKKT : ReducedIsKKT f g qBar vBar uBar)
+    (hState : Tendsto (fun k ↦ (z.q k, z.v k, z.u k)) atTop
+      (nhds (qBar, vBar, uBar))) :
+    Tendsto (fun k ↦ z.q k + z.v k) atTop (nhds 0) := by
+  simpa only [hKKT.1] using hState.fst_nhds.add hState.snd_nhds.fst_nhds
+
+end ADMM.FiniteMemory.ReducedTrajectory

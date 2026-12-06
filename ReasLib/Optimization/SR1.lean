@@ -75,6 +75,26 @@ theorem update_def [Fintype ι] [DecidableEq ι]
       H + (dotProduct (residual H y s) y)⁻¹ •
         Matrix.vecMulVec (residual H y s) (residual H y s) := rfl
 
+/-- The Hessian SR1 update applies the inverse residual formula with the step and
+gradient-difference vectors exchanged. -/
+@[expose] noncomputable def hessianUpdate [Fintype ι] [DecidableEq ι]
+    (B : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) : Matrix ι ι ℝ :=
+  update B y s
+
+/-- Hessian SR1 adds the self outer product of the residual `r = y - B s`
+scaled by the reciprocal of `rᵀs`. -/
+theorem hessianUpdate_def [Fintype ι] [DecidableEq ι]
+    (B : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) :
+    hessianUpdate B s y =
+      let r := y - Matrix.toEuclideanLin B s
+      B + (dotProduct r s)⁻¹ • Matrix.vecMulVec r r := rfl
+
+/-- Exchanging the step and gradient-difference vectors in the Hessian SR1 update
+recovers the inverse SR1 update, with its direct residual `s - H y`. -/
+theorem hessianUpdate_swap_eq_update [Fintype ι] [DecidableEq ι]
+    (H : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) :
+    hessianUpdate H y s = update H s y := rfl
+
 /-- The normalized self outer product sends `y` to `r` when their dot product is nonzero. -/
 private lemma correction_apply [Fintype ι] [DecidableEq ι]
     (r y : EuclideanSpace ℝ ι) (hdenom : dotProduct r y ≠ 0) :

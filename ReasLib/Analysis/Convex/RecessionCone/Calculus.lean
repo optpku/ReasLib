@@ -276,3 +276,44 @@ theorem recessionCone_preimage_linearMap {E F : Type*} [AddCommGroup E] [Module 
     Set.rayRecessionCone ℝ (A ⁻¹' C) = A ⁻¹' (Set.rayRecessionCone ℝ C) := by
   exact Set.Subset.antisymm (recessionCone_preimage_linearMap_subset A hCclosed hCconv hCne)
     (preimage_recessionCone_subset_recessionCone_preimage A)
+
+/-- Recession directions of a negated set are the negations of recession directions. -/
+lemma recessionCone_neg_set_iff {E : Type*} [AddCommGroup E] [Module Real E] (C : Set E) (y : E) :
+    y ∈ Set.rayRecessionCone ℝ (-C) ↔ (-y) ∈ Set.rayRecessionCone ℝ C := by
+  simp only [Set.mem_rayRecessionCone_iff (R := ℝ)]
+  constructor
+  · intro hy x hx t ht
+    have hx' : (-x) ∈ (-C) := by simpa using hx
+    have hmem : (-x) + t • y ∈ (-C) := hy hx' t ht
+    -- `-( (-x) + t•y ) = x + t•(-y)`.
+    have : -((-x) + t • y) ∈ C := by simpa using hmem
+    simpa [neg_add, add_assoc, add_left_comm, add_comm, smul_neg] using this
+  · intro hy x hx t ht
+    have hx' : (-x) ∈ C := by simpa using hx
+    have hmem : (-x) + t • (-y) ∈ C := hy hx' t ht
+    -- Membership in `-C` is preimage under negation.
+    have hmem' : (-x) + (-(t • y)) ∈ C := by
+      simpa [smul_neg] using hmem
+    have : -(x + t • y) ∈ C := by
+      -- Rewrite the goal into the form provided by `hmem'`.
+      rw [neg_add]
+      exact hmem'
+    simpa using this
+
+/-- Membership in a recession cone is preserved under preimages by linear equivalences. -/
+lemma mem_recessionCone_preimage_linearEquiv_iff
+    {E F : Type*} [AddCommGroup E] [Module Real E] [AddCommGroup F] [Module Real F]
+    (φ : E ≃ₗ[Real] F) (C : Set F) (y : E) :
+    y ∈ Set.rayRecessionCone ℝ (φ ⁻¹' C) ↔ φ y ∈ Set.rayRecessionCone ℝ C := by
+  simp only [Set.mem_rayRecessionCone_iff (R := ℝ)]
+  constructor
+  · intro hy x hx t ht
+    have hxE : φ.symm x ∈ φ ⁻¹' C := by simpa using hx
+    have hmem : φ.symm x + t • y ∈ φ ⁻¹' C := hy hxE t ht
+    have : φ (φ.symm x + t • y) ∈ C := hmem
+    simpa [φ.map_add, φ.map_smul] using this
+  · intro hy x hx t ht
+    have hx' : φ x ∈ C := hx
+    have : φ x + t • φ y ∈ C := hy hx' t ht
+    have : φ (x + t • y) ∈ C := by simpa [φ.map_add, φ.map_smul] using this
+    exact this

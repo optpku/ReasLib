@@ -22,7 +22,6 @@ to the discounted output and the corresponding input-output difference.
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Qiming Dai
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/glowinski_admm_counterexample/README.md (formalization contributor).
 -/
 
 @[expose] public section
@@ -69,6 +68,51 @@ noncomputable def discountedProx {m : ℕ} {φ : Fin 2 → (Fin m → ℝ) → E
     (hφ : ∀ b, IsClosedProperConvex (φ b)) (α : ℝ)
     (v : ℕ → BlockVector m) (k : ℕ) : BlockVector m :=
   fun b ↦ discountedProxBlock (hφ b) α k (v k b)
+
+/-- The real coordinate input to the discounted proximal map at time `k`,
+obtained by multiplying block `b` by the inverse of `α ^ (k + 1)`. -/
+noncomputable def undiscountedProxInput {m : ℕ} (α : ℝ) (v : ℕ → BlockVector m)
+    (b : Fin 2) (k : ℕ) : Fin m → ℝ :=
+  (α ^ (k + 1))⁻¹ • WithLp.ofLp (v k b)
+
+/-- The proximal homotopy point in block `b` at time `k` is the proximal
+evaluation at the inverse-scaled input, multiplied by `τ` and then by `α`. -/
+noncomputable def proximalHomotopyPoint {m : ℕ}
+    {φ : Fin 2 → (Fin m → ℝ) → EReal} (hφ : ∀ b, IsClosedProperConvex (φ b))
+    (α τ : ℝ) (v : ℕ → BlockVector m) (b : Fin 2) (k : ℕ) : Fin m → ℝ :=
+  α • (τ • proximalMap (hφ b) (undiscountedProxInput α v b k))
+
+/-- The proximal homotopy residual is the inverse-scaled input minus the
+`τ`-scaled proximal evaluation, with the difference scaled by `α`. -/
+noncomputable def proximalHomotopyResidual {m : ℕ}
+    {φ : Fin 2 → (Fin m → ℝ) → EReal} (hφ : ∀ b, IsClosedProperConvex (φ b))
+    (α τ : ℝ) (v : ℕ → BlockVector m) (b : Fin 2) (k : ℕ) : Fin m → ℝ :=
+  α • (undiscountedProxInput α v b k - τ • proximalMap (hφ b) (undiscountedProxInput α v b k))
+
+/-- Discounting the proximal homotopy point by `α ^ k` gives the real
+coordinates of the `τ`-scaled discounted proximal output. -/
+theorem proximalHomotopyPoint_discount {m : ℕ}
+    {φ : Fin 2 → (Fin m → ℝ) → EReal} (hφ : ∀ b, IsClosedProperConvex (φ b))
+    (α τ : ℝ) (v : ℕ → BlockVector m) (b : Fin 2) (k : ℕ) :
+    α ^ k • proximalHomotopyPoint hφ α τ v b k =
+      WithLp.ofLp ((τ • discountedProx hφ α v) k b) := by
+  simp only [proximalHomotopyPoint, discountedProx, discountedProxBlock, proximalMapEuclidean,
+    Pi.smul_apply, WithLp.ofLp_smul, undiscountedProxInput]
+  rw [smul_smul (α ^ k) α, ← pow_succ, smul_smul, smul_smul, mul_comm (α ^ (k + 1)) τ]
+
+/-- For positive `α`, discounting the proximal homotopy residual by `α ^ k`
+gives the real coordinates of the input minus the `τ`-scaled discounted output. -/
+theorem proximalHomotopyResidual_discount {m : ℕ}
+    {φ : Fin 2 → (Fin m → ℝ) → EReal} (hφ : ∀ b, IsClosedProperConvex (φ b))
+    {α : ℝ} (hα : 0 < α) (τ : ℝ) (v : ℕ → BlockVector m) (b : Fin 2) (k : ℕ) :
+    α ^ k • proximalHomotopyResidual hφ α τ v b k =
+      WithLp.ofLp ((v - τ • discountedProx hφ α v) k b) := by
+  have ha : α ^ (k + 1) ≠ 0 := pow_ne_zero _ hα.ne'
+  simp only [proximalHomotopyResidual, discountedProx, discountedProxBlock, proximalMapEuclidean,
+    Pi.sub_apply, Pi.smul_apply, WithLp.ofLp_sub, WithLp.ofLp_smul,
+    undiscountedProxInput]
+  rw [smul_smul (α ^ k) α, ← pow_succ, smul_sub, smul_smul, mul_inv_cancel₀ ha, one_smul,
+    smul_smul, smul_smul, mul_comm (α ^ (k + 1)) τ]
 
 /-- With a positive discount, the two-block proximal map is nonexpansive at
 each time in the maximum of the two Euclidean norms. -/

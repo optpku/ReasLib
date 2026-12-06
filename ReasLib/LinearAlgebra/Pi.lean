@@ -46,6 +46,30 @@ function at the forward image of the index. -/
 
 open scoped BigOperators
 
+section
+
+variable {R ι M N : Type*} [Semiring R] [Fintype ι]
+  [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
+
+/-- The linear map that retains the first coordinates of a finite family of pairs and sums
+its second coordinates. -/
+noncomputable def LinearMap.piFstSumSnd :
+    (ι → M × N) →ₗ[R] (ι → M) × N := by
+  classical
+  exact (LinearMap.pi fun i => (LinearMap.fst R M N).comp (LinearMap.proj i)).prod
+    (LinearMap.lsum R (fun _ : ι => M × N) ℕ fun _ => LinearMap.snd R M N)
+
+/-- The first output is the family of first coordinates and the second output is the sum of
+the second coordinates. -/
+@[simp] theorem LinearMap.piFstSumSnd_apply (x : ι → M × N) :
+    LinearMap.piFstSumSnd (R := R) x = (fun i => (x i).1, ∑ i, (x i).2) := by
+  classical
+  apply Prod.ext
+  · rfl
+  · simp [LinearMap.piFstSumSnd]
+
+end
+
 /-- A real linear functional on a finite coordinate space is the sum of the
 coordinates multiplied by its values on the standard basis vectors. -/
 lemma LinearMap.pi_apply_eq_sum_mul_univ {ι : Type*} [Fintype ι] [DecidableEq ι]

@@ -6,10 +6,13 @@ Authors: Wanli Ma
 
 module
 
+public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.SupportFunction
 public import ReasLib.Analysis.Convex.Conjugate.Bilinear
+public import ReasLib.Analysis.Convex.Conjugate.Coordinate
+public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
 public import Mathlib.Analysis.Convex.Cone.Dual
 
 /-!
@@ -195,3 +198,187 @@ theorem polarCone_polar_polar_eq_and_indicator_conjugate {F : Type*}
     _ = extendedIndicator (K : Set E) := by rw [hbipolar]
 
 end
+
+namespace ERealConvex
+
+/-- The coordinate Fenchel conjugate of an extended indicator is the supremum of the
+extended-real pairings over the set. Off-set points contribute bottom. -/
+theorem fenchelConjugate_extendedIndicator_eq_sSup {n : ℕ} (C : Set (Fin n → ℝ))
+    (p : Fin n → ℝ) :
+    fenchelConjugate (extendedIndicator C) p = sSup ((fun x => ((dotProduct x p : ℝ) : EReal)) '' C) := by
+  rw [fenchelConjugate_eq_conjugate_function, conjugate_function_extendedIndicator_eq_support_function]
+  exact SupportFunction.coordinate_apply C p
+
+/-- For a nonempty set with bounded pairings in direction `xStar`, the conjugate of
+its extended indicator at `xStar` equals its real support coerced to `EReal`. -/
+theorem fenchelConjugate_extendedIndicator_eq_coe_supportFunction {n : ℕ} (C : Set (Fin n → ℝ))
+    (xStar : Fin n → ℝ) (hCne : C.Nonempty)
+    (hbdd : BddAbove ((fun x => dotProduct x xStar) '' C)) :
+    fenchelConjugate (extendedIndicator C) xStar = (supportFunction C xStar : EReal) := by
+  rw [fenchelConjugate_extendedIndicator_eq_sSup, ← SupportFunction.coordinate_apply]
+  exact SupportFunction.coordinate_eq_coe_supportFunction C xStar hCne hbdd
+
+/-- If a nonempty set has bounded pairings in every direction, the Fenchel conjugate
+of its extended indicator is the coerced real support function. -/
+theorem fenchelConjugate_extendedIndicator_eq_coe_support {n : ℕ} (C : Set (Fin n → ℝ))
+    (hCne : C.Nonempty) (hCbd : ∀ xStar : Fin n → ℝ, BddAbove ((fun x => dotProduct x xStar) '' C)) :
+    fenchelConjugate (extendedIndicator C) = fun xStar => (supportFunction C xStar : EReal) := by
+  funext xStar
+  exact fenchelConjugate_extendedIndicator_eq_coe_supportFunction C xStar hCne (hCbd xStar)
+
+/-- The coordinate Fenchel conjugate of an extended indicator is the extended-real support
+function of the set. -/
+theorem fenchelConjugate_extendedIndicator_eq_coordinate {n : ℕ} (C : Set (Fin n → ℝ)) :
+    fenchelConjugate (extendedIndicator C) = SupportFunction.coordinate C := by
+  funext p
+  rw [fenchelConjugate_extendedIndicator_eq_sSup, SupportFunction.coordinate_apply]
+
+/-- If a nonempty set has bounded pairings in every direction, the conjugate of its
+coerced real support function is the closed convex envelope of its extended indicator. -/
+theorem conjugate_coe_supportFunction_eq_clConv {n : ℕ} (C : Set (Fin n → ℝ))
+    (hCne : C.Nonempty) (hCbd : ∀ p : Fin n → ℝ, BddAbove ((fun x => dotProduct x p) '' C)) :
+    fenchelConjugate (fun p => (supportFunction C p : EReal)) = clConv n (extendedIndicator C) := by
+  rw [← fenchelConjugate_extendedIndicator_eq_coe_support C hCne hCbd,
+    fenchelConjugate_biconjugate_eq_clConv]
+
+/-- The closed convex envelope of the extended indicator of a convex coordinate set is the
+extended indicator of its closure. -/
+theorem clConv_extendedIndicator {n : ℕ} (C : Set (Fin n → ℝ)) (hC : Convex ℝ C) :
+    clConv n (extendedIndicator C) = extendedIndicator (closure C) := by
+  funext x
+  by_cases hx : x ∈ closure C
+  · rw [extendedIndicator_of_mem hx]
+    refine le_antisymm ?_ ?_
+    · -- Every affine minorant is nonpositive on the closure.
+      unfold clConv
+      refine sSup_le ?_
+      rintro y ⟨h, hh, rfl⟩
+      exact EReal.coe_le_coe_iff.mpr (h.nonpos_on_closure_of_le_extendedIndicator hh x hx)
+    · -- The constant zero affine map attains the bound.
+      let h₀ := AffineMap.const ℝ (Fin n → ℝ) (0 : ℝ)
+      have hh₀ := (coe_le_extendedIndicator_iff (C := C) (g := h₀)).2
+        (fun y _ => by simp [h₀])
+      simpa [h₀] using affine_le_clConv n (extendedIndicator C) h₀ hh₀ x
+  · -- Outside the closure the affine minorants exceed every real height.
+    rw [extendedIndicator_of_not_mem hx]
+    refine (EReal.eq_top_iff_forall_lt _).2 fun μ => ?_
+    obtain ⟨h, hh, hμ⟩ := hC.exists_affine_le_extendedIndicator_gt hx μ
+    exact hμ.trans_le (affine_le_clConv n (extendedIndicator C) h hh x)
+
+/-- For a nonempty convex coordinate set with bounded pairings in every direction, the
+conjugate of the coerced real support function is the affine envelope of the extended
+indicator, which in turn is the extended indicator of the closure. -/
+theorem conjugate_coe_supportFunction_eq_closure_chain {n : ℕ} (C : Set (Fin n → ℝ))
+    (hC : Convex ℝ C) (hCne : C.Nonempty)
+    (hCbd : ∀ p : Fin n → ℝ, BddAbove ((fun x => dotProduct x p) '' C)) :
+    fenchelConjugate (fun p => (supportFunction C p : EReal)) = clConv n (extendedIndicator C) ∧
+      clConv n (extendedIndicator C) = extendedIndicator (closure C) :=
+  ⟨conjugate_coe_supportFunction_eq_clConv C hCne hCbd, clConv_extendedIndicator C hC⟩
+
+/-- The coordinate Fenchel conjugate of the extended-real support function of a convex set
+is the extended indicator of its closure. -/
+theorem conjugate_support_eq_extendedIndicator_closure {n : ℕ} (C : Set (Fin n → ℝ))
+    (hC : Convex ℝ C) :
+    fenchelConjugate (SupportFunction.coordinate C) = extendedIndicator (closure C) := by
+  rw [← fenchelConjugate_extendedIndicator_eq_coordinate,
+    fenchelConjugate_biconjugate_eq_clConv, clConv_extendedIndicator C hC]
+
+/-- The extended indicator and extended-real support function of a closed convex coordinate
+set are Fenchel conjugates of each other. -/
+theorem indicator_support_conjugate_pair {n : ℕ} (C : Set (Fin n → ℝ))
+    (hC : Convex ℝ C) (hCclosed : IsClosed C) :
+    fenchelConjugate (extendedIndicator C) = SupportFunction.coordinate C ∧
+      fenchelConjugate (SupportFunction.coordinate C) = extendedIndicator C :=
+  ⟨fenchelConjugate_extendedIndicator_eq_coordinate C,
+    by simpa only [hCclosed.closure_eq] using conjugate_support_eq_extendedIndicator_closure C hC⟩
+
+end ERealConvex
+
+open scoped Matrix
+
+/-- The coordinate Fenchel conjugate of the extended indicator of a subspace is the
+extended indicator of its orthogonal complement. -/
+theorem fenchelConjugate_extendedIndicator_submodule (n : Nat) (L : Submodule ℝ (Fin n → Real)) :
+    ERealConvex.fenchelConjugate (extendedIndicator (L : Set (Fin n → Real))) =
+      extendedIndicator {xStar : Fin n → Real | ∀ x : Fin n → Real, x ∈ L → x ⬝ᵥ xStar = 0} := by
+  rw [ERealConvex.fenchelConjugate_extendedIndicator_eq_coordinate]
+  have hCone : IsCone (L : Set (Fin n → Real)) :=
+    isCone_iff_smul_mem.mpr (fun {a} _ {_} hx => L.smul_mem a hx)
+  funext xStar
+  rw [SupportFunction.coordinate,
+    support_function_eq_indicatorFunction_polarCone _ hCone L.zero_mem]
+  have hmem : dotProductEquiv ℝ (Fin n) xStar ∈ polar_cone (L : Set (Fin n → Real)) ↔
+      ∀ x : Fin n → Real, x ∈ L → x ⬝ᵥ xStar = 0 := by
+    rw [polar_cone_submodule_eq_dualAnnihilator]
+    change dotProductEquiv ℝ (Fin n) xStar ∈ L.dualAnnihilator ↔ _
+    rw [Submodule.mem_dualAnnihilator]
+    change (∀ x ∈ L, xStar ⬝ᵥ x = 0) ↔ _
+    simp only [dotProduct_comm xStar]
+  by_cases hx : xStar ∈ {p : Fin n → Real | ∀ x : Fin n → Real, x ∈ L → x ⬝ᵥ p = 0}
+  · rw [extendedIndicator_of_mem (hmem.mpr hx), extendedIndicator_of_mem hx]
+  · rw [extendedIndicator_of_not_mem (fun h => hx (hmem.mp h)), extendedIndicator_of_not_mem hx]
+
+namespace ERealConvex
+
+/-- The conjugate of the constant zero function is the extended-real indicator of the origin. -/
+lemma fenchelConjugate_const_zero {n : ℕ} :
+    fenchelConjugate (fun _ : (Fin n → ℝ) => (0 : EReal)) =
+      extendedIndicator ({0} : Set (Fin n → ℝ)) := by
+  classical
+  have hzero : (fun _ : Fin n → ℝ => (0 : EReal)) = extendedIndicator Set.univ := by
+    funext x
+    exact (extendedIndicator_of_mem (Set.mem_univ x)).symm
+  rw [hzero, fenchelConjugate_extendedIndicator_eq_coordinate]
+  funext p
+  by_cases hp : p = 0
+  · subst p
+    rw [extendedIndicator_of_mem (Set.mem_singleton 0), SupportFunction.coordinate_apply]
+    simp
+  · rw [SupportFunction.coordinate_univ_eq_top_of_ne_zero hp,
+      extendedIndicator_of_not_mem (fun h => hp (Set.mem_singleton_iff.mp h))]
+
+/-- The conjugate of the extended-real indicator of the origin is the constant zero function. -/
+lemma fenchelConjugate_indicator_zero {n : ℕ} :
+    fenchelConjugate (extendedIndicator ({0} : Set (Fin n → ℝ))) = (fun _ => (0 : EReal)) := by
+  rw [fenchelConjugate_extendedIndicator_eq_coordinate]
+  funext p
+  rw [SupportFunction.coordinate_apply]
+  simp
+
+end ERealConvex
+
+namespace SupportFunction
+
+/-- Closed convex sets in finite real coordinate space are determined by their extended-real
+support functions. -/
+lemma eq_of_coordinate_eq_of_closed_convex {n : ℕ}
+    (S T : Set (Fin n → ℝ))
+    (hSClosed : _root_.IsClosed S) (hSConv : Convex ℝ S)
+    (hTClosed : _root_.IsClosed T) (hTConv : Convex ℝ T)
+    (hSupport : SupportFunction.coordinate S = SupportFunction.coordinate T) :
+    S = T := by
+  apply extendedIndicator_injective
+  calc
+    extendedIndicator S = ERealConvex.fenchelConjugate (SupportFunction.coordinate S) :=
+      (ERealConvex.indicator_support_conjugate_pair S hSConv hSClosed).2.symm
+    _ = ERealConvex.fenchelConjugate (SupportFunction.coordinate T) := by rw [hSupport]
+    _ = extendedIndicator T :=
+      (ERealConvex.indicator_support_conjugate_pair T hTConv hTClosed).2
+
+/-- If a convex set and a closed convex set have equal extended-real support functions,
+the closure of the first set equals the second set. -/
+lemma closure_eq_of_coordinate_eq {n : ℕ}
+    (S T : Set (Fin n → ℝ))
+    (hSConv : Convex ℝ S)
+    (hTClosed : _root_.IsClosed T) (hTConv : Convex ℝ T)
+    (hSupport : SupportFunction.coordinate S = SupportFunction.coordinate T) :
+    closure S = T := by
+  apply extendedIndicator_injective
+  calc
+    extendedIndicator (closure S) = ERealConvex.fenchelConjugate (SupportFunction.coordinate S) :=
+      (ERealConvex.conjugate_support_eq_extendedIndicator_closure S hSConv).symm
+    _ = ERealConvex.fenchelConjugate (SupportFunction.coordinate T) := by rw [hSupport]
+    _ = extendedIndicator T :=
+      (ERealConvex.indicator_support_conjugate_pair T hTConv hTClosed).2
+
+end SupportFunction

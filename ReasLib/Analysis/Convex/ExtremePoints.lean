@@ -7,6 +7,9 @@ Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan
 module
 
 public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Module.Torsion.Free
 
 /-!
 # Extreme points and extreme subsets
@@ -99,3 +102,147 @@ theorem IsExtreme.image_affineMap {A B : Set E} (h : IsExtreme 𝕜 A B) (f : E 
   exact ⟨x, h.left_mem_of_mem_openSegment hx hy hz (hf hwz ▸ hw), rfl⟩
 
 end AffineMap
+
+section
+
+variable {m : ℕ}
+
+/-- A finite family `points` represents the extreme points of `P` when each listed point is an
+extreme point of `P`, different indices represent different points, and every extreme point of
+`P` appears in the family. -/
+@[expose] def IsExtremePointRepresentativeFamily
+    (P : Set (Fin m → ℝ))
+    {q : ℕ}
+    (points : Fin q → Fin m → ℝ) : Prop :=
+  (∀ k : Fin q, points k ∈ P.extremePoints ℝ) ∧
+    Pairwise (fun k l ↦ points k ≠ points l) ∧
+      ∀ x : Fin m → ℝ, x ∈ P.extremePoints ℝ → ∃ k : Fin q, x = points k
+
+/-- Unfolding `IsExtremePointRepresentativeFamily P points` gives membership, pairwise distinctness, and exhaustiveness. -/
+theorem isExtremePointRepresentativeFamily_iff
+    (P : Set (Fin m → ℝ))
+    {q : ℕ}
+    (points : Fin q → Fin m → ℝ) :
+    IsExtremePointRepresentativeFamily P points ↔
+      (∀ k : Fin q, points k ∈ P.extremePoints ℝ) ∧
+        Pairwise (fun k l ↦ points k ≠ points l) ∧
+          ∀ x : Fin m → ℝ, x ∈ P.extremePoints ℝ → ∃ k : Fin q, x = points k :=
+  Iff.rfl
+
+/-- Every member of an extreme-point representative family is an extreme point. -/
+theorem IsExtremePointRepresentativeFamily.isExtremePoint
+    {P : Set (Fin m → ℝ)}
+    {q : ℕ}
+    {points : Fin q → Fin m → ℝ}
+    (hpoints : IsExtremePointRepresentativeFamily P points)
+    (k : Fin q) :
+    points k ∈ P.extremePoints ℝ :=
+  hpoints.1 k
+
+/-- Distinct indices in an extreme-point representative family denote distinct points. -/
+theorem IsExtremePointRepresentativeFamily.ne
+    {P : Set (Fin m → ℝ)}
+    {q : ℕ}
+    {points : Fin q → Fin m → ℝ}
+    (hpoints : IsExtremePointRepresentativeFamily P points)
+    {k l : Fin q}
+    (hkl : k ≠ l) :
+    points k ≠ points l :=
+  hpoints.2.1 hkl
+
+/-- Every extreme point of the set is listed by an extreme-point representative family. -/
+theorem IsExtremePointRepresentativeFamily.exists_eq
+    {P : Set (Fin m → ℝ)}
+    {q : ℕ}
+    {points : Fin q → Fin m → ℝ}
+    (hpoints : IsExtremePointRepresentativeFamily P points)
+    {x : Fin m → ℝ}
+    (hx : x ∈ P.extremePoints ℝ) :
+    ∃ k : Fin q, x = points k :=
+  hpoints.2.2 x hx
+
+end
+
+@[expose] public section
+
+variable {𝕜 E : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
+
+/-- A point `x ∈ C` is extreme if any open segment with endpoints in `C` containing `x`
+has both endpoints equal to `x`. Equivalently, any representation of `x` as a convex
+combination of two points of `C` with positive coefficients is trivial. -/
+def IsExtremePoint (C : Set E) (x : E) : Prop :=
+  x ∈ C ∧ ∀ ⦃y z : E⦄, y ∈ C → z ∈ C → x ∈ openSegment 𝕜 y z → y = x ∧ z = x
+
+/-- The two-endpoint criterion for extreme points agrees with membership in `C.extremePoints 𝕜`. -/
+theorem isExtremePoint_iff_mem_extremePoints (C : Set E) (x : E) :
+    IsExtremePoint (𝕜 := 𝕜) C x ↔ x ∈ C.extremePoints 𝕜 := by
+  constructor
+  · rintro ⟨hx, hseg⟩
+    exact mem_extremePoints.mpr ⟨hx, fun _ hy _ hz hxyz => hseg hy hz hxyz⟩
+  · intro hx
+    obtain ⟨hxC, hseg⟩ := mem_extremePoints.mp hx
+    exact ⟨hxC, fun y z hy hz hxyz => hseg y hy z hz hxyz⟩
+
+end
+
+/-- The endpoint of a real affine ray with nonzero direction is an extreme point of the ray. -/
+lemma mem_extremePoints_endpoint_of_eq_image_add_smul_Ici {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {C : Set E} {x0 d : E} (hd : d ≠ 0)
+    (hC : C = (fun t : ℝ => x0 + t • d) '' Set.Ici (0 : ℝ)) :
+    x0 ∈ C.extremePoints ℝ := by
+  classical
+  have hx0C : x0 ∈ C := by
+    have hx0' : x0 + (0 : ℝ) • d ∈ (fun t : ℝ => x0 + t • d) '' Set.Ici (0 : ℝ) := by
+      refine ⟨0, by simp, by simp⟩
+    simpa [hC] using hx0'
+  refine (isExtremePoint_iff_mem_extremePoints (𝕜 := ℝ) (C := C) (x := x0)).1 ?_
+  refine ⟨hx0C, ?_⟩
+  intro y z hy hz hxseg
+  have hy' : y ∈ (fun t : ℝ => x0 + t • d) '' Set.Ici (0 : ℝ) := by
+    simpa [hC] using hy
+  have hz' : z ∈ (fun t : ℝ => x0 + t • d) '' Set.Ici (0 : ℝ) := by
+    simpa [hC] using hz
+  rcases hy' with ⟨ty, hty, rfl⟩
+  rcases hz' with ⟨tz, htz, rfl⟩
+  rcases hxseg with ⟨a, b, ha, hb, hab, hx⟩
+  have hx' :
+      (a + b) • x0 + (a * ty + b * tz) • d = x0 := by
+    -- Expand the convex combination along the ray.
+    simpa [smul_add, add_smul, smul_smul, mul_add, add_comm, add_left_comm, add_assoc,
+      mul_comm, mul_left_comm, mul_assoc] using hx
+  have hx'' : x0 + (a * ty + b * tz) • d = x0 := by
+    simpa [hab, one_smul] using hx'
+  have hx''' : (a * ty + b * tz) • d = 0 := by
+    have : x0 + (a * ty + b * tz) • d = x0 + 0 := by simpa using hx''
+    exact add_left_cancel this
+  have hcoeff : a * ty + b * tz = 0 := by
+    rcases (smul_eq_zero.mp hx''') with hcoeff | hzero
+    · exact hcoeff
+    · exact (hd hzero).elim
+  have hty0 : ty = 0 := by
+    have hty0' : 0 ≤ ty := hty
+    have htz0' : 0 ≤ tz := htz
+    have hmul_le : a * ty ≤ 0 := by
+      have hcoeff' : a * ty = -(b * tz) := by linarith [hcoeff]
+      have hnonpos : -(b * tz) ≤ 0 := by
+        exact neg_nonpos.mpr (mul_nonneg (le_of_lt hb) htz0')
+      simpa [hcoeff'] using hnonpos
+    have hmul_ge : 0 ≤ a * ty := mul_nonneg (le_of_lt ha) hty0'
+    have hmul_eq : a * ty = 0 := le_antisymm hmul_le hmul_ge
+    have ha0 : a ≠ 0 := ne_of_gt ha
+    exact (mul_eq_zero.mp hmul_eq).resolve_left ha0
+  have htz0 : tz = 0 := by
+    have hty0' : 0 ≤ ty := hty
+    have htz0' : 0 ≤ tz := htz
+    have hmul_le : b * tz ≤ 0 := by
+      have hcoeff' : b * tz = -(a * ty) := by linarith [hcoeff]
+      have hnonpos : -(a * ty) ≤ 0 := by
+        exact neg_nonpos.mpr (mul_nonneg (le_of_lt ha) hty0')
+      simpa [hcoeff'] using hnonpos
+    have hmul_ge : 0 ≤ b * tz := mul_nonneg (le_of_lt hb) htz0'
+    have hmul_eq : b * tz = 0 := le_antisymm hmul_le hmul_ge
+    have hb0 : b ≠ 0 := ne_of_gt hb
+    exact (mul_eq_zero.mp hmul_eq).resolve_left hb0
+  subst ty
+  subst tz
+  simp

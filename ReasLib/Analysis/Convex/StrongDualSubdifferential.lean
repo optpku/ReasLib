@@ -17,6 +17,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Semicontinuity.Basic
+public import ReasLib.Order.Minimizer
 
 /-!
 # The continuous-dual subdifferential
@@ -62,6 +63,42 @@ when its underlying algebraic functional belongs to the algebraic subdifferentia
     {f : E → EReal} {x : E} {g : StrongDual ℝ E} :
     g ∈ ∂ₛ f(x) ↔ (g : Module.Dual ℝ E) ∈ ∂ f(x) :=
   Iff.rfl
+
+/-- Membership in the subdifferential of a real-valued function is exactly the affine-support
+inequality `f y ≥ f x + ξ (y - x)` for every `y`. -/
+theorem mem_subdifferential_iff
+    (f : E → ℝ) (x : E) (ξ : StrongDual ℝ E) :
+    ξ ∈ subdifferentialAt f x ↔ ∀ y : E, f y ≥ f x + ξ (y - x) := by
+  rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
+    is_subgradient_at_coe_iff]
+  rfl
+
+/-- Under a continuous linear change of coordinates, a functional supports the transported
+function at the transported point exactly when its pullback supports the original function. -/
+theorem ContinuousLinearEquiv.mem_subdifferentialAt_comp_symm_iff
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (e : E ≃L[ℝ] F) (h : E → ℝ) (y : E) (lam : StrongDual ℝ F) :
+    lam ∈ subdifferentialAt (h ∘ e.symm) (e y) ↔
+      lam.comp e.toContinuousLinearMap ∈ subdifferentialAt h y := by
+  rw [mem_subdifferential_iff, mem_subdifferential_iff]
+  constructor
+  · intro hmem z
+    simpa [Function.comp, map_sub] using hmem (e z)
+  · intro hmem z
+    simpa [Function.comp, map_sub] using hmem (e.symm z)
+
+/-- A continuous-dual subgradient at a nonminimizer evaluates strictly negatively on the
+displacement from that point to a global minimizer. -/
+theorem subgradient_eval_to_minimizer_lt_zero
+    {f : E → ℝ} {xk xStar : E} {gk : StrongDual ℝ E}
+    (hxStar : IsMinOn f Set.univ xStar)
+    (hxk : ¬ IsMinOn f Set.univ xk)
+    (hgk : gk ∈ subdifferentialAt f xk) :
+    gk (xStar - xk) < 0 := by
+  -- Compare the affine support inequality at the minimizer with the strict objective gap.
+  have h_support := (mem_subdifferential_iff f xk gk).mp hgk xStar
+  have h_gap := hxStar.lt_of_not_isMinOn_univ hxk
+  linarith
 
 /-- Continuous-dual subgradients at two points where the function is finite from below
 satisfy the monotonicity pairing inequality. -/

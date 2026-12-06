@@ -123,6 +123,47 @@ theorem mem_basic_split_cut_system_iff
               1 ≤ split_cut_value A b u π0 x :=
   Iff.rfl
 
+/-- When `u` is the unique basic row multiplier for `π`, the basic split-cut system
+is the feasible region intersected with its cut halfspace if `u ⬝ᵥ b` lies strictly between
+`π0` and `π0 + 1`, and is the whole feasible region otherwise. -/
+theorem basic_split_cut_system_eq_ite_of_unique_multiplier
+    (A : Matrix (Fin m) (Fin n) ℝ)
+    (b : Fin m → ℝ)
+    (π : Fin n → ℤ)
+    (π0 : ℤ)
+    (u : Fin m → ℝ)
+    (hu_basic : u ∈ basic_row_multiplier_set A π)
+    (hu_unique : ∀ v : Fin m → ℝ, v ∈ basic_row_multiplier_set A π → v = u) :
+    basic_split_cut_system A b π π0 =
+      if (π0 : ℝ) < u ⬝ᵥ b ∧ u ⬝ᵥ b < (π0 : ℝ) + 1 then
+        primal_feasible_region A b ∩
+          Set.preimage (split_cut_value A b u π0) (Set.Ici (1 : ℝ))
+      else
+        primal_feasible_region A b := by
+  by_cases hgap : (π0 : ℝ) < u ⬝ᵥ b ∧ u ⬝ᵥ b < (π0 : ℝ) + 1
+  · rw [if_pos hgap]
+    ext x
+    rw [mem_basic_split_cut_system_iff]
+    constructor
+    · rintro ⟨hx, hcuts⟩
+      exact ⟨hx, hcuts u hu_basic hgap.1 hgap.2⟩
+    · rintro ⟨hx, hcut⟩
+      refine ⟨hx, ?_⟩
+      intro v hv _hleft _hright
+      rw [hu_unique v hv]
+      exact hcut
+  · rw [if_neg hgap]
+    ext x
+    rw [mem_basic_split_cut_system_iff]
+    constructor
+    · exact And.left
+    · intro hx
+      refine ⟨hx, ?_⟩
+      intro v hv hleft hright
+      have hv_eq : v = u := hu_unique v hv
+      rw [hv_eq] at hleft hright
+      exact (hgap ⟨hleft, hright⟩).elim
+
 /-- An index belongs to `row_multiplier_support u` exactly when the
 corresponding coordinate of `u` is nonzero. -/
 lemma mem_row_multiplier_support_iff

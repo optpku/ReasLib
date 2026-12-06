@@ -541,3 +541,32 @@ public theorem convexCombination_lt_coe {a b : Set.Ioi (⊥ : EReal)} {α r : �
     (EReal.coe_lt_coe_iff.mpr hweighted)
 
 end EReal
+
+@[expose] public section
+
+namespace EReal
+
+/-- Extended-real addition in the concave convention, in which positive infinity
+is absorbing, including when the other summand is negative infinity. -/
+noncomputable def concaveAdd (a b : EReal) : EReal := -((-a) + (-b))
+
+/-- Concave addition is ordinary addition on the negated operands with the result negated. -/
+@[simp] theorem concaveAdd_eq_neg_add (a b : EReal) :
+    concaveAdd a b = -((-a) + (-b)) := rfl
+
+/-- Concave extended-real addition with a left `-∞` input is `-∞` provided the other input
+is not `+∞`. -/
+lemma concaveAdd_bot_left_of_ne_top (b : EReal) (hb : b ≠ (⊤ : EReal)) :
+    concaveAdd (⊥ : EReal) b = (⊥ : EReal) := by
+  cases hb' : b with
+  | bot => simp [concaveAdd]
+  | top => exact (hb hb').elim
+  | coe r => simp [concaveAdd]
+
+/-- The symmetric right-absorbing form of concave extended-real addition. -/
+lemma concaveAdd_bot_right_of_ne_top (a : EReal) (ha : a ≠ (⊤ : EReal)) :
+    concaveAdd a (⊥ : EReal) = (⊥ : EReal) := by
+  simpa [concaveAdd, add_comm] using
+    concaveAdd_bot_left_of_ne_top a ha
+
+end EReal

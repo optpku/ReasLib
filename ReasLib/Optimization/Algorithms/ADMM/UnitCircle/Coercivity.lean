@@ -38,6 +38,10 @@ def HasCoercivityBound {ℓ : ℕ} (c : LagWeights ℓ) (γ κ : ℝ) : Prop :=
       ((κ * Complex.normSq (delaySymbol 1 z) : ℝ) : ℂ) •
         (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef
 
+/-- The unit-circle supply symbol has a strictly positive common coercivity margin. -/
+def HasPositiveCoercivity {ℓ : ℕ} (c : LagWeights ℓ) (γ : ℝ) : Prop :=
+  ∃ κ : ℝ, 0 < κ ∧ HasCoercivityBound c γ κ
+
 /-- A fixed pointwise lower bound is preserved by convex interpolation in
 the multiplier factor. The bound can vanish at zero frequency. -/
 theorem supplySymbol_coercive_affine {ℓ : ℕ} (c : LagWeights ℓ)

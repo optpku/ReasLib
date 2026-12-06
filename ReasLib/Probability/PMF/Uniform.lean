@@ -44,6 +44,18 @@ theorem uniformOnFinset_apply_of_notMem {s : Finset α} (hs : s.Nonempty) {a : �
   classical
   simp [ha]
 
+theorem support_uniformOnFinset (s : Finset α) (hs : s.Nonempty) :
+    (uniformOnFinset s hs).support = (s : Set α) := by
+  classical
+  ext a
+  rw [mem_support_iff]
+  change uniformOnFinset s hs a ≠ 0 ↔ a ∈ s
+  by_cases ha : a ∈ s
+  · rw [uniformOnFinset_apply_of_mem hs ha]
+    exact iff_of_true (ENNReal.inv_ne_zero.2 (ENNReal.natCast_ne_top _)) ha
+  · rw [uniformOnFinset_apply_of_notMem hs ha]
+    simp [ha]
+
 /-- The uniform probability mass function on a nonempty finite type. -/
 noncomputable def uniformOnFintype (α : Type*) [Fintype α] [Nonempty α] : PMF α :=
   uniformOnFinset Finset.univ Finset.univ_nonempty

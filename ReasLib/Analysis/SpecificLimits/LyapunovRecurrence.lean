@@ -140,3 +140,49 @@ lemma sublinearBoundOfAntitoneGapLyapunovRecursion
         (p / (p + k + 1 : ℝ)) * (((p + k + 1 : ℝ) / p) * a (k + 1)) := hfactor
     _ ≤ (p / (p + k + 1 : ℝ)) * Φ 0 := by
         exact mul_le_mul_of_nonneg_left hcoeff (by positivity)
+
+/-- For a nonzero natural offset p, the successive contraction factors (p + n) / (p + n + 1)
+give the bound V (k + 1) ≤ (p / (p + k + 1)) * V 0. -/
+lemma sublinear_bound_of_step_contraction
+    {p : ℕ} [NeZero p] {V : ℕ → ℝ}
+    (h_step :
+      ∀ n : ℕ, V (n + 1) ≤ ((p + n : ℝ) / (p + n + 1 : ℝ)) * V n)
+    (k : ℕ) :
+    V (k + 1) ≤ (p : ℝ) / (p + k + 1 : ℝ) * V 0 := by
+  have hp_nat : 0 < p := Nat.pos_of_ne_zero (NeZero.ne p)
+  induction k with
+  | zero =>
+      -- The initial contraction is exactly the `n = 0` instance of the one-step estimate.
+      simpa [Nat.cast_add, add_assoc, add_left_comm, add_comm] using h_step 0
+  | succ k hk =>
+      have hstep : V (k + 2) ≤ ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) * V (k + 1) := by
+        -- Reindex the one-step contraction at time `k + 1`.
+        simpa [Nat.cast_add, add_assoc, add_left_comm, add_comm] using h_step (k + 1)
+      have hfactor_nonneg :
+          0 ≤ ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) := by
+        positivity
+      have hscaled :
+          ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) * V (k + 1) ≤
+            ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) *
+              ((p : ℝ) / (p + k + 1 : ℝ) * V 0) :=
+        mul_le_mul_of_nonneg_left hk hfactor_nonneg
+      have hcoeff :
+          ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) *
+              ((p : ℝ) / (p + k + 1 : ℝ) * V 0) =
+            (p : ℝ) / (p + (k + 1) + 1 : ℝ) * V 0 := by
+        have hp_denom : (p + k + 1 : ℝ) ≠ 0 := by
+          positivity
+        have hsucc_denom : (p + (k + 1) + 1 : ℝ) ≠ 0 := by
+          positivity
+        -- Cancel the common factor `p + k + 1` between the two consecutive step coefficients.
+        field_simp [hp_denom, hsucc_denom]
+        ring
+      -- The inductive step is the one-step contraction followed by the coefficient telescoping.
+      calc
+        V (k + 2)
+            ≤ ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) * V (k + 1) := hstep
+        _ ≤ ((p + (k + 1) : ℝ) / (p + (k + 1) + 1 : ℝ)) *
+              ((p : ℝ) / (p + k + 1 : ℝ) * V 0) := hscaled
+        _ = (p : ℝ) / (p + (k + 1) + 1 : ℝ) * V 0 := hcoeff
+        _ = (p : ℝ) / (p + (k + 1 : ℕ) + 1 : ℝ) * V 0 := by
+              simp [Nat.cast_add, add_left_comm, add_comm]

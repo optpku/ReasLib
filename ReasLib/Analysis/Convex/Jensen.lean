@@ -9,6 +9,7 @@ module
 public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.EReal
+public import ReasLib.Analysis.Convex.ProperFunction
 import ReasLib.Data.EReal.FiniteSum
 
 /-!
@@ -114,6 +115,29 @@ theorem StrictlyConvex.ineq {f : H → Set.Ioi (⊥ : EReal)} (hf : StrictlyConv
     (f (α • x + (1 - α) • y) : EReal) <
       (α : EReal) * (f x : EReal) + (1 - α : EReal) * (f y : EReal) :=
   hf hx hy hxy hα0 hα1
+
+/-- A proper strictly convex function with values in `]-∞,+∞]` satisfies the weak Jensen
+inequality on its nonempty effective domain. -/
+theorem isConvexOn_effectiveDomain_of_proper_strictlyConvex
+    {g : H → Set.Ioi (⊥ : EReal)}
+    (hproper : IsProperExtendedRealFunction (fun x : H ↦ (g x : EReal)))
+    (hg : StrictlyConvex g) :
+    IsConvexOn g (effectiveDomain g) := by
+  refine ⟨hproper.effective_domain_nonempty, subset_rfl, ?_⟩
+  intro x hx y hy α hα0 hα1
+  by_cases hxy : x = y
+  · subst y
+    have hsum : α + (1 - α) = 1 := by
+      rw [add_comm α (1 - α), sub_add_cancel]
+    have hcombo : α • x + (1 - α) • x = x := by
+      rw [← add_smul, hsum, one_smul]
+    have hcoef : ((1 - α : ℝ) : EReal) = 1 - (α : EReal) := by
+      rw [EReal.coe_sub, EReal.coe_one]
+    have hα : 0 ≤ (α : EReal) := EReal.coe_nonneg.mpr hα0.le
+    have hβ : 0 ≤ ((1 - α : ℝ) : EReal) := EReal.coe_nonneg.mpr (sub_nonneg.mpr hα1.le)
+    rw [hcombo, ← hcoef, ← EReal.right_distrib_of_nonneg hα hβ,
+      ← EReal.coe_add, hsum, EReal.coe_one, one_mul]
+  · exact le_of_lt (hg.ineq hx hy hxy hα0 hα1)
 
 /-- A strictly convex function is strictly convex on each nonempty subset of its effective
 domain. -/
@@ -374,5 +398,19 @@ theorem strictlyConvex_iff_finset_jensen
     have hxz : x = z := hz ⟨0⟩ (by simp [s2])
     have hyz : y = z := hz ⟨1⟩ (by simp [s2])
     exact hxy (hxz.trans hyz.symm)
+
+/-- The everywhere-finite extended-real lift of a strictly convex real function on `ℝ`
+is strictly convex. -/
+theorem strictlyConvex_toERealIoi_of_strictConvexOn_univ
+    {f : ℝ → ℝ} (hf : StrictConvexOn ℝ Set.univ f) :
+    StrictlyConvex f.toERealIoi := by
+  intro x _ y _ hxy a ha0 ha1
+  have hb0 : 0 < 1 - a := sub_pos.mpr ha1
+  have hab : a + (1 - a) = 1 := by ring
+  have hineq : f (a • x + (1 - a) • y) < a * f x + (1 - a) * f y :=
+    hf.2 (Set.mem_univ x) (Set.mem_univ y) hxy ha0 hb0 hab
+  have hineqE := EReal.coe_lt_coe_iff.mpr hineq
+  simpa only [Function.toERealIoi_apply, EReal.coe_add, EReal.coe_mul, EReal.coe_sub,
+    EReal.coe_one] using hineqE
 
 end ERealFunction

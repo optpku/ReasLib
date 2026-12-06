@@ -6,7 +6,7 @@ Authors: ReasBook Team
 
 module
 
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Duality.AugmentedLagrangian
 
 /-!

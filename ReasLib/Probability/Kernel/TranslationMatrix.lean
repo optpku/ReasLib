@@ -67,4 +67,19 @@ theorem discreteMatrixKernel_translateStepMatrix_zero (ν : ProbabilityMeasure �
     discreteMatrixKernel (translateStepMatrix ν) 0 = (ν : Measure ℤ) := by
   rw [discreteMatrixKernel_translateStepMatrix, translate_apply, Measure.dirac_zero_conv]
 
+/-- A translation-invariant matrix on a countable discrete measurable additive commutative
+group gives the translation kernel of any probability measure equal to its origin row. -/
+theorem discreteMatrixKernel_eq_translate {G : Type*} [AddCommGroup G] [Countable G]
+    [MeasurableSpace G] [DiscreteMeasurableSpace G]
+    (p : G → G → ℝ≥0∞) (ν : ProbabilityMeasure G)
+    (hrow : (ν : Measure G) = discreteMatrixKernel p 0)
+    (htranslation : IsTranslationInvariantStepMatrix p) :
+    discreteMatrixKernel p = translate (ν : Measure G) := by
+  apply Kernel.ext
+  intro x
+  apply Measure.ext_of_singleton
+  intro y
+  rw [discreteMatrixKernel_apply_singleton, htranslation x y, translate_apply_singleton, hrow,
+    discreteMatrixKernel_apply_singleton]
+
 end ProbabilityTheory.Kernel

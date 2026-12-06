@@ -7,11 +7,14 @@ Authors: Ziyu Wang, Zaiwen Wen
 module
 
 public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
+import Mathlib.Data.Matrix.Mul
 import ReasLib.Optimization.IntegerProgramming.ZeroOneCube
 
 /-!
@@ -196,6 +199,64 @@ theorem zero_one_knapsack_polytope_finrank_direction_affineSpan {n : ℕ}
 namespace ZeroOneKnapsack
 
 variable {n : ℕ}
+
+/-- Reindexing the weights by `e` preserves binary knapsack feasibility when new coordinate
+`i` is sent to old coordinate `e i` in the point. -/
+theorem mem_set_reindex_iff (e : Equiv.Perm (Fin n)) (a : Fin n → ℝ) (b : ℝ)
+    (x : Fin n → ℝ) :
+    x ∈ zero_one_knapsack_set (a ∘ e) b ↔
+      (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm x ∈
+        zero_one_knapsack_set a b := by
+  rw [mem_zero_one_knapsack_set_iff, mem_zero_one_knapsack_set_iff]
+  change ((∀ i, x i = 0 ∨ x i = 1) ∧ ∑ i, (a ∘ e) i * x i ≤ b) ↔
+    (∀ j, (x ∘ e.symm) j = 0 ∨ (x ∘ e.symm) j = 1) ∧
+      ∑ j, a j * (x ∘ e.symm) j ≤ b
+  have hsum := dotProduct_comp_equiv_symm a x e
+  rw [dotProduct, dotProduct] at hsum
+  rw [hsum]
+  refine and_congr ?_ Iff.rfl
+  constructor
+  · intro h j
+    exact h (e.symm j)
+  · intro h i
+    simpa only [Function.comp_apply, Equiv.symm_apply_apply] using h (e i)
+
+/-- Sending new coordinate `i` to old coordinate `e i` maps the binary feasible set
+with weights `a ∘ e` onto the set with weights `a` at the same capacity. -/
+theorem image_set_reindex (e : Equiv.Perm (Fin n)) (a : Fin n → ℝ) (b : ℝ) :
+    (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm ''
+        zero_one_knapsack_set (a ∘ e) b = zero_one_knapsack_set a b := by
+  let T := (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm
+  have h : zero_one_knapsack_set (a ∘ e) b = T ⁻¹' zero_one_knapsack_set a b :=
+    Set.ext (mem_set_reindex_iff e a b)
+  rw [h]
+  exact Set.image_preimage_eq _ T.surjective
+
+/-- Sending new coordinate `i` to old coordinate `e i` maps the knapsack polytope
+with weights `a ∘ e` onto the polytope with weights `a` at the same capacity. -/
+theorem image_polytope_reindex (e : Equiv.Perm (Fin n)) (a : Fin n → ℝ) (b : ℝ) :
+    (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm ''
+        zero_one_knapsack_polytope (a ∘ e) b = zero_one_knapsack_polytope a b := by
+  let T := (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm
+  simp only [zero_one_knapsack_polytope_eq_convexHull]
+  change T.toLinearMap '' convexHull ℝ (zero_one_knapsack_set (a ∘ e) b) = _
+  rw [LinearMap.image_convexHull]
+  exact congrArg (convexHull ℝ) (image_set_reindex e a b)
+
+/-- A point belongs to the knapsack polytope with weights `a ∘ e` exactly when its image
+under the coordinate map sending `i` to `e i` belongs to the polytope with weights `a`. -/
+theorem mem_polytope_reindex_iff (e : Equiv.Perm (Fin n)) (a : Fin n → ℝ) (b : ℝ)
+    (x : Fin n → ℝ) :
+    x ∈ zero_one_knapsack_polytope (a ∘ e) b ↔
+      (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm x ∈
+        zero_one_knapsack_polytope a b := by
+  let T := (ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin n ↦ ℝ) e.symm).symm
+  rw [← image_polytope_reindex e a b]
+  change _ ↔ T x ∈ T '' zero_one_knapsack_polytope (a ∘ e) b
+  constructor
+  · exact Set.mem_image_of_mem T
+  · rintro ⟨y, hy, hyx⟩
+    rwa [T.injective hyx] at hy
 
 /-- Every `0/1` knapsack vector lies in the ambient unit box. -/
 lemma set_subset_unit_box

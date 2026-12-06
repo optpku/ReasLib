@@ -7,7 +7,7 @@ Authors: Xuanzhi Ren
 module
 
 public import Mathlib.Probability.Kernel.Composition.Comp
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
 /-!
 # Singleton masses under kernel composition
@@ -49,5 +49,22 @@ lemma compSingletonMass_pos_of_posSingletonMass
   rw [Kernel.comp_apply' _ _ _ (MeasurableSet.singleton z)]
   rw [MeasureTheory.lintegral_pos_iff_support hmeas]
   exact hsupportPos
+
+/-- The contribution through the intermediate state `y` bounds below the mass of
+`{z}` under the composition of `κ` followed by `η`. -/
+lemma mul_singletonMass_le_compSingletonMass
+    {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
+    [MeasurableSingletonClass β] [MeasurableSingletonClass γ]
+    (κ : Kernel α β) (η : Kernel β γ) (x : α) (y : β) (z : γ) :
+    κ x ({y} : Set β) * η y ({z} : Set γ) ≤ (η ∘ₖ κ) x ({z} : Set γ) := by
+  rw [Kernel.comp_apply' _ _ _ (MeasurableSet.singleton z)]
+  calc
+    κ x ({y} : Set β) * η y ({z} : Set γ) =
+        ∫⁻ w in ({y} : Set β), η w ({z} : Set γ) ∂(κ x) := by
+      rw [MeasureTheory.lintegral_singleton, mul_comm]
+    _ ≤ ∫⁻ w, η w ({z} : Set γ) ∂(κ x) := by
+      simpa only [Measure.restrict_univ] using
+        (MeasureTheory.lintegral_mono_set (μ := κ x) (f := fun w ↦ η w ({z} : Set γ))
+          (Set.subset_univ ({y} : Set β)))
 
 end ProbabilityTheory

@@ -63,3 +63,19 @@ theorem toEReal_lowerSemicontinuous_of_lipschitz
 end
 
 end Function
+
+/-- Lift continuity of `toReal ∘ f` to continuity of `f` on finite-valued sets. -/
+lemma continuousOn_ereal_of_toReal {α : Type*} [TopologicalSpace α] {f : α → EReal}
+    {s : Set α} (hcont : ContinuousOn (fun x => (f x).toReal) s)
+    (hfinite : ∀ x ∈ s, f x ≠ (⊥ : EReal) ∧ f x ≠ (⊤ : EReal)) :
+    ContinuousOn f s := by
+  have hcont' :
+      ContinuousOn (fun x => ((f x).toReal : EReal)) s := by
+    exact continuous_coe_real_ereal.comp_continuousOn hcont
+  have hEq :
+      Set.EqOn (fun x => f x) (fun x => ((f x).toReal : EReal)) s := by
+    intro x hx
+    have hne_bot : f x ≠ (⊥ : EReal) := (hfinite x hx).1
+    have hne_top : f x ≠ (⊤ : EReal) := (hfinite x hx).2
+    exact (EReal.coe_toReal hne_top hne_bot).symm
+  exact hcont'.congr hEq

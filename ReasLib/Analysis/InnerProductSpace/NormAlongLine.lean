@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -29,7 +34,6 @@ nondecreasing for `t ≥ 0`.
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@4885723414c12d37f87f501b8d8b3115b62742f8:README.md (formalization Contributors column).
 -/
 
 universe u
@@ -214,5 +218,22 @@ public theorem inner_eq_zero_sub_smul_tfae (x y : H) :
   tfae_have 1 ↔ 2 := inner_eq_zero_iff_norm_le_sub_smul x y
   tfae_have 1 ↔ 3 := inner_eq_zero_iff_norm_le_sub_smul_symmetricUnitInterval x y
   tfae_finish
+
+/-- In a real inner product space, if the direction `d` has nonnegative inner product with
+the base point `x`, then the norm along the ray `x + t • d` is nondecreasing for `t ≥ 0`. -/
+public theorem norm_add_smul_monotoneOn_of_inner_nonneg {x d : H}
+    (hxd : 0 ≤ ⟪x, d⟫_ℝ) :
+    MonotoneOn (fun t : ℝ ↦ ‖x + t • d‖) (Set.Ici (0 : ℝ)) := by
+  intro a ha b hb hab
+  have ha₀ : 0 ≤ a := ha
+  have hb₀ : 0 ≤ b := hb
+  have hslope : 0 ≤ 2 * ⟪x, d⟫_ℝ + (a + b) * ‖d‖ ^ 2 :=
+    add_nonneg (mul_nonneg (by norm_num) hxd)
+      (mul_nonneg (add_nonneg ha₀ hb₀) (sq_nonneg _))
+  have hsq : ‖x + a • d‖ ^ 2 ≤ ‖x + b • d‖ ^ 2 := by
+    rw [norm_add_sq_real, norm_add_sq_real]
+    simp only [real_inner_smul_right, norm_smul, Real.norm_of_nonneg ha₀, Real.norm_of_nonneg hb₀]
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hab) hslope]
+  exact le_of_sq_le_sq hsq (norm_nonneg _)
 
 end InnerProductSpace

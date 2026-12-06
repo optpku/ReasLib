@@ -7,6 +7,7 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 module
 
 public import ReasLib.Analysis.Convex.SupportFunction
+public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
 public import ReasLib.Analysis.Convex.StdSimplex
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.CoordinatewiseMax
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -317,3 +318,16 @@ theorem supportFunction_l1Ball {ι : Type*} [Fintype ι] :
       · refine csSup_le ⟨|x j|, j, rfl⟩ ?_
         rintro _ ⟨i, rfl⟩
         exact abs_component_le_supportFunction_l1Ball x i
+
+/-- The extended-real support of the closed ℓ¹ unit ball in a finite real coordinate
+space is the supremum of the absolute coordinates of the direction. -/
+theorem SupportFunction.coordinate_l1Ball {n : ℕ} (y : Fin n → ℝ) :
+    SupportFunction.coordinate {x : Fin n → ℝ | ∑ j, |x j| ≤ 1} y =
+      (sSup (Set.range fun j => |y j|) : ℝ) := by
+  rw [SupportFunction.coordinate_eq_coe_supportFunction]
+  · rw [supportFunction_l1Ball]
+  · exact ⟨0, by simp⟩
+  · refine ⟨sSup (Set.range fun j => |y j|), ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    simpa only [dotProduct_comm y x] using
+      (dotProduct_le_sSup_abs_components_of_l1Ball y x hx)

@@ -2,7 +2,6 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
 -/
 
 module
@@ -350,3 +349,108 @@ theorem IsWeak.secantSlope_pos {E : Type u} [AddCommGroup E] [Module ℝ E]
   exact sub_pos.mpr (h.slope_lt_next descent)
 
 end LineSearch.Wolfe
+
+/-- The admissible Wolfe–Powell parameters satisfy `0 < ρ < σ < 1`. -/
+class WolfePowellParameters (ρ σ : ℝ) : Prop where
+  rho_pos : 0 < ρ
+  rho_lt_sigma : ρ < σ
+  sigma_lt_one : σ < 1
+
+/-- Wolfe–Powell parameter admissibility is equivalent to the three strict inequalities
+`0 < ρ`, `ρ < σ`, and `σ < 1`. -/
+theorem wolfePowellParameters_iff {ρ σ : ℝ} :
+    WolfePowellParameters ρ σ ↔ 0 < ρ ∧ ρ < σ ∧ σ < 1 := by
+  constructor
+  · intro h
+    exact ⟨h.rho_pos, h.rho_lt_sigma, h.sigma_lt_one⟩
+  · rintro ⟨hρ, hρσ, hσ⟩
+    exact ⟨hρ, hρσ, hσ⟩
+
+/-- The weak Wolfe–Powell rule for a real profile `φ` and a supplied slope function `φ'`
+requires admissible coefficients, a positive step, Armijo sufficient decrease, and
+the curvature inequality `σ * φ' 0 ≤ φ' α`. -/
+structure WolfePowellCondition (φ φ' : ℝ → ℝ) (ρ σ α : ℝ) : Prop where
+  parameters : WolfePowellParameters ρ σ
+  step_pos : 0 < α
+  sufficientDecrease : φ α ≤ φ 0 + ρ * α * φ' 0
+  curvature : σ * φ' 0 ≤ φ' α
+
+/-- Weak Wolfe–Powell acceptance is equivalent to parameter admissibility, step positivity,
+Armijo sufficient decrease, and weak curvature for the supplied slopes. -/
+theorem wolfePowellCondition_iff {φ φ' : ℝ → ℝ} {ρ σ α : ℝ} :
+    WolfePowellCondition φ φ' ρ σ α ↔
+      WolfePowellParameters ρ σ ∧
+        0 < α ∧
+        φ α ≤ φ 0 + ρ * α * φ' 0 ∧
+        σ * φ' 0 ≤ φ' α := by
+  constructor
+  · intro h
+    exact ⟨h.parameters, h.step_pos, h.sufficientDecrease, h.curvature⟩
+  · rintro ⟨hparams, hα, hdec, hcurv⟩
+    exact ⟨hparams, hα, hdec, hcurv⟩
+
+/-- Admissible coefficients and a positive step give weak Wolfe–Powell acceptance when
+scalar Armijo holds at the scaled initial slope `α * φ' 0` and weak curvature holds
+at the supplied endpoint slopes. -/
+def WolfePowellCondition.of_scalar_conditions {φ φ' : ℝ → ℝ} {ρ σ α : ℝ}
+    (parameters : WolfePowellParameters ρ σ) (step_pos : 0 < α)
+    (armijo : LineSearch.Wolfe.IsArmijo ρ (φ 0) (φ α) (α * φ' 0))
+    (curvature : LineSearch.Wolfe.IsWeakCurvature σ (φ' 0) (φ' α)) :
+    WolfePowellCondition φ φ' ρ σ α := by
+  refine ⟨parameters, step_pos, ?_, LineSearch.Wolfe.isWeakCurvature_iff.mp curvature⟩
+  simpa only [mul_assoc] using LineSearch.Wolfe.isArmijo_iff.mp armijo
+
+/-- The strong Wolfe–Powell rule for a real profile `φ` and a supplied slope function `φ'`
+requires admissible coefficients, a positive step, Armijo sufficient decrease, and
+the signed curvature bound `|φ' α| ≤ -σ * φ' 0`. -/
+structure StrongWolfeCondition (φ φ' : ℝ → ℝ) (ρ σ α : ℝ) : Prop where
+  parameters : WolfePowellParameters ρ σ
+  step_pos : 0 < α
+  sufficientDecrease : φ α ≤ φ 0 + ρ * α * φ' 0
+  strongCurvature : |φ' α| ≤ -σ * φ' 0
+
+/-- Strong Wolfe–Powell acceptance is equivalent to parameter admissibility, step positivity,
+Armijo sufficient decrease, and the signed strong-curvature bound for the supplied slopes. -/
+theorem StrongWolfeCondition.iff {φ φ' : ℝ → ℝ} {ρ σ α : ℝ} :
+    StrongWolfeCondition φ φ' ρ σ α ↔
+      WolfePowellParameters ρ σ ∧
+        0 < α ∧
+        φ α ≤ φ 0 + ρ * α * φ' 0 ∧
+        |φ' α| ≤ -σ * φ' 0 := by
+  constructor
+  · intro h
+    exact ⟨h.parameters, h.step_pos, h.sufficientDecrease, h.strongCurvature⟩
+  · rintro ⟨hparams, hα, hdec, hcurv⟩
+    exact ⟨hparams, hα, hdec, hcurv⟩
+
+/-- For a nonpositive initial slope, strong Wolfe–Powell acceptance is equivalent to
+parameter admissibility, step positivity, Armijo sufficient decrease, and the
+absolute-slope bound `|φ' α| ≤ σ * |φ' 0|`. -/
+theorem StrongWolfeCondition.iff_abs
+    {φ φ' : ℝ → ℝ} {ρ σ α : ℝ} (h_nonpos : φ' 0 ≤ 0) :
+    StrongWolfeCondition φ φ' ρ σ α ↔
+      WolfePowellParameters ρ σ ∧
+        0 < α ∧
+        φ α ≤ φ 0 + ρ * α * φ' 0 ∧
+        |φ' α| ≤ σ * |φ' 0| := by
+  constructor
+  · intro h
+    rcases StrongWolfeCondition.iff.mp h with ⟨hparams, hα, hdec, hcurv⟩
+    refine ⟨hparams, hα, hdec, ?_⟩
+    simpa [abs_of_nonpos h_nonpos, mul_neg, neg_mul] using hcurv
+  · rintro ⟨hparams, hα, hdec, hcurv⟩
+    refine StrongWolfeCondition.iff.mpr ?_
+    refine ⟨hparams, hα, hdec, ?_⟩
+    simpa [abs_of_nonpos h_nonpos, mul_neg, neg_mul] using hcurv
+
+/-- For a nonpositive initial slope, admissible coefficients and a positive step give
+strong Wolfe–Powell acceptance when scalar Armijo holds at `α * φ' 0` and scalar
+strong curvature holds at the supplied endpoint slopes. -/
+def StrongWolfeCondition.of_scalar_conditions {φ φ' : ℝ → ℝ} {ρ σ α : ℝ}
+    (parameters : WolfePowellParameters ρ σ) (step_pos : 0 < α)
+    (armijo : LineSearch.Wolfe.IsArmijo ρ (φ 0) (φ α) (α * φ' 0))
+    (curvature : LineSearch.Wolfe.IsStrongCurvature σ (φ' 0) (φ' α))
+    (h_nonpos : φ' 0 ≤ 0) : StrongWolfeCondition φ φ' ρ σ α := by
+  refine (StrongWolfeCondition.iff_abs h_nonpos).mpr
+    ⟨parameters, step_pos, ?_, LineSearch.Wolfe.isStrongCurvature_iff.mp curvature⟩
+  simpa only [mul_assoc] using LineSearch.Wolfe.isArmijo_iff.mp armijo

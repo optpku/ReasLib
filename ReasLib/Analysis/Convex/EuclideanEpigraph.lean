@@ -8,6 +8,7 @@ Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Zaiwen Wen
 
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
+public import ReasLib.Topology.Semicontinuity.EReal
 
 /-!
 # Epigraphs in Euclidean coordinates
@@ -235,3 +236,88 @@ public theorem closure_epigraph_eq_of_embedded_closure_eq {n : Nat}
   ext ⟨x, μ⟩
   rw [← mem_closure_euclideanEpigraph_iff (f := f) x μ, hcl,
     mem_closure_euclideanEpigraph_iff (f := g) x μ]
+
+/-- The Euclidean epigraph of a lower semicontinuous function is closed. -/
+public lemma closed_embedded_epigraph {n : Nat} {f : (Fin n → Real) → EReal}
+    (hls : LowerSemicontinuous f) : IsClosed (euclideanEpigraph f) := by
+  let e := epigraphCoordinateHomeomorph n
+  have himage : euclideanEpigraph f = e '' epigraph Set.univ f := by
+    rw [euclideanEpigraph, Set.image_image]
+    rfl
+  rw [himage, e.isClosed_image, epigraph_univ_eq_realEpigraph]
+  exact hls.isClosed_real_epigraph
+
+/-- The embedded epigraph map sends affine rays to affine rays. -/
+public lemma embedded_epigraph_add_smul {n : Nat} :
+    let eN : (Fin n → Real) ≃ᵃ[Real] EuclideanSpace Real (Fin n) :=
+      (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).symm.toLinearEquiv.toAffineEquiv
+    let e1 : Real ≃ᵃ[Real] EuclideanSpace Real (Fin 1) :=
+      ((ContinuousLinearEquiv.funUnique (ι := Fin 1) (R := Real)
+            (M := Real)).symm.toLinearEquiv.trans
+          (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)).symm.toLinearEquiv).toAffineEquiv
+    let g : (Fin n → Real) × Real ≃ᵃ[Real]
+        (EuclideanSpace Real (Fin n) × EuclideanSpace Real (Fin 1)) :=
+      AffineEquiv.prodCongr eN e1
+    let embed : (Fin n → Real) × Real → EuclideanSpace Real (Fin (n + 1)) :=
+      fun p => appendAffineEquiv n 1 (g p)
+    let dir : (Fin n → Real) × Real → EuclideanSpace Real (Fin (n + 1)) :=
+      fun q => (appendAffineEquiv n 1).linear (g.linear q)
+    ∀ p q : (Fin n → Real) × Real, ∀ t : Real,
+      embed (p + t • q) = embed p + t • dir q := by
+  classical
+  intro eN e1 g embed dir p q t
+  let A : (Fin n → Real) × Real →ᵃ[Real] EuclideanSpace Real (Fin (n + 1)) :=
+    (appendAffineEquiv n 1).toAffineMap.comp g
+  have hA : embed = (A : (Fin n → Real) × Real → EuclideanSpace Real (Fin (n + 1))) := rfl
+  have hdir : dir = fun q => A.linear q := rfl
+  have hmap :
+      A (p + t • q) = A.linear (t • q) + A p := by
+    simpa [vadd_eq_add, add_comm, add_left_comm, add_assoc] using (A.map_vadd p (t • q))
+  calc
+    embed (p + t • q) = A (p + t • q) := rfl
+    _ = A.linear (t • q) + A p := hmap
+    _ = t • A.linear q + A p := by
+      simp [map_smul]
+    _ = A p + t • A.linear q := by
+      exact add_comm _ _
+    _ = embed p + t • dir q := by
+      rw [hA, hdir]
+
+/-- Negating the base point and height negates their image under the Euclidean
+epigraph embedding. -/
+public lemma embedded_epigraph_neg {n : Nat} :
+    let eN : (Fin n → Real) ≃ᵃ[Real] EuclideanSpace Real (Fin n) :=
+      (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n)).symm.toLinearEquiv.toAffineEquiv
+    let e1 : Real ≃ᵃ[Real] EuclideanSpace Real (Fin 1) :=
+      ((ContinuousLinearEquiv.funUnique (ι := Fin 1) (R := Real) (M := Real)).symm.toLinearEquiv.trans
+        (EuclideanSpace.equiv (𝕜 := Real) (ι := Fin 1)).symm.toLinearEquiv).toAffineEquiv
+    let g : (Fin n → Real) × Real ≃ᵃ[Real]
+        (EuclideanSpace Real (Fin n) × EuclideanSpace Real (Fin 1)) :=
+      AffineEquiv.prodCongr eN e1
+    ∀ y : Fin n → Real, ∀ v : Real,
+      (appendAffineEquiv n 1) (g (-y, -v)) = - (appendAffineEquiv n 1) (g (y, v)) := by
+  classical
+  intro eN e1 g y v
+  have hlin_append :
+      ∀ u, appendAffineEquiv n 1 u = (appendAffineEquiv n 1).linear u := by
+    intro u
+    have h := congrArg (fun f => f u) (appendAffineEquiv_eq_linear_toAffineEquiv n 1)
+    simpa using h
+  have hlin_g : ∀ u, g u = g.linear u := by
+    intro u
+    have hmap := g.map_vadd (0 : (Fin n → Real) × Real) u
+    have h0 : g (0 : (Fin n → Real) × Real) = 0 := by
+      simp [g, eN, e1]
+    simpa [h0, vadd_eq_add] using hmap
+  have hneg_lin : g.linear (-y, -v) = - g.linear (y, v) := by
+    exact map_neg g.linear (y, v)
+  calc
+    appendAffineEquiv n 1 (g (-y, -v)) =
+        (appendAffineEquiv n 1).linear (g.linear (-y, -v)) := by
+      simp [hlin_append, hlin_g]
+    _ = (appendAffineEquiv n 1).linear (- g.linear (y, v)) := by
+      simp [hneg_lin]
+    _ = - (appendAffineEquiv n 1).linear (g.linear (y, v)) := by
+      simp
+    _ = - (appendAffineEquiv n 1) (g (y, v)) := by
+      simp [hlin_append, hlin_g]

@@ -46,6 +46,11 @@ matchings of `G`. -/
 @[expose] def matchingIncidencePolytope {V : Type u} (G : SimpleGraph V) : Set (G.edgeSet → ℝ) :=
   convexHull ℝ {x | ∃ M : G.Subgraph, M.IsMatching ∧ x = (M.edgeIncidenceVector ℝ)}
 
+/-- The perfect matching polytope of `G`, defined as the convex hull of the incidence vectors of
+the perfect matchings of `G`. -/
+@[expose] def perfectMatchingPolytope {V : Type u} (G : SimpleGraph V) : Set (G.edgeSet → ℝ) :=
+  convexHull ℝ {x | ∃ M : G.Subgraph, M.IsPerfectMatching ∧ x = M.edgeIncidenceVector ℝ}
+
 variable {V : Type u} (G : SimpleGraph V)
 
 /-- The incidence vector of a matching is a vertex of the matching polytope. -/

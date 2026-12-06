@@ -116,6 +116,14 @@ theorem orthogonal_sup_eq_inf (K₁ K₂ : Submodule ℝ H) :
     (K₁ ⊔ K₂)ᗮ = K₁ᗮ ⊓ K₂ᗮ :=
   (Submodule.inf_orthogonal K₁ K₂).symm
 
+/-- The zero set of the inner-product functional with fixed normal `p` is the carrier of
+the orthogonal complement of the span of `p`. -/
+theorem inner_zero_set_eq_orthogonal_span_singleton (𝕜 : Type*) [RCLike 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (p : E) :
+    {x : E | inner 𝕜 p x = 0} = ((𝕜 ∙ p)ᗮ : Set E) := by
+  ext x
+  exact mem_orthogonal_singleton_iff_inner_right.symm
+
 end Submodule
 
 namespace Set

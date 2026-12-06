@@ -6,9 +6,14 @@ Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Zaiwen Wen
 
 module
 
+import Mathlib.Analysis.Convex.Continuous
 public import ReasLib.Topology.Semicontinuity.EnvelopeEpigraph
 public import ReasLib.Topology.Semicontinuity.EReal
 public import ReasLib.Analysis.Convex.ProperFunctionOn
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Topology.MetricSpace.Bounded
+import ReasLib.Analysis.Convex.Sublevel
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Closure of extended-real convex functions
@@ -71,6 +76,21 @@ noncomputable def convexFunctionClosure {n : Nat} (f : (Fin n → Real) → ERea
 lower semicontinuous. -/
 def ERealFunction.ClosedConvexFunction {n : Nat} (f : (Fin n → Real) → EReal) : Prop :=
   ConvexFunction f ∧ LowerSemicontinuous f
+
+/-- A closed convex extended-real-valued function is convex on the whole coordinate space. -/
+theorem ERealFunction.ClosedConvexFunction.convexFunctionOn_univ {n : ℕ}
+    {f : (Fin n → ℝ) → EReal} (hf : ERealFunction.ClosedConvexFunction f) :
+    ConvexFunctionOn Set.univ f :=
+  hf.1
+
+/-- The extended indicator of a closed convex set in a finite real coordinate space is
+convex and lower semicontinuous. -/
+theorem ERealFunction.closedConvexFunction_extendedIndicator {n : Nat}
+    {C : Set (Fin n → ℝ)} (hclosed : IsClosed C) (hconvex : Convex ℝ C) :
+    ERealFunction.ClosedConvexFunction (extendedIndicator C) :=
+  ⟨(convexFunctionOn_univ_iff_is_convex_function _).2
+      ((extendedIndicator_convex_real_epigraph_iff_convex C).2 hconvex),
+    hclosed.lowerSemicontinuous_extendedIndicator⟩
 
 /-- If `f` is lower semicontinuous and never `⊥`, then its closure is itself. -/
 lemma convexFunctionClosure_eq_of_no_bot {n : Nat} {f : (Fin n → Real) → EReal}
@@ -305,6 +325,34 @@ noncomputable def epigraphClosureInf {n : Nat} (f : (Fin n → Real) → EReal) 
     sInf ((fun μ : Real => (μ : EReal)) '' {μ : Real |
       (x, μ) ∈ closure (epigraph (S := (Set.univ : Set (Fin n → Real))) f)})
 
+/-- The epigraph-closure slice infimum ranges over extended-real values
+that are coercions of real heights in the closed epigraph slice. -/
+lemma kCl_eq_epigraphClosureInf {n : ℕ} (k : (Fin n → ℝ) → EReal) :
+    (fun x =>
+        sInf
+          {μ : EReal |
+            ∃ r : ℝ,
+              μ = (r : EReal) ∧
+                (x, r) ∈ closure (epigraph (S := (Set.univ : Set (Fin n → ℝ))) k)}) =
+      epigraphClosureInf k := by
+  funext x
+  have hset :
+      {μ : EReal |
+          ∃ r : ℝ,
+            μ = (r : EReal) ∧
+              (x, r) ∈ closure (epigraph (S := (Set.univ : Set (Fin n → ℝ))) k)} =
+        (fun r : ℝ => (r : EReal)) '' {r : ℝ |
+          (x, r) ∈ closure (epigraph (S := (Set.univ : Set (Fin n → ℝ))) k)} := by
+    ext μ
+    constructor
+    · intro hμ
+      rcases hμ with ⟨r, rfl, hr⟩
+      exact ⟨r, hr, rfl⟩
+    · intro hμ
+      rcases hμ with ⟨r, hr, rfl⟩
+      exact ⟨r, rfl, hr⟩
+  simp [epigraphClosureInf, hset]
+
 /-- The real-height epigraph of the slice infimum is the closure of the original epigraph. -/
 lemma closure_epigraph_eq_epigraph_sInf {n : Nat} (f : (Fin n → ℝ) → EReal) :
     epigraph (S := (Set.univ : Set (Fin n → ℝ))) (epigraphClosureInf f) =
@@ -329,6 +377,17 @@ lemma closure_epigraph_eq_epigraph_sInf {n : Nat} (f : (Fin n → ℝ) → EReal
       exact mem_realEpigraph.mp hr
   rw [hHull, epigraph_univ_eq_realEpigraph, epigraph_univ_eq_realEpigraph,
     ERealFunction.epi_lowerSemicontinuousHull_eq_closure_epi]
+
+/-- The epigraph-closure infimum fixes an extended-real coordinate function whose
+real-height epigraph is closed. -/
+theorem epigraphClosureInf_eq_of_isClosed_epigraph {n : ℕ} {f : (Fin n → ℝ) → EReal}
+    (hf : IsClosed (epigraph Set.univ f)) : epigraphClosureInf f = f := by
+  have hepi : realEpigraph (epigraphClosureInf f) = realEpigraph f := by
+    rw [← epigraph_univ_eq_realEpigraph, ← epigraph_univ_eq_realEpigraph,
+      closure_epigraph_eq_epigraph_sInf, hf.closure_eq]
+  exact le_antisymm
+    (realEpigraph_subset_realEpigraph_iff.mp hepi.symm.subset)
+    (realEpigraph_subset_realEpigraph_iff.mp hepi.subset)
 
 /-- When an extended-real-valued coordinate function avoids bottom, the real-height
 epigraph of its convex closure is the closure of its epigraph, and its convex closure
@@ -358,6 +417,62 @@ theorem sublevel_convexFunctionClosure_eq_iInter_closure_sublevel {n : Nat}
   have hliminf := (epigraph_convexFunctionClosure_eq_closure_epigraph f hbot).2
   simp only [hliminf]
   exact sublevel_liminf_eq_iInter_closure_sublevel f α
+
+/-- At a point in the closure of a real sublevel set, the convex closure of the function
+is bounded above by the same real threshold. -/
+lemma convexFunctionClosure_le_of_mem_closure_sublevel {n : Nat}
+    {f : (Fin n → Real) → EReal} {α : Real} {x : Fin n → Real}
+    (hx : x ∈ closure {y | f y ≤ (α : EReal)}) :
+    convexFunctionClosure f x ≤ (α : EReal) := by
+  by_cases hbot : ∃ y, f y = (⊥ : EReal)
+  · rw [convexFunctionClosure_eq_bot_of_exists_bot hbot]
+    exact bot_le
+  · have hne : ∀ y, f y ≠ (⊥ : EReal) := fun y hy => hbot ⟨y, hy⟩
+    change x ∈ {y | convexFunctionClosure f y ≤ (α : EReal)}
+    rw [sublevel_convexFunctionClosure_eq_iInter_closure_sublevel f α hne]
+    refine Set.mem_iInter.2 (fun μ => closure_mono ?_ hx)
+    intro y hy
+    exact le_trans hy (EReal.coe_le_coe_iff.2 μ.property.le)
+
+/-- Boundedness above on bounded subsets of `riCE` forces the convex closure of the `⊤`-extension
+to be strictly below top at any point in the closure of `riCE`, transported
+by the coordinate equivalence. -/
+lemma convexFunctionClosure_ne_top_of_bddAbove_on_bounded {n : ℕ}
+    {riCE : Set (EuclideanSpace Real (Fin n))} {f : EuclideanSpace Real (Fin n) → Real}
+    (hf_bddAbove : ∀ s, s ⊆ riCE → Bornology.IsBounded s → BddAbove (f '' s))
+    (e : EuclideanSpace Real (Fin n) ≃L[Real] (Fin n → Real) :=
+      EuclideanSpace.equiv (𝕜 := Real) (ι := Fin n))
+    (y : Fin n → Real) (hy : (e.symm y : EuclideanSpace Real (Fin n)) ∈ closure riCE) :
+    convexFunctionClosure (fun x : Fin n → Real => by
+        classical
+        exact if e.symm x ∈ riCE then (f (e.symm x) : EReal) else (⊤ : EReal)) y ≠ (⊤ : EReal) := by
+  classical
+  let F : (Fin n → Real) → EReal :=
+    fun x : Fin n → Real => if e.symm x ∈ riCE then (f (e.symm x) : EReal) else (⊤ : EReal)
+  -- Approximate `yE := e.symm y` by a sequence in `riCE`.
+  rcases (mem_closure_iff_seq_limit).1 hy with ⟨u, hu_mem, hu_tendsto⟩
+  have hbounded : Bornology.IsBounded (Set.range u) :=
+    Metric.isBounded_range_of_tendsto (u := u) hu_tendsto
+  have hbddAbove : BddAbove (f '' Set.range u) :=
+    hf_bddAbove (Set.range u) (by
+      intro x hx
+      rcases hx with ⟨k, rfl⟩
+      exact hu_mem k) hbounded
+  rcases hbddAbove with ⟨M, hM⟩
+  have hfu_le : ∀ k, f (u k) ≤ M := by
+    intro k
+    apply hM
+    refine ⟨u k, ⟨k, rfl⟩, rfl⟩
+  have hyM : y ∈ closure {x | F x ≤ (M : EReal)} := by
+    refine (mem_closure_iff_seq_limit).2 ⟨fun k => e (u k), ?_, ?_⟩
+    · intro k
+      have hF_le : F (e (u k)) ≤ (M : EReal) := by
+        simpa [F, hu_mem k] using (EReal.coe_le_coe_iff.2 (hfu_le k))
+      exact hF_le
+    · simpa only [e.apply_symm_apply, Function.comp_def] using
+        (e.continuous.tendsto (e.symm y)).comp hu_tendsto
+  exact ne_of_lt (lt_of_le_of_lt (convexFunctionClosure_le_of_mem_closure_sublevel hyM)
+    (EReal.coe_lt_top M))
 
 /-- The convex closure of a function is pointwise below the function itself. -/
 lemma convexFunctionClosure_le_self {n : Nat} (f : (Fin n → Real) → EReal) :
@@ -447,3 +562,92 @@ lemma convexFunctionClosure_eq_of_epigraph_closure_eq {n : Nat}
   rw [epigraph_univ_eq_realEpigraph, epigraph_univ_eq_realEpigraph] at h
   exact le_antisymm (realEpigraph_subset_realEpigraph_iff.mp h.symm.subset)
     (realEpigraph_subset_realEpigraph_iff.mp h.subset)
+
+/-- A finite convex function on `ℝ^n` yields a closed convex `EReal`-valued function on `univ`
+after composing with `WithLp.toLp` and coercing to `EReal`. -/
+lemma ConvexOn.closedConvexFunction_coe_comp_toLp {n : ℕ}
+    {f : EuclideanSpace Real (Fin n) → Real}
+    (hf : ConvexOn ℝ (Set.univ : Set (EuclideanSpace Real (Fin n))) f) :
+    ERealFunction.ClosedConvexFunction (fun x : Fin n → Real => (f (WithLp.toLp (p := 2) x) : EReal)) := by
+  classical
+  have hproper :
+      ProperConvexFunctionOn (Set.univ : Set (Fin n → Real))
+        (fun x : Fin n → Real => (f (WithLp.toLp (p := 2) x) : EReal)) :=
+    hf.properConvexFunctionOn_coe_comp_toLp
+  have hf_cont : Continuous f := by
+    have hcontOn : ContinuousOn f (Set.univ : Set (EuclideanSpace Real (Fin n))) := by
+      simpa [interior_univ] using hf.continuousOn_interior
+    exact (continuousOn_univ.1 hcontOn)
+  have hcont_toLp : Continuous (fun x : Fin n → Real => WithLp.toLp (p := 2) x) := by
+    simpa using
+      (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin n => Real))
+  have hcont_comp : Continuous (fun x : Fin n → Real => f (WithLp.toLp (p := 2) x)) :=
+    hf_cont.comp hcont_toLp
+  have hlsc :
+      LowerSemicontinuous (fun x : Fin n → Real => (f (WithLp.toLp (p := 2) x) : EReal)) :=
+    (_root_.continuous_coe_real_ereal.comp hcont_comp).lowerSemicontinuous
+  exact (properConvexFunction_closed_iff_lowerSemicontinuous (f :=
+      fun x : Fin n → Real => (f (WithLp.toLp (p := 2) x) : EReal)) hproper).2 hlsc
+
+/-- Sublevel sets of a closed convex function are closed and convex. -/
+lemma sublevel_closed_convex_of_closedConvex {n : ℕ} {f : (Fin n → ℝ) → EReal}
+    (hf : ERealFunction.ClosedConvexFunction f) (α : ℝ) :
+    IsClosed {x | f x ≤ (α : EReal)} ∧ Convex ℝ {x | f x ≤ (α : EReal)} := by
+  exact ⟨(lowerSemicontinuous_iff_isClosed_real_sublevelSets f).1 hf.2 α,
+    (convexFunction_level_sets_convex hf.1 (α : EReal)).2⟩
+
+/-- Nonnegativity and `f 0 = 0` give properness on `univ` for a closed convex function. -/
+lemma properConvexFunctionOn_of_nonneg_closedConvex_zero {n : ℕ} {f : (Fin n → ℝ) → EReal}
+    (hf_nonneg : ∀ x, 0 ≤ f x) (hf_closed : ERealFunction.ClosedConvexFunction f) (hf0 : f 0 = 0) :
+    ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f := by
+  have hconv : ConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f := by
+    simpa [ConvexFunction] using hf_closed.1
+  have hne : Set.Nonempty (epigraph (S := (Set.univ : Set (Fin n → ℝ))) f) := by
+    refine ⟨(0, 0), ?_⟩
+    have : f (0 : Fin n → ℝ) ≤ (0 : EReal) := by simp [hf0]
+    simpa [mem_epigraph_univ_iff] using this
+  have hbot : ∀ x ∈ (Set.univ : Set (Fin n → ℝ)), f x ≠ (⊥ : EReal) := by
+    intro x _
+    intro hbot
+    have h0le : (0 : EReal) ≤ (⊥ : EReal) := by simpa [hbot] using (hf_nonneg x)
+    have hbotlt : (⊥ : EReal) < (0 : EReal) := by
+      simp
+    exact (not_le_of_gt hbotlt) h0le
+  exact ⟨hconv, hne, hbot⟩
+
+/-- The common zero sublevel set of a finite block of proper convex functions with
+closed real-height epigraphs is closed and convex. -/
+theorem isClosed_convex_finset_zero_sublevel
+    {n : ℕ} {I : Type*}
+    (f : I → (Fin n → ℝ) → EReal)
+    (I0 : Finset I)
+    (hfProper : ∀ i : I, ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) (f i))
+    (hfClosed : ∀ i : I, IsClosed {p : (Fin n → ℝ) × ℝ | f i p.1 ≤ (p.2 : EReal)}) :
+    IsClosed {x : Fin n → ℝ | ∀ i : I, i ∈ I0 → f i x ≤ (0 : EReal)} ∧
+      Convex ℝ {x : Fin n → ℝ | ∀ i : I, i ∈ I0 → f i x ≤ (0 : EReal)} := by
+  have hSub (i : I) :=
+    sublevel_closed_convex_of_closedConvex
+      ⟨(hfProper i).1, (lowerSemicontinuous_iff_isClosed_real_epigraph (f i)).2 (hfClosed i)⟩ 0
+  have hEq : {x : Fin n → ℝ | ∀ i : I, i ∈ I0 → f i x ≤ (0 : EReal)} =
+      ⋂ i ∈ I0, {x : Fin n → ℝ | f i x ≤ (0 : EReal)} := by
+    ext x
+    simp
+  rw [hEq]
+  exact ⟨isClosed_iInter fun i => isClosed_iInter fun _ => by simpa using (hSub i).1,
+    convex_iInter fun i => convex_iInter fun _ => by simpa using (hSub i).2⟩
+
+/-- The epigraph of a real affine map, viewed as an `EReal`-valued
+function, is closed. -/
+theorem AffineMap.isClosed_ereal_epigraph
+    {n : ℕ}
+    (a : AffineMap ℝ (Fin n → ℝ) ℝ) :
+    IsClosed {p : (Fin n → ℝ) × ℝ | (((a p.1 : ℝ) : EReal)) ≤ (p.2 : EReal)} := by
+  -- Rewrite the `EReal` comparison back to an ordinary real inequality.
+  have hEq :
+      {p : (Fin n → ℝ) × ℝ | (((a p.1 : ℝ) : EReal)) ≤ (p.2 : EReal)} =
+        {p : (Fin n → ℝ) × ℝ | a p.1 ≤ p.2} := by
+    ext p
+    simp
+  -- The real-valued epigraph of a continuous affine map is closed.
+  rw [hEq]
+  exact isClosed_le ((AffineMap.continuous_of_finiteDimensional a).comp continuous_fst) continuous_snd

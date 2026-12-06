@@ -10,11 +10,6 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import ReasLib.Probability.Process.PartialSum
 
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Topology.Algebra.Order.Field
-import ReasLib.Probability.Process.PartialSum.Filtration
-
 /-!
 # Partial sums with eventually zero increments
 
@@ -31,6 +26,11 @@ sums therefore converge to zero in measure.
   (applications to almost sure convergence and central limit examples).
 -/
 
+import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+import Mathlib.Order.Filter.AtTopBot.Archimedean
+import Mathlib.Topology.Algebra.Order.Field
+import ReasLib.Probability.Process.PartialSum.Filtration
+
 open Filter MeasureTheory
 open scoped Topology
 
@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 
 /-- Once a real sequence is eventually zero, its partial sums stabilize
 after the last nonzero coordinate. -/
-private lemma partialSumCoordinateProcess_eventually_constant
+public lemma partialSumCoordinateProcess_eventually_constant
     (ω : ℕ → ℝ) (hω : ∀ᶠ n in atTop, ω n = 0) :
     ∃ N : ℕ, (fun n ↦ partialSum coordinateProcess n ω) =ᶠ[atTop]
       fun _ ↦ partialSum coordinateProcess N ω := by

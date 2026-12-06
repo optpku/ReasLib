@@ -10,6 +10,8 @@ public import ReasLib.Analysis.Convex.RecessionFunction.Epigraph
 public import ReasLib.Analysis.Convex.ConicEpigraph
 public import ReasLib.Analysis.Convex.GammaZero
 
+public import ReasLib.Analysis.Convex.Conjugate.DomainSupport
+import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 /-!
 # Sublinearity of recession functions
 
@@ -67,3 +69,20 @@ theorem recession_sublinear_of_mem_gammaZero
   recession_sublinear f hf.2
 
 end ERealFunction
+
+/-- The recession function of a nonnegative closed convex coordinate function that vanishes at
+the origin is homogeneous under strictly positive real scaling. -/
+theorem recessionFunctionEReal_posHom_of_nonneg_closedConvex_zero
+    {n : ℕ} {f : (Fin n → ℝ) → EReal} (hf_nonneg : ∀ x, 0 ≤ f x)
+    (hf_closed : ERealFunction.ClosedConvexFunction f) (hf0 : f 0 = 0) :
+    PositivelyHomogeneous (recessionFunctionEReal f) := by
+  have hp := properConvexFunctionOn_of_nonneg_closedConvex_zero hf_nonneg hf_closed hf0
+  have hdual := proper_fenchelConjugate_of_proper n hp
+  have hne : (effective_domain (ERealConvex.fenchelConjugate f)).Nonempty := by
+    rw [← effectiveDomain_univ_eq_effective_domain]
+    exact properConvexFunctionOn_effectiveDomain_nonempty hdual
+  have hc : Convex ℝ (effective_domain (ERealConvex.fenchelConjugate f)) := by
+    rw [← effectiveDomain_univ_eq_effective_domain]
+    exact effectiveDomain_convex hdual.1
+  rw [← ERealConvex.support_domain_conjugate_eq_recession f hp hf_closed]
+  exact (SupportFunction.coordinate_closedProperConvex_posHom _ hne hc).2.2

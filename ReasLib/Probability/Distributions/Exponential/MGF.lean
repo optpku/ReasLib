@@ -8,6 +8,7 @@ module
 
 public import ReasLib.Probability.Distributions.Exponential
 public import ReasLib.Probability.Moments.MGF
+public import Mathlib.Probability.Moments.ComplexMGF
 
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Tactic.FieldSimp
@@ -179,5 +180,77 @@ theorem extendedLogMomentGeneratingFunction_id_expMeasure_of_ge
   simpa using
     extendedLogMomentGeneratingFunction_eq_top_of_not_mem_integrableExpSet
       id (expMeasure θ) (not_mem_integrableExpSet_id_expMeasure_of_ge θ hθ ht)
+
+/-- Integrating a complex-valued function against the positive-rate exponential law is
+equivalent to integrating it against Lebesgue measure after multiplying by the density. -/
+private theorem integralExpMeasure_eq_integral_density {θ : ℝ} (hθ : 0 < θ) {f : ℝ → ℂ} :
+    ∫ x, f x ∂expMeasure θ = ∫ x, (exponentialPDFReal θ x : ℂ) * f x := by
+  -- Proof comment: expand `expMeasure` as a `withDensity` measure and rewrite the density as a
+  -- complex-valued scalar multiplier.
+  rw [expMeasure, gammaMeasure,
+    integral_withDensity_eq_integral_toReal_smul (μ := volume) (f := gammaPDF 1 θ)
+      (measurable_gammaPDFReal 1 θ).ennreal_ofReal
+      (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
+  refine integral_congr_ae ?_
+  filter_upwards with x
+  simp [gammaPDF, exponentialPDFReal, gammaPDFReal_nonneg zero_lt_one hθ x]
+
+/-- The exponential density multiplied by the complex exponential kernel equals
+the shifted kernel on the nonnegative half-line and vanishes on its complement. -/
+private lemma expMeasureDensityKernel_eq_indicator (θ : ℝ) (z : ℂ) (x : ℝ) :
+    (exponentialPDFReal θ x : ℂ) * Complex.exp (z * x) =
+      Set.indicator (Set.Ici (0 : ℝ))
+        (fun y : ℝ ↦ (θ : ℂ) * Complex.exp ((z - θ) * y)) x := by
+  by_cases hx : 0 ≤ x
+  · -- Proof comment: on the support, merge the density and exponential factor into one exponent.
+    calc
+      (exponentialPDFReal θ x : ℂ) * Complex.exp (z * x)
+          = (((θ : ℂ) * Complex.exp (-((θ : ℂ) * x))) * Complex.exp (z * x)) := by
+              simp [exponentialPDFReal, gammaPDFReal, hx, Real.Gamma_one]
+      _ = (θ : ℂ) * Complex.exp ((z - θ) * x) := by
+            rw [mul_assoc, ← Complex.exp_add]
+            congr 1
+            ring
+      _ = Set.indicator (Set.Ici (0 : ℝ))
+            (fun y : ℝ ↦ (θ : ℂ) * Complex.exp ((z - θ) * y)) x := by
+            simp [hx]
+  · -- Proof comment: off the support `Ici 0`, the exponential density vanishes identically.
+    calc
+      (exponentialPDFReal θ x : ℂ) * Complex.exp (z * x) = 0 := by
+          simp [exponentialPDFReal, gammaPDFReal, hx, Real.Gamma_one]
+      _ = Set.indicator (Set.Ici (0 : ℝ))
+            (fun y : ℝ ↦ (θ : ℂ) * Complex.exp ((z - θ) * y)) x := by
+            simp [hx]
+
+/-- For the exponential law of positive rate `θ`, the complex moment-generating
+function equals `θ / (θ - z)` on the half-plane `Re z < θ`. -/
+theorem complexMGF_id_expMeasure (θ : ℝ) (hθ : 0 < θ) {z : ℂ} (hz : z.re < θ) :
+    complexMGF id (expMeasure θ) z = (θ : ℂ) / ((θ : ℂ) - z) := by
+  have hneg : (z - θ).re < 0 := by
+    simpa [Complex.sub_re] using sub_lt_zero.mpr hz
+  rw [ProbabilityTheory.complexMGF, integralExpMeasure_eq_integral_density hθ]
+  calc
+    ∫ x, (exponentialPDFReal θ x : ℂ) * Complex.exp (z * x)
+        = ∫ x,
+            Set.indicator (Set.Ici (0 : ℝ))
+              (fun y : ℝ ↦ (θ : ℂ) * Complex.exp ((z - θ) * y)) x := by
+            -- Proof comment: rewrite the density kernel into the `Ici`-indicator normal form.
+            refine integral_congr_ae ?_
+            filter_upwards with x
+            exact expMeasureDensityKernel_eq_indicator θ z x
+    _ = ∫ x in Set.Ici (0 : ℝ), (θ : ℂ) * Complex.exp ((z - θ) * x) := by
+          rw [integral_indicator measurableSet_Ici]
+    _ = ∫ x in Set.Ioi (0 : ℝ), (θ : ℂ) * Complex.exp ((z - θ) * x) := by
+          rw [integral_Ici_eq_integral_Ioi]
+    _ = (θ : ℂ) * ∫ x in Set.Ioi (0 : ℝ), Complex.exp ((z - θ) * x) := by
+          simpa using
+            (integral_const_mul (μ := volume.restrict (Set.Ioi (0 : ℝ))) (θ : ℂ)
+              (fun x : ℝ ↦ Complex.exp ((z - θ) * x)))
+    _ = (θ : ℂ) * (-Complex.exp ((z - θ) * 0) / (z - θ)) := by
+          simpa using congrArg ((θ : ℂ) * ·) (integral_exp_mul_complex_Ioi hneg 0)
+    _ = (θ : ℂ) / ((θ : ℂ) - z) := by
+          -- Proof comment: the improper integral contributes exactly the reciprocal
+          -- `1 / (θ - z)` after the explicit sign normalization.
+          rw [mul_zero, Complex.exp_zero, neg_div, ← div_neg, neg_sub, mul_one_div]
 
 end ProbabilityTheory

@@ -9,6 +9,7 @@ module
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Tactic.MkIffOfInductiveProp
+import Mathlib.Tactic.Ring
 
 /-!
 # Equitable bicolorings of integer matrices
@@ -168,3 +169,296 @@ theorem is_equitable_row_bicoloring.mem_red_or_mem_blue
     (show is_equitable_bicoloring A.transpose red blue from h) i
 
 end
+
+/-- The same red and blue sets give an equitable column bicoloring on the selected columns
+of the transpose if and only if they give an equitable row bicoloring on the original
+selected rows. -/
+public theorem Matrix.equitableRowBicoloring_submatrix_transpose_iff.{u, v, w}
+    {m : Type u} {n : Type v} {ι : Type w} [Fintype ι] [DecidableEq ι]
+    (A : Matrix m n ℤ) (row : ι ↪ m) (red blue : Finset ι) :
+    is_equitable_bicoloring (A.transpose.submatrix id row) red blue ↔
+      is_equitable_row_bicoloring (A.submatrix row id) red blue := by
+  rw [is_equitable_row_bicoloring, Matrix.transpose_submatrix]
+
+/-- Restricting the rows of a matrix preserves an equitable
+bicoloring on its columns. -/
+public theorem is_equitable_bicoloring.submatrixRows
+    {α : Type*} {A : Matrix m n ℤ} [Fintype n] [DecidableEq n]
+    {red blue : Finset n} (h : is_equitable_bicoloring A red blue) (row : α → m) :
+    is_equitable_bicoloring (A.submatrix row id) red blue := by
+  -- Unfold the predicate so the row-balance field can be checked rowwise after restriction.
+  rw [is_equitable_bicoloring_iff] at h ⊢
+  rcases h with ⟨hDisj, hCover, hBalance⟩
+  refine ⟨hDisj, hCover, ?_⟩
+  intro i
+  simpa [column_bicoloring_difference, Matrix.submatrix_apply] using hBalance (row i)
+
+/-- Reindexing columns by an equivalence and transporting both color sets along it preserves
+the red-minus-blue sum in each row. -/
+public theorem Matrix.columnBicoloringDifference_reindexColumns
+    {κ ι ν : Type*} [Fintype κ] [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+    (B : Matrix ν κ ℤ)
+    (e : ι ≃ κ)
+    (red blue : Finset κ)
+    (i : ν) :
+    column_bicoloring_difference
+        (Matrix.reindex (Equiv.refl _) e.symm B)
+        (red.map e.symm.toEmbedding)
+        (blue.map e.symm.toEmbedding)
+        i =
+      column_bicoloring_difference B red blue i := by
+  -- Both transported sums are just the original sums rewritten along the column equivalence.
+  rw [column_bicoloring_difference_apply, column_bicoloring_difference_apply]
+  simp [Matrix.reindex_apply, Finset.sum_map]
+
+/-- An equitable bicoloring transports across a column reindexing
+equivalence. -/
+public theorem is_equitable_bicoloring.reindexColumns
+    {κ ι ν : Type*} [Fintype κ] [DecidableEq κ] [Fintype ι] [DecidableEq ι]
+    (B : Matrix ν κ ℤ)
+    (e : ι ≃ κ)
+    (red blue : Finset κ)
+    (hColor : is_equitable_bicoloring B red blue) :
+    is_equitable_bicoloring
+        (Matrix.reindex (Equiv.refl _) e.symm B)
+        (red.map e.symm.toEmbedding)
+        (blue.map e.symm.toEmbedding) := by
+  -- Transport disjointness, coverage, and each row-balance field along the same column
+  -- equivalence.
+  rw [is_equitable_bicoloring_iff] at hColor ⊢
+  rcases hColor with ⟨hDisj, hCover, hBalance⟩
+  refine ⟨?_, ?_, ?_⟩
+  · exact (Finset.disjoint_map e.symm.toEmbedding).2 hDisj
+  · calc
+      red.map e.symm.toEmbedding ∪ blue.map e.symm.toEmbedding
+          = (red ∪ blue).map e.symm.toEmbedding := by
+              rw [Finset.map_union]
+      _ = Finset.univ.map e.symm.toEmbedding := by rw [hCover]
+      _ = Finset.univ := Finset.map_univ_equiv e.symm
+  · intro i
+    rw [Matrix.columnBicoloringDifference_reindexColumns B e red blue i]
+    exact hBalance i
+
+namespace Matrix
+
+public section
+
+universe v
+
+variable {n : Type v}
+
+/-- The Boolean `±1` signing induced by a red/blue partition computes the
+row-bicoloring difference. -/
+lemma boolean_signed_sum_eq_row_bicoloring_difference
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : Type*}
+    (B : Matrix ι κ ℤ) {red blue : Finset ι}
+    (hDisj : Disjoint red blue) (hCover : red ∪ blue = Finset.univ) :
+    ∀ j,
+      (∑ i, (if i ∈ red then (1 : ℤ) else -1) * B i j) =
+        row_bicoloring_difference B red blue j := by
+  -- Split the universal row sum along the red/blue partition and simplify each side separately.
+  intro j
+  calc
+    (∑ i, (if i ∈ red then (1 : ℤ) else -1) * B i j)
+        = (red ∪ blue).sum (fun i ↦ (if i ∈ red then (1 : ℤ) else -1) * B i j) := by
+            rw [hCover]
+    _ = red.sum (fun i ↦ (if i ∈ red then (1 : ℤ) else -1) * B i j) +
+          blue.sum (fun i ↦ (if i ∈ red then (1 : ℤ) else -1) * B i j) := by
+            rw [Finset.sum_union hDisj]
+    _ = red.sum (fun i ↦ B i j) + blue.sum (fun i ↦ -B i j) := by
+          -- On red rows the sign is `+1`, while disjointness forces blue rows to contribute `-1`.
+          congr 1
+          · refine Finset.sum_congr rfl ?_
+            intro i hi
+            simp [hi]
+          · refine Finset.sum_congr rfl ?_
+            intro i hi
+            have hNotRed : i ∉ red := fun hiRed ↦ Finset.disjoint_left.mp hDisj hiRed hi
+            simp [hNotRed]
+    _ = red.sum (fun i ↦ B i j) - blue.sum (fun i ↦ B i j) := by
+          rw [show blue.sum (fun i ↦ -B i j) = -(blue.sum (fun i ↦ B i j)) by
+            rw [Finset.sum_neg_distrib]]
+          ring
+    _ = row_bicoloring_difference B red blue j := by
+          rw [row_bicoloring_difference_apply]
+
+/-- Row-bicoloring differences are invariant under row reindexing. -/
+lemma rowBicoloringDifference_reindexRows
+    {ι κ : Type*}
+    (B : Matrix κ n ℤ) (e : ι ≃ κ) (red blue : Finset ι) (j : n) :
+    row_bicoloring_difference (B.reindex e.symm (Equiv.refl n)) red blue j =
+      row_bicoloring_difference B (red.map e.toEmbedding) (blue.map e.toEmbedding) j := by
+  -- Both transported row sums are the original sums rewritten along the row equivalence.
+  rw [row_bicoloring_difference_apply, row_bicoloring_difference_apply]
+  simp [Matrix.reindex_apply, Finset.sum_map]
+
+/-- An equitable row-bicoloring transports across a row reindexing
+equivalence. -/
+lemma equitableRowBicoloring_reindexRows
+    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (B : Matrix κ n ℤ) (e : ι ≃ κ) {red blue : Finset ι}
+    (hColor : is_equitable_row_bicoloring (B.reindex e.symm (Equiv.refl n)) red blue) :
+    is_equitable_row_bicoloring B (red.map e.toEmbedding) (blue.map e.toEmbedding) := by
+  -- Unfold the predicate so disjointness, coverage, and each column balance transport separately.
+  rw [is_equitable_row_bicoloring_iff] at hColor ⊢
+  rcases hColor with ⟨hDisj, hCover, hBalance⟩
+  refine ⟨?_, ?_, ?_⟩
+  · exact (Finset.disjoint_map e.toEmbedding).2 hDisj
+  · calc
+      red.map e.toEmbedding ∪ blue.map e.toEmbedding
+          = (red ∪ blue).map e.toEmbedding := by
+              rw [Finset.map_union]
+      _ = Finset.univ.map e.toEmbedding := by rw [hCover]
+      _ = Finset.univ := Finset.map_univ_equiv e
+  · intro j
+    -- The column-balance condition is exactly the reindexed difference identity above.
+    rw [← rowBicoloringDifference_reindexRows B e red blue j]
+    exact hBalance j
+
+/-- Existence of an equitable row-bicoloring is invariant under a row
+reindexing equivalence. -/
+lemma exists_equitableRowBicoloring_reindexRows_iff
+    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+    (B : Matrix κ n ℤ) (e : ι ≃ κ) :
+    (∃ red blue : Finset ι,
+      is_equitable_row_bicoloring (B.reindex e.symm (Equiv.refl n)) red blue) ↔
+      ∃ red blue : Finset κ, is_equitable_row_bicoloring B red blue := by
+  constructor
+  · rintro ⟨red, blue, hColor⟩
+    -- Map a coloring of the reindexed matrix forward along the row equivalence.
+    exact
+      ⟨red.map e.toEmbedding, blue.map e.toEmbedding,
+        equitableRowBicoloring_reindexRows B e hColor⟩
+  · rintro ⟨red, blue, hColor⟩
+    let B' : Matrix ι n ℤ := B.reindex e.symm (Equiv.refl n)
+    have hColor' :
+        is_equitable_row_bicoloring (B'.reindex e (Equiv.refl n)) red blue := by
+      -- Reindexing `B'` back along the inverse equivalence recovers `B`.
+      simpa [B', Matrix.reindex_apply] using hColor
+    refine ⟨red.map e.symm.toEmbedding, blue.map e.symm.toEmbedding, ?_⟩
+    -- Now transport the recovered coloring forward to the once-reindexed matrix.
+    exact equitableRowBicoloring_reindexRows B' e.symm hColor'
+
+/-- Equitable row-bicolorings are equivalent to Boolean `±1` row-signings
+whose signed column sums lie in `{0, 1, -1}`. -/
+lemma equitable_row_bicoloring_iff_exists_row_signing
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : Type*}
+    (B : Matrix ι κ ℤ) :
+    (∃ red blue : Finset ι, is_equitable_row_bicoloring B red blue) ↔
+      ∃ s : ι → Bool,
+        ∀ j,
+          (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = 0 ∨
+            (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = 1 ∨
+              (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = -1 := by
+  constructor
+  · rintro ⟨red, blue, hColor⟩
+    rcases (is_equitable_row_bicoloring_iff.1 hColor) with ⟨hDisj, hCover, hBalance⟩
+    refine ⟨fun i ↦ i ∈ red, ?_⟩
+    intro j
+    -- Rewrite the signed column sum back to the row-bicoloring difference from the equitable
+    -- partition, then reuse the balance clause already present in `hColor`.
+    have hRewrite :
+        (∑ i, (if i ∈ red then (1 : ℤ) else -1) * B i j) =
+          row_bicoloring_difference B red blue j :=
+      boolean_signed_sum_eq_row_bicoloring_difference B hDisj hCover j
+    have hRewrite' :
+        (∑ i, if i ∈ red then B i j else -B i j) =
+          row_bicoloring_difference B red blue j := by
+      simpa using hRewrite
+    simpa [hRewrite'] using hBalance j
+  · rintro ⟨s, hSigned⟩
+    let red : Finset ι := Finset.univ.filter fun i ↦ s i
+    let blue : Finset ι := Finset.univ.filter fun i ↦ ¬ s i
+    refine ⟨red, blue, ?_⟩
+    rw [is_equitable_row_bicoloring_iff]
+    have hDisj : Disjoint red blue := by
+      -- The Boolean choice prevents a row from being both red and blue.
+      rw [Finset.disjoint_left]
+      intro i hiRed hiBlue
+      have hs : s i := by simpa [red] using hiRed
+      have hns : ¬ s i := by simpa [blue] using hiBlue
+      exact hns hs
+    have hCover : red ∪ blue = Finset.univ := by
+      -- Every row is colored by its Boolean sign.
+      ext i
+      by_cases hs : s i
+      · simp [red, blue, hs]
+      · simp [red, blue, hs]
+    refine ⟨?_, ?_, ?_⟩
+    · exact hDisj
+    · exact hCover
+    · intro j
+      -- Replace the row-bicoloring difference by the Boolean signed sum supplied by `hSigned`.
+      have hSignRewrite :
+          (∑ i, (if i ∈ red then (1 : ℤ) else -1) * B i j) =
+            ∑ i, (if s i then (1 : ℤ) else -1) * B i j := by
+        refine Finset.sum_congr rfl ?_
+        intro i hi
+        by_cases hs : s i <;> simp [red, hs]
+      have hRewrite :
+          row_bicoloring_difference B red blue j =
+            ∑ i, (if s i then (1 : ℤ) else -1) * B i j := by
+        calc
+          row_bicoloring_difference B red blue j
+              = ∑ i, (if i ∈ red then (1 : ℤ) else -1) * B i j := by
+                  symm
+                  exact
+                    boolean_signed_sum_eq_row_bicoloring_difference B hDisj hCover j
+          _ = ∑ i, (if s i then (1 : ℤ) else -1) * B i j := hSignRewrite
+      rw [hRewrite]
+      exact hSigned j
+
+/-- An equitable row-bicoloring on a fixed matrix can be used directly
+as a Boolean `±1` row-signing on that same matrix spelling. -/
+lemma exists_row_signing_of_equitable_row_bicoloring
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : Type*}
+    (B : Matrix ι κ ℤ)
+    {red blue : Finset ι}
+    (hColor : is_equitable_row_bicoloring B red blue) :
+    ∃ s : ι → Bool,
+      ∀ j,
+        (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = 0 ∨
+          (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = 1 ∨
+            (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = -1 := by
+  -- Repackage the given coloring through the signing equivalence without changing the matrix.
+  exact (equitable_row_bicoloring_iff_exists_row_signing B).1 ⟨red, blue, hColor⟩
+
+/-- Complementing every Boolean sign negates the signed column sum. -/
+lemma signed_column_sum_compl_eq_neg
+    {ι : Type*} [Fintype ι] {κ : Type*}
+    (B : Matrix ι κ ℤ) (s : ι → Bool) (j : κ) :
+    (∑ i, (if !s i then (1 : ℤ) else -1) * B i j) =
+      -∑ i, (if s i then (1 : ℤ) else -1) * B i j := by
+  -- Rewrite each complemented term as the negative of the original term and sum.
+  calc
+    (∑ i, (if !s i then (1 : ℤ) else -1) * B i j)
+        = ∑ i, -((if s i then (1 : ℤ) else -1) * B i j) := by
+            refine Finset.sum_congr rfl ?_
+            intro i hi
+            cases hs : s i <;> simp [hs]
+    _ = -∑ i, (if s i then (1 : ℤ) else -1) * B i j := by
+          rw [Finset.sum_neg_distrib]
+
+/-- A signing on a bad row restriction must be unbalanced in some
+column. -/
+lemma exists_unbalanced_column_of_signing_of_no_equitable_row_bicoloring
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {κ : Type*}
+    (B : Matrix ι κ ℤ)
+    (hBad : ¬ ∃ red blue : Finset ι, is_equitable_row_bicoloring B red blue)
+    (s : ι → Bool) :
+    ∃ j,
+      ¬ ((∑ i, (if s i then (1 : ℤ) else -1) * B i j) = 0 ∨
+        (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = 1 ∨
+        (∑ i, (if s i then (1 : ℤ) else -1) * B i j) = -1) := by
+  -- Otherwise the signing itself would produce an equitable row-bicoloring.
+  by_contra hNoColumn
+  apply hBad
+  refine (equitable_row_bicoloring_iff_exists_row_signing B).2 ?_
+  refine ⟨s, ?_⟩
+  intro j
+  by_contra hj
+  exact hNoColumn ⟨j, hj⟩
+
+end
+
+end Matrix

@@ -6,6 +6,11 @@ Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
 
 module
 
+public import ReasLib.Analysis.Convex.Conjugate.Coordinate
+public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
+import ReasLib.Analysis.Convex.Conjugate.Affine
+import ReasLib.Analysis.Convex.Conjugate.Lipschitz
+import ReasLib.Analysis.Normed.Lp.Dual
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Normed.StrongDual
@@ -143,3 +148,52 @@ theorem norm_conjugate_eq_if_norm_le_one
   · have hnot_mem : y ∉ closedBall (0 : StrongDual ℝ E) 1 := by
       simpa [mem_closedBall_zero_iff] using hy
     simp [hnot_mem, hy]
+
+open scoped Matrix in
+/-- The Fenchel conjugate of the coordinate sup norm is zero on the closed ℓ¹ unit
+ball and positive infinity outside it. -/
+theorem ERealConvex.fenchelConjugate_supNorm_eq_if_l1Norm_le_one {n : ℕ} :
+    ERealConvex.fenchelConjugate (fun x : Fin n → ℝ => (‖x‖ : EReal)) =
+      fun p => if l1Norm p ≤ 1 then (0 : EReal) else ⊤ := by
+  funext p
+  by_cases hp : l1Norm p ≤ 1
+  · rw [if_pos hp]
+    apply le_antisymm
+    · change ERealConvex.fenchelConjugate _ p ≤ ((0 : ℝ) : EReal)
+      apply (fenchelConjugate_le_coe_iff_affine_le n _ p 0).2
+      intro x
+      have hpair : x ⬝ᵥ p ≤ ‖x‖ * l1Norm p := by
+        simpa only [dotProduct, l1Norm_eq_sum_abs] using
+          CoordinatePairing.dot_le_norm_mul_sum_abs x p
+      have hle : x ⬝ᵥ p ≤ ‖x‖ :=
+        hpair.trans (by simpa using mul_le_mul_of_nonneg_left hp (norm_nonneg x))
+      simpa using (EReal.coe_le_coe_iff.mpr hle)
+    · have hz : ((dotProduct (0 : Fin n → ℝ) p : ℝ) : EReal) -
+          (‖(0 : Fin n → ℝ)‖ : EReal) ≤
+          ERealConvex.fenchelConjugate (fun x : Fin n → ℝ => (‖x‖ : EReal)) p :=
+        le_sSup ⟨0, rfl⟩
+      simpa using hz
+  · rw [if_neg hp]
+    have hLip : ERealFunction.HasLipschitzBound (fun x : Fin n → ℝ => (‖x‖ : EReal)) 1 := by
+      intro z x
+      simpa using abs_norm_sub_norm_le z x
+    apply ERealConvex.fenchelConjugate_eq_top_of_lipschitzBound_lt_l1
+      (fun _ => ⟨EReal.coe_ne_top _, EReal.coe_ne_bot _⟩) zero_le_one hLip p
+    change 1 < l1Norm p
+    exact lt_of_not_ge hp
+
+/-- The Fenchel conjugate of the translated coordinate sup norm `x ↦ ‖x - a‖`
+is the indicator of the closed ℓ¹ unit ball plus the pairing with `a`. -/
+theorem ERealConvex.fenchelConjugate_norm_sub_eq_indicator_add_dot {n : ℕ} (a : Fin n → ℝ) :
+    ERealConvex.fenchelConjugate (fun x => ((‖x - a‖ : ℝ) : EReal)) =
+      fun xStar : Fin n → ℝ =>
+        (if l1Norm xStar ≤ (1 : ℝ) then (0 : EReal) else (⊤ : EReal)) +
+          ((dotProduct a xStar : ℝ) : EReal) := by
+  funext xStar
+  calc
+    _ = ERealConvex.fenchelConjugate (fun x : Fin n → ℝ => (‖x‖ : EReal)) xStar +
+        ((dotProduct a xStar : ℝ) : EReal) :=
+      congrFun (ERealConvex.fenchelConjugate_translate
+        (fun x : Fin n → ℝ => (‖x‖ : EReal)) a) xStar
+    _ = _ := congrArg (fun r => r + ((dotProduct a xStar : ℝ) : EReal))
+      (congrFun ERealConvex.fenchelConjugate_supNorm_eq_if_l1Norm_le_one xStar)

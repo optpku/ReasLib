@@ -18,6 +18,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import ReasLib.Analysis.InnerProductSpace.Orthogonal
+import ReasLib.Algebra.Order.OrderedField
 
 /-!
 # Polar and dual cones in real inner product spaces
@@ -90,6 +91,35 @@ theorem neg_mem_innerDual_neg_iff [CompleteSpace 𝓗] {C : Set 𝓗} {u : 𝓗}
       have hpos : 0 ≤ ⟪-x, u⟫_ℝ :=
         (ProperCone.mem_innerDual (s := C) (y := u)).1 hu hxC
       simpa [inner_neg_left, inner_neg_right] using hpos
+
+/-- The negative polar of `S` in a real Hilbert space is the proper cone of vectors `p`
+such that `⟪p, x⟫_ℝ ≤ 0` for every `x ∈ S`. It is the inner dual of the pointwise negative of `S`. -/
+noncomputable abbrev negativePolar [CompleteSpace 𝓗] (S : Set 𝓗) : ProperCone ℝ 𝓗 :=
+  ProperCone.innerDual (-S)
+
+/-- Membership in the negative polar is equivalent to having nonpositive inner product
+with every element of the original set. -/
+theorem mem_negativePolar_iff [CompleteSpace 𝓗] {S : Set 𝓗} {p : 𝓗} :
+    p ∈ (negativePolar S : Set 𝓗) ↔ ∀ x ∈ S, ⟪p, x⟫_ℝ ≤ 0 := by
+  simpa only [real_inner_comm p] using (mem_innerDual_neg_iff (C := S) (u := p))
+
+/-- Pointwise negation of the negative polar carrier gives the positive inner-dual carrier. -/
+theorem neg_negativePolar_eq_innerDual [CompleteSpace 𝓗] {S : Set 𝓗} :
+    -(negativePolar S : Set 𝓗) = (innerDual S : Set 𝓗) :=
+  Set.ext fun _ => Set.mem_neg.trans neg_mem_innerDual_neg_iff
+
+/-- Enlarging the input set can only shrink its negative polar cone. -/
+theorem negativePolar_anti [CompleteSpace 𝓗] {S₁ S₂ : Set 𝓗} (hsub : S₁ ⊆ S₂) :
+    negativePolar S₂ ≤ negativePolar S₁ :=
+  innerDual_le_innerDual fun _ hx => Set.mem_neg.mpr (hsub (Set.mem_neg.mp hx))
+
+/-- The double negative polar of a proper cone in a real Hilbert space has the same carrier
+as the original cone. -/
+theorem negativePolar_negativePolar_eq [CompleteSpace 𝓗] (K : ProperCone ℝ 𝓗) :
+    (negativePolar (negativePolar (K : Set 𝓗) : Set 𝓗) : Set 𝓗) = (K : Set 𝓗) := by
+  change (innerDual (-(negativePolar (K : Set 𝓗) : Set 𝓗)) : Set 𝓗) = (K : Set 𝓗)
+  rw [neg_negativePolar_eq_innerDual]
+  exact congrArg (fun C : ProperCone ℝ 𝓗 => (C : Set 𝓗)) (innerDual_innerDual K)
 
 /-- For a submodule `C` of a real Hilbert space, the inner duals of `-C` and `C` both have
 carrier equal to the orthogonal complement of `C`. These are the negative and positive
@@ -323,35 +353,6 @@ theorem polarCone_closure_convexHull_eq (K : Set 𝓗) :
     rw [mem_polarCone_iff_forall_inner_nonpos] at hu ⊢
     exact inner_nonpos_on_closure_convexHull hu
 
-/-- If `a + ε b ≤ 0` for every positive `ε`, then `a ≤ 0`. -/
-private lemma le_zero_of_forall_pos_add_mul_le_zero (a b : ℝ)
-    (h : ∀ ε > 0, a + ε * b ≤ 0) :
-    a ≤ 0 := by
-  by_contra ha_nonpos
-  have ha : 0 < a := by
-    linarith
-  by_cases hb : 0 ≤ b
-  · -- If `b` is nonnegative, testing at `ε = 1` already contradicts `a > 0`.
-    have hab : a + 1 * b ≤ 0 := h 1 (by norm_num)
-    linarith
-  · -- If `b` is negative, choose a small positive `ε` so that `a + ε b` stays positive.
-    have hb_lt : b < 0 := by
-      linarith
-    let ε : ℝ := a / (-2 * b)
-    have hden : 0 < -2 * b := by
-      nlinarith
-    have hε : 0 < ε := by
-      dsimp [ε]
-      exact div_pos ha hden
-    have hε_le : a + ε * b ≤ 0 := h ε hε
-    have hb_ne : b ≠ 0 := by
-      linarith
-    have hhalf : a + ε * b = a / 2 := by
-      dsimp [ε]
-      field_simp [hb_ne]
-      ring
-    linarith
-
 /-- The polar cone of the pointwise sum of two nonempty strictly positive cones is contained
 in the intersection of their polar cones. -/
 private theorem polarCone_add_subset_inter {K₁ K₂ : Set 𝓗}
@@ -375,7 +376,7 @@ private theorem polarCone_add_subset_inter {K₁ K₂ : Set 𝓗}
       have hinner : ⟪x₁ + ε • y₂, u⟫_ℝ ≤ 0 :=
         (Set.mem_polarCone_iff_forall_inner_nonpos.1 hu) (x₁ + ε • y₂) hsum
       simpa [inner_add_left, real_inner_smul_left] using hinner
-    exact le_zero_of_forall_pos_add_mul_le_zero _ _ htest
+    exact le_zero_of_forall_pos_add_mul_le_zero htest
   · intro x₂ hx₂
     -- Repeat the same squeezing argument with a fixed point of `K₁`.
     have htest : ∀ ε > 0, ⟪x₂, u⟫_ℝ + ε * ⟪y₁, u⟫_ℝ ≤ 0 := by
@@ -387,7 +388,7 @@ private theorem polarCone_add_subset_inter {K₁ K₂ : Set 𝓗}
       have hinner : ⟪ε • y₁ + x₂, u⟫_ℝ ≤ 0 :=
         (Set.mem_polarCone_iff_forall_inner_nonpos.1 hu) (ε • y₁ + x₂) hsum
       simpa [inner_add_left, real_inner_smul_left, add_comm] using hinner
-    exact le_zero_of_forall_pos_add_mul_le_zero _ _ htest
+    exact le_zero_of_forall_pos_add_mul_le_zero htest
 
 /-- The intersection of the polar cones of two sets is contained in the polar cone of their
 pointwise sum. -/
@@ -424,6 +425,14 @@ theorem polarCone_eq_innerDual_neg [CompleteSpace 𝓗] (C : Set 𝓗) :
     Cᵒ⊖ = (ProperCone.innerDual (-C) : Set 𝓗) := by
   ext u
   rw [mem_polarCone_iff_forall_inner_nonpos, ProperCone.mem_innerDual_neg_iff]
+
+/-- The negative polar of a set in a real Hilbert space is the pointwise negative of its
+positive inner-dual carrier. -/
+theorem polarCone_eq_neg_innerDual [CompleteSpace 𝓗] (C : Set 𝓗) :
+    Cᵒ⊖ = -(ProperCone.innerDual C : Set 𝓗) := by
+  rw [polarCone_eq_innerDual_neg]
+  simpa only [neg_neg] using
+    congrArg Neg.neg (ProperCone.neg_negativePolar_eq_innerDual (S := C))
 
 /-- The dual cone of a set in a real inner product space is the pointwise negative of its
 polar cone. -/

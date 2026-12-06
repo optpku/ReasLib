@@ -12,6 +12,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Basic.ENNReal.Inv
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 /-!
 # Infimum distance to a set
@@ -143,3 +144,53 @@ theorem one_le_ofReal_mul_infEDist_iff {X : Type*} [PseudoMetricSpace X] {x : X}
   exact ENNReal.ofReal_le_ofReal_iff (mul_nonneg ha.le dist_nonneg)
 
 end Metric
+
+open scoped Pointwise
+
+/-- The distance-set between `C₁` and `C₂` is the image of `dist 0` on `C₁ - C₂`. -/
+private lemma image2_norm_sub_eq_image_dist_sub {E : Type*} [SeminormedAddCommGroup E] (C₁ C₂ : Set E) :
+    Set.image2 (fun x₁ x₂ : E => ‖x₁ - x₂‖) C₁ C₂ =
+      (fun z : E => dist (0 : E) z) '' (C₁ - C₂) := by
+  ext r
+  constructor
+  · rintro ⟨x₁, hx₁, x₂, hx₂, rfl⟩
+    refine ⟨x₁ - x₂, ?_, ?_⟩
+    · exact ⟨x₁, hx₁, x₂, hx₂, rfl⟩
+    · simpa using (dist_zero_left (x₁ - x₂))
+  · rintro ⟨z, hz, rfl⟩
+    rcases hz with ⟨x₁, hx₁, x₂, hx₂, rfl⟩
+    refine ⟨x₁, hx₁, x₂, hx₂, ?_⟩
+    simpa using (dist_zero_left (x₁ - x₂)).symm
+
+/-- Positivity of the infimum distance-set is equivalent to `0 ∉ closure (C₁ - C₂)`. -/
+lemma sInf_norm_sub_pos_iff_zero_not_mem_closure_sub {E : Type*} [SeminormedAddCommGroup E]
+    (C₁ C₂ : Set E) (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty) :
+    0 < sInf (Set.image2 (fun x₁ x₂ : E => ‖x₁ - x₂‖) C₁ C₂) ↔
+      (0 : E) ∉ closure (C₁ - C₂) := by
+  classical
+  have hsub_ne : (C₁ - C₂).Nonempty := by
+    rcases hC₁ne with ⟨x₁, hx₁⟩
+    rcases hC₂ne with ⟨x₂, hx₂⟩
+    exact ⟨x₁ - x₂, x₁, hx₁, x₂, hx₂, rfl⟩
+  -- Rewrite the `sInf` as an `infDist`.
+  have hEq :
+      sInf (Set.image2 (fun x₁ x₂ : E => ‖x₁ - x₂‖) C₁ C₂) =
+        Metric.infDist (0 : E) (C₁ - C₂) := by
+    have hglb :
+        IsGLB ((fun z : E => dist (0 : E) z) '' (C₁ - C₂))
+          (Metric.infDist (0 : E) (C₁ - C₂)) :=
+      Metric.isGLB_infDist hsub_ne
+    -- Use the greatest lower bound characterization of `sInf`.
+    have :
+        sInf ((fun z : E => dist (0 : E) z) '' (C₁ - C₂)) =
+          Metric.infDist (0 : E) (C₁ - C₂) :=
+      by
+        have himage_ne :
+            ((fun z : E => dist (0 : E) z) '' (C₁ - C₂)).Nonempty :=
+          hsub_ne.image (fun z : E => dist (0 : E) z)
+        exact hglb.csInf_eq himage_ne
+    simpa [image2_norm_sub_eq_image_dist_sub C₁ C₂] using this
+  -- Now apply the standard metric characterization of `closure`.
+  -- `x ∉ closure s ↔ 0 < infDist x s`.
+  simpa [hEq] using
+    (Metric.infDist_pos_iff_notMem_closure (x := (0 : E)) (s := (C₁ - C₂)) hsub_ne).symm

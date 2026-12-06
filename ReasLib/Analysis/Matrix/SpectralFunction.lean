@@ -9,6 +9,8 @@ module
 public import ReasLib.Analysis.Matrix.Spectrum
 public import ReasLib.Analysis.Matrix.SingularValues
 public import ReasLib.Analysis.Convex.ProperFunction
+public import ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry
+import ReasLib.Analysis.Matrix.RectangularSVD
 
 /-!
 # Spectral functions on real matrices
@@ -146,5 +148,95 @@ instance instIsSpectralFunctionOfNatEReal :
     · -- Both functions evaluate to zero on every matrix.
       funext X
       simp [Function.comp_apply]
+
+/-- An extended-real-valued function `g` on real rectangular matrices has an absolutely
+permutation symmetric singular-value factorization if it is the composition of the ordered
+singular-value map with an absolutely permutation symmetric profile. -/
+inductive HasAbsolutelyPermutationSymmetricSingularValueFactorization
+    (g : Matrix (Fin m) (Fin n) ℝ → EReal) : Prop
+  | mk
+      (associatedFunction : (Fin (min m n) → ℝ) → EReal)
+      (associatedFunction_isAbsolutelyPermutationSymmetric :
+        Function.IsAbsolutelyPermutationSymmetric associatedFunction)
+      (comp_eq : g = associatedFunction ∘ singular_value_function) :
+      HasAbsolutelyPermutationSymmetricSingularValueFactorization g
+
+/-- An extended-real-valued function on real rectangular matrices is proper if it admits an
+absolutely permutation symmetric singular-value factorization. -/
+theorem HasAbsolutelyPermutationSymmetricSingularValueFactorization.isProper
+    {g : Matrix (Fin m) (Fin n) ℝ → EReal}
+    (hg : HasAbsolutelyPermutationSymmetricSingularValueFactorization g) :
+    IsProperExtendedRealFunction g := by
+  rcases hg with ⟨f, hf_abs, hcomp⟩
+  refine
+    { ne_bot := ?_
+      effective_domain_nonempty := ?_ }
+  · intro X
+    rw [hcomp]
+    exact hf_abs.ne_bot (singular_value_function X)
+  · rcases hf_abs.effective_domain_nonempty with ⟨x, hx_mem⟩
+    have hx : f x < ⊤ := by
+      simpa [mem_effective_domain] using hx_mem
+    have hx_desc :
+        f x = f (Function.descendingRearrangement (fun i ↦ |x i|)) :=
+      hf_abs.map_eq_abs_descendingRearrangement x
+    rcases
+      exists_matrix_singular_value_eq_abs_descendingRearrangement (m := m) (n := n) x
+        with ⟨X, hX⟩
+    refine ⟨X, ?_⟩
+    -- Realize the rearranged profile as singular values to obtain a finite value on matrices.
+    simpa [mem_effective_domain, hcomp, hX, hx_desc] using hx
+
+/-- An extended-real-valued function on real `m × n` matrices is symmetric spectral when it
+factors through the ordered singular-value map via a proper, absolutely permutation symmetric
+function on `ℝ^(min m n)`. -/
+class IsSymmetricSpectralFunction (g : Matrix (Fin m) (Fin n) ℝ → EReal) : Prop where
+  has_absolutely_permutation_symmetric_singular_value_factorization :
+    HasAbsolutelyPermutationSymmetricSingularValueFactorization g
+
+/-- A symmetric spectral function is proper by its absolutely permutation symmetric
+singular-value factorization. -/
+instance instIsProperExtendedRealFunctionFinRealOfIsSymmetricSpectralFunction
+    (g : Matrix (Fin m) (Fin n) ℝ → EReal) [hg : IsSymmetricSpectralFunction g] :
+    IsProperExtendedRealFunction g :=
+  hg.has_absolutely_permutation_symmetric_singular_value_factorization.isProper
+
+/-- A symmetric spectral function is spectral, with the same associated profile. -/
+instance instIsSpectralFunctionOfIsSymmetricSpectralFunction
+    {g : Matrix (Fin m) (Fin n) ℝ → EReal} [hg : IsSymmetricSpectralFunction g] :
+    IsSpectralFunction g := by
+  have hfactor := hg.has_absolutely_permutation_symmetric_singular_value_factorization
+  refine
+    { toIsProperExtendedRealFunction := hfactor.isProper
+      associatedFunction_exists := ?_ }
+  rcases hfactor with ⟨f, hf_abs, hcomp⟩
+  exact ⟨f, hf_abs.toIsProperExtendedRealFunction, hcomp⟩
+
+/-- An extended-real-valued function on real `m × n` matrices is symmetric spectral exactly when
+it is proper and factors through the ordered singular-value map via an absolutely permutation
+symmetric associated function. -/
+theorem isSymmetricSpectralFunction_iff_exists_associatedFunction
+    (g : Matrix (Fin m) (Fin n) ℝ → EReal) :
+    IsSymmetricSpectralFunction g ↔
+      IsProperExtendedRealFunction g ∧
+        ∃ f : (Fin (min m n) → ℝ) → EReal,
+          Function.IsAbsolutelyPermutationSymmetric f ∧
+            g = f ∘ singular_value_function := by
+  constructor
+  · intro hg
+    have hfactor := hg.has_absolutely_permutation_symmetric_singular_value_factorization
+    refine ⟨hfactor.isProper, ?_⟩
+    rcases hfactor with ⟨f, hf_abs, hcomp⟩
+    exact ⟨f, hf_abs, hcomp⟩
+  · rintro ⟨_, ⟨f, hf_abs, hcomp⟩⟩
+    exact ⟨HasAbsolutelyPermutationSymmetricSingularValueFactorization.mk f hf_abs hcomp⟩
+
+/-- The constant zero extended-real-valued function on real `m × n` matrices is symmetric
+spectral, with the constant zero associated profile. -/
+instance instIsSymmetricSpectralFunctionOfNatEReal :
+    IsSymmetricSpectralFunction (fun _ : Matrix (Fin m) (Fin n) ℝ ↦ (0 : EReal)) :=
+  ⟨HasAbsolutelyPermutationSymmetricSingularValueFactorization.mk
+    (fun _ : (Fin (min m n) → ℝ) ↦ (0 : EReal))
+    Function.IsAbsolutelyPermutationSymmetric.zero_instance rfl⟩
 
 end Matrix

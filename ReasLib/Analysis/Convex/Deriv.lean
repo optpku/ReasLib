@@ -7,6 +7,7 @@ Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Mia
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.Darboux
 
 public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Analysis.Convex.Deriv
@@ -38,6 +39,37 @@ open scoped Topology
 namespace ConvexOn
 
 variable {I : Set ℝ} {φ : ℝ → ℝ} {t x : ℝ}
+
+/-- The derivative of a differentiable real convex function is continuous on its open domain. -/
+theorem continuousOn_deriv_of_isOpen (hφ : ConvexOn ℝ I φ) (hI : IsOpen I)
+    (hd : DifferentiableOn ℝ φ I) : ContinuousOn (deriv φ) I := by
+  have hd' : ∀ z ∈ I, DifferentiableAt ℝ φ z :=
+    fun z hz => (hd z hz).differentiableAt (hI.mem_nhds hz)
+  have hm := hφ.monotoneOn_deriv hd'
+  have hi := hφ.1.ordConnected.image_deriv hd'
+  intro x hx
+  apply tendsto_order.2
+  constructor
+  · intro b hb
+    by_cases hall : ∀ y ∈ I, b < deriv φ y
+    · exact Filter.eventually_of_mem self_mem_nhdsWithin hall
+    push Not at hall
+    obtain ⟨z, hz, hzb⟩ := hall
+    obtain ⟨m, hbm, hmx⟩ := exists_between hb
+    obtain ⟨y, hy, hym⟩ := hi.out ⟨z, hz, rfl⟩ ⟨x, hx, rfl⟩ (show m ∈ Icc _ _ from ⟨hzb.trans hbm.le, hmx.le⟩)
+    have hyx : y < x := lt_of_not_ge fun h => hmx.not_ge (hym ▸ hm hx hy h)
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (lt_mem_nhds hyx)] with w hw hyw
+    exact hbm.trans_le (hym ▸ hm hy hw hyw.le)
+  · intro b hb
+    by_cases hall : ∀ y ∈ I, deriv φ y < b
+    · exact Filter.eventually_of_mem self_mem_nhdsWithin hall
+    push Not at hall
+    obtain ⟨z, hz, hbz⟩ := hall
+    obtain ⟨m, hxm, hmb⟩ := exists_between hb
+    obtain ⟨y, hy, hym⟩ := hi.out ⟨x, hx, rfl⟩ ⟨z, hz, rfl⟩ (show m ∈ Icc _ _ from ⟨hxm.le, hmb.le.trans hbz⟩)
+    have hxy : x < y := lt_of_not_ge fun h => hxm.not_ge (hym ▸ hm hy hx h)
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (gt_mem_nhds hxy)] with w hw hwy
+    exact lt_of_le_of_lt (hym ▸ hm hw hy hwy.le) hmb
 
 /-- A real number `t` is a supporting slope of a
 convex function at an interior point `x` exactly when it lies between the left and right

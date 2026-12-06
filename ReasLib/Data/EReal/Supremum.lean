@@ -6,6 +6,8 @@ Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Zhiyan Wang
 
 module
 
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.Set.NAry
@@ -167,7 +169,7 @@ lemma erealPosMul_sSup_range {ι : Sort*} (α : ℝ) (hα : 0 < α) (φ : ι →
           symm
           exact hMon.map_sSup_of_continuousAt (s := Set.range φ) hCont hBot
 
-/-! Positive finite scalar multiplication distributes over subtraction in `EReal`. -/
+/-- Multiplication by a positive real scalar distributes over subtraction in `EReal`. -/
 lemma erealPosMul_sub (α : ℝ) (hα : 0 < α) (a b : EReal) :
     (α : EReal) * (a - b) = (α : EReal) * a - (α : EReal) * b := by
   have hαE : (0 : EReal) ≤ (α : EReal) := by
@@ -202,3 +204,72 @@ theorem EReal.sSup_eq_neg_sInf_image_neg (S : Set EReal) :
   rw [neg_neg]
   change (negOrderIso (sSup S) : ERealᵒᵈ) = sSup (negOrderIso '' S)
   exact (negOrderIso.isLUB_image'.2 (isLUB_sSup S)).unique (isLUB_sSup _)
+
+/-- For a real `x` and `a : EReal`, `x - a` is the supremum of `x - β` over real `β` with `a ≤ β`. -/
+lemma EReal.sub_eq_sSup_image_sub_of_le (x : Real) (a : EReal) :
+    (x : EReal) - a =
+      sSup ((fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)}) := by
+  classical
+  by_cases ha_top : a = ⊤
+  · simp [ha_top]
+  by_cases ha_bot : a = ⊥
+  · -- Unbounded above, so the supremum is `⊤`.
+    have htop :
+        sSup ((fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)}) =
+          (⊤ : EReal) := by
+      refine (EReal.eq_top_iff_forall_lt _).2 ?_
+      intro y
+      have hy : y < y + 1 := by linarith
+      let β : Real := x - (y + 1)
+      have hβmem : β ∈ ({β : Real | a ≤ (β : EReal)} : Set Real) := by
+        simp [ha_bot]
+      have himg :
+          ((x - β : Real) : EReal) ∈
+            (fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)} := by
+        exact ⟨β, hβmem, rfl⟩
+      have hle :
+          ((x - β : Real) : EReal) ≤
+            sSup
+              ((fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)}) :=
+        le_sSup himg
+      have hxβ : (x - β : Real) = y + 1 := by
+        dsimp [β]
+        ring
+      have hy' : (y : EReal) < ((x - β : Real) : EReal) := by
+        simpa [hxβ] using (EReal.coe_lt_coe_iff.2 hy)
+      exact lt_of_lt_of_le hy' hle
+    calc
+      (x : EReal) - a = (⊤ : EReal) := by simp [ha_bot]
+      _ = sSup ((fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)}) := by
+        simpa using htop.symm
+  -- Finite case: `a = r`.
+  set r : Real := a.toReal
+  have har : a = (r : EReal) := by
+    have ha_ne_top : a ≠ ⊤ := ha_top
+    have ha_ne_bot : a ≠ ⊥ := ha_bot
+    simpa [r] using (EReal.coe_toReal (x := a) ha_ne_top ha_ne_bot).symm
+  apply le_antisymm
+  · -- `x - a ≤ sSup …` (use `β = r`).
+    have hmem : r ∈ ({β : Real | a ≤ (β : EReal)} : Set Real) := by
+      simp [har]
+    have himg :
+        ((x - r : Real) : EReal) ∈
+          (fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)} := by
+      exact ⟨r, hmem, rfl⟩
+    have hxle :
+        ((x - r : Real) : EReal) ≤
+          sSup ((fun β : Real => ((x - β : Real) : EReal)) '' {β : Real | a ≤ (β : EReal)}) :=
+      le_sSup himg
+    simpa [har] using hxle
+  · -- `sSup … ≤ x - a`.
+    refine sSup_le ?_
+    rintro z ⟨β, hβ, rfl⟩
+    have hβ' : r ≤ β := by
+      simpa [har, EReal.coe_le_coe_iff] using hβ
+    have : (x - β : Real) ≤ x - r := by linarith
+    simpa [har] using (EReal.coe_le_coe_iff.2 this)
+
+/-- Negation turns `iInf` into `iSup` in `EReal`. -/
+lemma ereal_iSup_neg_eq_neg_iInf {ι : Sort*} (g : ι → EReal) :
+    (iSup fun i => -g i) = - (iInf fun i => g i) := by
+  exact (EReal.negOrderIso.map_iInf g).symm

@@ -10,6 +10,9 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Data.PNat.Defs
+import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Tactic.FieldSimp
@@ -250,6 +253,50 @@ lemma nat_mul_one_sub_le_neg_log_of_le_pow {r c : ℝ} {n : ℕ}
         _ ≤ (n : ℝ) * (r - 1) := by
           exact mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hr_pos) (by positivity)
     linarith
+
+open scoped Topology in
+/-- A positive bound on `n * (1 - rₙ)` for `ℕ+`-indexed terms keeps
+the powers `rₙ^n` uniformly away from `0`. -/
+lemma exists_pos_eventually_le_pnat_pow_of_mul_one_sub_le
+    {r : ℕ+ → ℝ} {C : ℝ}
+    (hbound : ∀ n : ℕ+, (n : ℝ) * (1 - r n) ≤ C) :
+    ∃ c > 0, ∀ᶠ n : ℕ+ in atTop, c ≤ r n ^ (n : ℕ) := by
+  have hmodelNat :
+      Tendsto (fun n : ℕ ↦ (1 - C / n) ^ n) atTop (𝓝 (Real.exp (-C))) := by
+    -- Proof comment: compare with the standard exponential model `(1 - C / n)^n → e^{-C}`.
+    simpa [sub_eq_add_neg, neg_div] using Real.tendsto_one_add_div_pow_exp (-C)
+  have hmodel :
+      Tendsto (fun n : ℕ+ ↦ (1 - C / n) ^ (n : ℕ)) atTop (𝓝 (Real.exp (-C))) := by
+    exact hmodelNat.comp tendsto_PNat_val_atTop_atTop
+  have hmodelEventually :
+      ∀ᶠ n : ℕ+ in atTop, Real.exp (-C) / 2 < (1 - C / n) ^ (n : ℕ) := by
+    have hhalf_lt : Real.exp (-C) / 2 < Real.exp (-C) := by
+      have hexp_pos : 0 < Real.exp (-C) := Real.exp_pos (-C)
+      nlinarith
+    exact hmodel.eventually (Ioi_mem_nhds hhalf_lt)
+  have hlarge :
+      ∀ᶠ n : ℕ+ in atTop, C < (n : ℝ) := by
+    have hcast : Tendsto (fun n : ℕ+ ↦ (n : ℝ)) atTop atTop := by
+      exact tendsto_natCast_atTop_atTop.comp tendsto_PNat_val_atTop_atTop
+    exact hcast.eventually_gt_atTop C
+  refine ⟨Real.exp (-C) / 2, by positivity, ?_⟩
+  filter_upwards [hmodelEventually, hlarge] with n hmodeln hnlarge
+  have hnpos : 0 < (n : ℝ) := by
+    exact_mod_cast n.pos
+  have hdefect : 1 - r n ≤ C / n := by
+    rw [le_div_iff₀ hnpos]
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hbound n
+  have hbase_le : 1 - C / n ≤ r n := by
+    linarith
+  have hbase_nonneg : 0 ≤ 1 - C / n := by
+    have hdiv_lt : C / n < 1 := by
+      rw [div_lt_iff₀ hnpos]
+      linarith
+    linarith
+  have hpow_le : (1 - C / n) ^ (n : ℕ) ≤ r n ^ (n : ℕ) := by
+    exact pow_le_pow_left₀ hbase_nonneg hbase_le (n : ℕ)
+  -- Proof comment: the explicit exponential model transfers to `rₙ^n` through monotonicity.
+  exact le_trans (le_of_lt hmodeln) hpow_le
 
 end Real
 

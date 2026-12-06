@@ -2,14 +2,16 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
 -/
 
 module
 
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Data.Set.Countable
 import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Topology.MetricSpace.ProperSpace
 
 /-!
 # Subsequences and sequential continuity
@@ -58,6 +60,46 @@ theorem HasSubsequenceTendstoTo.exists_subseq_tendsto {X : Type u} [TopologicalS
     {u : ℕ → X} {x : X} (hx : HasSubsequenceTendstoTo u x) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (nhds x) :=
   (hasSubsequenceTendstoTo_iff u x).mp hx
+
+/-- If a sequence of real-valued functions is pointwise bounded on a countable set, then a
+single strictly increasing subsequence converges at every point of that set. -/
+theorem Function.exists_subseq_pointwise_tendsto_on_countable {α : Type*}
+    {s : Set α} {f : ℕ → α → ℝ} (hs : s.Countable)
+    (hbounded : ∀ x ∈ s, Bornology.IsBounded (Set.range fun i : ℕ => f i x)) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ x ∈ s, ∃ l : ℝ,
+      Filter.Tendsto (fun i => f (φ i) x) Filter.atTop (nhds l) := by
+  classical
+  by_cases hnonempty : s.Nonempty
+  · obtain ⟨x, rfl⟩ := hs.exists_eq_range hnonempty
+    -- Package the evaluations into a sequence in the product space `ℕ → ℝ`.
+    let u : ℕ → (ℕ → ℝ) := fun i j => f i (x j)
+    -- For each coordinate choose a closed ball containing the range.
+    have hR : ∀ j, ∃ r : ℝ, Set.range (fun i : ℕ => u i j) ⊆ Metric.closedBall (0 : ℝ) r := by
+      intro j
+      simpa [u] using (hbounded (x j) ⟨j, rfl⟩).subset_closedBall (c := (0 : ℝ))
+    choose r hr using hR
+    let K : Set (ℕ → ℝ) := {g | ∀ j, g j ∈ Metric.closedBall (0 : ℝ) (r j)}
+    have hKcomp : IsCompact K := by
+      -- Compactness of the product of compact sets.
+      simpa [K] using
+        (isCompact_pi_infinite (s := fun j : ℕ => Metric.closedBall (0 : ℝ) (r j))
+          (fun j => by simpa using (ProperSpace.isCompact_closedBall (x := (0 : ℝ)) (r := r j))))
+    have huK : ∀ i, u i ∈ K := by
+      intro i j
+      have : u i j ∈ Set.range (fun i : ℕ => u i j) := ⟨i, rfl⟩
+      exact hr j this
+    rcases hKcomp.tendsto_subseq (x := u) huK with ⟨a, _, φ, hφ, haφ⟩
+    refine ⟨φ, hφ, ?_⟩
+    rintro z ⟨j, rfl⟩
+    refine ⟨a j, ?_⟩
+    -- Evaluate the convergence in the product topology.
+    have hcont : Continuous fun g : (ℕ → ℝ) => g j := continuous_apply j
+    have : Filter.Tendsto (fun i => (u (φ i)) j) Filter.atTop (nhds (a j)) := by
+      exact (hcont.tendsto a).comp haφ
+    simpa [u] using this
+  · refine ⟨id, strictMono_id, ?_⟩
+    intro x hx
+    exact (hnonempty ⟨x, hx⟩).elim
 
 /-- A cluster point of a sequence in a first-countable space is the limit of a strictly
 increasing subsequence on which the finite-valued labels `i` are constant. -/
@@ -293,3 +335,20 @@ theorem continuous_iff_seq_tendsto_subtype_prod {X Y Z : Type*}
   · intro h s p hs
     obtain ⟨h₁, h₂⟩ := tendsto_subtype_prod_iff.mp hs
     exact h p s h₁ h₂
+
+/-- A function is continuous on a sequential subspace precisely when it preserves the
+limits of ambient sequences lying entirely in that subspace, at every point of the subspace. -/
+theorem Function.continuousRelativeTo_iff_seq_tendsto {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (S : Set X)
+    [SequentialSpace S] :
+    ContinuousOn f S ↔
+      ∀ x ∈ S, ∀ y : ℕ → X, (∀ k, y k ∈ S) →
+        Tendsto y atTop (nhds x) → Tendsto (fun k => f (y k)) atTop (nhds (f x)) := by
+  constructor
+  · intro h x hx y hyS hy
+    exact (h x hx).tendsto.comp
+      (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within y hy (Eventually.of_forall hyS))
+  · rw [continuousOn_iff_continuous_restrict, continuous_iff_seqContinuous]
+    intro h y x hy
+    exact h x x.property (fun k => y k) (fun k => (y k).property)
+      (continuous_subtype_val.continuousAt.tendsto.comp hy)

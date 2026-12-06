@@ -87,6 +87,154 @@ theorem mem_mixed_integer_equality_lagrangian_base_set_iff
 
 namespace MixedIntegerLagrangian
 
+/-- The split base set is the product `Q₁ ×ˢ Q₂` of the two mixed-integer base sets. -/
+abbrev splitBaseSet
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ) : Set ((Fin n → ℝ) × (Fin n → ℝ)) :=
+  Set.prod
+    (mixed_integer_equality_lagrangian_base_set hp A₁ b₁)
+    (mixed_integer_equality_lagrangian_base_set hp A₂ b₂)
+
+/-- A pair belongs to the split base set exactly when its first and second components
+belong to their respective mixed-integer base sets. -/
+theorem mem_splitBaseSet_iff
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    {x y : Fin n → ℝ} :
+    (x, y) ∈ splitBaseSet hp A₁ b₁ A₂ b₂ ↔
+      x ∈ mixed_integer_equality_lagrangian_base_set hp A₁ b₁ ∧
+        y ∈ mixed_integer_equality_lagrangian_base_set hp A₂ b₂ :=
+  Iff.rfl
+
+/-- The Lagrangian relaxation value for the split coupling equations `x - y = 0`
+at an unrestricted multiplier vector `lam`. The real objective is
+`c ⬝ᵥ x + lam ⬝ᵥ (y - x)` on the product of the two mixed-integer base sets. -/
+@[expose] noncomputable def splitRelaxationValue
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (c : Fin n → ℝ)
+    (lam : Fin n → ℝ) : EReal :=
+  sSup
+    ((fun xy : (Fin n → ℝ) × (Fin n → ℝ) ↦
+        ((c ⬝ᵥ xy.1 + lam ⬝ᵥ (xy.2 - xy.1) : ℝ) : EReal)) ''
+      splitBaseSet hp A₁ b₁ A₂ b₂)
+
+/-- At a fixed multiplier, the split relaxation value is the extended-real supremum
+of the split Lagrangian objective over the product of the two mixed-integer base sets. -/
+theorem splitRelaxationValue_eq_sSup
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (c : Fin n → ℝ)
+    (lam : Fin n → ℝ) :
+    splitRelaxationValue hp A₁ b₁ A₂ b₂ c lam =
+      sSup
+        ((fun xy : (Fin n → ℝ) × (Fin n → ℝ) ↦
+            ((c ⬝ᵥ xy.1 + lam ⬝ᵥ (xy.2 - xy.1) : ℝ) : EReal)) ''
+          splitBaseSet hp A₁ b₁ A₂ b₂) :=
+  rfl
+
+/-- The split Lagrangian dual value is the extended-real infimum of the split
+relaxation values over all real multiplier vectors. -/
+@[expose] noncomputable def splitDualValue
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (c : Fin n → ℝ) : EReal :=
+  sInf
+    (Set.range fun lam : Fin n → ℝ ↦
+      splitRelaxationValue hp A₁ b₁ A₂ b₂ c lam)
+
+/-- The split dual value unfolds to the infimum of the relaxation values over all
+multiplier vectors `lam : Fin n → ℝ`. -/
+theorem splitDualValue_eq_sInf
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (c : Fin n → ℝ) :
+    splitDualValue hp A₁ b₁ A₂ b₂ c =
+      sInf
+        (Set.range fun lam : Fin n → ℝ ↦
+          splitRelaxationValue hp A₁ b₁ A₂ b₂ c lam) :=
+  rfl
+
+/-- The comparison region for the split Lagrangian dual is the intersection
+`conv(Q₁) ∩ conv(Q₂)` of the separate real convex hulls of the two base sets. -/
+abbrev splitConvexHullIntersection
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ) : Set (Fin n → ℝ) :=
+  convexHull ℝ (mixed_integer_equality_lagrangian_base_set hp A₁ b₁) ∩
+    convexHull ℝ (mixed_integer_equality_lagrangian_base_set hp A₂ b₂)
+
+/-- A point belongs to the split convex hull intersection exactly when it belongs
+to both `conv(Q₁)` and `conv(Q₂)`. -/
+theorem mem_splitConvexHullIntersection_iff
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    {x : Fin n → ℝ} :
+    x ∈ splitConvexHullIntersection hp A₁ b₁ A₂ b₂ ↔
+      x ∈ convexHull ℝ (mixed_integer_equality_lagrangian_base_set hp A₁ b₁) ∧
+      x ∈ convexHull ℝ (mixed_integer_equality_lagrangian_base_set hp A₂ b₂) :=
+  Iff.rfl
+
+/-- The maximization value of `c ⬝ᵥ x` over `conv(Q₁) ∩ conv(Q₂)`, expressed
+in `EReal` without attainment or boundedness hypotheses. -/
+noncomputable abbrev splitConvexHullIntersectionValue
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (c : Fin n → ℝ) : EReal :=
+  integer_program_value (0 : Matrix (Fin 0) (Fin n) ℝ) (0 : Fin 0 → ℝ) c
+    (splitConvexHullIntersection hp A₁ b₁ A₂ b₂)
+
+/-- The split convex hull intersection value is the extended-real supremum
+of the objective over `conv(Q₁) ∩ conv(Q₂)`. -/
+theorem splitConvexHullIntersectionValue_eq_sSup
+    (hp : p ≤ n)
+    (A₁ : Matrix (Fin m₁) (Fin n) ℝ)
+    (b₁ : Fin m₁ → ℝ)
+    (A₂ : Matrix (Fin m₂) (Fin n) ℝ)
+    (b₂ : Fin m₂ → ℝ)
+    (c : Fin n → ℝ) :
+    splitConvexHullIntersectionValue hp A₁ b₁ A₂ b₂ c =
+      sSup
+        ((fun x : Fin n → ℝ ↦ ((c ⬝ᵥ x : ℝ) : EReal)) ''
+          splitConvexHullIntersection hp A₁ b₁ A₂ b₂) := by
+  change integer_program_value (0 : Matrix (Fin 0) (Fin n) ℝ) (0 : Fin 0 → ℝ) c
+    (splitConvexHullIntersection hp A₁ b₁ A₂ b₂) = _
+  rw [integer_program_value_eq_sSup]
+  have hFeasible :
+      lagrangian_integer_feasible_set (0 : Matrix (Fin 0) (Fin n) ℝ) (0 : Fin 0 → ℝ)
+          (splitConvexHullIntersection hp A₁ b₁ A₂ b₂) =
+        splitConvexHullIntersection hp A₁ b₁ A₂ b₂ := by
+    ext x
+    rw [mem_lagrangian_integer_feasible_set_iff]
+    exact ⟨And.left, fun hx ↦ ⟨hx, fun i ↦ Fin.elim0 i⟩⟩
+  rw [hFeasible]
+
 /-- The feasible set `{x ∈ ℝ^n_+ | A₁ x = b¹, A₂ x ≤ b², x₁, ..., x_p ∈ ℤ}`. -/
 @[expose] def feasibleSet
     (hp : p ≤ n)

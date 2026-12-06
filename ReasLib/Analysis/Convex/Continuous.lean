@@ -853,3 +853,11 @@ theorem continuousAt_asEReal_of_continuousAt_toReal
   exact hGcont.congr hEq
 
 end ERealFunction
+
+/-- A real-valued function convex on C in a finite-dimensional real normed space is
+continuous on the interior of C relative to its affine span. -/
+theorem ConvexOn.continuousOn_intrinsicInterior
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {C : Set E} {g : E → ℝ} (hg : ConvexOn ℝ C g) :
+    ContinuousOn g (intrinsicInterior ℝ C) :=
+  hg.locallyLipschitzOn_intrinsicInterior.continuousOn

@@ -10,6 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import ReasLib.Analysis.Matrix.EuclideanAction
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -106,6 +107,89 @@ theorem inverseUpdate_toEuclideanLin (Hk : Matrix ι ι ℝ) (γk δk : Euclidea
   rw [LinearEquiv.map_add]
   rw [inverseCorrection_toEuclideanLin]
   simp [sub_eq_add_neg, add_assoc]
+
+/-- The inverse BFGS update has a self outer product of `s` and two mixed
+terms involving the left and right actions of `H` on `y`. This expansion holds for arbitrary
+`H` and all curvature pairings, including zero. -/
+theorem inverseUpdate_eq_expandedForm
+    (H : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) :
+    inverseUpdate H y s =
+      H +
+        ((1 + dotProduct y (Matrix.toEuclideanLin H y) / dotProduct s y) * (dotProduct s y)⁻¹) •
+          Matrix.vecMulVec s s -
+        (dotProduct s y)⁻¹ •
+          (Matrix.vecMulVec s y * H + H * Matrix.vecMulVec y s) := by
+  have hAdj : adjoint H.toEuclideanLin = H.transpose.toEuclideanLin := by
+    rw [← Matrix.toEuclideanLin_conjTranspose_eq_adjoint, Matrix.conjTranspose_eq_transpose_of_trivial]
+  have hCurvature : inner ℝ y s = dotProduct s y := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+  have hQuadratic : inner ℝ (H.toEuclideanLin y) y = dotProduct y (H.toEuclideanLin y) := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+  have hRow : H.transpose.mulVec y.ofLp = Matrix.vecMul y.ofLp H := by
+    rw [← Matrix.vecMul_transpose, Matrix.transpose_transpose]
+  have hMatrix := congrArg Matrix.toEuclideanLin.symm (inverseUpdate_toEuclideanLin H y s)
+  dsimp only at hMatrix
+  rw [hAdj, hCurvature, hQuadratic] at hMatrix
+  simp only [LinearEquiv.symm_apply_apply, map_add, map_sub, map_smul,
+    InnerProductSpace.symm_toEuclideanLin_rankOne, star_trivial] at hMatrix
+  rw [Matrix.vecMulVec_mul, Matrix.mul_vecMulVec, add_comm (Matrix.vecMulVec s (Matrix.vecMul y H))]
+  simpa only [div_eq_mul_inv, Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp,
+    hRow] using hMatrix
+
+/-- Expanding the compact BFGS core produces the
+usual rank-two-and-rank-one decomposition. -/
+private lemma bfgsInverseCompactCore_eqExpanded
+    (H : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) (ρ : ℝ) :
+    (1 - ρ • Matrix.vecMulVec s y) * H * (1 - ρ • Matrix.vecMulVec y s) =
+      H - ρ • (Matrix.vecMulVec s y * H + H * Matrix.vecMulVec y s) +
+        (ρ ^ 2 * dotProduct y (Matrix.toEuclideanLin H y)) • Matrix.vecMulVec s s := by
+  -- Expand the compact core entrywise, then collapse the rank-one products with the
+  -- canonical `vecMulVec` multiplication lemmas.
+  ext i j
+  simp [sub_eq_add_neg, Matrix.mul_add, Matrix.add_mul, Matrix.mul_vecMulVec,
+    Matrix.vecMulVec_mul, Matrix.vecMulVec_apply, Matrix.toEuclideanLin,
+    Matrix.toLpLin_apply, Matrix.add_mulVec, Matrix.neg_mulVec, Matrix.smul_mulVec,
+    Matrix.vecMulVec_mulVec, Matrix.dotProduct_mulVec]
+  ring_nf
+
+/-- The compact inverse BFGS formula sandwiches `H` between two rank-one
+corrections of the identity and adds the scaled self outer product of `s`. -/
+theorem inverseUpdate_eq_compactForm (H : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) :
+    inverseUpdate H y s =
+      (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec s y) * H *
+          (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec y s) +
+        (dotProduct s y)⁻¹ • Matrix.vecMulVec s s := by
+  rw [inverseUpdate_eq_expandedForm, bfgsInverseCompactCore_eqExpanded]
+  ext i j
+  simp [Matrix.vecMulVec_apply, div_eq_mul_inv]
+  ring
+
+/-- For symmetric `H`, the inverse BFGS update can be expressed using only the
+residual `r = s - H y`, the step `s`, and their dot products with `y`.
+The formula also holds when `sᵀy = 0`. -/
+theorem inverseUpdate_eq_residualForm
+    (H : Matrix ι ι ℝ) (s y : EuclideanSpace ℝ ι) (hH : Matrix.IsSymm H) :
+    inverseUpdate H y s =
+      let r := s - Matrix.toEuclideanLin H y
+      H + (dotProduct s y)⁻¹ • (Matrix.vecMulVec r s + Matrix.vecMulVec s r) -
+        (dotProduct r y * (dotProduct s y)⁻¹ * (dotProduct s y)⁻¹) •
+          Matrix.vecMulVec s s := by
+  have hVecMul : Matrix.vecMul y H = Matrix.toEuclideanLin H y := by
+    -- Symmetry turns the row-vector factor `yᵀ H` into the column-vector image `H y`.
+    simpa [hH.eq] using Matrix.vecMul_transpose H y
+  by_cases hsy : dotProduct s y = 0
+  · -- When the secant denominator vanishes, both totalized formulas reduce to the same matrix.
+    rw [inverseUpdate_eq_expandedForm]
+    simp [hVecMul, hsy, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, sub_eq_add_neg,
+      Matrix.toEuclideanLin, Matrix.toLpLin_apply]
+  · -- Otherwise expand the residual `r = s - H y` and compare the coefficients entrywise.
+    rw [inverseUpdate_eq_expandedForm]
+    ext i j
+    simp [hVecMul, Matrix.mul_vecMulVec, Matrix.vecMulVec_mul, Matrix.vecMulVec_apply,
+      Matrix.toEuclideanLin, Matrix.toLpLin_apply, sub_eq_add_neg, div_eq_mul_inv]
+    rw [dotProduct_comm]
+    field_simp [hsy]
+    ring_nf
 
 /-- Symmetry of `Hₖ` lets us swap `Hₖ` across the Euclidean inner
 product. -/
@@ -309,5 +393,69 @@ theorem inverseUpdate_step_secant
       xNext - xk := by
   simpa using
     inverseUpdate_secant Hk (gNext - gk) (xNext - xk) hcurvature
+
+section
+
+variable {n : ℕ}
+
+/-- The memoryless inverse BFGS matrix starts the inverse update from the identity,
+using the displacement `s` and gradient difference `y`. -/
+abbrev memorylessInverseUpdate (s y : EuclideanSpace ℝ (Fin n)) :
+    Matrix (Fin n) (Fin n) ℝ :=
+  inverseUpdate 1 y s
+
+/-- The memoryless inverse BFGS matrix is the product of the two rank-one perturbations
+of the identity plus the scaled self outer product of `s`. The formula includes zero curvature. -/
+theorem memorylessInverseUpdate_eq_product (s y : EuclideanSpace ℝ (Fin n)) :
+    memorylessInverseUpdate s y =
+      (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec s y) *
+          (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec y s) +
+        (dotProduct s y)⁻¹ • Matrix.vecMulVec s s := by
+  simpa only [mul_one] using inverseUpdate_eq_compactForm (1 : Matrix (Fin n) (Fin n) ℝ) s y
+
+/-- The memoryless inverse BFGS matrix sends `y` to `s` when their curvature pairing
+is nonzero, satisfying the inverse quasi-Newton secant equation. -/
+theorem memorylessInverseUpdate_secant (s y : EuclideanSpace ℝ (Fin n))
+    (hsy : dotProduct s y ≠ 0) :
+    Matrix.toEuclideanLin (memorylessInverseUpdate s y) y = s := by
+  apply inverseUpdate_secant
+  rwa [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+
+/-- The memoryless inverse BFGS matrix is the Gram matrix `Vᵀ V` plus the rank-one
+secant correction `ρ s sᵀ`, where `ρ = (sᵀ y)⁻¹` and `V = 1 - ρ y sᵀ`. -/
+theorem memorylessInverseUpdate_eq_gram (s y : EuclideanSpace ℝ (Fin n)) :
+    memorylessInverseUpdate s y =
+      (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec y s).transpose *
+          (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec y s) +
+        (dotProduct s y)⁻¹ • Matrix.vecMulVec s s := by
+  rw [memorylessInverseUpdate_eq_product]
+  simp [sub_eq_add_neg, Matrix.transpose_vecMulVec]
+
+/-- The right rank-one factor `1 - ρ y sᵀ` acts on `x` by subtracting
+`ρ * dotProduct s x` times `y`, for any real scalar `ρ`. -/
+theorem rightFactor_mulVec (s y : EuclideanSpace ℝ (Fin n)) (x : Fin n → ℝ) (ρ : ℝ) :
+    (1 - ρ • Matrix.vecMulVec y s).mulVec x = x - (ρ * dotProduct s x) • y := by
+  simp only [Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec,
+    Matrix.vecMulVec_mulVec, op_smul_eq_smul, mul_smul]
+
+/-- A nonzero vector in the kernel of the reciprocal-curvature right factor
+`1 - (sᵀ y)⁻¹ y sᵀ` has nonzero coordinate pairing with `s`. -/
+theorem rightFactor_dotProduct_ne_zero_of_mulVec_eq_zero (s y : EuclideanSpace ℝ (Fin n))
+    (x : Fin n → ℝ) (hx : x ≠ 0)
+    (hVx : (1 - (dotProduct s y)⁻¹ • Matrix.vecMulVec y s).mulVec x = 0) :
+    dotProduct s x ≠ 0 := by
+  intro hsx
+  rw [rightFactor_mulVec, hsx, mul_zero, zero_smul, sub_zero] at hVx
+  exact hx hVx
+
+/-- The memoryless inverse BFGS matrix is positive definite under positive curvature
+`0 < dotProduct s y`. -/
+theorem memorylessInverseUpdate_posDef (s y : EuclideanSpace ℝ (Fin n))
+    (hsy : 0 < dotProduct s y) :
+    (memorylessInverseUpdate s y).PosDef := by
+  apply inverseUpdate_posDef 1 y s Matrix.PosDef.one
+  rwa [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]
+
+end
 
 end BFGS

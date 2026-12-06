@@ -143,6 +143,23 @@ theorem isAtMostSingleValued_ofFunction (D : Set X) (T : D → Y) :
   · rw [ofFunction_apply_of_not_mem D T hx]
     exact Set.subsingleton_empty
 
+
+/-- The graph of the inverse operator is the image of the original graph under coordinate swap. -/
+theorem graph_inverse (A : SetValuedOperator X Y) :
+    A.inverse.graph = Prod.swap '' A.graph := by
+  rw [Set.image_swap_eq_preimage_swap]
+  ext p
+  cases p
+  rfl
+
+/-- Taking the inverse of a composition reverses the order of the inverse operators. -/
+theorem inverse_comp {Z : Type*} (B : SetValuedOperator Y Z) (A : SetValuedOperator X Y) :
+    (B.comp A).inverse = A.inverse.comp B.inverse := by
+  funext z
+  ext x
+  simp only [mem_inverse_iff, mem_comp]
+  exact exists_congr fun y => and_comm
+
 end SetValuedOperator
 
 namespace Function

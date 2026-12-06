@@ -2,13 +2,15 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
-Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e327:ReasBook/Papers/DFP_wolfe_local/README.md (Contributors).
 -/
 
 module
 
 public import ReasLib.Optimization.DFP.InverseUpdate
 public import ReasLib.LinearAlgebra.Matrix.PosDef.CauchySchwarz
+import Mathlib.Analysis.Matrix.Hermitian
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-!
 # Quadratic forms of inverse DFP updates
@@ -33,6 +35,16 @@ open scoped Matrix
 universe u
 
 namespace Matrix
+
+/-- For a symmetric starting matrix the two factors of the first rank-one
+correction are the same column vector. -/
+theorem inverseDFPUpdate_eq_of_isSymm {ι : Type*} [Fintype ι] {H : Matrix ι ι ℝ}
+    (hH : H.IsSymm) (s y : ι → ℝ) :
+    inverseDFPUpdate H s y = H + (s ⬝ᵥ y)⁻¹ • vecMulVec s s -
+        (y ⬝ᵥ (H *ᵥ y))⁻¹ • vecMulVec (H *ᵥ y) (H *ᵥ y) := by
+  have hy : y ᵥ* H = H *ᵥ y := by simpa [hH.eq] using Matrix.vecMul_transpose H y
+  rw [inverseDFPUpdate_def, hy]
+  abel
 
 /-- The action of the inverse-form DFP update on a vector, expanded at one coordinate. -/
 theorem inverseDFPUpdate_mulVec_apply {n : Type u} [Fintype n] (H : Matrix n n ℝ)
@@ -88,6 +100,20 @@ theorem inverseDFPUpdate_mulVec_secant {n : Type u} [Fintype n]
   field_simp [hHy, hsy]
   ring
 
+/-- For a positive definite starting matrix and nonzero secant pairing, the
+inverse DFP update is positive definite exactly when the secant curvature is positive. -/
+theorem PosDef.inverseDFPUpdate_iff {ι : Type*} [Fintype ι] {H : Matrix ι ι ℝ}
+    (hH : H.PosDef) {s y : ι → ℝ} (hsy : s ⬝ᵥ y ≠ 0) :
+    (Matrix.inverseDFPUpdate H s y).PosDef ↔ 0 < s ⬝ᵥ y := by
+  constructor
+  · intro hpos
+    have hy : y ≠ 0 := by rintro rfl; exact hsy (by simp)
+    have hHy : 0 < y ⬝ᵥ (H *ᵥ y) := by simpa using hH.dotProduct_mulVec_pos hy
+    have h : 0 < y ⬝ᵥ (Matrix.inverseDFPUpdate H s y *ᵥ y) := by simpa using hpos.dotProduct_mulVec_pos hy
+    rw [Matrix.inverseDFPUpdate_mulVec_secant (ne_of_gt hHy) hsy, dotProduct_comm] at h
+    exact h
+  · exact hH.inverseDFPUpdate
+
 /-- An inverse-form DFP update of a Hermitian real matrix is Hermitian. -/
 theorem inverseDFPUpdate_isHermitian {n : Type u} [Fintype n]
     {H : Matrix n n ℝ} (hH : H.IsHermitian) (s y : n → ℝ) :
@@ -106,6 +132,28 @@ theorem inverseDFPUpdate_isHermitian {n : Type u} [Fintype n]
   rw [Matrix.inverseDFPUpdate_def]
   exact (hH.sub (hmetricOuter.smul (IsSelfAdjoint.all _))).add
     (hsecantOuter.smul (IsSelfAdjoint.all _))
+
+/-- For a Hermitian real base matrix and nonzero secant and metric pairings,
+the inverse DFP quadratic form splits into the base quadratic form of the
+metric residual and the secant square divided by the secant pairing. -/
+theorem inverseDFPUpdate_quadraticForm_eq_completedSquare
+    {ι : Type*} [Fintype ι] {H : Matrix ι ι ℝ} (hH : H.IsHermitian) (s y x : ι → ℝ)
+    (hsy : dotProduct s y ≠ 0) (hyHy : dotProduct y (H.mulVec y) ≠ 0) :
+    let α := dotProduct x (H.mulVec y) / dotProduct y (H.mulVec y)
+    dotProduct x ((inverseDFPUpdate H s y).mulVec x) =
+      dotProduct (x - α • y) (H.mulVec (x - α • y)) +
+        (dotProduct s x)^2 / dotProduct s y := by
+  have hxy : dotProduct y (H.mulVec x) = dotProduct x (H.mulVec y) := by
+    simpa only [(Matrix.isHermitian_iff_isSymm.mp hH).eq] using
+      Matrix.dotProduct_transpose_mulVec H y x
+  dsimp
+  rw [inverseDFPUpdate_dotProduct_mulVec_of_isHermitian hH,
+    Matrix.mulVec_sub, Matrix.mulVec_smul]
+  simp only [dotProduct_sub, sub_dotProduct, dotProduct_smul, smul_dotProduct, hxy,
+    dotProduct_comm x s]
+  ring_nf
+  field_simp [hsy, hyHy]
+  ring
 
 namespace PosDef
 

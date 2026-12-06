@@ -9,6 +9,10 @@ module
 public import ReasLib.Optimization.LinearProgramming
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Matrix.Basic
+public import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Topology.Order.OrderClosed
+import Mathlib.Tactic.Continuity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -231,3 +235,40 @@ lemma exists_feasible_shift_of_common_drop_direction
                 simp
         _ ≤ b i := by
           nlinarith
+
+section
+
+variable {p : ℕ}
+
+/-- Strict satisfaction of every row of a finite linear inequality system puts the point
+in the ambient interior of the feasible set. -/
+lemma strictRows_memInterior_linearInequalitySet
+    {ι : Type*}
+    [Fintype ι]
+    [DecidableEq ι]
+    {A : Matrix ι (Fin p) ℝ}
+    {b : ι → ℝ}
+    {x : Fin p → ℝ}
+    (hstrict : ∀ i : ι, Matrix.mulVec A x i < b i) :
+    x ∈ interior {y : Fin p → ℝ | Matrix.mulVec A y ≤ b} := by
+  let U : Set (Fin p → ℝ) := {y | ∀ i : ι, Matrix.mulVec A y i < b i}
+  have hU_eq :
+      U = ⋂ i : ι, {y : Fin p → ℝ | Matrix.mulVec A y i < b i} := by
+    ext y
+    simp [U]
+  have hU_open : IsOpen U := by
+    -- The strict feasible set is a finite intersection of open row halfspaces.
+    rw [hU_eq]
+    refine isOpen_iInter_of_finite fun i ↦ ?_
+    have hrowContinuous : Continuous fun y : Fin p → ℝ ↦ Matrix.mulVec A y i := by
+      continuity
+    exact isOpen_lt hrowContinuous continuous_const
+  have hxU : x ∈ U := hstrict
+  have hU_subset : U ⊆ {y : Fin p → ℝ | Matrix.mulVec A y ≤ b} := by
+    intro y hy i
+    exact (hy i).le
+  -- The open strict-feasibility neighborhood witnesses interior membership.
+  rw [mem_interior_iff_mem_nhds]
+  exact Filter.mem_of_superset (hU_open.mem_nhds hxU) hU_subset
+
+end

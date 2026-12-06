@@ -8,6 +8,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Tactic.FieldSimp
@@ -40,6 +41,32 @@ with the normal vector `a` equals the offset `b`. -/
   rw [hyperplane, AffineSubspace.mem_comap]
   simp
 
+namespace AffineSubspace
+
+/-- In a finite-dimensional real inner product space, a proper affine subspace `A` with
+`xbar ∈ A` admits a nonzero normal orthogonal to every displacement `x - xbar` in `A`. -/
+public theorem exists_nonzero_normal_of_ne_top [FiniteDimensional ℝ E]
+    (A : AffineSubspace ℝ E) (xbar : E) (hxbar : xbar ∈ A) (hA_ne_top : A ≠ ⊤) :
+    ∃ p : E, p ≠ 0 ∧ ∀ x ∈ A, ⟪p, x - xbar⟫ = (0 : ℝ) := by
+  have hdir_ne_top : A.direction ≠ ⊤ := by
+    -- If the direction were all of `E`, the affine subspace itself would already be `⊤`.
+    intro hdir_top
+    apply hA_ne_top
+    exact (AffineSubspace.direction_eq_top_iff_of_nonempty ⟨xbar, hxbar⟩).mp hdir_top
+  have horth_ne_bot : A.directionᗮ ≠ ⊥ := by
+    -- A proper direction has a nontrivial orthogonal complement.
+    intro horth_bot
+    apply hdir_ne_top
+    exact Submodule.orthogonal_eq_bot_iff.mp horth_bot
+  obtain ⟨p, hp_mem, hp_ne_zero⟩ := A.directionᗮ.ne_bot_iff.mp horth_ne_bot
+  refine ⟨p, hp_ne_zero, ?_⟩
+  intro x hx
+  -- Anchored differences of points in the affine subspace lie in its direction.
+  have hx_vsub : x - xbar ∈ A.direction := AffineSubspace.vsub_mem_direction hx hxbar
+  exact ((Submodule.mem_orthogonal' A.direction p).1 hp_mem) (x - xbar) hx_vsub
+
+end AffineSubspace
+
 @[expose] public section
 
 /-- The level set of the real inner-product functional `x ↦ ⟪x, u⟫_ℝ` at `η`. -/
@@ -59,6 +86,25 @@ theorem mem_innerProductLevelSet_iff {u x : E} {η : ℝ} :
   rw [innerProductLevelSet, LinearMap.mem_levelSet_iff]
   change (innerSLFlip ℝ u) x = η ↔ _
   rw [innerSLFlip_apply_apply]
+
+/-- A point `x` belongs to the level set with normal `p` at level `α` exactly when
+`⟪p, x⟫ = α`. -/
+@[simp] theorem mem_innerProductLevelSet_iff_inner_left {p x : E} {α : ℝ} :
+    x ∈ innerProductLevelSet p α ↔ ⟪p, x⟫ = α := by
+  rw [mem_innerProductLevelSet_iff, real_inner_comm x p]
+
+/-- A point `x` lies in the level set through `xbar` with normal `p` exactly when the
+displacement `x - xbar` is orthogonal to `p`. -/
+theorem mem_innerProductLevelSet_iff_sub_eq_zero {p xbar x : E} :
+    x ∈ innerProductLevelSet p ⟪p, xbar⟫ ↔ ⟪p, x - xbar⟫ = (0 : ℝ) := by
+  rw [mem_innerProductLevelSet_iff_inner_left, inner_sub_right, sub_eq_zero]
+
+/-- The level set through `xbar` with normal `p` consists of the points whose displacement
+from `xbar` is orthogonal to `p`. -/
+theorem innerProductLevelSet_eq_setOf_sub_eq_zero (p xbar : E) :
+    innerProductLevelSet p ⟪p, xbar⟫ = { x | ⟪p, x - xbar⟫ = (0 : ℝ) } := by
+  ext x
+  exact mem_innerProductLevelSet_iff_sub_eq_zero
 
 /-- Every level set of a continuous real inner-product functional is closed. -/
 theorem isClosed_innerProductLevelSet (u : E) (η : ℝ) :

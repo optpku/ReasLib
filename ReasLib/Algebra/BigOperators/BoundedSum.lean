@@ -8,6 +8,8 @@ module
 
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -101,5 +103,37 @@ theorem Fin.exists_bounded_sum_eq
           · simp [Fin.snoc_castSucc]
         · -- The front sum plus the residual last coordinate adds back up to `d`.
           simp [front, frontSum, Fin.sum_univ_castSucc]
+
+/-- Adjacent nonnegative energies over a finite
+prefix are bounded by twice the corresponding full-range energy. -/
+theorem Finset.sum_adjacent_le_two_range
+    (a : ℕ → ℝ) (K : ℕ) (hK : 2 ≤ K)
+    (ha : ∀ k, 0 ≤ a k) :
+    (∑ k ∈ Finset.Ico 1 K, (a k + a (k - 1))) ≤
+      2 * ∑ k ∈ Finset.range K, a k := by
+  have hshift :
+      (∑ k ∈ Finset.Ico 1 K, a (k - 1)) =
+        ∑ j ∈ Finset.range (K - 1), a j := by
+    rw [Finset.sum_Ico_eq_sum_range]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [Nat.add_comm 1 j, Nat.add_sub_cancel]
+  have hsubset : Finset.range (K - 1) ⊆ Finset.range K := by
+    intro j hj
+    simp only [Finset.mem_range] at hj ⊢
+    omega
+  have hrange :
+      (∑ j ∈ Finset.range (K - 1), a j) ≤
+        ∑ j ∈ Finset.range K, a j :=
+    Finset.sum_le_sum_of_subset_of_nonneg hsubset
+      (fun j _ _ ↦ ha j)
+  have hsplit :
+      (∑ j ∈ Finset.range K, a j) =
+        a 0 + ∑ k ∈ Finset.Ico 1 K, a k := by
+    have hKpos : 1 ≤ K := by omega
+    rw [Finset.sum_range_eq_add_Ico a hKpos]
+  rw [Finset.sum_add_distrib, hshift]
+  rw [hsplit] at hrange ⊢
+  linarith [ha 0, hrange]
 
 end
