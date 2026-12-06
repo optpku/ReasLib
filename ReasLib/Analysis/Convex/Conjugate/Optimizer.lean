@@ -7,6 +7,7 @@ Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 public import ReasLib.Analysis.Convex.Conjugate.Restricted
 public import ReasLib.Analysis.InnerProductSpace.Asymptotics
 import Mathlib.Tactic.Linarith
@@ -64,5 +65,27 @@ theorem hasGradientAt_conjugateFunctionalToReal_of_continuousOptimizer
     linarith
   rw [Real.norm_eq_abs, abs_of_nonneg hnonneg, Real.norm_eq_abs]
   exact hbound.trans (le_abs_self _)
+
+/-- Suppose `x₀ ∈ C` lies in the source of `F`, and `F` gives the gradient of `φ`
+near `x₀`. If the inverse branch `F.symm y` lies in `C` and realizes the restricted
+conjugate near `F x₀`, then its real part has gradient `F.symm y` throughout that
+neighborhood, after shrinking if needed. The representation by a real coercion
+ensures local finiteness for `EReal.toReal`. -/
+theorem eventually_hasGradientAt_conjugateFunctionalToReal_of_localOptimizer
+    (C : Set E) (φ : E → ℝ) (F : OpenPartialHomeomorph E E) (x₀ : E)
+    (_hx₀C : x₀ ∈ C)
+    (hx₀ : x₀ ∈ F.source)
+    (_hφ : ∀ᶠ x in 𝓝 x₀, HasGradientAt φ (F x) x)
+    (hmem : ∀ᶠ y in 𝓝 (F x₀), F.symm y ∈ C)
+    (hrepr : ∀ᶠ y in 𝓝 (F x₀),
+      conjugateFunctional C φ y =
+        ((inner ℝ (F.symm y) y - φ (F.symm y) : ℝ) : EReal)) :
+    ∀ᶠ y in 𝓝 (F x₀),
+      HasGradientAt (fun z ↦ (conjugateFunctional C φ z).toReal) (F.symm y) y := by
+  -- Continuity of the admissible maximizing branch suffices for the supremum sandwich.
+  filter_upwards [F.open_target.eventually_mem (F.map_source hx₀),
+    hmem.eventually_nhds, hrepr.eventually_nhds] with y hyTarget hymem hyrepr
+  exact hasGradientAt_conjugateFunctionalToReal_of_continuousOptimizer C φ F.symm y
+    (F.continuousAt_symm hyTarget) hymem hyrepr
 
 end ConvexAnalysis
