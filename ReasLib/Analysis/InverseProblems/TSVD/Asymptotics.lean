@@ -15,6 +15,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 /-!
 # Asymptotics of optimal TSVD parameters
@@ -413,5 +414,339 @@ theorem optimalFilterParameter_isOrderOptimalWith
       exact Filter.Eventually.of_forall (parameterBenchmark_def b c p q σ)
     exact h_benchmark.trans_eventuallyEq h_benchmark_def
   exact (ParameterChoice.IsOrderOptimalWith_iff _ _ _).2 hOrder
+
+
+/-- Once both TSVD index families eventually agree
+with the same benchmark `optimalIndex b c p q σ`, their real-valued coercions
+are asymptotically equivalent. -/
+private lemma commonOptimalIndex_isEquivalent
+    (b c p q σ : ℝ)
+    (mV mE : ℕ → ℕ)
+    (hV : mV =ᶠ[Filter.atTop] optimalIndex b c p q σ)
+    (hE : mE =ᶠ[Filter.atTop] optimalIndex b c p q σ) :
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun n ↦ (mV n : ℝ))
+      (fun n ↦ (mE n : ℝ)) := by
+  -- Eventual agreement with the same integer benchmark yields eventual equality
+  -- after coercion to the real-valued parameter-choice interface.
+  have hVEq :
+      (fun n ↦ (mV n : ℝ)) =ᶠ[Filter.atTop] (fun n ↦ (mE n : ℝ)) := by
+    filter_upwards [hV, hE] with n hnV hnE
+    simp [hnV, hnE]
+  exact hVEq.isEquivalent
+
+/-- The floor-defined TSVD benchmark index tends to
+`+∞` because it is asymptotically equivalent to the explicit benchmark
+profile. -/
+lemma optimalIndexCast_tendstoAtTop
+    (b c p q σ : ℝ)
+    (h_b : 0 < b)
+    (h_c : 0 < c)
+    (h_p : 1 < p)
+    (h_q : 1 < q)
+    (h_σ : 0 < σ) :
+    Filter.Tendsto
+      (fun n ↦ (optimalIndex b c p q σ n : ℝ))
+      Filter.atTop
+      Filter.atTop := by
+  -- Transport `atTop` growth from the explicit profile to the floor-defined
+  -- benchmark index through their asymptotic equivalence.
+  exact
+    (optimalIndexCast_isEquivalent_profile b c p q σ h_b h_c h_p h_q h_σ).tendsto_atTop_iff.2
+      (optimalIndexProfile_tendstoAtTop b c p q σ h_b h_c h_p h_q h_σ)
+
+/-- For positive scales and decay exponents greater than one, the real cast
+of the benchmark cutoff is eventually positive. -/
+lemma optimalIndexCast_eventually_pos
+    (b c p q σ : ℝ)
+    (h_b : 0 < b)
+    (h_c : 0 < c)
+    (h_p : 1 < p)
+    (h_q : 1 < q)
+    (h_σ : 0 < σ) :
+    ∀ᶠ n in Filter.atTop, 0 < (optimalIndex b c p q σ n : ℝ) := by
+  -- Growth to `+∞` eventually places the benchmark index beyond `0`.
+  exact
+    (optimalIndexCast_tendstoAtTop b c p q σ h_b h_c h_p h_q h_σ).eventually
+      (Filter.Ioi_mem_atTop 0)
+
+/-- The reciprocal benchmark scale tends to `0`
+because `optimalIndex b c p q σ n → +∞`. -/
+lemma optimalIndexInv_tendsto_zero
+    (b c p q σ : ℝ)
+    (h_b : 0 < b)
+    (h_c : 0 < c)
+    (h_p : 1 < p)
+    (h_q : 1 < q)
+    (h_σ : 0 < σ) :
+    Filter.Tendsto
+      (fun n ↦ ((optimalIndex b c p q σ n : ℝ))⁻¹)
+      Filter.atTop
+      (nhds 0) := by
+  -- The reciprocal of an `atTop` real sequence vanishes.
+  exact
+    tendsto_inv_atTop_zero.comp
+      (optimalIndexCast_tendstoAtTop b c p q σ h_b h_c h_p h_q h_σ)
+
+/-- The explicit benchmark profile is sublinear
+relative to the data size because its power exponent `1 / (p + q)` is strictly
+below `1`. -/
+lemma optimalIndexProfile_div_dataSize_tendsto_zero
+    (b c p q σ : ℝ)
+    (h_b : 0 < b)
+    (h_c : 0 < c)
+    (h_p : 1 < p)
+    (h_q : 1 < q)
+    (h_σ : 0 < σ) :
+    Filter.Tendsto
+      (fun n ↦ optimalIndexProfile b c p q σ n / (n : ℝ))
+      Filter.atTop
+      (nhds 0) := by
+  let a : ℝ := 1 / (p + q)
+  have hpq_gt_one : 1 < p + q := by
+    linarith
+  have ha_lt_one : a < 1 := by
+    dsimp [a]
+    have hpq_pos : 0 < p + q := by linarith
+    have hlt : 1 / (p + q) < (1 : ℝ) := by
+      exact
+        (one_div_lt hpq_pos (by norm_num : (0 : ℝ) < 1)).2
+          (by simpa using hpq_gt_one)
+    simpa using hlt
+  have h_decay_pos : 0 < 1 - a := by
+    linarith
+  have h_rewrite :
+      (fun n ↦ optimalIndexProfile b c p q σ n / (n : ℝ)) =ᶠ[Filter.atTop]
+        (fun n ↦
+          ((b * c) ^ a) * (σ ^ 2) ^ (-a) * ((n : ℝ) ^ (a - 1))) := by
+    filter_upwards [Filter.Ici_mem_atTop 1] with n hn
+    have hn_pos : 0 < (n : ℝ) := by
+      exact_mod_cast hn
+    have hσsq_pos : 0 < σ ^ 2 := by positivity
+    have h_ratio :
+        ((σ ^ 2) / (n : ℝ)) ^ (-a) =
+          (σ ^ 2) ^ (-a) * (n : ℝ) ^ a := by
+      calc
+        ((σ ^ 2) / (n : ℝ)) ^ (-a)
+            = ((((σ ^ 2) / (n : ℝ))⁻¹) ^ a) := by
+                rw [Real.rpow_neg_eq_inv_rpow]
+        _ = (((n : ℝ) / (σ ^ 2)) ^ a) := by
+              congr 2
+              field_simp [hn_pos.ne', hσsq_pos.ne']
+        _ = (n : ℝ) ^ a / (σ ^ 2) ^ a := by
+              rw [Real.div_rpow hn_pos.le (show 0 ≤ σ ^ 2 by positivity)]
+        _ = (σ ^ 2) ^ (-a) * (n : ℝ) ^ a := by
+              rw [div_eq_mul_inv, Real.rpow_neg (show 0 ≤ σ ^ 2 by positivity), mul_comm]
+    have hn_sub : (n : ℝ) ^ (a - 1) = (n : ℝ) ^ a / (n : ℝ) := by
+      rw [Real.rpow_sub hn_pos a 1, Real.rpow_one]
+    calc
+      optimalIndexProfile b c p q σ n / (n : ℝ)
+          = ((b * c) ^ a) * (((σ ^ 2) / (n : ℝ)) ^ (-a)) / (n : ℝ) := by
+              rw [optimalIndexProfile_def]
+      _ = ((b * c) ^ a) * ((σ ^ 2) ^ (-a) * (n : ℝ) ^ a) / (n : ℝ) := by
+            rw [h_ratio]
+      _ = ((b * c) ^ a) * (σ ^ 2) ^ (-a) * ((n : ℝ) ^ a / (n : ℝ)) := by
+            ring_nf
+      _ = ((b * c) ^ a) * (σ ^ 2) ^ (-a) * ((n : ℝ) ^ (a - 1)) := by
+            rw [hn_sub]
+  refine Filter.Tendsto.congr' h_rewrite.symm ?_
+  have h_power :
+      Filter.Tendsto
+        (fun n : ℕ ↦ ((n : ℝ) ^ (a - 1)))
+        Filter.atTop
+        (nhds 0) := by
+    convert ((tendsto_rpow_neg_atTop h_decay_pos).comp tendsto_natCast_atTop_atTop) using 1
+    ext n
+    have hexp : a - 1 = -(1 - a) := by ring
+    rw [hexp]
+    simp
+  have h_const :
+      Filter.Tendsto
+        (fun _ : ℕ ↦ ((b * c) ^ a) * (σ ^ 2) ^ (-a))
+        Filter.atTop
+        (nhds (((b * c) ^ a) * (σ ^ 2) ^ (-a))) :=
+    tendsto_const_nhds
+  simpa [mul_assoc] using h_const.mul h_power
+
+/-- The floor-defined benchmark index eventually lies
+strictly below half the data size, so the benchmark GCV denominator stays away
+from `0`. -/
+lemma eventually_two_mul_optimalIndex_lt
+    (b c p q σ : ℝ)
+    (h_b : 0 < b)
+    (h_c : 0 < c)
+    (h_p : 1 < p)
+    (h_q : 1 < q)
+    (h_σ : 0 < σ) :
+    ∀ᶠ n in Filter.atTop, 2 * optimalIndex b c p q σ n < n := by
+  have h_profile_small_dist :
+      ∀ᶠ n in Filter.atTop,
+        dist (optimalIndexProfile b c p q σ n / (n : ℝ)) 0 < (1 / 2 : ℝ) :=
+    (Metric.tendsto_nhds.1
+      (optimalIndexProfile_div_dataSize_tendsto_zero b c p q σ h_b h_c h_p h_q h_σ))
+      (1 / 2) (by norm_num)
+  filter_upwards [h_profile_small_dist, Filter.Ici_mem_atTop 1] with n hn_profile hn_pos
+  have hn_real_pos : 0 < (n : ℝ) := by
+    exact_mod_cast hn_pos
+  have hprofile_nonneg : 0 ≤ optimalIndexProfile b c p q σ n := by
+    rw [optimalIndexProfile_def]
+    positivity
+  have hratio_nonneg : 0 ≤ optimalIndexProfile b c p q σ n / (n : ℝ) := by
+    positivity
+  have h_profile_small :
+      optimalIndexProfile b c p q σ n / (n : ℝ) < (1 / 2 : ℝ) := by
+    simpa [Real.dist_eq, hprofile_nonneg, hn_real_pos.le, abs_of_nonneg, div_eq_mul_inv] using hn_profile
+  have hprofile_lt_half :
+      optimalIndexProfile b c p q σ n < (n : ℝ) / 2 := by
+    have hmul := (div_lt_iff₀ hn_real_pos).mp h_profile_small
+    simpa [one_div, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hmul
+  have hfloor_le :
+      (optimalIndex b c p q σ n : ℝ) ≤ optimalIndexProfile b c p q σ n := by
+    rw [optimalIndex_def]
+    simpa only [optimalIndexProfile_def] using (Nat.floor_le hprofile_nonneg)
+  have hcast :
+      ((2 * optimalIndex b c p q σ n : ℕ) : ℝ) < (n : ℝ) := by
+    have hbeta_half : (optimalIndex b c p q σ n : ℝ) < (n : ℝ) / 2 :=
+      lt_of_le_of_lt hfloor_le hprofile_lt_half
+    have htwice : 2 * (optimalIndex b c p q σ n : ℝ) < (n : ℝ) := by
+      nlinarith
+    simpa using htwice
+  exact_mod_cast hcast
+
+/-- A cutoff family eventually between the predecessor and the benchmark floor
+is asymptotically equivalent to that floor after real coercion, provided the
+floor is eventually positive and its reciprocal tends to zero. -/
+lemma isEquivalent_optimalIndexCast_of_oneStep
+    (b c p q σ : ℝ)
+    (mV : ℕ → ℕ)
+    (h_within :
+      ∀ᶠ n in Filter.atTop,
+        optimalIndex b c p q σ n - 1 ≤ mV n ∧ mV n ≤ optimalIndex b c p q σ n)
+    (h_beta_pos :
+      ∀ᶠ n in Filter.atTop, 0 < (optimalIndex b c p q σ n : ℝ))
+    (h_beta_inv :
+      Filter.Tendsto
+        (fun n ↦ ((optimalIndex b c p q σ n : ℝ))⁻¹)
+        Filter.atTop
+        (nhds 0)) :
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun n ↦ (mV n : ℝ))
+      (fun n ↦ (optimalIndex b c p q σ n : ℝ)) := by
+  have h_beta_ne :
+      ∀ᶠ n in Filter.atTop, (optimalIndex b c p q σ n : ℝ) ≠ 0 :=
+    h_beta_pos.mono fun _ hn ↦ ne_of_gt hn
+  rw [Asymptotics.isEquivalent_iff_tendsto_one h_beta_ne]
+  -- Control the normalized distance to `1` by the reciprocal benchmark error
+  -- term coming from the one-step neighborhood.
+  refine Metric.tendsto_nhds.2 ?_
+  intro ε h_ε
+  have h_inv_small :
+      ∀ᶠ n in Filter.atTop,
+        dist (((optimalIndex b c p q σ n : ℝ))⁻¹) 0 < ε :=
+    Metric.tendsto_nhds.1 h_beta_inv ε h_ε
+  filter_upwards [h_within, h_beta_pos, h_inv_small] with n hn_within hn_beta_pos hn_inv_small
+  let β : ℝ := (optimalIndex b c p q σ n : ℝ)
+  let α : ℝ := (mV n : ℝ)
+  have hβ_nat_pos : 0 < optimalIndex b c p q σ n := Nat.cast_pos.mp hn_beta_pos
+  have hβ_one_le : 1 ≤ optimalIndex b c p q σ n := Nat.succ_le_of_lt hβ_nat_pos
+  have hβ_ne : β ≠ 0 := ne_of_gt hn_beta_pos
+  have hα_upper : α ≤ β := by
+    dsimp [α, β]
+    exact_mod_cast hn_within.2
+  have hα_lower : β - 1 ≤ α := by
+    have hcast : ((optimalIndex b c p q σ n - 1 : ℕ) : ℝ) ≤ α := by
+      dsimp [α]
+      exact_mod_cast hn_within.1
+    simpa [α, β, Nat.cast_sub hβ_one_le] using hcast
+  have hratio_le_one : α / β ≤ 1 := by
+    have hdiv :
+        α / β ≤ β / β :=
+      div_le_div_of_nonneg_right hα_upper hn_beta_pos.le
+    simpa [β, hn_beta_pos.ne'] using hdiv
+  have hratio_ge : 1 - β⁻¹ ≤ α / β := by
+    have hdiv :
+        (β - 1) / β ≤ α / β :=
+      div_le_div_of_nonneg_right hα_lower hn_beta_pos.le
+    have hrewrite : (β - 1) / β = 1 - β⁻¹ := by
+      calc
+        (β - 1) / β = β / β - 1 / β := by ring
+        _ = 1 - β⁻¹ := by simp [hβ_ne]
+    simpa [hrewrite] using hdiv
+  have hdist_nonneg : 0 ≤ 1 - α / β := by
+    linarith
+  have hdist_le : dist (α / β) 1 ≤ β⁻¹ := by
+    have hmain : 1 - α / β ≤ β⁻¹ := by
+      linarith
+    rw [Real.dist_eq, abs_sub_comm, abs_of_nonneg hdist_nonneg]
+    exact hmain
+  have hβ_inv_lt : β⁻¹ < ε := by
+    simpa [Real.dist_eq, abs_of_nonneg (inv_nonneg.mpr hn_beta_pos.le), β] using hn_inv_small
+  exact lt_of_le_of_lt hdist_le hβ_inv_lt
+
+/-- A family trapped eventually between the benchmark
+and every fixed sub-benchmark multiple is asymptotically equivalent to the
+benchmark itself. -/
+lemma isEquivalent_optimalIndexCast_of_scaledBounds
+    (b c p q σ : ℝ)
+    (mV : ℕ → ℕ)
+    (h_b : 0 < b)
+    (h_c : 0 < c)
+    (h_p : 1 < p)
+    (h_q : 1 < q)
+    (h_σ : 0 < σ)
+    (h_upper :
+      ∀ᶠ n in Filter.atTop, (mV n : ℝ) ≤ (optimalIndex b c p q σ n : ℝ))
+    (h_lower :
+      ∀ δ : ℝ, 0 < δ → δ < 1 →
+        ∀ᶠ n in Filter.atTop,
+          (1 - δ) * (optimalIndex b c p q σ n : ℝ) ≤ (mV n : ℝ)) :
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun n ↦ (mV n : ℝ))
+      (fun n ↦ (optimalIndex b c p q σ n : ℝ)) := by
+  have h_beta_pos :
+      ∀ᶠ n in Filter.atTop, 0 < (optimalIndex b c p q σ n : ℝ) :=
+    optimalIndexCast_eventually_pos b c p q σ h_b h_c h_p h_q h_σ
+  have h_beta_ne :
+      ∀ᶠ n in Filter.atTop, (optimalIndex b c p q σ n : ℝ) ≠ 0 :=
+    h_beta_pos.mono fun _ hn ↦ ne_of_gt hn
+  rw [Asymptotics.isEquivalent_iff_tendsto_one h_beta_ne]
+  -- Once the lower control is multiplicative, the final
+  -- asymptotic-equivalence step is a direct ratio squeeze.
+  refine Metric.tendsto_nhds.2 ?_
+  intro ε h_ε
+  let δ : ℝ := min (ε / 2) (1 / 2 : ℝ)
+  have hδ_pos : 0 < δ := by
+    dsimp [δ]
+    exact lt_min (half_pos h_ε) (by norm_num)
+  have hδ_lt_one : δ < 1 := by
+    dsimp [δ]
+    exact lt_of_le_of_lt (min_le_right _ _) (by norm_num)
+  have hδ_lt_ε : δ < ε := by
+    have hhalf_lt : ε / 2 < ε := by
+      linarith
+    exact lt_of_le_of_lt (min_le_left _ _) hhalf_lt
+  have h_lowerδ :
+      ∀ᶠ n in Filter.atTop,
+        (1 - δ) * (optimalIndex b c p q σ n : ℝ) ≤ (mV n : ℝ) :=
+    h_lower δ hδ_pos hδ_lt_one
+  filter_upwards [h_upper, h_lowerδ, h_beta_pos] with n hn_upper hn_lower hn_beta_pos
+  let β : ℝ := (optimalIndex b c p q σ n : ℝ)
+  let α : ℝ := (mV n : ℝ)
+  have hβ_ne : β ≠ 0 := ne_of_gt hn_beta_pos
+  have hratio_le : α / β ≤ 1 := by
+    have hdiv : α / β ≤ β / β :=
+      div_le_div_of_nonneg_right hn_upper hn_beta_pos.le
+    simpa [α, β, hβ_ne] using hdiv
+  have hratio_ge : 1 - δ ≤ α / β := by
+    have hdiv :
+        ((1 - δ) * β) / β ≤ α / β :=
+      div_le_div_of_nonneg_right hn_lower hn_beta_pos.le
+    simpa [α, β, hβ_ne] using hdiv
+  have hdist_nonneg : 0 ≤ 1 - α / β := by
+    linarith
+  have hdist_le : dist (α / β) 1 ≤ δ := by
+    rw [Real.dist_eq, abs_sub_comm, abs_of_nonneg hdist_nonneg]
+    linarith
+  exact lt_of_le_of_lt hdist_le hδ_lt_ε
 
 end TsvdEstimation

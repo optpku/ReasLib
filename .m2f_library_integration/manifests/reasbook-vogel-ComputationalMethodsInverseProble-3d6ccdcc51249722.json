@@ -1,0 +1,486 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "7ebeb4680dbbab19e7bbf9acf23a8ce2c33f1f37daad9c010817fb41cb1f7ece",
+      "before_sha256": "151e4125e58d11aa07a6e163f9dec4444ebb37aeb8693eb0043bdd521d586385",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_30.lean"
+    },
+    {
+      "after_sha256": "eca8806caaa8fa629b87986320212814836488dd9c65fee971342bd3ceb83343",
+      "before_sha256": "5ea5a7ba51a64e4a9875c433fd5f7c6066cc249132abd4f15953c1b2139ab961",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean"
+    },
+    {
+      "after_sha256": "641885cc5ee45de5feee9a947b07c767851141804046926a799b6d2af9b2cbb8",
+      "before_sha256": "87e67aca968e0ca81d8cf7264a2831e99c8049388e6ac5fd9bfc7321c58aa001",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean"
+    },
+    {
+      "after_sha256": "67ed280096616a4f70d25ffa8118d9a474042e2b318675daf1a79f16508ee565",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/GcvAsymptotics.lean"
+    },
+    {
+      "after_sha256": "30e7cc2ae64a0253af7462db54e81fd9f9d2b41b5746146394b55a6dd275de95",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean"
+    },
+    {
+      "after_sha256": "1328bccd2b0802382676d5be7fe179569a7b91ea64a28d3ed9d8a467f0cbc227",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean"
+    },
+    {
+      "after_sha256": "ce94328918c7e1c0ad4e88e3326e6717e4900f69603aac4ab7b800e3dde3c13c",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean"
+    },
+    {
+      "after_sha256": "f9bd701b43c97073fb070f09090beeeaa4290eb9b0724fcdcdab226ec6c8ccc2",
+      "before_sha256": "bad4b61fcc6507a2052a8c778950609f9953bb7418ce01ec5ac3cecb5e56a828",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean"
+    },
+    {
+      "after_sha256": "9663f7e847077c3b669b8c33420928b1cb178c33386377a3f773b3ae60e7e683",
+      "before_sha256": "163159a4a2472967631f10602c50e55391c3271f8c94b2e9ff065dce92c24c76",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/OptimalFamily.lean"
+    },
+    {
+      "after_sha256": "8ff8ae623e8ff2dbaf055a5c0a9b701cb45eff56161659cdcc1d5ae7081bcb0a",
+      "before_sha256": "9c5fdb5ff29e4079b53ae1ce3ef7fd556cf76a806f9d62e61fd3625d66eb0758",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean"
+    },
+    {
+      "after_sha256": "c87388d1b14f08587420e257439993d8a8d9d0ec1e5665cb595fba6d27ef4f4e",
+      "before_sha256": "cc6652bad5564145c720cf67ac8c75daa64af48055d1821fb05c6903a28302c8",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Function/L2.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.IsOptimalFamilyEventually.eventually_admissible",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalFamily.lean",
+      "source_name": "TsvdEstimation.gcvOptimalFamily_eventuallyAdmissible"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.gcvAdmissibleIndexSet_eq_Icc_pred",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdEstimation.gcvAdmissibleIndexSet_eq_Icc_pred"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.commonOptimalIndex_isEquivalent"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexProfile_tendstoAtTop",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_tendstoAtTop_local"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexCast_tendstoAtTop",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndex_tendstoAtTop_local"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexCast_eventually_pos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndex_eventually_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexInv_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndexInv_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexProfile_div_dataSize_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_div_dataSize_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.eventually_two_mul_optimalIndex_lt",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndex_eventually_lt_halfDataSize"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexProfile_root_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_root_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.isEquivalent_optimalIndexCast_of_oneStep",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.withinOneStep_optimalIndex_isEquivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedResidualObjective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdEstimation.expectedResidualObjective"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedObjective_eq_residual_div_traceGapSq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdEstimation.expectedObjective_eq_expectedResidualObjective_div_traceGapSq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedObjective_eq_gapResidualQuotient",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdEstimation.gcvExpectedObjective_eq_gapResidualQuotient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.tsvdReconstructionStep_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.tsvdReconstructionStep_apply_local"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.inner_omittedMode_forwardReconstruction_eq_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.inner_omittedMode_forwardReconstruction_eq_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.stepMode_forwardImage_eq"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.currentResidual_stepModeCoeff_eq_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.previousResidual_stepModeCoeff_eq_negData"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.backwardResidualStep_pointwise",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.backwardResidualStep_pointwise"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedResidualObjective_nonneg",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "source_name": "TsvdEstimation.expectedResidualObjective_nonneg"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedResidualObjective_backwardStep_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.expectedResidualObjective_backwardStep_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedResidualObjective_telescope_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.expectedResidualObjective_telescope_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedResidualObjective_telescope_lowerBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.expectedResidualObjective_telescope_lowerBound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.expectedResidualObjective_noiseWindow_lowerBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.expectedResidualObjective_noiseWindow_lowerBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.le_benchmark_of_stepExpr_nonpos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.stepExprNonpos_implies_benchmarkUpper_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.benchmark_le_of_stepExpr_nonneg",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.stepExprNonneg_implies_benchmarkLower_local"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.successorResidualControl_of_forwardComparison",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.gcvForwardComparison_implies_successorResidualControl"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.gcvBackwardComparison_implies_stepExprNonpos"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.le_benchmark_of_backwardComparison",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.gcvBackwardComparison_implies_benchmarkUpper"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.minimizer_le_optimalIndex",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.gcvMinimizer_le_optimalIndex"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndex_le_succ_of_benchmark_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndex_le_succ_of_benchmarkLower"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.IsOptimalFamilyEventually.eventually_le_optimalIndex",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.gcvOptimalFamily_eventually_le_optimalIndex"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.isEquivalent_optimalIndexCast_of_scaledBounds",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.scaledOptimalIndexBounds_isEquivalent"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.scaledSubbenchmark_gapCount_pos"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.scaledSubbenchmark_gapControl"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalIndexProfile_lt_succ",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_lt_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.signalScale_le_noiseScale_of_optimalIndex_lt",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndex_tailSignalUpperBound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.noiseScale_le_signalScale_of_le_optimalIndex",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndex_initialSignalLowerBound"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.gcvSubbenchmark_residualGapLowerBound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.residualGap_lowerBound_of_le_optimalIndex",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.subbenchmarkResidualGapLowerBound"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.optimalIndex_residualGapNoiseLowerBound"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.benchmarkObjectiveUpperImpossible_of_noiseWindow"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.leftScaledComparisonIndex",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparisonIndex"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.leftScaledComparisonIndex_lt",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparisonIndex_lt"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.lt_leftScaledComparisonIndex_of_scaledUpperBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.lt_leftScaledComparisonIndex_of_scaledUpperBound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.leftScaledComparisonIndex_eventually_mem_and_between",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparisonIndex_eventually_mem_and_between"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparison_stepGainLowerBound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.leftScaledComparison_residualGapLowerBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparison_residualGapLowerBoundSharp"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.strictComparison_of_gapResidualBounds",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.strictGcvComparison_of_gapResidualBounds"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.residualToDataSize_eq_noiseWindow_addSignalTail",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.residualToDataSize_eq_noiseWindow_addSignalTail"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.optimalIndex_residual_upperBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "source_name": "TsvdEstimation.optimalIndex_residualUpperEnvelope_toFullIndex"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparisonIndex_betaGapDominated_eventually"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparison_initialTailUpperBound_eventually"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.MemLp.false_of_constant_pos_orthonormal_secondMoment",
+      "owner_file": "ReasLib/MeasureTheory/Function/L2.lean",
+      "source_name": "TsvdEstimation.constantModeVariance_contradiction"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparisonIndex_residualUpperEnvelopeSharp"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.leftScaledComparison_residualUpperEnvelopeSharp"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.eventually_exists_lt_of_residualUpperEnvelope",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.gcvObjective_leftScaledComparison_eventually_lt_of_upperEnvelope"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.eventually_exists_lt_of_le_scaledOptimalIndex",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.gcvObjective_leftScaledComparison_eventually_lt"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.IsOptimalFamilyEventually.eventually_scaledOptimalIndex_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "source_name": "TsvdEstimation.gcvOptimalFamily_eventually_ge_scaledOptimalIndex"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.IsOptimalFamilyEventually.isEquivalent_profile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvAsymptotics.lean",
+      "source_name": "TsvdEstimation.gcvOptimalFamily_ratio_tendsto_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": null,
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvAsymptotics.lean",
+      "source_name": "TsvdEstimation.estimationOptimalFamily_eventually_optimalIndexWindow_andInterior"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.optimalIndex_eventually_mem_gcvAdmissible",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "source_name": "TsvdEstimation.optimalIndex_eventually_mem_gcvAdmissible"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.IsOptimalFamilyEventually.isEquivalent_estimationOptimalFamily",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvAsymptotics.lean",
+      "source_name": "TsvdEstimation.gcvOptimalFamily_isEquivalent_estimationOptimalFamily"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdGcv.IsOptimalFamilyEventually.isAsymptoticallyOptimal",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/GcvAsymptotics.lean",
+      "source_name": "TsvdEstimation.isAsymptoticallyOptimal_of_gcvOptimalFamily"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_30",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "7ebeb4680dbbab19e7bbf9acf23a8ce2c33f1f37daad9c010817fb41cb1f7ece",
+  "source_digest_before": "151e4125e58d11aa07a6e163f9dec4444ebb37aeb8693eb0043bdd521d586385",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_30.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_30.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/GcvAsymptotics.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/GcvComparison.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/GcvLowerBound.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/GcvResidual.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Objective.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/OptimalFamily.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "ReasLib/MeasureTheory/Function/L2.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -26,6 +26,8 @@ public section
 
 namespace TsvdGcv
 
+open scoped TsvdEstimation.Notation
+
 universe u v w
 
 section
@@ -112,6 +114,18 @@ theorem IsOptimalFamilyEventually.of_forall
       gcvAdmissibleIndexSet
       mV).1 h_opt
   exact Filter.Eventually.of_forall fun n ↦ ⟨h_mem n, h_opt' n⟩
+
+
+/-- An eventually GCV-optimal cutoff family eventually lies in the TSVD admissible
+set and satisfies the denominator condition `mV n < n`. -/
+theorem IsOptimalFamilyEventually.eventually_admissible
+    {μ : MeasureTheory.Measure Ω}
+    {K : ℕ → H →L[ℝ] F}
+    {Rtsvd : ℕ → ℕ → F →L[ℝ] H}
+    {fTrue : H} {η : ℕ → Ω → F} {mV : ℕ → ℕ}
+    (h : IsOptimalFamilyEventually μ K Rtsvd fTrue η mV) :
+    ∀ᶠ n in Filter.atTop, mV n ∈ 𝒵(n) ∧ mV n < n :=
+  h.eventually_mem.mono fun n hn ↦ (mem_gcvAdmissibleIndexSet_iff n (mV n)).mp hn
 
 end
 
