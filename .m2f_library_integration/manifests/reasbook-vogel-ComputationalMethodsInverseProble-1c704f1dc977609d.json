@@ -1,0 +1,81 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "1174561efc6f3bcea3f247461d58a6d13f302973f45e8391d3733bd347d3e010",
+      "before_sha256": "36ce6b0a4e6b0143c8c20bd337e762d9c81744c0dbdd400f976e6e3b9abe7b95",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Example_2_36.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "halfScaledId_inner_eq_half_normSq",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean",
+      "source_name": "halfScaledId_inner_eq_half_normSq"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "normSq_add_smul_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.hasFDerivAt_tikhonovFunctional_half_id",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean",
+      "source_name": "tikhonovFunctional_hasFDerivAt"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "operatorForm_inner_eq_directional"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "operatorFunctional_eq_toDual_operatorForm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.tikhonovFunctional_half_id_line_expansion",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean",
+      "source_name": "tikhonovFunctional_lineExpansion"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.hasDerivAt_tikhonovFunctional_half_id_line_zero",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean",
+      "source_name": "tikhonovFunctional_hasDerivAtLineAtZero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.gradient_tikhonovFunctional_half_id",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean",
+      "source_name": "tikhonovFunctional_gradient_eq_operatorForm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.fderiv_tikhonovFunctional_half_id",
+      "owner_file": "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean",
+      "source_name": "tikhonovFunctional_fderiv_eq_toDual_operatorForm"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Example_2_36",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "1174561efc6f3bcea3f247461d58a6d13f302973f45e8391d3733bd347d3e010",
+  "source_digest_before": "36ce6b0a4e6b0143c8c20bd337e762d9c81744c0dbdd400f976e6e3b9abe7b95",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Example_2_36.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Example_2_36.lean",
+      "ReasLib/Optimization/Applications/Tikhonov/Calculus.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
