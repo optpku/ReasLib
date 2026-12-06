@@ -6,81 +6,67 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_16.LeastSquares
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_16.MinimumNorm
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-public import Mathlib.Order.Filter.Extr
+public import ReasLib.Analysis.InnerProductSpace.LeastSquares
 
-public section
+/-!
+# Least-squares and minimum-norm solutions
 
-noncomputable section
+Least-squares solutions minimize the residual norm and form an affine translate of the kernel
+through any chosen solution. A minimum-norm least-squares solution minimizes the norm among
+the points of that translate.
+-/
 
 universe u v w
 
-namespace ContinuousLinearMap
-
-variable {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w}
-
-
-
 /- Definition 2.16 (1). Least-squares solutions of `K f = g` are represented by the canonical
 predicate `ContinuousLinearMap.IsLeastSquaresSolution`. -/
-#check ContinuousLinearMap.IsLeastSquaresSolution
+#check (@_root_.ContinuousLinearMap.IsLeastSquaresSolution :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [NormedField 𝕜]
+    [NormedAddCommGroup H₁] [NormedSpace 𝕜 H₁]
+    [NormedAddCommGroup H₂] [NormedSpace 𝕜 H₂],
+    (H₁ →L[𝕜] H₂) → H₂ → H₁ → Prop)
 
 /- Definition 2.16 (2). If `f_ls` is a least-squares solution, then all least-squares solutions
 are exactly the points of `AffineSubspace.mk' f_ls K.ker`. -/
-#check ContinuousLinearMap.isLeastSquaresSolution_iff_mem_affineSubspace
+#check (@_root_.ContinuousLinearMap.isLeastSquaresSolution_iff_mem_affineSubspace :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [RCLike 𝕜]
+    [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂]
+    (K : H₁ →L[𝕜] H₂) (g : H₂) {f_ls f : H₁},
+    K.IsLeastSquaresSolution g f_ls →
+      (K.IsLeastSquaresSolution g f ↔ f ∈ AffineSubspace.mk' f_ls K.ker))
 
 /- Definition 2.16 (3). The least-squares minimum-norm notion is represented by the existing
 predicate `ContinuousLinearMap.IsLeastSquaresMinimumNormSolution`. -/
-#check ContinuousLinearMap.IsLeastSquaresMinimumNormSolution
+#check (@_root_.ContinuousLinearMap.IsLeastSquaresMinimumNormSolution :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [NormedField 𝕜]
+    [NormedAddCommGroup H₁] [NormedSpace 𝕜 H₁]
+    [NormedAddCommGroup H₂] [NormedSpace 𝕜 H₂],
+    (K : H₁ →L[𝕜] H₂) → (g : H₂) → (f : H₁) → Prop)
 
-variable [RCLike 𝕜]
-variable [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [CompleteSpace H₁]
-variable [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [CompleteSpace H₂]
-
-/-- Definition 2.16 (4). For a chosen least-squares solution `f_ls`, a vector `f` is a
+/- vogel | Chap02.Definition_2_16 | ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_16
+Definition 2.16 (4). For a chosen least-squares solution `f_ls`, a vector `f` is a
 least-squares minimum-norm solution of `K f = g` exactly when it is a least-squares solution and
 its norm is minimal on `AffineSubspace.mk' f_ls K.ker`, expressed by `IsMinOn`. -/
-theorem isLeastSquaresMinimumNormSolution_iff_isMinOn_norm_affineSubspace
+#check (@_root_.ContinuousLinearMap.isLeastSquaresMinimumNormSolution_iff_isMinOn_norm_affineSubspace :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [RCLike 𝕜]
+    [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [CompleteSpace H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [CompleteSpace H₂]
     (K : H₁ →L[𝕜] H₂) (g : H₂) {f_ls f : H₁}
-    (hls : K.IsLeastSquaresSolution g f_ls) :
+    (hls : K.IsLeastSquaresSolution g f_ls),
     K.IsLeastSquaresMinimumNormSolution g f ↔
       K.IsLeastSquaresSolution g f ∧
-        IsMinOn (fun h : H₁ ↦ ‖h‖) (AffineSubspace.mk' f_ls K.ker) f := by
-  let _ : CompleteSpace H₁ := inferInstance
-  let _ : CompleteSpace H₂ := inferInstance
-  -- Rewrite the bundled minimum-norm predicate into its least-squares and pointwise norm parts.
-  rw [K.isLeastSquaresMinimumNormSolution_iff]
-  have hmemiff (h : H₁) :
-      K.IsLeastSquaresSolution g h ↔ h ∈ AffineSubspace.mk' f_ls K.ker :=
-    K.isLeastSquaresSolution_iff_mem_affineSubspace (g := g) (f_ls := f_ls) (f := h) hls
-  constructor
-  · rintro ⟨hf, hnorm⟩
-    refine ⟨hf, ?_⟩
-    -- Restrict the global norm comparison to the affine subspace of least-squares solutions.
-    rw [isMinOn_iff]
-    intro h hh
-    exact hnorm h ((hmemiff h).mpr hh)
-  · rintro ⟨hf, hmin⟩
-    refine ⟨hf, ?_⟩
-    -- Move each least-squares competitor into the affine subspace and apply minimality there.
-    rw [isMinOn_iff] at hmin
-    intro h hh
-    exact hmin h ((hmemiff h).mp hh)
+        IsMinOn (fun h : H₁ ↦ ‖h‖) (AffineSubspace.mk' f_ls K.ker) f)
 
-/-- Companion form of Definition 2.16 (4) unpacking
+/- Companion form of Definition 2.16 (4) unpacking
 `ContinuousLinearMap.isLeastSquaresMinimumNormSolution_iff_isMinOn_norm_affineSubspace`
 through `isMinOn_iff`. -/
-theorem isLeastSquaresMinimumNormSolution_iff_norm_le_on_affineSubspace
+#check (@_root_.ContinuousLinearMap.isLeastSquaresMinimumNormSolution_iff_norm_le_on_affineSubspace :
+  ∀ {𝕜 : Type u} {H₁ : Type v} {H₂ : Type w} [RCLike 𝕜]
+    [NormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁] [CompleteSpace H₁]
+    [NormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂] [CompleteSpace H₂]
     (K : H₁ →L[𝕜] H₂) (g : H₂) {f_ls f : H₁}
-    (hls : K.IsLeastSquaresSolution g f_ls) :
+    (hls : K.IsLeastSquaresSolution g f_ls),
     K.IsLeastSquaresMinimumNormSolution g f ↔
       K.IsLeastSquaresSolution g f ∧
-        ∀ h ∈ AffineSubspace.mk' f_ls K.ker, ‖f‖ ≤ ‖h‖ := by
-  simpa [isMinOn_iff] using
-    K.isLeastSquaresMinimumNormSolution_iff_isMinOn_norm_affineSubspace g hls
-
-end ContinuousLinearMap
+        ∀ h ∈ AffineSubspace.mk' f_ls K.ker, ‖f‖ ≤ ‖h‖)
