@@ -9,6 +9,7 @@ module
 public import Mathlib.Algebra.Order.Floor.Semifield
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Real.Basic
+public import ReasLib.Analysis.InverseProblems.TSVD.ErrorBenchmark
 
 /-!
 # Power-law benchmarks for truncated singular value decomposition
@@ -89,18 +90,6 @@ natural-valued truncation index. -/
 theorem optimalFilterParameter_def (b c p q σ : ℝ) (n : ℕ) :
     optimalFilterParameter b c p q σ n =
       c * ((TsvdEstimation.optimalIndex b c p q σ n : ℝ) ^ (-p)) := by
-  rfl
-
-/-- The explicit asymptotic coefficient in the TSVD expected squared estimation-error benchmark,
-as a function of the real parameters `b`, `c`, `p`, and `q`. -/
-@[expose] def optimalErrorConstant (b c p q : ℝ) : ℝ :=
-  ((p + q) / ((p + 1) * (q - 1))) * ((b ^ (p + 1) / c ^ (q - 1)) ^ (1 / (p + q)))
-
-/-- The closed form for the TSVD benchmark error coefficient for all real parameters. -/
-theorem optimalErrorConstant_def (b c p q : ℝ) :
-    optimalErrorConstant b c p q =
-      ((p + q) / ((p + 1) * (q - 1))) *
-        ((b ^ (p + 1) / c ^ (q - 1)) ^ (1 / (p + q))) :=
   rfl
 
 end TsvdEstimation
