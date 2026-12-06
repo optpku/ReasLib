@@ -1,0 +1,117 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "24532297028fd9991fbe230dc87db5066668b4661baf51e4aafe0fe70cf02057",
+      "before_sha256": "74ab9cb8039c520abb105fb5b7d098317840881e7ce7dc7865d299c28c2b9015",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree40_41.lean"
+    },
+    {
+      "after_sha256": "de67a882ea1fea4b6fd6f1cb969541485ae1da8afa2ed11a83a6bf69ada69790",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.M_forty",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.M_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.M_fortyOne",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.M_hi"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.A_forty",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.A_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.A_fortyOne",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.A_hi"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.c_forty",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.c_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.c_forty_nonneg",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.c_lo_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.momentScale40",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.Lc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.momentCoeffBase40",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.betac"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.momentRowBase40",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.tauc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.momentNumerator40",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.Nmomc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.horner_momentNumerator40",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.pev_Nmomc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.integral_moment40",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.integral_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.residual40_41_pos",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.P_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.finite_range_40_41",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B40_41.finite_range"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Degree40_41",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "24532297028fd9991fbe230dc87db5066668b4661baf51e4aafe0fe70cf02057",
+  "source_digest_before": "74ab9cb8039c520abb105fb5b7d098317840881e7ce7dc7865d299c28c2b9015",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree40_41.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree40_41.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PackedDegreeBounds.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
