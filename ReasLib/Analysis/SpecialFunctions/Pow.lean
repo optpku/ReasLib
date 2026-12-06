@@ -1,10 +1,12 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 The natural absolute-power derivative proofs are released under the MIT license
 as described in LICENSES/LeanRLTheory.LICENSE.
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
-Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren, Shangtong Zhang, LeanRLTheory
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren, Shangtong Zhang, LeanRLTheory,
+  Terence Tao, sendov
 -/
 
 module
@@ -53,6 +55,12 @@ public section
 open scoped Topology
 
 open Filter
+
+/-- For a positive real base `x`, a real exponent `s`, and a natural exponent `m`,
+the real power `x ^ (s + (m : ℝ))` splits as `x ^ s * x ^ m`. -/
+lemma Real.rpow_add_natCast_of_pos {x : ℝ} (hx : 0 < x) (s : ℝ) (m : ℕ) :
+    x ^ (s + (m : ℝ)) = x ^ s * x ^ m := by
+  rw [Real.rpow_add hx, Real.rpow_natCast]
 
 /-- For `0 < p < 2`, the quotient `δ / √(δ ^ p)` tends to zero as `δ` tends
 to zero from above. -/

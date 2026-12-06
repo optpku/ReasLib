@@ -8,6 +8,7 @@ ReasBook module-path adaptation: Chengliang Tan.
 module
 
 public import ReasLib.Analysis.Complex.Polynomial.Sendov.Classical.Defs
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -106,6 +107,16 @@ lemma c_pos_of_le_half_M (hn : 2 ≤ n) (hα : 0 ≤ α) (hhalf : α ≤ M n / 2
     linarith
   simp only [c]
   linarith
+
+/-- For every degree `n` and parameter `α`, the integrand `t ↦ t ^ 3 * Q n α t ^ e`
+is continuous on ℝ when `e` is nonnegative, hence interval integrable. -/
+lemma continuous_rpow_integrand (n : ℕ) (α : ℝ) {e : ℝ} (he : 0 ≤ e) :
+    Continuous fun t : ℝ => t ^ 3 * Q n α t ^ e := by
+  have hQ : Continuous fun t : ℝ => Q n α t := by
+    simp only [Q]
+    fun_prop
+  have h3 : Continuous fun t : ℝ => t ^ 3 := by fun_prop
+  exact h3.mul ((Real.continuous_rpow_const he).comp hQ)
 
 /-- For `2 ≤ n` and `0 ≤ α`, an upper bound `J` on the interval integral
 in `R n α` gives the corresponding upper bound on `R n α` by multiplication with
