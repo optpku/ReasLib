@@ -1,0 +1,107 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "4b7471b11da14db9dad5dee51318ddd7a28faaeb4323adc3fc83c6449cc77052",
+      "before_sha256": "3224c87b4a8172de48ee0945cbe2af618d5d7934ecafc7e5536201ae58e83004",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/RateCalculus.lean"
+    },
+    {
+      "after_sha256": "f73be9291eaa4bdd9093df598e6deab297b607b12d8b97d10fb20561937ca553",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Asymptotics/PowerLog.lean"
+    },
+    {
+      "after_sha256": "95575707756b060d86d798ace01dc464933b573134fa348ac718cf4a26a07f5a",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Asymptotics/Ratio.lean"
+    },
+    {
+      "after_sha256": "b3c56ee0fb41da2526d1d3bb60d52915d27b7207ba5c95333df8537e690222d3",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/Tikhonov/Balance.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Asymptotics.isEquivalent_const_mul_of_div_tendsto",
+      "owner_file": "ReasLib/Analysis/Asymptotics/Ratio.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.equivalent_const_mul_of_div_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "Asymptotics.IsEquivalent.of_rpow_const_mul",
+      "owner_file": "ReasLib/Analysis/Asymptotics/PowerLog.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.power_equivalence"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.rate_of_balance",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Balance.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.rate_of_balance"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.logPower",
+      "owner_file": "ReasLib/Analysis/Asymptotics/PowerLog.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.logPower"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.logPower_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/Asymptotics/PowerLog.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.logPower_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.log_inv_logPower_equivalent",
+      "owner_file": "ReasLib/Analysis/Asymptotics/PowerLog.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.log_inv_logPower_equivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "Asymptotics.IsEquivalent.of_logPower",
+      "owner_file": "ReasLib/Analysis/Asymptotics/PowerLog.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.logPower_inverse_equivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.critical_rate_of_balance",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Balance.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.critical_rate_of_balance"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.risk_normalized_tendsto",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Balance.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.risk_normalized_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.bias_ratio_of_scaled_limits",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Balance.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.bias_ratio_of_scaled_limits"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_21.RateCalculus",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "4b7471b11da14db9dad5dee51318ddd7a28faaeb4323adc3fc83c6449cc77052",
+  "source_digest_before": "3224c87b4a8172de48ee0945cbe2af618d5d7934ecafc7e5536201ae58e83004",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/RateCalculus.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/RateCalculus.lean",
+      "ReasLib/Analysis/Asymptotics/PowerLog.lean",
+      "ReasLib/Analysis/Asymptotics/Ratio.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/Balance.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
