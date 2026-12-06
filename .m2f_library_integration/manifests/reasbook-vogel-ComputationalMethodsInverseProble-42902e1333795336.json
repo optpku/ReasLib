@@ -1,0 +1,106 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "ac9675eedb722decb6e007d2a5f55cffec114d5385685b395c2c9df0b82aaf5c",
+      "before_sha256": "6268e5b9b14c0c539586ef0bf45b4964aa936343b262c8232b9249c22c8834fa",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Exercise_5_19.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Chebyshev.degree_mul_T_lt_two_mul",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "chebyshevProduct_degree_lt_two_mul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Chebyshev.sum_eval_T_zero_gauss",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "oddGridChebyshevModeSum_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Complex.exp_int_mul_pi_div_ne_one_of_not_dvd",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "oddGridExpSubOne_ne_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Complex.sum_range_exp_gauss_eq",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "oddGridExpSum_closedForm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Real.sum_range_two_mul_cos_gauss_eq_zero",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "oddGridCosDoubleModeSum_range_eq_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Real.sum_fin_two_mul_cos_gauss_eq_zero",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "oddGridCosDoubleModeSum_eq_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Chebyshev.sum_eval_T_gauss_eq_zero_of_not_dvd",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "oddGridChebyshevModeSum_eq_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Chebyshev.sum_eval_T_mul_eval_T_gauss",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "chebyshevGaussInner_evalT"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Real.sum_cos_mul_cos_gauss",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean",
+      "source_name": "chebyshevGaussInner_cos"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "cosineMatrix_angle_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.normalizedCosine_transpose_mul_self_apply",
+      "owner_file": "ReasLib/Analysis/Fourier/CosineMatrix.lean",
+      "source_name": "cosineMatrix_transpose_mul_self_entry"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.normalizedCosine_mem_orthogonalGroup",
+      "owner_file": "ReasLib/Analysis/Fourier/CosineMatrix.lean",
+      "source_name": "cosineMatrix_mem_orthogonalGroup"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.normalizedCosine_mem_orthogonalGroup",
+      "owner_file": "ReasLib/Analysis/Fourier/CosineMatrix.lean",
+      "source_name": "cosineMatrix_mem_unitaryGroup"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_19",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "ac9675eedb722decb6e007d2a5f55cffec114d5385685b395c2c9df0b82aaf5c",
+  "source_digest_before": "6268e5b9b14c0c539586ef0bf45b4964aa936343b262c8232b9249c22c8834fa",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Exercise_5_19.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Exercise_5_19.lean",
+      "ReasLib/Analysis/Fourier/CosineMatrix.lean",
+      "ReasLib/Analysis/SpecialFunctions/ChebyshevGauss.lean"
+    ],
+    "static_gates": "passed"
+  }
+}
