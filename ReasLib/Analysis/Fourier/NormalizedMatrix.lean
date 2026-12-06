@@ -16,6 +16,8 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 
 The negative-phase cyclic Fourier root defines a spectrum of powers and a Fourier matrix
 on `Fin n` with entries scaled by `1 / √n`. For nonzero `n` this matrix is unitary.
+Its Fourier-diagonal projection retains the diagonal in normalized Fourier coordinates
+and conjugates back to the original coordinates.
 -/
 
 public section
@@ -43,6 +45,21 @@ theorem cyclicFourierRoot_eq_stdAddChar (n : ℕ) [NeZero n] :
 the negative-sign root `w = exp (-2πi/n)`. -/
 @[expose] def normalizedFourier (n : ℕ) [NeZero n] : Matrix (Fin n) (Fin n) ℂ :=
   fun i j ↦ Matrix.cyclicFourierRoot n ^ ((i : ℕ) * (j : ℕ)) / Real.sqrt n
+
+/-- The Fourier-diagonal projection of `A` conjugates into the normalized Fourier basis,
+discards the off-diagonal entries, and conjugates back to the original coordinates. -/
+@[expose] def fourierDiagonalProjection {n : ℕ} [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) :
+    Matrix (Fin n) (Fin n) ℂ :=
+  (normalizedFourier n)ᴴ * diagonal (((normalizedFourier n) * A * (normalizedFourier n)ᴴ).diag) *
+    normalizedFourier n
+
+/-- For the normalized Fourier matrix `F`, the Fourier-diagonal projection is
+`Fᴴ * diagonal ((F * A * Fᴴ).diag) * F`. -/
+theorem fourierDiagonalProjection_def {n : ℕ} [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) :
+    fourierDiagonalProjection A =
+      (normalizedFourier n)ᴴ * diagonal (((normalizedFourier n) * A * (normalizedFourier n)ᴴ).diag) *
+        normalizedFourier n :=
+  rfl
 
 /-- The exponential formula `w = exp (-Complex.I * 2 * Real.pi / n)` for `Matrix.cyclicFourierRoot`. -/
 theorem cyclicFourierRoot_eq_exp (n : ℕ) [NeZero n] :

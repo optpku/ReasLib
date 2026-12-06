@@ -26,8 +26,8 @@ transpose gives the normalized inverse and its action preserves Euclidean inner
 products and norms. The unnormalized transform moves the normalization to the
 inverse, which has the positive phase and a factor of `1 / n`.
 
-`fourierDiagonalProjection` retains the diagonal in Fourier coordinates and
-transforms back. The two-dimensional transforms act on rectangular arrays by
+The Fourier-coordinate law describes the diagonal retained by
+`fourierDiagonalProjection`. The two-dimensional transforms act on rectangular arrays by
 Fourier matrices on the two axes. On vectorized arrays the forward transform is
 the Kronecker product of those matrices.
 
@@ -70,21 +70,6 @@ theorem normalizedFourier_col_one (n : ℕ) [NeZero n] :
           simp only [col_apply, normalizedFourier_apply, hone, mul_one, Pi.smul_apply,
             smul_eq_mul, cyclicFourierSpectrum_apply, div_eq_mul_inv, one_mul]
           exact mul_comm _ _
-
-/-- The Fourier-diagonal projection of `A` conjugates into the normalized Fourier basis,
-discards the off-diagonal entries, and conjugates back to the original coordinates. -/
-@[expose] def fourierDiagonalProjection {n : ℕ} [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) :
-    Matrix (Fin n) (Fin n) ℂ :=
-  (normalizedFourier n)ᴴ * diagonal (((normalizedFourier n) * A * (normalizedFourier n)ᴴ).diag) *
-    normalizedFourier n
-
-/-- For the normalized Fourier matrix `F`, the Fourier-diagonal projection is
-`Fᴴ * diagonal ((F * A * Fᴴ).diag) * F`. -/
-theorem fourierDiagonalProjection_def {n : ℕ} [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) :
-    fourierDiagonalProjection A =
-      (normalizedFourier n)ᴴ * diagonal (((normalizedFourier n) * A * (normalizedFourier n)ᴴ).diag) *
-        normalizedFourier n :=
-  rfl
 
 /-- The unnormalized discrete Fourier transform of nonzero length `n` is the normalized
 complex-linear transform scaled by `√n`. -/
