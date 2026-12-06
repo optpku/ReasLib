@@ -6,41 +6,40 @@ Project-level attribution: optpku/ReasBook@f40e785158f79d8f0e645890825b840af912e
 
 module
 
-public import ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_11
+public import ReasLib.Optimization.Algorithms.Newton.LocalConvergence
 
-public section
+/-!
+# Newton's quadratic error estimate
 
-noncomputable section
+This exercise records the bound on the Newton error at every step under the
+hypotheses of local convergence.
+-/
+
+open scoped Gradient
 
 namespace Newton
 
 universe u
 
-variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-
-/-- Exercise 3.8. Under the setup of Theorem 3.11, the derived quadratic estimate
-`(3.19)` is
-`‖f (v + 1) - fStar‖ ≤ cStar J fStar γ * ‖f v - fStar‖ ^ 2`. The intermediate
-equality `(3.20)` belongs to the proof-level derivation of this estimate rather
-than to the public statement surface. This source-facing exercise entry is the
-estimate component of the canonical Chapter 3 theorem
-`Newton.newtonConvergesWithQuadraticEstimate`. -/
-theorem quadraticEstimate_of_sourceHypotheses
+/- vogel | Chap03.Exercise_3_8 | ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Exercise_3_8
+Under the setup of Theorem 3.11, equation (3.19) bounds
+`‖f (v + 1) - fStar‖` by `c_* * ‖f v - fStar‖ ^ 2`, where the source coefficient
+`c_*` is `spectralConvergenceConstant J fStar γ`. The intermediate inequality
+(3.20) is part of the derivation of this bound. -/
+#check (_root_.Newton.iterate_quadratic_error_bound_of_stronglyPositiveHessian :
+  ∀ {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (J : H → ℝ) (f : ℕ → H) (fStar : H) {γ : NNReal}
-    (hSecondDerivative :
-      ∀ y ∈ Metric.ball fStar (1 / (2 * cStar J fStar γ)),
+    (_hSecondDerivative :
+      ∀ y ∈ Metric.ball fStar (1 / (2 * spectralConvergenceConstant J fStar γ)),
         HasFDerivAt J (fderiv ℝ J y) y ∧
           HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) y) y)
-    (hgrad : gradient J fStar = 0)
-    (hHess :
+    (_hgrad : gradient J fStar = 0)
+    (_hHess :
       ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
-    (hLip : LipschitzWith γ (hessian J))
-    (hNewton : IsIterateSequence J f)
-    (h0 : ‖f 0 - fStar‖ < 1 / (2 * cStar J fStar γ)) :
-    ∀ v : ℕ,
-      ‖f (v + 1) - fStar‖ ≤ cStar J fStar γ * ‖f v - fStar‖ ^ 2 := by
-  exact
-    (newtonConvergesWithQuadraticEstimate
-      J f fStar hSecondDerivative hgrad hHess hLip hNewton h0).2
+    (_hLip : LipschitzWith γ (hessian J))
+    (_hNewton : IsIterateSequence J f)
+    (_h0 : ‖f 0 - fStar‖ < 1 / (2 * spectralConvergenceConstant J fStar γ))
+    (v : ℕ),
+    ‖f (v + 1) - fStar‖ ≤ spectralConvergenceConstant J fStar γ * ‖f v - fStar‖ ^ 2)
 
 end Newton

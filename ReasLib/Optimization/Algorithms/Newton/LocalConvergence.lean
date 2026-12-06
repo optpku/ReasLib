@@ -411,6 +411,28 @@ theorem tendsto_and_quadratic_error_bound
     exact ⟨tendsto_of_quadratic_model J f fStar hSecondDerivative hModel hNewton hStart,
       iterate_quadratic_error_bound J f fStar hSecondDerivative hModel hNewton hStart⟩
 
+/-- Suppose `J` has first and second Fréchet derivatives throughout the open ball
+about `fStar` of radius `1 / (2 * spectralConvergenceConstant J fStar γ)`.
+If `fStar` is stationary, its Hessian is self-adjoint and strongly positive,
+and the Hessian is globally `γ`-Lipschitz, a Newton sequence starting strictly
+inside the ball satisfies the quadratic error bound at every step. The coefficient
+is `γ` divided by the Rayleigh infimum of the Hessian at `fStar`. -/
+theorem iterate_quadratic_error_bound_of_stronglyPositiveHessian
+    (J : H → ℝ) (f : ℕ → H) (fStar : H) {γ : NNReal}
+    (hSecondDerivative :
+      ∀ y ∈ Metric.ball fStar (1 / (2 * spectralConvergenceConstant J fStar γ)),
+        HasFDerivAt J (fderiv ℝ J y) y ∧
+          HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) y) y)
+    (hgrad : gradient J fStar = 0)
+    (hHess :
+      ContinuousLinearMap.SelfAdjointStronglyPositive (hessian J fStar))
+    (hLip : LipschitzWith γ (hessian J))
+    (hNewton : IsIterateSequence J f)
+    (h0 : ‖f 0 - fStar‖ < 1 / (2 * spectralConvergenceConstant J fStar γ)) :
+    ∀ v : ℕ,
+      ‖f (v + 1) - fStar‖ ≤ spectralConvergenceConstant J fStar γ * ‖f v - fStar‖ ^ 2 :=
+  (tendsto_and_quadratic_error_bound J f fStar hSecondDerivative hgrad hHess hLip hNewton h0).2
+
 end HilbertSpace
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
