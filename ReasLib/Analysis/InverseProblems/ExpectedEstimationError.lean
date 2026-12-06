@@ -7,7 +7,7 @@ Authors: Yifan Bai, Wanli Ma, Zichen Wang
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import ReasLib.Analysis.InverseProblems.RegularizationError
+public import ReasLib.Analysis.InverseProblems.EstimationError
 
 /-!
 # Expected squared estimation error
