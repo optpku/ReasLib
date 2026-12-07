@@ -224,10 +224,16 @@ lemma expectedResidualObjective_backwardStep_eq
       a ^ 2 = b * c * (m : ℝ) ^ (-(p + q)) := by
     have hFourier :
         (inner ℝ u fTrue) ^ 2 = b * (m : ℝ) ^ (-q) := by
-      simpa [u, j] using (h_fourierDecay n ⟨m, hm⟩)
+      have h := h_fourierDecay n ⟨m, hm⟩
+      have hseq := (S n).generalizedFourierCoefficientSequence_apply (h_length n) fTrue ⟨m, hm⟩
+      rw [hseq] at h
+      simpa only [u, j, PNat.natPred_eq_pred, Nat.pred_eq_sub_one, PNat.mk_coe] using h
     have hSingular :
         s ^ 2 = c * (m : ℝ) ^ (-p) := by
-      simpa [s, j] using (h_singularDecay n ⟨m, hm⟩)
+      have h := h_singularDecay n ⟨m, hm⟩
+      have hseq := (S n).singularValueSequence_apply (h_length n) ⟨m, hm⟩
+      rw [hseq] at h
+      simpa only [s, j, PNat.natPred_eq_pred, Nat.pred_eq_sub_one, PNat.mk_coe] using h
     have hm_real_pos : 0 < (m : ℝ) := by
       exact_mod_cast hm
     calc

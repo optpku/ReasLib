@@ -7,6 +7,7 @@ module
 
 public import ReasLib.Optimization.DFP.Polar.General.Recurrence
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.UniformRemainder
+import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-!
 # Local estimates for normalized polar cycles
@@ -418,7 +419,8 @@ theorem fderiv_scale_eq_zero_of_even {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {f : (ℝ × ℝ) → F}
     (hf : DifferentiableAt ℝ f 0) (heven : ∀ t : ℝ, f (-t, 0) = f (t, 0)) :
     fderiv ℝ f 0 (1, 0) = 0 := by
-  have hpath := (hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const 0 (0 : ℝ))
+  have hpath : HasDerivAt (fun t : ℝ ↦ (t, 0)) ((1, 0) : ℝ × ℝ) 0 :=
+    (hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) (0 : ℝ))
   have hderiv := hf.hasFDerivAt.comp_hasDerivAt (f := fun t : ℝ ↦ (t, 0)) 0 hpath
   have hzero : deriv (fun t : ℝ ↦ f (t, 0)) 0 = 0 :=
     Normalized.deriv_zero_of_even heven
@@ -636,8 +638,9 @@ theorem inverseIndexCoefficient_eq_of_hasDerivAt (p : Parameters)
       (fun z : (ℝ × ℝ × ℝ) × (ℝ × ℝ) ↦ (parameterMap p z.1 z.2).1) (x, 0))
     (hindex : HasDerivAt (fun v : ℝ ↦ (parameterMap p x (0, v)).1) d 0) :
     inverseIndexCoefficient p x = d := by
-  have hpath := (hasDerivAt_const 0 x).prodMk
-    ((hasDerivAt_const 0 (0 : ℝ)).prodMk (hasDerivAt_id (0 : ℝ)))
+  have hpath : HasDerivAt (fun v : ℝ ↦ (x, ((0, v) : ℝ × ℝ))) (0, (0, 1)) 0 :=
+    (hasDerivAt_const (0 : ℝ) x).prodMk
+      ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).prodMk (hasDerivAt_id (0 : ℝ)))
   have hderiv := hreg.hasFDerivAt.comp_hasDerivAt
     (f := fun v : ℝ ↦ (x, ((0, v) : ℝ × ℝ))) 0 hpath
   exact hderiv.unique hindex

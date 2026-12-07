@@ -382,7 +382,8 @@ private lemma subcriticalDifference_small_of_l1_small_endpoint
         MeasureTheory.eLpNorm w p (domainMeasure Ω) ^ p.toReal =
             MeasureTheory.eLpNorm (fun x ↦ ‖w x‖ ^ p.toReal) 1 (domainMeasure Ω) := by
               rw [MeasureTheory.eLpNorm_norm_rpow (f := fun x ↦ w x) (p := (1 : ENNReal))
-                hp_toReal_pos, ENNReal.ofReal_toReal hp_top, one_mul]
+                (MeasureTheory.Lp.aestronglyMeasurable (u - v).toL1) hp_toReal_pos,
+                ENNReal.ofReal_toReal hp_top, one_mul]
         _ ≤ ENNReal.ofReal (K ^ (p.toReal - 1)) *
               MeasureTheory.eLpNorm (fun x ↦ w x) 1 (domainMeasure Ω) :=
             eLpNorm_norm_rpow_one_le_of_ae_bound
@@ -518,10 +519,8 @@ private lemma subcriticalDifference_small_of_l1_small
         simpa [w] using MeasureTheory.Lp.memLp ((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))
       have hwq :
           MeasureTheory.MemLp w (criticalExponent d) (domainMeasure Ω) := by
-        refine ⟨?_, ?_⟩
-        · simpa [w] using
-            (MeasureTheory.Lp.memLp ((u - v).toL1 : MeasureTheory.Lp ℝ 1 (domainMeasure Ω))).aestronglyMeasurable
-        · exact lt_of_le_of_lt (hCball hu hv) ENNReal.ofReal_lt_top
+        rw [MeasureTheory.memLp_iff]
+        exact lt_of_le_of_lt (hCball hu hv) ENNReal.ofReal_lt_top
       rcases
           subcriticalDifference_dist_eq_eLpNorm
             (d := d) (Ω := Ω) (p := p) hd hΩ hp u v with

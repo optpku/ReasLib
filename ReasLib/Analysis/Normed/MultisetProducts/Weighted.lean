@@ -35,7 +35,7 @@ theorem norm_sumEraseProdWeighted_le {α R : Type*}
     have ht := ih (fun u hu => hg u (mem_cons_of_mem hu))
     rw [sumEraseProdWeighted_cons, map_cons, sumEraseProd_cons]
     refine (norm_add_le _ _).trans ?_
-    rw [norm_mul, norm_mul, norm_prod, map_map, Function.comp_def]
+    rw [norm_mul, norm_mul, Multiset.norm_prod_map]
     have hp : 0 ≤ (t.map (fun u => ‖f u‖)).prod :=
       Multiset.prod_nonneg (by
         intro r hr

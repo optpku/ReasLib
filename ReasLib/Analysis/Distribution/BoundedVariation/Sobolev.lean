@@ -179,7 +179,7 @@ theorem criticalClosedBall_exactBound
   rw [criticalExponent_eq_coe_conjExponent h1d]
   have h := MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one
     (μ := MeasureTheory.volume) (u := φ) hs1 hc hdq'
-  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm,
+  rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hdi.aestronglyMeasurable,
     ← MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm hdi] at h
   exact h
 
@@ -196,7 +196,7 @@ theorem criticalExponentEstimate
     MeasureTheory.MemLp u.toL1 (criticalExponent d) (domainMeasure Ω) := by
   -- Package the exact-exponent bound by placing `u` in the BV closed ball of radius `‖u‖`.
   rcases criticalClosedBall_exactBound (d := d) (Ω := Ω) h1d hΩ ‖u‖ with ⟨C, _, hC⟩
-  refine ⟨(MeasureTheory.Lp.memLp u.toL1).aestronglyMeasurable, ?_⟩
+  rw [MeasureTheory.memLp_iff]
   have hu_ball : u ∈ Metric.closedBall (0 : BV Ω) ‖u‖ := by
     -- The center is `0`, so closed-ball membership is exactly the tautological norm bound.
     simp [Metric.mem_closedBall, dist_zero_right]
@@ -225,7 +225,7 @@ private lemma smoothCompactSupport_endpointELpNormBound
     rw [hder]
     simpa only [e.enorm_map, enorm_one, mul_one] using
       (ContinuousLinearMap.le_opENorm (fderiv ℝ φ (e y)) (e 1))
-  rw [MeasureTheory.eLpNorm_exponent_top]
+  rw [MeasureTheory.eLpNorm_exponent_top hs.continuous.aestronglyMeasurable]
   apply MeasureTheory.eLpNormEssSup_le_of_ae_enorm_bound
   apply Filter.Eventually.of_forall
   intro x
@@ -272,7 +272,7 @@ theorem endpointClosedBall_aeBound
   refine ⟨C, hC, ?_⟩
   intro u hu
   have hb := hbound hu
-  rw [MeasureTheory.eLpNorm_exponent_top] at hb
+  rw [MeasureTheory.eLpNorm_exponent_top (MeasureTheory.Lp.aestronglyMeasurable u.toL1)] at hb
   filter_upwards [MeasureTheory.enorm_ae_le_eLpNormEssSup u.toL1 (domainMeasure Ω)] with x hx
   have hx' : ENNReal.ofReal ‖u.toL1 x‖ ≤ ENNReal.ofReal C := by
     simpa only [ofReal_norm] using hx.trans hb
