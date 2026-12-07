@@ -10,6 +10,7 @@ public import ReasLib.Analysis.Distribution.BoundedVariation.Embedding
 public import ReasLib.Analysis.Distribution.TotalVariation.BoundedSets
 public import ReasLib.MeasureTheory.Function.LpBidual
 
+import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.WeakDual
 import ReasLib.MeasureTheory.Function.LpPairing
 
@@ -48,7 +49,8 @@ lemma isClosed_weakImage_criticalLp_closedBall (h1d : 1 < d) (C : ℝ) :
     IsClosed
       (toWeakSpace ℝ (criticalLpSpace Ω (Nat.le_of_lt h1d)) ''
         Metric.closedBall (0 : criticalLpSpace Ω (Nat.le_of_lt h1d)) C) := by
-  have hconvex := convex_closedBall (0 : criticalLpSpace Ω (Nat.le_of_lt h1d)) C
+  have hconvex : Convex ℝ (Metric.closedBall (0 : criticalLpSpace Ω (Nat.le_of_lt h1d)) C) :=
+    convex_closedBall _ _
   apply isClosed_of_closure_subset
   rw [← hconvex.toWeakSpace_closure ℝ, Metric.isClosed_closedBall.closure_eq]
 
