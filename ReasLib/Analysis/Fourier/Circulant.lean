@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -11,6 +11,7 @@ public import ReasLib.Data.Fin.ZeroPad
 public import ReasLib.LinearAlgebra.Matrix.Circulant
 public import ReasLib.LinearAlgebra.Matrix.Convolution
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
+public import Mathlib.LinearAlgebra.Matrix.Hadamard
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Algebra.Group.Pi.Units
 
@@ -34,7 +35,7 @@ matrix of twice the size, padding the input with zeros, and taking the leading e
 
 public section
 
-open scoped Matrix BigOperators
+open scoped Matrix BigOperators Kronecker
 
 noncomputable section
 
@@ -670,5 +671,215 @@ theorem circulantExtension_inverseDFT_leading_eq_toeplitz_mulVec
   simpa using congrArg
     (fun f : Fin n ⊕ Fin n → ℂ ↦ f (Sum.inl i))
     (Matrix.circulantExtension_inverseDFT_mul_unnormalizedDFT n t v)
+
+/-- The normalized Fourier matrix intertwines the mth power of the cyclic right shift
+with diagonal multiplication by the mth powers of the cyclic Fourier spectrum. -/
+theorem normalizedFourier_mul_rightShift_pow (n : ℕ) [NeZero n] (m : ℕ) :
+    Matrix.normalizedFourier n * (Matrix.circulantRightShift (α := ℂ) n ^ m) =
+      Matrix.diagonal (fun i ↦ Matrix.cyclicFourierSpectrum n i ^ m) * Matrix.normalizedFourier n := by
+  rw [circulantRightShift_eq_cyclicRightShift, cyclicRightShift_pow_eq_fourierDiagonal]
+  simp only [← Matrix.mul_assoc, normalizedFourier_mul_conjTranspose, one_mul]
+
+/-- The normalized Fourier matrix intertwines the circulant right shift
+with diagonal multiplication by the cyclic Fourier spectrum. -/
+theorem normalizedFourier_mul_rightShift (n : ℕ) [NeZero n] :
+    Matrix.normalizedFourier n * Matrix.circulantRightShift (α := ℂ) n =
+      Matrix.diagonal (Matrix.cyclicFourierSpectrum n) * Matrix.normalizedFourier n := by
+  simpa only [pow_one] using normalizedFourier_mul_rightShift_pow n 1
+
+/-- The Kronecker Fourier matrix diagonalizes the circulant for one wrapped offset,
+with diagonal entries given by the separated cyclic Fourier spectra. -/
+private theorem kroneckerFourier_mul_circulant_single
+    (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y] (j : Fin n_y) (i : Fin n_x) :
+    ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) *
+        Matrix.circulant (Pi.single (j, i) (1 : ℂ)) =
+      Matrix.diagonal (fun q : Fin n_y × Fin n_x ↦
+          Matrix.cyclicFourierSpectrum n_y q.1 ^ (j : ℕ) *
+            Matrix.cyclicFourierSpectrum n_x q.2 ^ (i : ℕ)) *
+        ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) := by
+  rw [circulant_single_prod_eq_kronecker_shift_pow n_x n_y]
+  calc
+    ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) *
+        (((Matrix.circulantRightShift (α := ℂ) n_y) ^ (j : ℕ)) ⊗ₖ
+          ((Matrix.circulantRightShift (α := ℂ) n_x) ^ (i : ℕ)))
+      =
+        (Matrix.normalizedFourier n_y * ((Matrix.circulantRightShift (α := ℂ) n_y) ^ (j : ℕ))) ⊗ₖ
+          (Matrix.normalizedFourier n_x * ((Matrix.circulantRightShift (α := ℂ) n_x) ^ (i : ℕ))) := by
+            rw [Matrix.mul_kronecker_mul]
+    _ =
+        (Matrix.diagonal (fun q : Fin n_y ↦ Matrix.cyclicFourierSpectrum n_y q ^ (j : ℕ)) *
+            Matrix.normalizedFourier n_y) ⊗ₖ
+          (Matrix.diagonal (fun q : Fin n_x ↦ Matrix.cyclicFourierSpectrum n_x q ^ (i : ℕ)) *
+            Matrix.normalizedFourier n_x) := by
+              rw [normalizedFourier_mul_rightShift_pow,
+                normalizedFourier_mul_rightShift_pow]
+    _ =
+        (Matrix.diagonal (fun q : Fin n_y ↦ Matrix.cyclicFourierSpectrum n_y q ^ (j : ℕ)) ⊗ₖ
+            Matrix.diagonal (fun q : Fin n_x ↦ Matrix.cyclicFourierSpectrum n_x q ^ (i : ℕ))) *
+          ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) := by
+            rw [← Matrix.mul_kronecker_mul]
+    _ =
+        Matrix.diagonal (fun q : Fin n_y × Fin n_x ↦
+            Matrix.cyclicFourierSpectrum n_y q.1 ^ (j : ℕ) *
+              Matrix.cyclicFourierSpectrum n_x q.2 ^ (i : ℕ)) *
+          ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) := by
+            rw [Matrix.diagonal_kronecker_diagonal]
+
+/-- The diagonal matrix formed from the column-stacked unnormalized two-dimensional DFT
+is the sum of the separated spectrum diagonals weighted by the generator entries. -/
+private theorem sum_smul_spectraDiagonal_eq
+    (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y] (t : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    ∑ p : Fin n_y × Fin n_x,
+      t p.2 p.1 • Matrix.diagonal (fun q : Fin n_y × Fin n_x ↦
+        Matrix.cyclicFourierSpectrum n_y q.1 ^ (p.1 : ℕ) *
+          Matrix.cyclicFourierSpectrum n_x q.2 ^ (p.2 : ℕ)) =
+      Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) := by
+  ext q r
+  by_cases hqr : q = r
+  · subst hqr
+    rw [Matrix.sum_apply, Matrix.diagonal_apply]
+    simpa [Matrix.diagonal_apply] using (vec_unnormalizedDFT2D_apply_sum n_x n_y t q).symm
+  · -- Off the diagonal, every diagonal basis term vanishes.
+    simp [Matrix.sum_apply, hqr]
+
+/-- The Kronecker Fourier matrix diagonalizes the block-circulant matrix generated by
+a rectangular array, with the column-stacked unnormalized DFT on the diagonal. -/
+theorem kroneckerFourier_mul_bccb
+    (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y] (t : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) * Matrix.bccb t =
+      Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *
+        ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) := by
+  rw [Matrix.bccb_eq_circulant_vec]
+  calc
+    ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) * Matrix.circulant t.vec
+      =
+        ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) *
+          ∑ p : Fin n_y × Fin n_x, t p.2 p.1 • Matrix.circulant (Pi.single p (1 : ℂ)) := by
+            exact congrArg
+              (fun C ↦ ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) * C)
+              (sum_smul_circulant_single_eq t.vec).symm
+    _ =
+        ∑ p : Fin n_y × Fin n_x,
+          t p.2 p.1 •
+            (((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) *
+              Matrix.circulant (Pi.single p (1 : ℂ))) := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl fun p _ ↦ ?_
+              rw [Matrix.mul_smul]
+    _ =
+        ∑ p : Fin n_y × Fin n_x,
+          t p.2 p.1 •
+            (Matrix.diagonal (fun q : Fin n_y × Fin n_x ↦
+              Matrix.cyclicFourierSpectrum n_y q.1 ^ (p.1 : ℕ) *
+                Matrix.cyclicFourierSpectrum n_x q.2 ^ (p.2 : ℕ)) *
+              ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x))) := by
+              refine Finset.sum_congr rfl fun p _ ↦ ?_
+              rcases p with ⟨j, i⟩
+              rw [kroneckerFourier_mul_circulant_single]
+    _ =
+        (∑ p : Fin n_y × Fin n_x,
+          t p.2 p.1 • Matrix.diagonal (fun q : Fin n_y × Fin n_x ↦
+            Matrix.cyclicFourierSpectrum n_y q.1 ^ (p.1 : ℕ) *
+              Matrix.cyclicFourierSpectrum n_x q.2 ^ (p.2 : ℕ))) *
+          ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) := by
+            simpa using
+              (Matrix.sum_mul (s := Finset.univ)
+                (f := fun p : Fin n_y × Fin n_x ↦
+                  t p.2 p.1 • Matrix.diagonal (fun q : Fin n_y × Fin n_x ↦
+                    Matrix.cyclicFourierSpectrum n_y q.1 ^ (p.1 : ℕ) *
+                      Matrix.cyclicFourierSpectrum n_x q.2 ^ (p.2 : ℕ)))
+                (((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)))).symm
+    _ =
+        Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *
+          ((Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)) := by
+            rw [sum_smul_spectraDiagonal_eq]
+
+/-- Convolution with the periodic extension of a rectangular kernel equals the inverse
+two-dimensional DFT of the Hadamard product of the unnormalized transforms. -/
+theorem discreteConvolution2D_periodicExtension_eq_inverseDFT2D
+    (n_x n_y : ℕ) [NeZero n_x] [NeZero n_y]
+    (t f : Matrix (Fin n_x) (Fin n_y) ℂ) :
+    Matrix.discreteConvolution2D
+        (Matrix.periodicExtension n_x.pos_of_neZero n_y.pos_of_neZero t) f =
+      Matrix.inverseDFT2D n_x n_y
+        (Matrix.hadamard (Matrix.unnormalizedDFT2D n_x n_y t) (Matrix.unnormalizedDFT2D n_x n_y f)) := by
+  rw [← Matrix.vec_inj]
+  rw [Matrix.vec_discreteConvolution2D,
+    Matrix.bttb_periodicExtension_eq_bccb n_x.pos_of_neZero n_y.pos_of_neZero]
+  let F : Matrix (Fin n_y × Fin n_x) (Fin n_y × Fin n_x) ℂ :=
+    (Matrix.normalizedFourier n_y) ⊗ₖ (Matrix.normalizedFourier n_x)
+  let α : ℂ := (Real.sqrt n_x : ℂ) * Real.sqrt n_y
+  have hsqrt_ne : α ≠ 0 := by
+    have hx : (Real.sqrt n_x : ℂ) ≠ 0 := by
+      exact_mod_cast
+        (Real.sqrt_ne_zero'.2 (show (0 : ℝ) < n_x by exact_mod_cast Nat.pos_of_neZero n_x))
+    have hy : (Real.sqrt n_y : ℂ) ≠ 0 := by
+      exact_mod_cast
+        (Real.sqrt_ne_zero'.2 (show (0 : ℝ) < n_y by exact_mod_cast Nat.pos_of_neZero n_y))
+    exact mul_ne_zero hx hy
+  have hunit : Fᴴ * F = 1 :=
+    normalizedFourier_kronecker_conjTranspose_mul n_x n_y
+  have hvec_fft_f : Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y f) = (α • F) *ᵥ f.vec := by
+    simpa [F, α] using vec_unnormalizedDFT2D n_x n_y f
+  have hvec_ifft2 :
+      Matrix.vec
+          (Matrix.inverseDFT2D n_x n_y
+            (Matrix.hadamard (Matrix.unnormalizedDFT2D n_x n_y t) (Matrix.unnormalizedDFT2D n_x n_y f))) =
+        Fᴴ *ᵥ
+          (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (F *ᵥ f.vec)) := by
+    calc
+      Matrix.vec
+          (Matrix.inverseDFT2D n_x n_y
+            (Matrix.hadamard (Matrix.unnormalizedDFT2D n_x n_y t) (Matrix.unnormalizedDFT2D n_x n_y f)))
+        = ((α⁻¹) • Fᴴ) *ᵥ
+            Matrix.vec (Matrix.hadamard (Matrix.unnormalizedDFT2D n_x n_y t) (Matrix.unnormalizedDFT2D n_x n_y f)) := by
+              simpa [F, α, Matrix.conjTranspose_kronecker] using
+                vec_inverseDFT2D n_x n_y
+                  (Matrix.hadamard (Matrix.unnormalizedDFT2D n_x n_y t) (Matrix.unnormalizedDFT2D n_x n_y f))
+      _ =
+          ((α⁻¹) • Fᴴ) *ᵥ
+            (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ
+              Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y f)) := by
+                rw [Matrix.vec_hadamard_eq_diagonal_mulVec]
+      _ =
+          ((α⁻¹) • Fᴴ) *ᵥ
+            (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ ((α • F) *ᵥ f.vec)) := by
+              rw [hvec_fft_f]
+      _ =
+          ((α⁻¹) • Fᴴ) *ᵥ
+            (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (α • (F *ᵥ f.vec))) := by
+              have hinner : (α • F) *ᵥ f.vec = α • (F *ᵥ f.vec) := by
+                rw [Matrix.smul_mulVec]
+              rw [hinner]
+      _ =
+          ((α⁻¹) • Fᴴ) *ᵥ
+            (α • (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (F *ᵥ f.vec))) := by
+              have hdiag :
+                  Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (α • (F *ᵥ f.vec)) =
+                    α • (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (F *ᵥ f.vec)) := by
+                      rw [Matrix.mulVec_smul]
+              rw [hdiag]
+      _ = Fᴴ *ᵥ (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (F *ᵥ f.vec)) := by
+            rw [Matrix.smul_mulVec, Matrix.mulVec_smul, smul_smul]
+            simp [hsqrt_ne]
+  calc
+    Matrix.bccb t *ᵥ f.vec = (1 * Matrix.bccb t) *ᵥ f.vec := by
+      simp
+    _ = ((Fᴴ * F) * Matrix.bccb t) *ᵥ f.vec := by
+      rw [hunit]
+    _ = (Fᴴ * (F * Matrix.bccb t)) *ᵥ f.vec := by
+      simp [Matrix.mul_assoc]
+    _ =
+        (Fᴴ * (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) * F)) *ᵥ f.vec := by
+          rw [kroneckerFourier_mul_bccb]
+    _ = (Fᴴ * Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) * F) *ᵥ f.vec := by
+          simp [Matrix.mul_assoc]
+    _ = Fᴴ *ᵥ (Matrix.diagonal (Matrix.vec (Matrix.unnormalizedDFT2D n_x n_y t)) *ᵥ (F *ᵥ f.vec)) := by
+          simp [Matrix.mulVec_mulVec, Matrix.mul_assoc]
+    _ =
+        Matrix.vec
+          (Matrix.inverseDFT2D n_x n_y
+            (Matrix.hadamard (Matrix.unnormalizedDFT2D n_x n_y t) (Matrix.unnormalizedDFT2D n_x n_y f))) := by
+              simpa using hvec_ifft2.symm
 
 end Matrix

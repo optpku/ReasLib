@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "9e5e29fcdeaf9bebdc98c006c1c855b147cc67f7c56342e216278966c308a468",
+      "before_sha256": "82831fc8196321047f1da0b2cc84044a86667610e9d12d4accd2d4e7bb713776",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/Polar.lean"
+    },
+    {
+      "after_sha256": "070261447eb080c6b965ec5af10baef7bdb28c634ff574d9bca86c90f5642f46",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.Ppolar_le_lin",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.Ppolar_le_lin"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.Ppolar_rpow_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.Ppolar_rpow_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.polar_exp",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean",
+      "source_name": "Sendov.Classical.polar_exp"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Polar",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "9e5e29fcdeaf9bebdc98c006c1c855b147cc67f7c56342e216278966c308a468",
+  "source_digest_before": "82831fc8196321047f1da0b2cc84044a86667610e9d12d4accd2d4e7bb713776",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/Polar.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/Polar.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/PolarIntegral.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

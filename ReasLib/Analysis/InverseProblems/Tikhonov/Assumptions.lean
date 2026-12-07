@@ -11,6 +11,7 @@ public import ReasLib.Analysis.InverseProblems.NullspaceConvergence
 public import ReasLib.Analysis.InverseProblems.SingularValueDecay
 public import ReasLib.Analysis.InverseProblems.SingularFourierDecay
 public import ReasLib.Analysis.InverseProblems.FilterSeries
+import ReasLib.Analysis.InnerProductSpace.SingularSystem.Expansion
 
 /-!
 # Standing assumptions for spectral Tikhonov regularization
@@ -38,6 +39,17 @@ universe u v
 variable {H : Type u} {F : Type v}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+
+/-- In the additive data model, the datum's left singular coefficient is the
+singular value times the corresponding target coefficient plus the noise coefficient. -/
+lemma inner_leftBasis_data_eq {K : H →L[ℝ] F}
+    (S : ContinuousLinearMap.SingularSystem K) (fTrue : H) {d η : F}
+    (h_data : HasSemistochasticDataModel K fTrue d η) (j : S.Index) :
+    inner ℝ (S.leftBasis j : F) d =
+      S.singularValue j * inner ℝ (S.rightBasis j : H) fTrue +
+        inner ℝ (S.leftBasis j : F) η := by
+  rw [(hasSemistochasticDataModel_iff K fTrue d η).mp h_data, inner_add_right,
+    S.inner_leftBasis_map_eq fTrue j, RCLike.ofReal_real_eq_id, id_eq]
 
 /-- A family of inverse problems with infinite singular systems satisfies these
 standing assumptions when its data follow the semistochastic model, its singular

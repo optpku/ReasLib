@@ -10,7 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 import Mathlib.Probability.Moments.Variance
+public import ReasLib.Probability.Moments.CoordinateCovariance
 public import ReasLib.Probability.Moments.Covariance
+public import ReasLib.Probability.Moments.CovarianceMatrix.Basic
 public import ReasLib.Probability.Moments.SecondMomentMatrix
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import ReasLib.Probability.Expectation
@@ -59,112 +61,6 @@ section
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {n : Type v}
 variable {m : Type w}
-
-/-- The centered covariance matrix of a real random vector indexed by an arbitrary type `n`,
-with entries
-`cov[fun ω ↦ X ω i, fun ω ↦ X ω j; μ]`. -/
-@[expose]
-def covarianceMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n) :
-    Matrix n n ℝ :=
-  fun i j ↦ cov[fun ω ↦ X ω i, fun ω ↦ X ω j; μ]
-
-/-- The entries of `covarianceMatrix μ X` are the coordinatewise centered covariances of `X`. -/
-theorem covarianceMatrix_apply {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n}
-    (i j : n) :
-    covarianceMatrix μ X i j = cov[fun ω ↦ X ω i, fun ω ↦ X ω j; μ] := by
-  simp [covarianceMatrix]
-
-/-- The centered cross-covariance matrix of real random vectors `X` and `Z` indexed by
-arbitrary types `n` and `m`, respectively, with entries
-`cov[fun ω ↦ X ω i, fun ω ↦ Z ω j; μ]`. -/
-@[expose]
-def crossCovarianceMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n)
-    (Z : Ω → EuclideanSpace ℝ m) : Matrix n m ℝ :=
-  fun i j ↦ cov[fun ω ↦ X ω i, fun ω ↦ Z ω j; μ]
-
-/-- The entries of `crossCovarianceMatrix μ X Z` are the coordinatewise centered covariances of
-`X` against `Z`. -/
-theorem crossCovarianceMatrix_apply {μ : MeasureTheory.Measure Ω}
-    {X : Ω → EuclideanSpace ℝ n} {Z : Ω → EuclideanSpace ℝ m} (i : n) (j : m) :
-    crossCovarianceMatrix μ X Z i j = cov[fun ω ↦ X ω i, fun ω ↦ Z ω j; μ] := by
-  simp [crossCovarianceMatrix]
-
-/-- The covariance matrix of a finite real random vector is symmetric for any measure. -/
-theorem covarianceMatrix_isSymm [Finite n]
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
-    Matrix.IsSymm (covarianceMatrix μ X) := by
-  refine Matrix.IsSymm.ext fun i j ↦ ?_
-  rw [covarianceMatrix_apply, covarianceMatrix_apply, covariance_comm]
-
-/-- Under a probability measure, if the coordinates of `X` lie in `L²(μ)`, the quadratic
-form of its covariance matrix along a finitely supported vector `x` equals the self-covariance
-of the scalar random variable `ω ↦ ∑ i ∈ x.support, x i * X ω i`. -/
-lemma covarianceMatrix_quadraticForm_eq_covariance
-    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
-    {X : Ω → EuclideanSpace ℝ n}
-    (hX : ∀ i, MeasureTheory.MemLp (fun ω ↦ X ω i) 2 μ)
-    (x : n →₀ ℝ) :
-    x.sum (fun i xi ↦ x.sum (fun j xj ↦ star xi * covarianceMatrix μ X i j * xj)) =
-      cov[∑ i ∈ x.support, fun ω ↦ x i * X ω i,
-        ∑ i ∈ x.support, fun ω ↦ x i * X ω i; μ] := by
-  classical
-  -- First expand the `Finsupp` quadratic form to a support-indexed double sum.
-  calc
-    x.sum (fun i xi ↦ x.sum (fun j xj ↦ star xi * covarianceMatrix μ X i j * xj))
-        = x.support.sum fun i ↦ x.support.sum fun j ↦
-            (x i * covarianceMatrix μ X i j) * x j := by
-            simp [Finsupp.sum]
-    _ = x.support.sum fun i ↦ x.support.sum fun j ↦
-          cov[fun ω ↦ x i * X ω i, fun ω ↦ x j * X ω j; μ] := by
-            refine Finset.sum_congr rfl ?_
-            intro i hi
-            refine Finset.sum_congr rfl ?_
-            intro j hj
-            rw [covariance_const_mul_left, covariance_const_mul_right, covarianceMatrix_apply]
-            ring
-    -- Then collapse the double covariance sum back to one covariance of finite sums.
-    _ = cov[∑ i ∈ x.support, fun ω ↦ x i * X ω i,
-          ∑ i ∈ x.support, fun ω ↦ x i * X ω i; μ] := by
-            symm
-            rw [covariance_sum_sum'
-              (X := fun i ω ↦ x i * X ω i)
-              (Y := fun i ω ↦ x i * X ω i)
-              (s := x.support)
-              (t := x.support)
-              (fun i _ ↦ (hX i).const_mul (x i))
-              (fun i _ ↦ (hX i).const_mul (x i))]
-
-/-- Under a probability measure, the covariance matrix of a finite real random vector with
-square-integrable coordinates is positive semidefinite. -/
-theorem covarianceMatrix_posSemidef [Finite n]
-    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
-    {X : Ω → EuclideanSpace ℝ n}
-    (hX : ∀ i, MeasureTheory.MemLp (fun ω ↦ X ω i) 2 μ) :
-    Matrix.PosSemidef (covarianceMatrix μ X) := by
-  refine ⟨Matrix.isHermitian_iff_isSymm.mpr covarianceMatrix_isSymm, ?_⟩
-  intro x
-  have hLx : MeasureTheory.MemLp (∑ i ∈ x.support, fun ω ↦ x i * X ω i) 2 μ :=
-    MeasureTheory.memLp_finsetSum' (s := x.support)
-      (f := fun i ω ↦ x i * X ω i) fun i _ ↦ (hX i).const_mul (x i)
-  rw [covarianceMatrix_quadraticForm_eq_covariance hX x, covariance_self hLx.aemeasurable]
-  exact variance_nonneg _ μ
-
-/-- The covariance matrix of a zero finite real random vector is the zero matrix. -/
-theorem covarianceMatrix_zero [Finite n] {μ : MeasureTheory.Measure Ω} :
-    covarianceMatrix μ (fun _ : Ω ↦ (0 : EuclideanSpace ℝ n)) = 0 := by
-  ext i j
-  simp only [covarianceMatrix_apply, PiLp.zero_apply, Matrix.zero_apply]
-  exact covariance_zero_left (μ := μ) (Y := fun _ : Ω ↦ (0 : ℝ))
-
-/-- The covariance matrix of the zero real random vector on a nonempty finite coordinate type
-is not positive definite. -/
-theorem covarianceMatrix_zero_not_posDef [Finite n] [Nonempty n]
-    {μ : MeasureTheory.Measure Ω} :
-    ¬ Matrix.PosDef (covarianceMatrix μ (fun _ : Ω ↦ (0 : EuclideanSpace ℝ n))) := by
-  intro h_posDef
-  obtain ⟨i⟩ := ‹Nonempty n›
-  have h_diag := h_posDef.diag_pos (i := i)
-  simp [covarianceMatrix_zero] at h_diag
 
 /-- A square-integrable finite-dimensional real random vector with mean zero under a
 probability measure has equal uncentered second moment and centered covariance matrices. -/

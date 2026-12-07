@@ -6,8 +6,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-public import Mathlib.Analysis.Analytic.Order
+public import ReasLib.Analysis.Analytic.Sinc
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import ReasLib.Optimization.DFP.Polar.Recurrence
 
@@ -268,33 +267,6 @@ theorem stageAngle_analyticAt (i : Fin 2) :
   unfold stageAngle
   exact (analyticAt_id.pow 2).mul (stageAngleFactor_analyticAt i)
 
-/-- The real sinc function is analytic at its removable singularity. -/
-private lemma analyticAt_sinc_zero :
-    AnalyticAt ℝ Real.sinc 0 := by
-  obtain ⟨F, hF_analytic, hsin_factor⟩ :=
-    (Real.analyticAt_sin : AnalyticAt ℝ Real.sin 0).exists_eq_sum_add_pow_mul 1
-  have hsin_factor' : ∀ x : ℝ, Real.sin x = x * F x := by
-    intro x
-    simpa [iteratedDeriv_zero] using hsin_factor x
-  have hderiv_eq :
-      deriv Real.sin 0 = deriv (fun x : ℝ ↦ x * F x) 0 :=
-    congrArg (fun f : ℝ → ℝ ↦ deriv f 0) (funext hsin_factor')
-  have hF_zero : F 0 = 1 := by
-    rw [Real.deriv_sin,
-      deriv_fun_mul (c := fun x : ℝ ↦ x) (d := F) (by fun_prop)
-        hF_analytic.differentiableAt] at hderiv_eq
-    simpa using hderiv_eq.symm
-  have hF_eq_sinc : F = Real.sinc := by
-    funext x
-    by_cases hx : x = 0
-    · subst x
-      simpa [Real.sinc_zero] using hF_zero
-    · rw [Real.sinc_of_ne_zero hx]
-      apply (eq_div_iff hx).2
-      simpa [mul_comm] using (hsin_factor' x).symm
-  -- The Taylor factor is exactly the continuous extension `Real.sinc`.
-  rwa [hF_eq_sinc] at hF_analytic
-
 /-- Away from zero, `sinFactor` recovers `sin (stageAngle i t) / t ^ 2`. -/
 theorem sinFactor_eq_sin_div (i : Fin 2) (t : ℝ) (ht : 0 < t) :
     sinFactor i t = Real.sin (stageAngle i t) / t ^ 2 := by
@@ -335,7 +307,7 @@ theorem sinFactor_analyticAt (i : Fin 2) :
     simp [stageAngle]
   have hsinc : AnalyticAt ℝ (fun t : ℝ ↦ Real.sinc (stageAngle i t)) 0 := by
     simpa [Function.comp_def] using
-      analyticAt_sinc_zero.comp_of_eq (stageAngle_analyticAt i) hstage_zero
+      Real.analyticAt_sinc_zero.comp_of_eq (stageAngle_analyticAt i) hstage_zero
   -- Multiply the analytic angle coefficient by the analytic sinc extension.
   unfold sinFactor
   exact (stageAngleFactor_analyticAt i).mul hsinc

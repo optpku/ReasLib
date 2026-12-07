@@ -1,0 +1,117 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "34c8287100dc359549cf690c71fd6cd5fe5c9d80787ac14dbb7f97539119c51f",
+      "before_sha256": "9dcd6cd5fdf70fab1e116dd1e4331b5d0bc4b59a3fc70bf0558b40f432b2f9d2",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree60_63.lean"
+    },
+    {
+      "after_sha256": "59e1df57efe2c1fc3a19513db859510c8272a0e519e19c7a7eba6831a9d744d1",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.M_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.M_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.M_hi",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.M_hi"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.A_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.A_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.A_hi",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.A_hi"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.c_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.c_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.c_lo_nonneg",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.c_lo_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.Lc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.Lc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.betac",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.betac"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.tauc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.tauc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.Nmomc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.Nmomc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.pev_Nmomc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.pev_Nmomc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.integral_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.integral_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B60_63.P_pos",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.P_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.finite_range_60_63",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean",
+      "source_name": "Sendov.Classical.B60_63.finite_range"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Degree60_63",
+  "plan_version": 3,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "34c8287100dc359549cf690c71fd6cd5fe5c9d80787ac14dbb7f97539119c51f",
+  "source_digest_before": "9dcd6cd5fdf70fab1e116dd1e4331b5d0bc4b59a3fc70bf0558b40f432b2f9d2",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree60_63.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree60_63.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/Degrees60To63.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

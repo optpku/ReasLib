@@ -1,0 +1,94 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "ac942e4ef230f5ff808add37b82eeadde8626711bac2afe8eb7246ce2954db4c",
+      "before_sha256": "47c2f38da0aae3f849ce257500f7d12e248be0de970caaba4427556d3d29ea1f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/EnergyBounds.lean"
+    },
+    {
+      "after_sha256": "613c0bf653d86c59ad566fd7caf181c0e38ce24555bcb3ed03436c7fafdbe7b3",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean"
+    },
+    {
+      "after_sha256": "479736608cbef0bfd9c8008454c057a66c21cab27cb14cb99f1831347cfaaa12",
+      "before_sha256": "a4bc98130337e3b56b36e921dc37e5c6ff98fd82da5cb705e2148410bc4bd90e",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SpecialFunctions/ShiftedReciprocal.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.FiniteSpectralModel",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.FiniteSpectralModel"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.FiniteSpectralModel.solution_bounds",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.model_solution_bound"
+    },
+    {
+      "action": "promote",
+      "final_name": "ShiftedReciprocal.hasDerivAt_const_div_add_sq",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ShiftedReciprocal.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.term_hasDerivAt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "ShiftedReciprocal.shiftedInverseSqTerm_hasDerivWithinAt",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/ShiftedReciprocal.lean",
+      "source_name": "ShiftedReciprocal.shiftedInverseSqTerm_hasDerivWithinAt"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.FiniteSpectralModel.deriv_solution",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.model_deriv"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.FiniteSpectralModel.neg_deriv_lower",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.model_deriv_lower"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.FlatnessRegime",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.FlatnessRegime"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.FlatnessRegime.inv_deriv_abs_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.derivative_inverse_bound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.EnergyBounds.profiles_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "source_name": "TikhonovExpectedCurve.EnergyBounds.profiles_tendsto_zero"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_31.EnergyBounds",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "ac942e4ef230f5ff808add37b82eeadde8626711bac2afe8eb7246ce2954db4c",
+  "source_digest_before": "47c2f38da0aae3f849ce257500f7d12e248be0de970caaba4427556d3d29ea1f",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/EnergyBounds.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/EnergyBounds.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/EnergyBounds.lean",
+      "ReasLib/Analysis/SpecialFunctions/ShiftedReciprocal.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

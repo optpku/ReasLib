@@ -1,0 +1,88 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "b6fa9732e1c2c62049464e0d7bbd846c7ce51bc6a781e85e48d3c90244713723",
+      "before_sha256": "606b6031beda011a762a2cd2528feced6f67010c5fc26efefc36353a1c89c013",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Definition_4_2/DiscreteRandomVariable.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw",
+      "owner_file": "ReasLib/Probability/DiscreteLaw.lean",
+      "source_name": "ProbabilityTheory.IsDiscreteRandomVariable"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.hasDiscreteLaw_iff",
+      "owner_file": "ReasLib/Probability/DiscreteLaw.lean",
+      "source_name": "ProbabilityTheory.isDiscreteRandomVariable_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw.pmf",
+      "owner_file": "ReasLib/Probability/DiscreteLaw.lean",
+      "source_name": "ProbabilityTheory.discretePmf"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw.hasLaw_pmf",
+      "owner_file": "ReasLib/Probability/DiscreteLaw.lean",
+      "source_name": "ProbabilityTheory.discretePmf_spec"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw.pmf_apply",
+      "owner_file": "ReasLib/Probability/DiscreteLaw.lean",
+      "source_name": "ProbabilityTheory.discretePmf_apply_eq_prob"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "PMF.cdf_toMeasure_eq_tsum",
+      "owner_file": "ReasLib/Probability/CDF.lean",
+      "source_name": "ProbabilityTheory.cdf_toMeasure_eq_tsum_indicator"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw.cdf_map_eq_tsum",
+      "owner_file": "ReasLib/Probability/CDF.lean",
+      "source_name": "ProbabilityTheory.cdf_eq_tsum_indicator"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "PMF.cdf_toMeasure_sub_leftLim",
+      "owner_file": "ReasLib/Probability/CDF.lean",
+      "source_name": "ProbabilityTheory.cdf_toMeasure_jump_eq_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.HasDiscreteLaw.cdf_map_sub_leftLim",
+      "owner_file": "ReasLib/Probability/CDF.lean",
+      "source_name": "ProbabilityTheory.cdf_jump_eq_discretePmf"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "ProbabilityTheory.hasSumDiscretePointProbabilities",
+      "owner_file": "Incoming/ReasBook/vogel/Chap04/Definition_4_2.lean",
+      "source_name": "ProbabilityTheory.hasSumDiscretePointProbabilities"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_2.DiscreteRandomVariable",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "b6fa9732e1c2c62049464e0d7bbd846c7ce51bc6a781e85e48d3c90244713723",
+  "source_digest_before": "606b6031beda011a762a2cd2528feced6f67010c5fc26efefc36353a1c89c013",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Definition_4_2/DiscreteRandomVariable.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Definition_4_2/DiscreteRandomVariable.lean",
+      "ReasLib/Probability/CDF.lean",
+      "ReasLib/Probability/DiscreteLaw.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

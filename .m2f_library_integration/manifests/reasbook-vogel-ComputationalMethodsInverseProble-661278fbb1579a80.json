@@ -1,0 +1,57 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "6e8eb5bcd761f4a967861452daecc2be697650fcb3963b0557f37bbd0602a452",
+      "before_sha256": "2f08a9299b5dc414ce94d25b24a23fbaa98ce3afcc02878f7cf2eedbcc3dde31",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Definition_3_2/ExactStep.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "LineSearch.IsExactStep",
+      "owner_file": "ReasLib/Optimization/LineSearch/ExactStep.lean",
+      "source_name": "LineSearch.IsExactStep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LineSearch.isExactStep_iff",
+      "owner_file": "ReasLib/Optimization/LineSearch/ExactStep.lean",
+      "source_name": "LineSearch.isExactStep_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LineSearch.IsExactStep.pos",
+      "owner_file": "ReasLib/Optimization/LineSearch/ExactStep.lean",
+      "source_name": "LineSearch.IsExactStep.pos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LineSearch.IsExactStep.mem_Ioi",
+      "owner_file": "ReasLib/Optimization/LineSearch/ExactStep.lean",
+      "source_name": "LineSearch.IsExactStep.mem_Ioi"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LineSearch.IsExactStep.isMinOn",
+      "owner_file": "ReasLib/Optimization/LineSearch/ExactStep.lean",
+      "source_name": "LineSearch.IsExactStep.isMinOn"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_2.ExactStep",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "6e8eb5bcd761f4a967861452daecc2be697650fcb3963b0557f37bbd0602a452",
+  "source_digest_before": "2f08a9299b5dc414ce94d25b24a23fbaa98ce3afcc02878f7cf2eedbcc3dde31",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Definition_3_2/ExactStep.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Definition_3_2/ExactStep.lean",
+      "ReasLib/Optimization/LineSearch/ExactStep.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

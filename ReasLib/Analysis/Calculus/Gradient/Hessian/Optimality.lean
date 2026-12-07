@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long,
+  ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -9,6 +10,10 @@ module
 public import ReasLib.Analysis.Calculus.Gradient.Hessian
 public import ReasLib.Analysis.Calculus.Gradient.Optimality
 public import Mathlib.Analysis.InnerProductSpace.Positive
+public import ReasLib.Analysis.InnerProductSpace.Positive
+public import ReasLib.Analysis.Normed.LocalMin
+import ReasLib.Analysis.Calculus.FDeriv.Second
+import ReasLib.Analysis.Calculus.Gradient.Taylor.Formula
 import Mathlib.Analysis.Calculus.DerivativeTest
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
@@ -32,7 +37,11 @@ operator.
 
 Conversely, at a stationary point where the gradient is differentiable, a
 Hessian quadratic lower bound of `μ * ‖h‖²` for `μ > 0` gives a strict local
-minimum. The proofs use restrictions to affine lines through the point.
+minimum via restriction to affine lines. When the function is differentiable
+near the point and its derivative map is differentiable there, Taylor expansion
+gives a quadratic growth estimate under the same Hessian bound and yields
+strict local minimality, in particular for stationary points with pointwise
+`C²` regularity.
 -/
 
 open scoped Gradient Topology
@@ -482,5 +491,84 @@ public theorem strict_local_minimizer_of_gradient_zero_of_hessian_lower_bound
   simpa only [φ, zero_smul, add_zero, one_smul, hy_eq] using hlt
 
 end
+
+namespace ReasLib
+
+/-- At a stationary point `fStar` with a strongly positive Hessian, the function `J`
+satisfies a quadratic lower bound with a single positive coefficient on a neighborhood.
+The first derivative must exist near `fStar` and be differentiable at `fStar`. The uniform
+Hessian bound absorbs the second-order Taylor remainder. -/
+public theorem eventually_quadratic_lower_bound_of_hessian_stronglyPositive
+    (J : E → ℝ) (fStar : E)
+    (hJ₁ : ∀ᶠ y in nhds fStar, HasFDerivAt J (fderiv ℝ J y) y)
+    (hJ₂ : HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) fStar) fStar)
+    (hgrad : gradient J fStar = 0)
+    (hHess : (hessian J fStar).IsStronglyPositive) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ x in 𝓝 fStar, J fStar + c * ‖x - fStar‖ ^ 2 ≤ J x := by
+  -- Expand `J` to second order at the base point.
+  rcases secondOrderTaylorFormulaAt J fStar hJ₁ hJ₂ with ⟨r, hr, hTaylor⟩
+  -- Extract the quadratic coercivity constant from strong positivity.
+  rcases hHess.exists_inner_lowerBound with ⟨c0, hc0, hlower⟩
+  refine ⟨c0 / 4, by positivity, ?_⟩
+  have hremNorm : ∀ᶠ h in 𝓝 (0 : E), ‖r h‖ ≤ (c0 / 4) * ‖‖h‖ ^ 2‖ :=
+    hr.def (show 0 < c0 / 4 by positivity)
+  have hrem : ∀ᶠ h in 𝓝 (0 : E), |r h| ≤ (c0 / 4) * ‖h‖ ^ 2 := by
+    filter_upwards [hremNorm] with h hh
+    simpa [Real.norm_eq_abs, Real.norm_of_nonneg (sq_nonneg ‖h‖)] using hh
+  have hboundAtZero : ∀ᶠ h in 𝓝 (0 : E), J fStar + (c0 / 4) * ‖h‖ ^ 2 ≤ J (fStar + h) := by
+    filter_upwards [hrem] with h hh
+    have hremLower : -((c0 / 4) * ‖h‖ ^ 2) ≤ r h := (abs_le.mp hh).1
+    have hlin : inner ℝ (gradient J fStar) h = 0 := by
+      simp [hgrad]
+    -- The positive quadratic Hessian term absorbs the small remainder.
+    rw [hTaylor h, hlin]
+    nlinarith [hlower h, hremLower]
+  have hsub : Filter.Tendsto (fun x : E ↦ x - fStar) (𝓝 fStar) (𝓝 (0 : E)) := by
+    have hadd :
+        Filter.Tendsto (fun x : E ↦ x + -fStar) (𝓝 fStar) (𝓝 (fStar + -fStar)) := by
+      exact
+        (show Filter.Tendsto (fun x : E ↦ x) (𝓝 fStar) (𝓝 fStar) from Filter.tendsto_id).add
+          tendsto_const_nhds
+    simpa [sub_eq_add_neg] using
+      hadd
+  -- Transfer the lower bound from increments `h` back to points `x` near `fStar`.
+  simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
+    hsub.eventually hboundAtZero
+
+namespace IsStrictLocalMin
+
+/-- If `J` has a Fréchet derivative near `fStar` and its derivative map is
+Fréchet differentiable at `fStar`, a zero gradient and a strongly positive Hessian
+at `fStar` make it a strict local minimizer of `J`. -/
+public theorem of_hessian_stronglyPositive
+    (J : E → ℝ) (fStar : E)
+    (hJ₁ : ∀ᶠ y in nhds fStar, HasFDerivAt J (fderiv ℝ J y) y)
+    (hJ₂ : HasFDerivAt (fderiv ℝ J) (fderiv ℝ (fderiv ℝ J) fStar) fStar)
+    (hgrad : gradient J fStar = 0)
+    (hHess : (hessian J fStar).IsStronglyPositive) :
+    IsStrictLocalMin J fStar := by
+  refine (isStrictLocalMin_iff J fStar).2 ?_
+  -- First obtain the quantitative quadratic lower bound near `fStar`.
+  rcases eventually_quadratic_lower_bound_of_hessian_stronglyPositive J fStar hJ₁ hJ₂ hgrad hHess
+    with ⟨c, hc, hbound⟩
+  -- Then combine the nonstrict and punctured strict conclusions.
+  refine ⟨?_, ?_⟩
+  · exact isLocalMin_of_quadratic_lower_bound J fStar hc hbound
+  · exact eventually_lt_of_quadratic_lower_bound J fStar hc hbound
+
+/-- If `J` is `C²` at `fStar`, its gradient vanishes there, and its Hessian there
+is strongly positive, then `fStar` is a strict local minimizer of `J`. -/
+public theorem of_contDiffAt_of_hessian_stronglyPositive
+    (J : E → ℝ) (fStar : E) (hJ : ContDiffAt ℝ 2 J fStar)
+    (hgrad : gradient J fStar = 0)
+    (hHess : (hessian J fStar).IsStronglyPositive) :
+    IsStrictLocalMin J fStar := by
+  -- Pointwise `C²` regularity supplies both Fréchet derivative hypotheses.
+  rcases hasSecondDerivativeData_of_contDiffAt J fStar hJ with ⟨hJ₁, hJ₂⟩
+  exact of_hessian_stronglyPositive J fStar hJ₁ hJ₂ hgrad hHess
+
+end IsStrictLocalMin
+
+end ReasLib
 
 end

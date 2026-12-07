@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Zichen Wang, Zaiwen Wen
+Authors: Zichen Wang, Zaiwen Wen, Terence Tao, sendov
 -/
 
 module
@@ -37,6 +38,12 @@ public section
 
 open Set Filter Real
 open scoped BigOperators
+
+/-- The integral `∫₀¹ xˢ dx` equals `1 / (s + 1)` for `s > -1`. -/
+lemma intervalIntegral.integral_rpow_zero_one {s : ℝ} (hs : -1 < s) :
+    (∫ x in (0 : ℝ)..1, x ^ s) = 1 / (s + 1) := by
+  rw [_root_.integral_rpow (Or.inl hs), Real.one_rpow, Real.zero_rpow (by linarith)]
+  ring
 
 /-- `x ↦ 1 / x^p` is integrable on any interval `[1, c]`. -/
 lemma intervalIntegral.integrableOn_Icc_one_div_rpow (p c : ℝ) :

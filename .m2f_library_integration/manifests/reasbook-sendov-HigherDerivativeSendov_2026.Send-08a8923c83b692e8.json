@@ -1,0 +1,101 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0fb8e3287267a6cd8ce77abbb625da9ef67b8527376deb08d5fff571835cc868",
+      "before_sha256": "a1ac73ccb8d39b8bf0668f975cd1b85e1365d51e33068019a055430fac0b0038",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Conjecture.lean"
+    },
+    {
+      "after_sha256": "45d3bef38b12f76432dc72d77576f5d341ecb6d029c14717cb03eea68b1ad789",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Algebra/Polynomial/ScaleVariable.lean"
+    },
+    {
+      "after_sha256": "5055afb1d33cd8642bf6ab7758431097dfc2fcfb3819a98727f47520259cdae8",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/RootRotation.lean"
+    },
+    {
+      "after_sha256": "f09f1ae31eaffb6296879409b311083e3f67c0f564955733c72e1c215dea7598",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/Sendov.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Polynomial.scaleVariable",
+      "owner_file": "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "source_name": "Sendov.Classical.rotate"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.eval_scaleVariable",
+      "owner_file": "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "source_name": "Sendov.Classical.eval_rotate"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.natDegree_scaleVariable",
+      "owner_file": "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "source_name": "Sendov.Classical.natDegree_rotate"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.derivative_scaleVariable",
+      "owner_file": "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "source_name": "Sendov.Classical.derivative_rotate"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.eval_derivative_scaleVariable",
+      "owner_file": "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "source_name": "Sendov.Classical.eval_derivative_rotate"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.scaleVariable_inv_scaleVariable",
+      "owner_file": "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "source_name": "Sendov.Classical.rotate_rotate_inv"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.roots_scaleVariable_norm_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootRotation.lean",
+      "source_name": "Sendov.Classical.roots_rotate"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.phelps_rodriguez",
+      "owner_file": "ReasLib/Analysis/Polynomial/Sendov.lean",
+      "source_name": "Sendov.Classical.phelps_rodriguez"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sendov",
+      "owner_file": "ReasLib/Analysis/Polynomial/Sendov.lean",
+      "source_name": "Sendov.Classical.sendov"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Conjecture",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0fb8e3287267a6cd8ce77abbb625da9ef67b8527376deb08d5fff571835cc868",
+  "source_digest_before": "a1ac73ccb8d39b8bf0668f975cd1b85e1365d51e33068019a055430fac0b0038",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Conjecture.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Conjecture.lean",
+      "ReasLib/Algebra/Polynomial/ScaleVariable.lean",
+      "ReasLib/Analysis/Polynomial/RootRotation.lean",
+      "ReasLib/Analysis/Polynomial/Sendov.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

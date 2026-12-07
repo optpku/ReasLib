@@ -1,0 +1,160 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "ac0ce5ce40b142b0366d8bb479ea4c3a56f1b75f1efda52fe62bc51977d7ca92",
+      "before_sha256": "97a51dd23654675ddfc0716e1378c84c2ceb83b7df804f2deeb4c8fa0200c108",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Sharpness.lean"
+    },
+    {
+      "after_sha256": "b3b0aa83c4e8732280f992d22d682cd8264dc23f85253b46898353cae541f269",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Algebra/Polynomial/DerivativeRoots.lean"
+    },
+    {
+      "after_sha256": "1f5b97fc5ad11df7530722e927d826d9aaf812728dca6d6bf98dea6bd2507f17",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/RootExcess.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_eval",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_eval"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_ne_zero",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_ne_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_rootSet",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_rootSet"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_natDegree",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_natDegree"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_rootSet_subset",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_rootSet_subset"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.linearFactorMulShiftedPower",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.linearFactorMulShiftedPower"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_iterate_derivative",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_iterate_derivative"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.scaledAffineRootSet",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.scaledAffineRootSet"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_derivative_rootSet",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_derivative_rootSet"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.maxEndpointDistOfReal",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.maxEndpointDistOfReal"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_excess",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_excess"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_derivative_rootSet_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_derivative_rootSet_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessPolynomial_excess_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessPolynomial_excess_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.sharpnessConstant_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.sharpnessConstant_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Splits.rootSet_iterate_derivative_eq_singleton_mean",
+      "owner_file": "ReasLib/Algebra/Polynomial/DerivativeRoots.lean",
+      "source_name": "Polynomial.iterateDerivativeRootSetMean"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.unitDiskDistance_eq_two_iff",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.unitDiskDistance_eq_two_iff"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.normDisplacementSum_eq_twiceCard_iff",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.normDisplacementSum_eq_twiceCard_iff"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.antipodalPolynomialExcess",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.antipodalPolynomialExcess"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.rootExcess_eq_iff",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.rootExcess_eq_iff"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.Sharpness",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "ac0ce5ce40b142b0366d8bb479ea4c3a56f1b75f1efda52fe62bc51977d7ca92",
+  "source_digest_before": "97a51dd23654675ddfc0716e1378c84c2ceb83b7df804f2deeb4c8fa0200c108",
+  "source_target": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Sharpness.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Sharpness.lean",
+      "ReasLib/Algebra/Polynomial/DerivativeRoots.lean",
+      "ReasLib/Analysis/Polynomial/RootExcess.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

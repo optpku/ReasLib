@@ -9,25 +9,20 @@ module
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import ReasLib.Analysis.SpecialFunctions.KernelMoment.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
-# Moments of a power-law kernel
+# Bounds and derivatives of a power-law kernel
 
-For the kernel `u^s / (1 + u^p)^j`, the module defines the moment integral
-over the positive half-line and the finite and infinite uniform-grid
-quadrature sums. The samples are taken at positive multiples of the step size.
-
-The kernel is nonnegative on positive inputs and is bounded above by `u^s`.
-When `p > 0`, the sharper bound `u^(s - jp)` holds for `u ≥ 1`. The module
-also gives the derivative at positive arguments, monotonicity for `s ≤ 0`,
-and continuity at zero for positive `p` and `s`.
+On positive inputs the kernel is nonnegative and bounded above by `u^s`,
+with a sharper bound `u^(s - jp)` for `p > 0` and `u ≥ 1`. This module also
+gives the derivative at positive inputs, antitonicity for `p > 0` and `s ≤ 0`,
+continuity at zero for positive `p` and `s`, and the finite quadrature's
+prefix formula.
 
 ## References
 
@@ -42,56 +37,6 @@ open MeasureTheory
 noncomputable section
 
 namespace KernelMoment
-
-/-- The real power-law kernel `u ↦ u^s / (1 + u^p)^j`. -/
-@[expose]
-def integrand (p : ℝ) (j : ℕ) (s u : ℝ) : ℝ :=
-  u ^ s / (1 + u ^ p) ^ j
-
-/-- The pointwise formula for the real power-law kernel. -/
-@[simp]
-theorem integrand_def (p : ℝ) (j : ℕ) (s u : ℝ) :
-    integrand p j s u = u ^ s / (1 + u ^ p) ^ j := rfl
-
-/-- The uniform-grid quadrature with real step `h`, given by `h` times the sum of
-the kernel sampled at `k * h` for `1 ≤ k ≤ n`. -/
-@[expose]
-def quadratureSum (p : ℝ) (j : ℕ) (s : ℝ) (n : ℕ) (h : ℝ) : ℝ :=
-  h * Finset.sum (Finset.Icc 1 n) (fun k ↦ integrand p j s ((k : ℝ) * h))
-
-/-- The finite quadrature is the step size times the sum over the grid
-indices from `1` through `n`. -/
-@[simp]
-theorem quadratureSum_def (p : ℝ) (j : ℕ) (s : ℝ) (n : ℕ) (h : ℝ) :
-    quadratureSum p j s n h =
-      h * Finset.sum (Finset.Icc 1 n) (fun k ↦ integrand p j s ((k : ℝ) * h)) := rfl
-
-/-- The totalized infinite sum of the kernel sampled at `(k + 1) * h` for
-natural numbers `k`, with each term weighted by the real step `h`. -/
-@[expose]
-def quadratureSeries (p : ℝ) (j : ℕ) (s h : ℝ) : ℝ :=
-  tsum (fun k : ℕ ↦ h * integrand p j s (((k + 1 : ℕ) : ℝ) * h))
-
-/-- The infinite quadrature is the totalized sum of the weighted grid
-samples indexed by the successor of each natural number. -/
-@[simp]
-theorem quadratureSeries_def (p : ℝ) (j : ℕ) (s h : ℝ) :
-    quadratureSeries p j s h =
-      tsum (fun k : ℕ ↦ h * integrand p j s (((k + 1 : ℕ) : ℝ) * h)) := rfl
-
-/-- The totalized Bochner integral `∫_0^∞ u^s / (1 + u^p)^j du`, taken against
-Lebesgue measure restricted to the positive real half-line. -/
-@[expose]
-def integral (p : ℝ) (j : ℕ) (s : ℝ) : ℝ :=
-  MeasureTheory.integral (Measure.restrict volume (Set.Ioi (0 : ℝ))) (fun u ↦ integrand p j s u)
-
-/-- The kernel moment is the Bochner integral of the kernel with respect
-to Lebesgue measure restricted to the positive real half-line. -/
-@[simp]
-theorem integral_def (p : ℝ) (j : ℕ) (s : ℝ) :
-    integral p j s =
-      MeasureTheory.integral (Measure.restrict volume (Set.Ioi (0 : ℝ)))
-        (fun u ↦ integrand p j s u) := rfl
 
 /-- Summing over `Finset.Icc 1 n` agrees with summing over
 `Finset.range n` after the index shift `k ↦ k + 1`. -/
@@ -327,5 +272,272 @@ lemma integrand_hasDerivAt_pos {p s u : ℝ} {j : ℕ} (hu : 0 < u) :
         u ^ s * ((j : ℝ) * (1 + u ^ p) ^ (j - 1) * (p * u ^ (p - 1)))) /
       ((1 + u ^ p) ^ j) ^ 2) u
   exact hraw
+
+/-- Dividing a quadrature sum by a positive mesh
+factor recovers the bare range-sum of kernel integrands. -/
+lemma sumRangeIntegrand_eq_quadratureSum_div
+    {p s h : ℝ} {j m : ℕ} (h_h : 0 < h) :
+    (∑ k ∈ Finset.range m,
+        KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h)) =
+      KernelMoment.quadratureSum p j s m h / h := by
+  -- Expand the quadrature sum once and cancel the common positive factor `h`
+  -- term by term.
+  rw [quadratureSum_eq_sumRangeSeries, Finset.sum_div]
+  refine Finset.sum_congr rfl ?_
+  intro k hk
+  field_simp [h_h.ne']
+
+/-- Multiplying `h^(a - 1)` by `h` recovers `h^a`
+on the positive half-line. -/
+private lemma rpow_sub_one_mul
+    {h a : ℝ} (h_h : 0 < h) :
+    h ^ (a - 1) * h = h ^ a := by
+  -- Rewrite the trailing `h` as `h^1`, then merge the exponents once.
+  calc
+    h ^ (a - 1) * h = h ^ (a - 1) * h ^ (1 : ℝ) := by rw [Real.rpow_one]
+    _ = h ^ ((a - 1) + 1) := by rw [← Real.rpow_add h_h]
+    _ = h ^ a := by
+          congr 1
+          ring
+
+/-- Once the scaled kernel derivative is expanded at a
+positive input, the product-rule numerator collapses to the clean balance
+expression used throughout the derivative formulas. -/
+private lemma scaledIntegrandSummand_balance_eq
+    {p s a h : ℝ} {j : ℕ} (h_a : 0 < a) (h_h : 0 < h) :
+    KernelMoment.integrand p j s (a * h) +
+        h * a * KernelMoment.integrandDeriv p j s (a * h) =
+      ((s + 1) * KernelMoment.integrand p j s (a * h)) -
+        ((j : ℝ) * p) *
+          KernelMoment.integrand p (j + 1) (s + p) (a * h) := by
+  have h_ah : 0 < a * h := by
+    positivity
+  have hsplit :=
+    KernelMoment.integrandDeriv_eq_split (p := p) (j := j) (s := s) h_ah
+  have hpow_s :
+      (a * h) ^ (s - 1) * (h * a) = (a * h) ^ s := by
+    rw [mul_comm h a, rpow_sub_one_mul (h := a * h) (a := s) h_ah]
+  have hpow_sp :
+      (a * h) ^ (s + p - 1) * (h * a) = (a * h) ^ (s + p) := by
+    rw [mul_comm h a, rpow_sub_one_mul (h := a * h) (a := s + p) h_ah]
+  have hmul_s :
+      h * a * (s * (a * h) ^ (s - 1) / (1 + (a * h) ^ p) ^ j) =
+        s * KernelMoment.integrand p j s (a * h) := by
+    calc
+      h * a * (s * (a * h) ^ (s - 1) / (1 + (a * h) ^ p) ^ j)
+          = s * (((a * h) ^ (s - 1) * (h * a)) / (1 + (a * h) ^ p) ^ j) := by
+              ring
+      _ = s * ((a * h) ^ s / (1 + (a * h) ^ p) ^ j) := by
+            rw [hpow_s]
+      _ = s * KernelMoment.integrand p j s (a * h) := by
+            rw [KernelMoment.integrand_def]
+  have hmul_sp :
+      h * a *
+          (((j : ℝ) * p) * (a * h) ^ (s + p - 1) / (1 + (a * h) ^ p) ^ (j + 1)) =
+        ((j : ℝ) * p) * KernelMoment.integrand p (j + 1) (s + p) (a * h) := by
+    calc
+      h * a *
+          (((j : ℝ) * p) * (a * h) ^ (s + p - 1) / (1 + (a * h) ^ p) ^ (j + 1))
+          =
+        ((j : ℝ) * p) * (((a * h) ^ (s + p - 1) * (h * a)) / (1 + (a * h) ^ p) ^ (j + 1)) := by
+              ring
+      _ = ((j : ℝ) * p) * ((a * h) ^ (s + p) / (1 + (a * h) ^ p) ^ (j + 1)) := by
+            rw [hpow_sp]
+      _ = ((j : ℝ) * p) * KernelMoment.integrand p (j + 1) (s + p) (a * h) := by
+            rw [KernelMoment.integrand_def]
+  -- Expand the split derivative once, then rewrite the chain factor `h * a`
+  -- back to the base point `a * h`.
+  rw [hsplit]
+  calc
+    KernelMoment.integrand p j s (a * h) +
+        h * a *
+          (s * (a * h) ^ (s - 1) / (1 + (a * h) ^ p) ^ j -
+            ((j : ℝ) * p) * (a * h) ^ (s + p - 1) / (1 + (a * h) ^ p) ^ (j + 1))
+        =
+      KernelMoment.integrand p j s (a * h) +
+        s * KernelMoment.integrand p j s (a * h) -
+          ((j : ℝ) * p) *
+            KernelMoment.integrand p (j + 1) (s + p) (a * h) := by
+              rw [mul_sub, hmul_s, hmul_sp]
+              ring
+    _ =
+      ((s + 1) * KernelMoment.integrand p j s (a * h)) -
+        ((j : ℝ) * p) *
+          KernelMoment.integrand p (j + 1) (s + p) (a * h) := by
+            ring
+
+/-- On the positive branch, the unstable product
+`u * KernelMoment.integrand ... (a * u)` can be rewritten as a constant
+multiple of the shifted kernel integrand. -/
+private lemma scaledIntegrandSummand_eq_inv_mul_shiftedIntegrand
+    {p s a u : ℝ} {j : ℕ} (h_a : 0 < a) (h_u : 0 < u) :
+    u * KernelMoment.integrand p j s (a * u) =
+      (1 / a) * KernelMoment.integrand p j (s + 1) (a * u) := by
+  have h_au : 0 < a * u := by
+    positivity
+  have hpow :
+      (a * u) ^ (s + 1) = (a * u) ^ s * (a * u) := by
+    calc
+      (a * u) ^ (s + 1) = (a * u) ^ (s + (1 : ℝ)) := by ring_nf
+      _ = (a * u) ^ s * (a * u) ^ (1 : ℝ) := by rw [Real.rpow_add h_au]
+      _ = (a * u) ^ s * (a * u) := by rw [Real.rpow_one]
+  -- Route correction: rewrite the product summand before differentiating so
+  -- the derivative stays in the stable `KernelMoment.integrand` spelling.
+  rw [KernelMoment.integrand_def, KernelMoment.integrand_def]
+  calc
+    u * ((a * u) ^ s / (1 + (a * u) ^ p) ^ j)
+        = (u * (a * u) ^ s) / (1 + (a * u) ^ p) ^ j := by
+            ring
+    _ =
+        ((1 / a) * (a * u) ^ (s + 1)) / (1 + (a * u) ^ p) ^ j := by
+          congr 1
+          calc
+            u * (a * u) ^ s = (1 / a) * (a * (u * (a * u) ^ s)) := by
+              field_simp [h_a.ne']
+            _ = (1 / a) * ((a * u) ^ s * (a * u)) := by
+                  ring
+            _ = (1 / a) * (a * u) ^ (s + 1) := by
+                  rw [hpow]
+    _ =
+        (1 / a) * ((a * u) ^ (s + 1) / (1 + (a * u) ^ p) ^ j) := by
+          ring
+
+/-- At positive dilation `a` and mesh `h`, the derivative of the dilated kernel
+is `a` times the kernel derivative at `a * h`. -/
+private lemma integrand_constMul_hasDerivAt
+    {p s a h : ℝ} {j : ℕ} (h_a : 0 < a) (h_h : 0 < h) :
+    HasDerivAt
+      (fun u : ℝ ↦ KernelMoment.integrand p j s (a * u))
+      (a * KernelMoment.integrandDeriv p j s (a * h))
+      h := by
+  have h_ah : 0 < a * h := by
+    positivity
+  have h_mul : HasDerivAt (fun u : ℝ ↦ a * u) a h := by
+    simpa using (hasDerivAt_const_mul (x := h) a)
+  -- Route correction: cross the affine precomposition boundary once so the
+  -- downstream mesh-profile derivatives stay in the owner spelling.
+  have h_comp :
+      HasDerivAt
+        (((fun x : ℝ ↦ x ^ s / (1 + x ^ p) ^ j) ∘ fun u : ℝ ↦ a * u))
+        (KernelMoment.integrandDeriv p j s (a * h) * a)
+        h := by
+    simpa [Function.comp] using
+      (KernelMoment.integrand_hasDerivAt_pos (p := p) (j := j) (s := s) (u := a * h) h_ah).comp h
+        h_mul
+  change HasDerivAt
+      (((fun x : ℝ ↦ x ^ s / (1 + x ^ p) ^ j) ∘ fun u : ℝ ↦ a * u))
+      (a * KernelMoment.integrandDeriv p j s (a * h))
+      h
+  simpa [mul_comm, mul_left_comm, mul_assoc] using h_comp
+
+/-- Each scaled kernel summand has the clean
+balance derivative needed by the whole-quadrature recurrence. -/
+private lemma scaledIntegrandSummand_hasDerivAt_pos
+    {p s a h : ℝ} {j : ℕ} (h_a : 0 < a) (h_h : 0 < h) :
+    HasDerivAt
+      (fun u : ℝ ↦ u * KernelMoment.integrand p j s (a * u))
+      (((s + 1) * KernelMoment.integrand p j s (a * h)) -
+        ((j : ℝ) * p) *
+          KernelMoment.integrand p (j + 1) (s + p) (a * h))
+      h := by
+  have h_integrand :=
+    integrand_constMul_hasDerivAt
+      (p := p) (j := j) (s := s) (a := a) (h := h) h_a h_h
+  have h_prod : HasDerivAt
+      (fun u : ℝ ↦ u * KernelMoment.integrand p j s (a * u))
+      (KernelMoment.integrand p j s (a * h) +
+        h * (a * KernelMoment.integrandDeriv p j s (a * h)))
+      h := by
+    -- Differentiate the product in owner spelling, leaving only the raw
+    -- balance identity to normalize afterwards.
+    change HasDerivAt
+        (id * fun u : ℝ ↦ KernelMoment.integrand p j s (a * u))
+        (KernelMoment.integrand p j s (a * h) +
+          h * (a * KernelMoment.integrandDeriv p j s (a * h)))
+        h
+    simpa [id, mul_assoc, mul_left_comm, mul_comm, add_comm, add_left_comm, add_assoc] using
+      (hasDerivAt_id h).mul h_integrand
+  have h_value :
+      KernelMoment.integrand p j s (a * h) + h * (a * KernelMoment.integrandDeriv p j s (a * h)) =
+        ((s + 1) * KernelMoment.integrand p j s (a * h)) -
+          ((j : ℝ) * p) *
+            KernelMoment.integrand p (j + 1) (s + p) (a * h) := by
+    simpa [mul_assoc] using
+      scaledIntegrandSummand_balance_eq
+        (p := p) (j := j) (s := s) (a := a) (h := h) h_a h_h
+  exact h_value ▸ h_prod
+
+/-- At positive mesh width `h`, the derivative of the finite kernel quadrature is
+a linear combination of the original quadrature and the one with order `j + 1`
+and exponent `s + p`, divided by `h`. -/
+lemma quadratureSum_hasDerivAt_pos
+    {p s h : ℝ} {j m : ℕ} (h_h : 0 < h) :
+    HasDerivAt
+      (fun u : ℝ ↦ KernelMoment.quadratureSum p j s m u)
+      ((((s + 1) * KernelMoment.quadratureSum p j s m h) -
+          ((j : ℝ) * p) * KernelMoment.quadratureSum p (j + 1) (s + p) m h) / h)
+      h := by
+  have hsum :
+      HasDerivAt
+        (fun u : ℝ ↦
+          ∑ k ∈ Finset.range m,
+            u * KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * u))
+        (∑ k ∈ Finset.range m,
+          (((s + 1) * KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h)) -
+            ((j : ℝ) * p) *
+              KernelMoment.integrand p (j + 1) (s + p) (((k + 1 : ℕ) : ℝ) * h)))
+        h := by
+    -- Differentiate the `range m` spelling termwise.
+    refine HasDerivAt.fun_sum ?_
+    intro k hk
+    have hk_pos : 0 < (((k + 1 : ℕ) : ℝ)) := by
+      positivity
+    simpa [mul_assoc, mul_left_comm, mul_comm] using
+      (scaledIntegrandSummand_hasDerivAt_pos
+        (p := p) (j := j) (s := s) (a := ((k + 1 : ℕ) : ℝ)) hk_pos h_h)
+  have h_sum_main :
+      (∑ k ∈ Finset.range m,
+        KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h)) =
+      KernelMoment.quadratureSum p j s m h / h :=
+    sumRangeIntegrand_eq_quadratureSum_div
+      (p := p) (j := j) (s := s) (m := m) h_h
+  have h_sum_shift :
+      (∑ k ∈ Finset.range m,
+        KernelMoment.integrand p (j + 1) (s + p) (((k + 1 : ℕ) : ℝ) * h)) =
+      KernelMoment.quadratureSum p (j + 1) (s + p) m h / h :=
+    sumRangeIntegrand_eq_quadratureSum_div
+      (p := p) (j := j + 1) (s := s + p) (m := m) h_h
+  convert hsum using 1
+  · ext u
+    rw [quadratureSum_eq_sumRangeSeries]
+  · symm
+    calc
+      ∑ k ∈ Finset.range m,
+          ((s + 1) * KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h) -
+            ((j : ℝ) * p) *
+              KernelMoment.integrand p (j + 1) (s + p) (((k + 1 : ℕ) : ℝ) * h))
+          =
+        (∑ k ∈ Finset.range m,
+            (s + 1) * KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h)) -
+          ∑ k ∈ Finset.range m,
+            ((j : ℝ) * p) *
+              KernelMoment.integrand p (j + 1) (s + p) (((k + 1 : ℕ) : ℝ) * h) := by
+              rw [Finset.sum_sub_distrib]
+      _ =
+        (s + 1) *
+            (∑ k ∈ Finset.range m,
+              KernelMoment.integrand p j s (((k + 1 : ℕ) : ℝ) * h)) -
+          ((j : ℝ) * p) *
+            (∑ k ∈ Finset.range m,
+              KernelMoment.integrand p (j + 1) (s + p) (((k + 1 : ℕ) : ℝ) * h)) := by
+                rw [← Finset.mul_sum, ← Finset.mul_sum]
+      _ =
+        (s + 1) * (KernelMoment.quadratureSum p j s m h / h) -
+          ((j : ℝ) * p) * (KernelMoment.quadratureSum p (j + 1) (s + p) m h / h) := by
+                rw [h_sum_main, h_sum_shift]
+      _ =
+        (((s + 1) * KernelMoment.quadratureSum p j s m h) -
+            ((j : ℝ) * p) * KernelMoment.quadratureSum p (j + 1) (s + p) m h) / h := by
+              field_simp [h_h.ne']
 
 end KernelMoment

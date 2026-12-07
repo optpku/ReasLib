@@ -1,0 +1,155 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "8cbc459ec9336cde6be8f6f5da97d90036b1469821985bb04caf7085ef48679c",
+      "before_sha256": "1f71c8df3609fa0b0833d5b548fdfd26bb5c260885e1adbdfe65dabaca2c5d14",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/Operator.lean"
+    },
+    {
+      "after_sha256": "21be038e33d0e9621c54dfa06ddfb85c2d394cb9a662412ddc44165cabffb1eb",
+      "before_sha256": "310260f4780bbf00047e9402da87cc1a4dfa736a8b31101d3b1fe492034e64ab",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/Fredholm.lean"
+    },
+    {
+      "after_sha256": "f6197ba2f87d1de940c109f0b7d4bdfa1e2d0a06e6a28a0189a24bd36b681bfa",
+      "before_sha256": "807265a12d13d4e5b4940694fe6f1da60b8d563d9d9fce61bee675c54ab9a2dc",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.unitIntervalMeasure",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.unitIntervalMeasure"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurFunction",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurFunction"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurFunction_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurFunction_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.norm_gaussianKernel_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm.lean",
+      "source_name": "Fredholm1D.norm_gaussianKernel_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.integrable_gaussianSection",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.integrable_gaussianKernel_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.isProbabilityMeasure_unitIntervalMeasure",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.isProbabilityMeasure_unitIntervalMeasure"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.integral_norm_unitInterval_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.integral_norm_le_norm"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.norm_gaussianBlurFunction_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.norm_gaussianBlurFunction_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurFunction_memLp",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurFunction_memLp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2_map_add",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_map_add"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2_map_smul",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_map_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2_continuous",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_continuous"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2_realizesOperator",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_realizesOperator"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.gaussianKernel_neg",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm.lean",
+      "source_name": "Fredholm1D.gaussianKernel_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.L2.inner_eq_integral_mul",
+      "owner_file": "ReasLib/MeasureTheory/Function/L2.lean",
+      "source_name": "Fredholm1D.inner_eq_integral"
+    },
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.inner_gaussianBlurL2_swap",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.inner_gaussianBlurL2_swap"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianBlurL2_adjoint_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "source_name": "Fredholm1D.gaussianBlurL2_adjoint_eq"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11.Operator",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "8cbc459ec9336cde6be8f6f5da97d90036b1469821985bb04caf7085ef48679c",
+  "source_digest_before": "1f71c8df3609fa0b0833d5b548fdfd26bb5c260885e1adbdfe65dabaca2c5d14",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/Operator.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/Operator.lean",
+      "ReasLib/Analysis/InverseProblems/Fredholm.lean",
+      "ReasLib/Analysis/InverseProblems/Fredholm/L2.lean",
+      "ReasLib/MeasureTheory/Function/L2.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

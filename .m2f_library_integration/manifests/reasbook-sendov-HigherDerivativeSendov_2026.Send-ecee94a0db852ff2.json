@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c465a55f943887e8c0c90538fc0bf8a3bcc128ddfa4db9ffcbf8eda7b4edb515",
+      "before_sha256": "5e230baa79839e3123ccc8d821f87f4d5bf790d8a435ccfeed8fb58bf19983cb",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Cover.lean"
+    },
+    {
+      "after_sha256": "33412cd3dc9fd1b877a86a12d3e6528d8905a6c59e305a44cb672ff15c30ebcb",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/FiniteDegreeBound.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.finite_range_le_100",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/FiniteDegreeBound.lean",
+      "source_name": "Sendov.Classical.finite_range_le_100"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.finite_range",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/FiniteDegreeBound.lean",
+      "source_name": "Sendov.Classical.finite_range"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.finite_range_contradiction",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/FiniteDegreeBound.lean",
+      "source_name": "Sendov.Classical.finite_range_contradiction"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Cover",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c465a55f943887e8c0c90538fc0bf8a3bcc128ddfa4db9ffcbf8eda7b4edb515",
+  "source_digest_before": "5e230baa79839e3123ccc8d821f87f4d5bf790d8a435ccfeed8fb58bf19983cb",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Cover.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Cover.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/FiniteDegreeBound.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

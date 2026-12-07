@@ -7,6 +7,8 @@ Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Normed.Lp.lpHolder
+import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
 
@@ -78,3 +80,83 @@ theorem separableSpace_iff_exists_countable_hilbertBasis [CompleteSpace E] :
     have hdense : Dense (Submodule.span ℝ C : Set E) := by
       rw [dense_iff_closure_eq, ← Submodule.topologicalClosure_coe, hspan, Submodule.top_coe]
     exact hdense.isSeparable_iff.mp (hC.isSeparable.span (R := ℝ))
+
+/-- The finite sum of the Hilbert-basis coordinates of `x` over `F` has norm at most `‖x‖`. -/
+theorem HilbertBasis.norm_sum_repr_smul_le
+    {ι : Type*} [CompleteSpace E] (b : HilbertBasis ι ℝ E) (F : Finset ι) (x : E) :
+    ‖(Finset.sum F fun j ↦
+        (b.repr x j) • (b j : E) : E)‖ ≤ ‖x‖ := by
+  classical
+  let c : lp (fun _ : ι ↦ ℝ) 2 := b.repr x
+  let m : ι → ℝ := fun j ↦ if j ∈ F then 1 else 0
+  have hmul :
+      ∀ j : ι, ‖ContinuousLinearMap.mul ℝ ℝ (m j)‖ ≤ 1 := by
+    intro j
+    -- The coordinate multiplier is either `0` or `1`, so its operator norm is at most `1`.
+    rw [ContinuousLinearMap.opNorm_mul_apply]
+    by_cases hj : j ∈ F
+    · simp [m, hj]
+    · simp [m, hj]
+  let D : lp (fun _ : ι ↦ ℝ) 2 →L[ℝ] lp (fun _ : ι ↦ ℝ) 2 :=
+    lp.mapCLM 2 (fun j ↦ ContinuousLinearMap.mul ℝ ℝ (m j)) zero_le_one hmul
+  let y : E := b.repr.symm (D c)
+  let eSub : ι → E := fun j ↦
+    (if j ∈ F then b.repr x j else 0) •
+      (b j : E)
+  have hsum :
+      (Finset.sum F fun j ↦
+          (b.repr x j) • (b j : E) : E) =
+        Finset.sum F eSub := by
+    refine Finset.sum_congr rfl ?_
+    intro j hj
+    simp [eSub, hj]
+  have hdiagSubtype :
+      HasSum
+        (fun j : ι ↦ (D c j) • (b j : E))
+        y := by
+    -- Expand the truncated coordinate vector back in the right Hilbert basis.
+    simpa [c, y] using b.hasSum_repr_symm (D c)
+  have hdiagSub :
+      HasSum eSub y := by
+    -- Rewrite the diagonal truncation as the explicit finite-coordinate projection.
+    refine HasSum.congr_fun hdiagSubtype ?_
+    intro j
+    have hDc :
+        D c j =
+          if j ∈ F then b.repr x j else 0 := by
+      -- Unfold the diagonal truncation on the `j`-th coordinate.
+      simp [D, c, m]
+    simpa [eSub] using congrArg (fun a : ℝ ↦ a • (b j : E)) hDc.symm
+  have hfiniteSub : HasSum eSub (Finset.sum F eSub) := by
+    -- A function supported on `F` sums to the finite right-basis projection over `F`.
+    refine hasSum_sum_of_ne_finset_zero ?_
+    intro j hj
+    simp [eSub, hj]
+  have hySub :
+      y = Finset.sum F eSub := by
+    -- The diagonal truncation and the explicit finite-coordinate projection have the same series.
+    exact hdiagSub.unique hfiniteSub
+  have hDnorm : ‖D‖ ≤ 1 := by
+    -- The coordinatewise truncation is a contraction on `ℓ²`.
+    exact lp.norm_mapCLM_le 2
+      (fun j ↦ ContinuousLinearMap.mul ℝ ℝ (m j))
+      zero_le_one
+      hmul
+  have hc : ‖c‖ = ‖x‖ := by
+    -- `c` is exactly the right-basis coefficient vector of `x`.
+    simp [c]
+  calc
+    ‖(Finset.sum F fun j ↦
+          (b.repr x j) • (b j : E) : E)‖
+        = ‖(Finset.sum F eSub : E)‖ := by
+          rw [hsum]
+    _ = ‖y‖ := by
+          rw [← hySub]
+    _ = ‖D c‖ := by
+          simp [y]
+    _ ≤ ‖D‖ * ‖c‖ := by
+          exact D.le_opNorm c
+    _ ≤ 1 * ‖c‖ := by
+          exact mul_le_mul_of_nonneg_right hDnorm (norm_nonneg c)
+    _ = ‖x‖ := by
+          simp [hc]

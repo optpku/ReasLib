@@ -1,0 +1,82 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "be124d5206d32f84b6001631427e26c1fa5e6e3aa308c8709111848437f1c3b2",
+      "before_sha256": "608e426ff828171e690db9d5eb2d9c3138168998602e70fe0042cabba6eff428",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Definition_4_31/BestLinearUnbiased.lean"
+    },
+    {
+      "after_sha256": "f355d9b7bc90e5d9a986c83745e1a9d9deedc5c6c8505caf6eb0847110a6ad66",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Probability/LinearModelEstimation.lean"
+    },
+    {
+      "after_sha256": "6d456b7739864b85bf093b92a9bf563786267e2f41cf7d1a566136b28bd831d3",
+      "before_sha256": "b6d2a494018a5c7d5e710ecd60882c0d67b19888b7d41f8ae342a283c6e1f296",
+      "operation": "edit",
+      "path": "ReasLib/Probability/LinearUnbiasedEstimation.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.blueObjective",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.blueObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.blueObjective_def",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.blueObjective_def"
+    },
+    {
+      "action": "promote",
+      "final_name": "ProbabilityTheory.LinearModel.blueAdmissibleSet",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.blueAdmissibleSet"
+    },
+    {
+      "action": "promote",
+      "final_name": "ProbabilityTheory.LinearModel.mem_blueAdmissibleSet_iff",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.mem_blueAdmissibleSet_iff"
+    },
+    {
+      "action": "promote",
+      "final_name": "ProbabilityTheory.LinearModel.IsBestLinearUnbiasedEstimator",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.IsBestLinearUnbiasedEstimator"
+    },
+    {
+      "action": "promote",
+      "final_name": "ProbabilityTheory.LinearModel.isBestLinearUnbiasedEstimator_iff",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.isBestLinearUnbiasedEstimator_iff"
+    },
+    {
+      "action": "promote",
+      "final_name": "ProbabilityTheory.LinearModel.IsBestLinearUnbiasedEstimator.ofMemOptimal",
+      "owner_file": "ReasLib/Probability/LinearModelEstimation.lean",
+      "source_name": "ProbabilityTheory.IsBestLinearUnbiasedEstimator.ofMemOptimal"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_31.BestLinearUnbiased",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "be124d5206d32f84b6001631427e26c1fa5e6e3aa308c8709111848437f1c3b2",
+  "source_digest_before": "608e426ff828171e690db9d5eb2d9c3138168998602e70fe0042cabba6eff428",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Definition_4_31/BestLinearUnbiased.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Definition_4_31/BestLinearUnbiased.lean",
+      "ReasLib/Probability/LinearModelEstimation.lean",
+      "ReasLib/Probability/LinearUnbiasedEstimation.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

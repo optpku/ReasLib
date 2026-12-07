@@ -1,0 +1,108 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "322d967c52e3e7a0c01740126599202303f11be8f15fe7511ffd815d9073f461",
+      "before_sha256": "e5b949bd4e756267e4748931fa0f1a1f1c0ef9efd55475bea306b3ddedb0466e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_8/Risk.lean"
+    },
+    {
+      "after_sha256": "a496af7ec0c25bd877e8bcb6212084455304370ddbfee4c54f81dde64700f0fa",
+      "before_sha256": "3aa742b04e38dd8666ff21c68826772568d95d9c581de9b20b0e7f09d71fc196",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/ExpectedRisk.lean"
+    },
+    {
+      "after_sha256": "a98c8565621e7bfa6bf19a2e3d505d835054201bfdd8b7bbad2f803a8739b1d5",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.predictiveError",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.predictiveError"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.predictiveError_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.predictiveError_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedPredictiveRisk",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedPredictiveRisk_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedResidualRisk",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedResidualRisk_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedResidual_add_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "FilterRegularization.regularizedResidual_add_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.integral_inner_matrix_eq_zero",
+      "owner_file": "ReasLib/Probability/Moments/WhiteNoise.lean",
+      "source_name": "FilterRegularization.integral_inner_const_toEuclideanLin_noise_eq_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasSemidiscreteWhiteNoiseModel.integral_sqNorm_matrix_eq_trace",
+      "owner_file": "ReasLib/Probability/Moments/WhiteNoise.lean",
+      "source_name": "FilterRegularization.integral_sqNorm_toEuclideanLin_noise_eq_sigma_sq_trace_transpose_mul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedPredictiveRisk_eq_bias_add_trace_transpose_mul",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk_eq_bias_add_trace_transpose_mul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedResidualRisk_eq_bias_add_trace_transpose_mul",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk_eq_bias_add_trace_transpose_mul"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_8.Risk",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "322d967c52e3e7a0c01740126599202303f11be8f15fe7511ffd815d9073f461",
+  "source_digest_before": "e5b949bd4e756267e4748931fa0f1a1f1c0ef9efd55475bea306b3ddedb0466e",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_8/Risk.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_8/Risk.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedRisk.lean",
+      "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "ReasLib/Probability/Moments/WhiteNoise.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

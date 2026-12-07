@@ -1,0 +1,52 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "55a1d365284c8415a749232bf4cad0da8d82570eaa3bc9e1523332c513f43d0f",
+      "before_sha256": "551fbe1baeee9be0ca4d26e0a6a5de48fe00ec843cacdfcb27481d4b45b57f01",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/ErrorConstant.lean"
+    },
+    {
+      "after_sha256": "ae500fa75c0031e7bda64bf170e989b703f8c1e3fae55ed6731fabcdd3cd1cea",
+      "before_sha256": "65267cc9ccdefa9f2f79183918a57546d9e006d77a9315163625d40be0370c92",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean"
+    },
+    {
+      "after_sha256": "2ce1488b2ce0ae1a88b741ff8c7f274858d92f9d6e41db52cd127a178b58b41a",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalErrorConstant",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean",
+      "source_name": "TsvdEstimation.errorConstant"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalErrorConstant_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean",
+      "source_name": "TsvdEstimation.errorConstant_def"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_16.ErrorConstant",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "55a1d365284c8415a749232bf4cad0da8d82570eaa3bc9e1523332c513f43d0f",
+  "source_digest_before": "551fbe1baeee9be0ca4d26e0a6a5de48fe00ec843cacdfcb27481d4b45b57f01",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/ErrorConstant.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/ErrorConstant.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/ErrorBenchmark.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

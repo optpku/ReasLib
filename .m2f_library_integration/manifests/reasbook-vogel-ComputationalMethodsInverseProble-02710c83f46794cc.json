@@ -1,0 +1,52 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "4dd943403355f5553dbc66e8082b7f520e86f198fd21add8a77f7ffd6629791a",
+      "before_sha256": "fc191d58f17f0a01a47f5a7d09980b56d8ecd774b3ae0c7ce9cde4839b781e55",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_17/OptimalIndexProfile.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexProfile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexProfile_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexProfile_tendstoAtTop",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndexProfile_tendstoAtTop"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexCast_isEquivalent_profile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "source_name": "TsvdEstimation.optimalIndexCast_isEquivalent_profile"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_17.OptimalIndexProfile",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "4dd943403355f5553dbc66e8082b7f520e86f198fd21add8a77f7ffd6629791a",
+  "source_digest_before": "fc191d58f17f0a01a47f5a7d09980b56d8ecd774b3ae0c7ce9cde4839b781e55",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_17/OptimalIndexProfile.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_17/OptimalIndexProfile.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Asymptotics.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

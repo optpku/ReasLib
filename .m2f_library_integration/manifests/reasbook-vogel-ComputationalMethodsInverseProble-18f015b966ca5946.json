@@ -1,0 +1,75 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "dce2b04f9f51ec771135c3b2a3026aa5a1049876d9f1e9eb3a7fc00f87f91095",
+      "before_sha256": "8138afdeb69c91265fdaa2271b150767ccc01da89b2d94e3fd253aaad833ed2a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap09/Example_9_1/Objectives.lean"
+    },
+    {
+      "after_sha256": "e4873ce7af6836183770553838ded22641428f02b7fa1918c2962dc7306ec902",
+      "before_sha256": "92cf29c4b44d3991806ecb26eb4e57795f25cb7df9dbad7c8358b0f55c90b4a5",
+      "operation": "edit",
+      "path": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "PoissonInverse.coordinateShiftedObjective",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "example91LikelihoodFunctional"
+    },
+    {
+      "action": "promote",
+      "final_name": "PoissonInverse.coordinateShiftedObjective_apply",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "example91LikelihoodFunctional_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "PoissonInverse.shiftedHessianDiagonal",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "example91LikelihoodDiagonal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "PoissonInverse.shiftedHessianDiagonal_apply",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "example91LikelihoodDiagonal_def"
+    },
+    {
+      "action": "promote",
+      "final_name": "PoissonInverse.fderiv_coordinateShiftedObjective_apply",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "example91LikelihoodFunctional_fderiv_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "PoissonInverse.gradient_coordinateShiftedObjective",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "gradient_example91LikelihoodFunctional"
+    },
+    {
+      "action": "promote",
+      "final_name": "PoissonInverse.hessian_coordinateShiftedObjective_apply",
+      "owner_file": "ReasLib/Probability/Likelihood/Poisson/Shifted.lean",
+      "source_name": "hessian_example91LikelihoodFunctional"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap09.Example_9_1.Objectives",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "dce2b04f9f51ec771135c3b2a3026aa5a1049876d9f1e9eb3a7fc00f87f91095",
+  "source_digest_before": "8138afdeb69c91265fdaa2271b150767ccc01da89b2d94e3fd253aaad833ed2a",
+  "source_target": "Incoming/ReasBook/vogel/Chap09/Example_9_1/Objectives.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap09/Example_9_1/Objectives.lean",
+      "ReasLib/Probability/Likelihood/Poisson/Shifted.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

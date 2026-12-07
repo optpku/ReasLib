@@ -42,16 +42,9 @@ namespace Fredholm1D
 private theorem unitIntervalMeasure_univ : unitIntervalMeasure Set.univ = 1 := by
   simp [unitIntervalMeasure, Real.volume_Ioo]
 
-private instance : IsFiniteMeasure unitIntervalMeasure :=
-  ⟨by rw [unitIntervalMeasure_univ]; exact ENNReal.one_lt_top⟩
-
-private theorem norm_gaussianKernel_le (C γ x : ℝ) : ‖gaussianKernel C γ x‖ ≤ |C| := by
-  rw [gaussianKernel_apply, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs,
-    abs_of_pos (Real.exp_pos _)]
-  have hexp : Real.exp (-(x ^ 2) / (2 * γ ^ 2)) ≤ 1 :=
-    Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg
-      (neg_nonpos.mpr (sq_nonneg x)) (mul_nonneg (by norm_num) (sq_nonneg γ)))
-  simpa only [mul_one] using mul_le_mul_of_nonneg_left hexp (abs_nonneg C)
+/-- Lebesgue measure restricted to the open unit interval has total mass one. -/
+instance isProbabilityMeasure_unitIntervalMeasure : IsProbabilityMeasure unitIntervalMeasure :=
+  ⟨unitIntervalMeasure_univ⟩
 
 private theorem continuous_gaussianKernel (C γ : ℝ) : Continuous (gaussianKernel C γ) := by
   unfold gaussianKernel
@@ -61,7 +54,9 @@ private theorem integrable_unitInterval (f : Lp ℝ 2 unitIntervalMeasure) :
     Integrable f unitIntervalMeasure :=
   (Lp.memLp f).integrable (by norm_num)
 
-private theorem integral_norm_unitInterval_le (f : Lp ℝ 2 unitIntervalMeasure) :
+/-- On the open unit interval, the integral of the norm of an `L²` function is
+bounded by its `L²` norm. -/
+theorem integral_norm_unitInterval_le (f : Lp ℝ 2 unitIntervalMeasure) :
     (∫ t, ‖f t‖ ∂unitIntervalMeasure) ≤ ‖f‖ := by
   have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := unitIntervalMeasure)
     (p := 1) (q := 2) (by norm_num) (Lp.aestronglyMeasurable f)
@@ -70,7 +65,9 @@ private theorem integral_norm_unitInterval_le (f : Lp ℝ 2 unitIntervalMeasure)
     ← eLpNorm_one_eq_lintegral_enorm (Lp.aestronglyMeasurable f)]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) h
 
-private theorem integrable_gaussianSection (C γ x : ℝ) (f : Lp ℝ 2 unitIntervalMeasure) :
+/-- For each evaluation point `x`, the Gaussian kernel section multiplied by the
+`L²(0, 1)` datum `f` is integrable on the open unit interval. -/
+theorem integrable_gaussianSection (C γ x : ℝ) (f : Lp ℝ 2 unitIntervalMeasure) :
     Integrable (fun t ↦ gaussianKernel C γ (x - t) * f t) unitIntervalMeasure := by
   have hk : Continuous (fun t ↦ gaussianKernel C γ (x - t)) :=
     (continuous_gaussianKernel C γ).comp (continuous_const.sub continuous_id)
@@ -91,9 +88,11 @@ theorem gaussianBlurFunction_apply (C γ : ℝ)
     gaussianBlurFunction C γ f x =
       ∫ t, gaussianKernel C γ (x - t) * f t ∂unitIntervalMeasure := rfl
 
-private theorem norm_gaussianBlurFunction_le (C γ : ℝ)
+/-- At each real evaluation point, the Gaussian blur is bounded in norm by the
+absolute amplitude times the `L¹` norm of the datum. -/
+theorem norm_gaussianBlurFunction_le (C γ : ℝ)
     (f : Lp ℝ 2 unitIntervalMeasure) (x : ℝ) :
-    ‖gaussianBlurFunction C γ f x‖ ≤ |C| * ‖f‖ := by
+    ‖gaussianBlurFunction C γ f x‖ ≤ |C| * (∫ t, ‖f t‖ ∂unitIntervalMeasure) := by
   rw [gaussianBlurFunction_apply]
   refine (norm_integral_le_integral_norm _).trans ?_
   calc
@@ -104,8 +103,12 @@ private theorem norm_gaussianBlurFunction_le (C γ : ℝ)
           rw [norm_mul]
           exact mul_le_mul_of_nonneg_right (norm_gaussianKernel_le C γ (x - t)) (norm_nonneg _)
     _ = |C| * (∫ t, ‖f t‖ ∂unitIntervalMeasure) := integral_const_mul _ _
-    _ ≤ |C| * ‖f‖ :=
-      mul_le_mul_of_nonneg_left (integral_norm_unitInterval_le f) (abs_nonneg C)
+
+private theorem norm_gaussianBlurFunction_le_l2 (C γ : ℝ)
+    (f : Lp ℝ 2 unitIntervalMeasure) (x : ℝ) :
+    ‖gaussianBlurFunction C γ f x‖ ≤ |C| * ‖f‖ :=
+  (norm_gaussianBlurFunction_le C γ f x).trans
+    (mul_le_mul_of_nonneg_left (integral_norm_unitInterval_le f) (abs_nonneg C))
 
 private theorem continuous_gaussianDifference (C γ : ℝ) :
     Continuous (fun z : ℝ × ℝ ↦ gaussianKernel C γ (z.1 - z.2)) :=
@@ -121,7 +124,7 @@ theorem gaussianBlurFunction_memLp (C γ : ℝ)
     (continuous_gaussianDifference C γ).aestronglyMeasurable.mul
       (Lp.aestronglyMeasurable f).comp_snd
   exact MemLp.of_bound h.integral_prod_right' (|C| * ‖f‖)
-    (Filter.Eventually.of_forall (norm_gaussianBlurFunction_le C γ f))
+    (Filter.Eventually.of_forall (norm_gaussianBlurFunction_le_l2 C γ f))
 
 /-- The `L²(0, 1)` Gaussian blur respects addition. -/
 theorem gaussianBlurL2_map_add (C γ : ℝ)
@@ -168,7 +171,7 @@ theorem gaussianBlurL2_continuous (C γ : ℝ) :
     rw [Lp.norm_toLp]
     have h := eLpNorm_le_of_ae_bound (p := (2 : ℝ≥0∞)) (μ := unitIntervalMeasure)
       (gaussianBlurFunction_memLp C γ f).aestronglyMeasurable
-      (Filter.Eventually.of_forall (norm_gaussianBlurFunction_le C γ f))
+      (Filter.Eventually.of_forall (norm_gaussianBlurFunction_le_l2 C γ f))
     rw [unitIntervalMeasure_univ, ENNReal.one_rpow, one_mul] at h
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq
       (ENNReal.toReal_ofReal (mul_nonneg (abs_nonneg _) (norm_nonneg _)))
@@ -201,18 +204,10 @@ theorem gaussianBlurL2_realizesOperator (C γ : ℝ)
     ∂(volume.restrict (Set.Ioo (0 : ℝ) 1))) = _
   rw [restrict_Ioo_eq_restrict_Ioc]
 
-private theorem gaussianKernel_sub_swap (C γ x t : ℝ) :
-    gaussianKernel C γ (x - t) = gaussianKernel C γ (t - x) := by
-  rw [gaussianKernel_apply, gaussianKernel_apply]
-  have h : (x - t) ^ 2 = (t - x) ^ 2 := by ring
-  rw [h]
-
-/-- The Gaussian `L²(0, 1)` blur operator is self-adjoint for every amplitude and width. -/
-theorem gaussianBlurL2_adjoint_eq (C γ : ℝ) :
-    ContinuousLinearMap.adjoint (gaussianBlurL2 C γ) = gaussianBlurL2 C γ := by
-  symm
-  apply (ContinuousLinearMap.eq_adjoint_iff _ _).2
-  intro f g
+/-- The Gaussian blur can be moved between the two arguments of the real
+`L²(0, 1)` inner product. -/
+theorem inner_gaussianBlurL2_swap (C γ : ℝ) (f g : Lp ℝ 2 unitIntervalMeasure) :
+    inner ℝ (gaussianBlurL2 C γ f) g = inner ℝ f (gaussianBlurL2 C γ g) := by
   have hf : ⇑(gaussianBlurL2 C γ f) =ᵐ[unitIntervalMeasure] gaussianBlurFunction C γ f := by
     rw [gaussianBlurL2_apply]
     exact (gaussianBlurFunction_memLp C γ f).coeFn_toLp
@@ -252,7 +247,12 @@ theorem gaussianBlurL2_adjoint_eq (C γ : ℝ) :
       apply integral_congr_ae
       filter_upwards with x
       dsimp [F]
-      rw [gaussianKernel_sub_swap C γ x t]
+      rw [← neg_sub x t, gaussianKernel_neg]
       ring
+
+/-- The Gaussian `L²(0, 1)` blur operator is self-adjoint for every amplitude and width. -/
+theorem gaussianBlurL2_adjoint_eq (C γ : ℝ) :
+    ContinuousLinearMap.adjoint (gaussianBlurL2 C γ) = gaussianBlurL2 C γ :=
+  ((ContinuousLinearMap.eq_adjoint_iff _ _).2 (inner_gaussianBlurL2_swap C γ)).symm
 
 end Fredholm1D

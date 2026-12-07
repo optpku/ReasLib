@@ -1,0 +1,25 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "debf969fb5e9f37d50edd1aa4faee74e1d6d2ddc1b23d33b74e43e250ba795ad",
+      "before_sha256": "0bffcb5207d21708970a799fb11e435bdc17cd4369de1472d5ab826a126a32b4",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Compat.lean"
+    }
+  ],
+  "declarations": [],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Compat",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "debf969fb5e9f37d50edd1aa4faee74e1d6d2ddc1b23d33b74e43e250ba795ad",
+  "source_digest_before": "0bffcb5207d21708970a799fb11e435bdc17cd4369de1472d5ab826a126a32b4",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Compat.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Compat.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

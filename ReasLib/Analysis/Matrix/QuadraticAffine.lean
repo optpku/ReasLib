@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Authors: Chenyi Li, Wanli Ma, Zichen Wang, Yifan Bai
 -/
 
 module
@@ -10,6 +10,10 @@ public import ReasLib.Analysis.Calculus.ContDiff.MatrixMulVec
 public import ReasLib.Analysis.Calculus.LSmooth
 public import ReasLib.Analysis.Normed.Lp.Dual
 public import ReasLib.Analysis.Matrix.OperatorNorm
+public import ReasLib.Analysis.Matrix.Positive
+public import ReasLib.Analysis.Calculus.Gradient.Hessian
+import ReasLib.Analysis.Matrix.EuclideanAction
+import ReasLib.Analysis.Convex.GradientMonotonicity
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
@@ -17,16 +21,20 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Analysis.Matrix.Hermitian
+import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Abel
 
 /-!
 # Quadratic-affine functions
 
 A quadratic-affine function on a finite real product, together with its
-evaluation and its affine-minus-quadratic normalization.
+evaluation and its affine-minus-quadratic normalization. On Euclidean space
+we compute its derivatives and identify its minimizer for a positive-definite matrix.
 -/
 
 open Matrix
@@ -484,12 +492,12 @@ theorem quadraticObjective_apply (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ 
       (1 / 2 : ℝ) * dotProduct x (Matrix.toEuclideanLin G x) + dotProduct b x + c :=
   rfl
 
-/-- For a symmetric matrix `G`, the centered quadratic core
-`x ↦ (1 / 2) * xᵀ G x` has Fréchet derivative `G x`. -/
-private theorem quadraticObjective_hasFDerivAt_selfAdjoint_core
+/-- For a symmetric matrix `G`, the half-scaled Euclidean quadratic form has
+Fréchet derivative at `x` given by the Riesz functional of `G.toEuclideanLin x`. -/
+theorem Matrix.hasFDerivAt_half_inner_toEuclideanLin
     (G : Matrix ι ι ℝ) (hG : G.IsSymm) (x : EuclideanSpace ℝ ι) :
     HasFDerivAt
-      (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * dotProduct y (Matrix.toEuclideanLin G y))
+      (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * inner ℝ (G.toEuclideanLin y) y)
       (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x)) x := by
   let T : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι :=
     LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin G)
@@ -499,7 +507,6 @@ private theorem quadraticObjective_hasFDerivAt_selfAdjoint_core
     exact (Matrix.isSymmetric_toEuclideanLin_iff (A := G)).2 hHermitian
   have hSymmLin : (T : EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι).IsSymmetric := by
     simpa [T] using hSymmLin'
-  -- Use the derivative of the symmetric operator’s quadratic form, then rewrite in coordinates.
   have hCore :
       HasStrictFDerivAt (fun y : EuclideanSpace ℝ ι ↦ T.reApplyInnerSelf y) (2 • innerSL ℝ (T x)) x :=
     hSymmLin.hasStrictFDerivAt_reApplyInnerSelf x
@@ -507,13 +514,12 @@ private theorem quadraticObjective_hasFDerivAt_selfAdjoint_core
       HasFDerivAt (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * T.reApplyInnerSelf y)
         ((1 / 2 : ℝ) • (2 • innerSL ℝ (T x))) x :=
     hCore.hasFDerivAt.const_mul (1 / 2 : ℝ)
-  -- Rewrite both the scalar quadratic core and the derivative into `dotProduct`/`toDual` form.
   have hFun :
       (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * T.reApplyInnerSelf y) =
-        (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * dotProduct y (Matrix.toEuclideanLin G y)) := by
+        (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * inner ℝ (G.toEuclideanLin y) y) := by
     funext y
     rw [ContinuousLinearMap.reApplyInnerSelf_apply]
-    simp [T, EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
+    simp [T]
   have hDeriv :
       ((1 / 2 : ℝ) • (2 • innerSL ℝ (T x))) =
         InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x) := by
@@ -528,8 +534,14 @@ theorem hasGradientAt_quadraticObjective
     (hG : G.IsSymm) (x : EuclideanSpace ℝ ι) :
     HasGradientAt (quadraticObjective G b c) (Matrix.toEuclideanLin G x + b) x := by
   rw [hasGradientAt_iff_hasFDerivAt]
-  have hQuadratic :=
-    quadraticObjective_hasFDerivAt_selfAdjoint_core G hG x
+  have hQuadratic :
+      HasFDerivAt
+        (fun y : EuclideanSpace ℝ ι ↦ (1 / 2 : ℝ) * dotProduct y (G.toEuclideanLin y))
+        (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (G.toEuclideanLin x)) x := by
+    simpa only [real_inner_comm _ (G.toEuclideanLin _),
+      Matrix.inner_toEuclideanLin_eq_dotProduct_mulVec, Matrix.ofLp_toLpLin,
+      Matrix.toLin'_apply] using
+      G.hasFDerivAt_half_inner_toEuclideanLin hG x
   have hLinear :
       HasFDerivAt (fun y : EuclideanSpace ℝ ι ↦ dotProduct b y)
         (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) b) x := by
@@ -561,6 +573,31 @@ theorem gradient_quadraticObjective
     gradient (quadraticObjective G b c) x = Matrix.toEuclideanLin G x + b :=
   (hasGradientAt_quadraticObjective G b c hG x).gradient
 
+/-- The Fréchet derivative of a symmetric quadratic objective at `x` is the Riesz
+functional represented by `b + G.toEuclideanLin x`. -/
+theorem Matrix.fderiv_quadraticObjective
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    (hG : G.IsSymm) (x : EuclideanSpace ℝ ι) :
+    fderiv ℝ (quadraticObjective G b c) x =
+      InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (b + G.toEuclideanLin x) := by
+  simpa only [add_comm (G.toEuclideanLin x) b] using
+    (hasGradientAt_quadraticObjective G b c hG x).hasFDerivAt.fderiv
+
+/-- If `G` is symmetric, the Hessian at every base point acts on a direction `s`
+as `G.toEuclideanLin s`. -/
+theorem Matrix.hessian_quadraticObjective_apply
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    (hG : G.IsSymm) (x s : EuclideanSpace ℝ ι) :
+    hessian (quadraticObjective G b c) x s = G.toEuclideanLin s := by
+  have hgrad : gradient (quadraticObjective G b c) =
+      fun y ↦ G.toEuclideanLin y + b :=
+    funext (gradient_quadraticObjective G b c hG)
+  let L := Matrix.toEuclideanCLM (n := ι) (𝕜 := ℝ) G
+  have hderiv : HasFDerivAt (fun y ↦ G.toEuclideanLin y + b) L x :=
+    L.hasFDerivAt.add_const b
+  rw [hessian_def, hgrad, hderiv.fderiv]
+  rfl
+
 /-- For symmetric `G`, expanding the quadratic objective at a reference point
 splits the value at `x + s` into the old value, the gradient pairing, and the quadratic
 remainder `1 / 2 * sᵀ G s`. -/
@@ -579,6 +616,84 @@ theorem quadraticObjective_eq_at_reference_add_gradient_displacement
   simp [dotProduct_add, dotProduct_comm, add_assoc, add_left_comm, add_comm, mul_add, add_mul,
     hcross]
   ring
+
+/-- The total inverse candidate for the affine quadratic with linear coefficient `b`
+and matrix `G` is `-(G⁻¹).toEuclideanLin b`. -/
+def Matrix.quadraticMinimizer (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) :
+    EuclideanSpace ℝ ι :=
+  -(G⁻¹).toEuclideanLin b
+
+/-- For a positive-definite matrix `G`, the inverse candidate solves the stationary
+equation `b + G x = 0`. -/
+theorem Matrix.quadraticMinimizer_stationary
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (hG : G.PosDef) :
+    b + G.toEuclideanLin (G.quadraticMinimizer b) = 0 := by
+  have hdet : IsUnit G.det := isUnit_iff_ne_zero.mpr (ne_of_gt hG.det_pos)
+  rw [Matrix.quadraticMinimizer, map_neg, Matrix.toEuclideanLin_mul_apply,
+    Matrix.mul_nonsing_inv G hdet]
+  simp [Matrix.toEuclideanLin, Matrix.toLpLin_one]
+
+/-- Translating a symmetric quadratic objective from a stationary point adds just
+the half-scaled quadratic form of the displacement. -/
+theorem Matrix.quadraticObjective_add_of_stationary
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ)
+    {x s : EuclideanSpace ℝ ι} (hG : G.IsSymm) (hx : b + G.toEuclideanLin x = 0) :
+    quadraticObjective G b c (x + s) =
+      quadraticObjective G b c x + (1 / 2 : ℝ) * inner ℝ (G.toEuclideanLin s) s := by
+  rw [quadraticObjective_eq_at_reference_add_gradient_displacement G b c hG,
+    gradient_quadraticObjective G b c hG, add_comm (G.toEuclideanLin x) b, hx,
+    real_inner_comm s (G.toEuclideanLin s), Matrix.inner_toEuclideanLin_eq_dotProduct_mulVec]
+  simp
+
+/-- If `G` is positive definite, its affine quadratic objective is strictly convex
+on the whole Euclidean space. -/
+theorem Matrix.strictConvexOn_quadraticObjective_of_posDef
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) (hG : G.PosDef) :
+    StrictConvexOn ℝ Set.univ (quadraticObjective G b c) := by
+  have hsymm : G.IsSymm := by simpa only [Matrix.isHermitian_iff_isSymm] using hG.isHermitian
+  rw [strictConvexOn_iff_inner_gradient_sub_pos _ convex_univ
+    (fun x _ ↦ (hasGradientAt_quadraticObjective G b c hsymm x).differentiableAt)]
+  intro x y _ _ hxy
+  rw [gradient_quadraticObjective G b c hsymm x, gradient_quadraticObjective G b c hsymm y,
+    add_sub_add_right_eq_sub, ← map_sub]
+  exact hG.inner_toEuclideanLin_self_pos (sub_ne_zero.mpr hxy)
+
+/-- A positive-definite affine quadratic objective attains its global minimum at
+the inverse candidate `G.quadraticMinimizer b`. -/
+theorem Matrix.isMinOn_quadraticObjective_of_posDef
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) (hG : G.PosDef) :
+    IsMinOn (quadraticObjective G b c) Set.univ (G.quadraticMinimizer b) := by
+  have hsymm : G.IsSymm := by simpa only [Matrix.isHermitian_iff_isSymm] using hG.isHermitian
+  intro x _
+  let x₀ := G.quadraticMinimizer b
+  change quadraticObjective G b c x₀ ≤ quadraticObjective G b c x
+  have htr := G.quadraticObjective_add_of_stationary b c (x := x₀) (s := x - x₀)
+    hsymm (G.quadraticMinimizer_stationary b hG)
+  have hshift : x₀ + (x - x₀) = x := by abel
+  rw [hshift] at htr
+  rw [htr]
+  exact le_add_of_nonneg_right
+    (mul_nonneg (by norm_num) (G.inner_toEuclideanLin_nonneg_of_posSemidef hG.posSemidef _))
+
+/-- Every global minimizer of a positive-definite affine quadratic objective equals
+the inverse candidate. -/
+theorem Matrix.eq_quadraticMinimizer_of_isMinOn_of_posDef
+    (G : Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι) (c : ℝ) (hG : G.PosDef)
+    {x : EuclideanSpace ℝ ι} (hx : IsMinOn (quadraticObjective G b c) Set.univ x) :
+    x = G.quadraticMinimizer b := by
+  have hsymm : G.IsSymm := by simpa only [Matrix.isHermitian_iff_isSymm] using hG.isHermitian
+  let x₀ := G.quadraticMinimizer b
+  change x = x₀
+  have heq : quadraticObjective G b c x = quadraticObjective G b c x₀ :=
+    le_antisymm (hx (Set.mem_univ x₀))
+      (G.isMinOn_quadraticObjective_of_posDef b c hG (Set.mem_univ x))
+  have htr := G.quadraticObjective_add_of_stationary b c (x := x₀) (s := x - x₀)
+    hsymm (G.quadraticMinimizer_stationary b hG)
+  have hshift : x₀ + (x - x₀) = x := by abel
+  rw [hshift, heq] at htr
+  by_contra hne
+  have hpos := hG.inner_toEuclideanLin_self_pos (sub_ne_zero.mpr hne)
+  linarith
 
 end
 

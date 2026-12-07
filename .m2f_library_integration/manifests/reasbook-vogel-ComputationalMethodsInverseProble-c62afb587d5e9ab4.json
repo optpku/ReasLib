@@ -1,0 +1,81 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "bdb3c76894e06f508b149757f974769a2a01eb5bbc83d51202af11d16062be74",
+      "before_sha256": "fc32829cac18525a0c46416a2ee2f1f8ed2225a580387201847ceab31c2c2c8b",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Theorem_2_19/Reconstruction.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.isBoundedLinearMap_tsum_filterSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.isBoundedLinearMap_tsum_filterSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.map_add_tsum_filterSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.map_add_tsum_filterSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.map_smul_tsum_filterSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.map_smul_tsum_filterSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.continuous_tsum_filterSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.continuous_tsum_filterSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.reconstructionOperator",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.reconstructionOperator"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.reconstructionFamily",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.reconstructionFamily"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.reconstructionOperator_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.reconstructionOperator_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.reconstructionFamily_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.reconstructionFamily_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.hasFilterRepresentation_reconstructionOperator",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.hasFilterRepresentation_reconstructionOperator"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Theorem_2_19.Reconstruction",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "bdb3c76894e06f508b149757f974769a2a01eb5bbc83d51202af11d16062be74",
+  "source_digest_before": "fc32829cac18525a0c46416a2ee2f1f8ed2225a580387201847ceab31c2c2c8b",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Theorem_2_19/Reconstruction.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Theorem_2_19/Reconstruction.lean",
+      "ReasLib/Analysis/InverseProblems/FilterSeries.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

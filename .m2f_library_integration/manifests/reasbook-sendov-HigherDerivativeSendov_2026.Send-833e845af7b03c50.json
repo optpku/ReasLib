@@ -1,0 +1,196 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c91ead54853821024245e1a8fd109997a2628ee89fe7b75f8a76d0dca30738ce",
+      "before_sha256": "cd57db599817fdf3ae766bea583ce5d700882c82df91b1daa24d44d2e58a97e3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Origin.lean"
+    },
+    {
+      "after_sha256": "cebd11618660d4a7c1f776223a1d673bde17272b7ee6302cfd1dea810ddf8c27",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Algebra/BigOperators/MultisetProducts/Weighted.lean"
+    },
+    {
+      "after_sha256": "859a4d454ce58e021d136b96a19844cf7c190f23d44ada78411589add46975cc",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Calculus/Deriv/AffineProduct.lean"
+    },
+    {
+      "after_sha256": "fe8af3766f57b20c6255ba49a22cf645f090ad18980de34f34a57d01c34ee504",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean"
+    },
+    {
+      "after_sha256": "171d808d6d8b5986f571ea38df3b84bd8ce94b8f5b84492da79f13d12af03e80",
+      "before_sha256": "b2a66a1a300f2fe0c46bbbaf649a05b9e3d7e84d772f0f8543939a9977fe910b",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/MeanInequalities.lean"
+    },
+    {
+      "after_sha256": "5f8e19e669fbcb2eb53e24386db49da78bac6c04d17c24953f6d2a0320a794cf",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Normed/MultisetProducts/Weighted.lean"
+    },
+    {
+      "after_sha256": "cda4e57161a0dd545afacfeec317bb250952b56ab590656a71666b319d0e9114",
+      "before_sha256": "8ecc67948b7e9007f1623428c05a1721eb74c7fd47708cab6c38b169d098aae7",
+      "operation": "edit",
+      "path": "ReasLib/RingTheory/ElementarySymmetric.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.sumEraseProd",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.sumEraseProdMap"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.sumEraseProd_cons",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.sumEraseProdMap_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.sumEraseProd_eq_esymm",
+      "owner_file": "ReasLib/RingTheory/ElementarySymmetric.lean",
+      "source_name": "Sendov.Classical.sumEraseProdMap_eq_esymm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Complex.norm_sq_add_real_mul",
+      "owner_file": "ReasLib/Analysis/Complex/AffineNorm.lean",
+      "source_name": "Sendov.Classical.norm_sq_one_add_real_mul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Complex.sum_norm_sq_split",
+      "owner_file": "ReasLib/Analysis/Complex/AffineNorm.lean",
+      "source_name": "Sendov.Classical.sum_norm_sq_one_sub_split"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.sum_norm_sq_one_sub_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "source_name": "Sendov.Classical.sum_norm_sq_one_sub_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Finset.sum_mul_sq_le_sq_mul_sq",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.sq_sum_le_card_mul_sum_sq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.sumEraseProd_norm_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "source_name": "Sendov.Classical.sumEraseProdMap_norm_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.sumEraseProdWeighted",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts/Weighted.lean",
+      "source_name": "Sendov.Classical.sumEraseProdC"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.sumEraseProdWeighted_zero",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts/Weighted.lean",
+      "source_name": "Sendov.Classical.sumEraseProdC_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.sumEraseProdWeighted_cons",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts/Weighted.lean",
+      "source_name": "Sendov.Classical.sumEraseProdC_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.norm_sumEraseProdWeighted_le",
+      "owner_file": "ReasLib/Analysis/Normed/MultisetProducts/Weighted.lean",
+      "source_name": "Sendov.Classical.norm_sumEraseProdC_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.affineProd",
+      "owner_file": "ReasLib/Analysis/Calculus/Deriv/AffineProduct.lean",
+      "source_name": "Sendov.Classical.Fprod"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.affineProd_zero",
+      "owner_file": "ReasLib/Analysis/Calculus/Deriv/AffineProduct.lean",
+      "source_name": "Sendov.Classical.Fprod_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.sumEraseProdWeighted_id_eq",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "source_name": "Sendov.Classical.sumEraseProdC_id_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.hasDerivAt_affineProd",
+      "owner_file": "ReasLib/Analysis/Calculus/Deriv/AffineProduct.lean",
+      "source_name": "Sendov.Classical.hasDerivAt_Fprod"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.norm_deriv_add_le",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "source_name": "Sendov.Classical.norm_deriv_add_le"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "Sendov.Classical.continuous_prodC"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.continuous_affineProd",
+      "owner_file": "ReasLib/Analysis/Calculus/Deriv/AffineProduct.lean",
+      "source_name": "Sendov.Classical.continuous_Fprod"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.continuous_sumEraseProdWeighted",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "source_name": "Sendov.Classical.continuous_sumEraseProdC"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.one_le_tri",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "source_name": "Sendov.Classical.one_le_tri"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Analytic.Origin",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c91ead54853821024245e1a8fd109997a2628ee89fe7b75f8a76d0dca30738ce",
+  "source_digest_before": "cd57db599817fdf3ae766bea583ce5d700882c82df91b1daa24d44d2e58a97e3",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Origin.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Origin.lean",
+      "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "ReasLib/Algebra/BigOperators/MultisetProducts/Weighted.lean",
+      "ReasLib/Analysis/Calculus/Deriv/AffineProduct.lean",
+      "ReasLib/Analysis/Complex/AffineNorm.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginInequalities.lean",
+      "ReasLib/Analysis/MeanInequalities.lean",
+      "ReasLib/Analysis/Normed/MultisetProducts/Weighted.lean",
+      "ReasLib/RingTheory/ElementarySymmetric.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

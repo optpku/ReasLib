@@ -1,0 +1,82 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "facb703da1ca23c3c87c6040e6ace664af9b2dd8b9491e2f78c9ec24395df505",
+      "before_sha256": "48c5eaf5b9368e123b13a0efc026e437759475f2f16284a5aaf1d433898afbfc",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Definition_3_4/ConditionNumber.lean"
+    },
+    {
+      "after_sha256": "3e0a7e0aa00b1e662dbf7e29b7c8beba85ca67bf9aabe343f3c436446e79eceb",
+      "before_sha256": "712cded99308fd2094a241f73d8cbfa3ef6532dc00fcbc3923f3d68d0517986d",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InnerProductSpace/SingularValues.lean"
+    },
+    {
+      "after_sha256": "803e86ebc46d73ee3e8e4abea84370cb39b8a8cd711fc302795e397f5f41d8f5",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Matrix.conditionNumber",
+      "owner_file": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean",
+      "source_name": "Matrix.conditionNumber"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.posDefConditionNumber",
+      "owner_file": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean",
+      "source_name": "Matrix.posDefConditionNumber"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.conditionNumber_eq_singularValueRatio",
+      "owner_file": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean",
+      "source_name": "Matrix.conditionNumber_eq_singularValueRatio"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.posDefConditionNumber_eq_conditionNumber",
+      "owner_file": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean",
+      "source_name": "Matrix.posDefConditionNumber_eq_conditionNumber"
+    },
+    {
+      "action": "promote",
+      "final_name": "LinearMap.spectrum_eq_range_singularValues_of_isPositive",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularValues.lean",
+      "source_name": "Matrix.spectrum_eq_range_singularValues_of_isPositive"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.conditionNumber_eq_spectralExtrema_of_posDef",
+      "owner_file": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean",
+      "source_name": "Matrix.conditionNumber_eq_spectralExtrema_of_posDef"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.posDefConditionNumber_eq_spectralExtrema",
+      "owner_file": "ReasLib/Analysis/Matrix/SingularConditionNumber.lean",
+      "source_name": "Matrix.posDefConditionNumber_eq_spectralExtrema"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_4.ConditionNumber",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "facb703da1ca23c3c87c6040e6ace664af9b2dd8b9491e2f78c9ec24395df505",
+  "source_digest_before": "48c5eaf5b9368e123b13a0efc026e437759475f2f16284a5aaf1d433898afbfc",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Definition_3_4/ConditionNumber.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Definition_3_4/ConditionNumber.lean",
+      "ReasLib/Analysis/InnerProductSpace/SingularValues.lean",
+      "ReasLib/Analysis/Matrix/SingularConditionNumber.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

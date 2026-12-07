@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c4ac039f625f050f39ee59dcd931d3b94d4b45a9b14c0a8a8e3cdf5f5d00c771",
+      "before_sha256": "a779cd2869f1aab6b6960c04a2f3a213cba2baf4257d617020fdfd8f89f2486d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/SharpnessEquality.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.rootExcess_eq_iff",
+      "owner_file": "ReasLib/Analysis/Polynomial/RootExcess.lean",
+      "source_name": "Polynomial.rootExcess_eq_iff"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.SharpnessEquality",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c4ac039f625f050f39ee59dcd931d3b94d4b45a9b14c0a8a8e3cdf5f5d00c771",
+  "source_digest_before": "a779cd2869f1aab6b6960c04a2f3a213cba2baf4257d617020fdfd8f89f2486d",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/SharpnessEquality.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/SharpnessEquality.lean",
+      "ReasLib/Analysis/Polynomial/RootExcess.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

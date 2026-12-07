@@ -97,7 +97,7 @@ private theorem previousError_stepModeCoefficient_eq_negSignal
 /-- At a positive cutoff, the two consecutive TSVD errors share a remainder
 orthogonal to the new mode. Their coefficients in that mode are the negative
 signal coefficient and the perturbation coefficient divided by the singular value. -/
-private theorem backwardErrors_commonRemainder
+theorem backwardErrors_commonRemainder_of_perturbation
     {m : ℕ} (hm : 0 < m) (noise : F) :
     ∃ r : H,
       inner ℝ ((S n).rightBasis ((S n).natIndex (h_length n) (m - 1)) : H) r = 0 ∧
@@ -188,7 +188,7 @@ theorem backwardErrorStep_pointwise
   let a : ℝ := inner ℝ u fTrue
   let ξ : ℝ := (1 / (S n).singularValue j) * inner ℝ v noise
   obtain ⟨r, hr_orth, hPrev, hCurr⟩ :=
-    backwardErrors_commonRemainder h_tsvd n fTrue (m := m)
+    backwardErrors_commonRemainder_of_perturbation h_tsvd n fTrue (m := m)
       hm noise
   have hu_norm : ‖u‖ = 1 := by
     simpa [u] using (S n).rightBasis.orthonormal.norm_eq_one j
@@ -313,7 +313,7 @@ theorem expectedSqErrorObjective_backwardStep_eq_modeSecondMoment
 /-- Under the exact algebraic square-decay laws and the second-moment
 formula for the added mode, the backward TSVD risk increment is the sum
 of the negative power-law signal term and the power-law variance term. -/
-theorem expectedSqErrorObjective_backwardStep_eq
+theorem expectedSqErrorObjective_backwardStep_eq_of_modeVariance
     (b c p q σ : ℝ) {m : ℕ} (hm : 0 < m)
     (h_noise_memLp : MemLp (η n) 2 μ)
     (h_noise_modeVariance :
@@ -353,7 +353,7 @@ theorem expectedSqErrorObjective_forwardStep_eq
         ((σ ^ 2) / (n : ℝ)) * (1 / c) * ((m + 1 : ℕ) : ℝ) ^ p := by
   rw [fwdDiff]
   simpa only [Nat.succ_sub_one] using
-    expectedSqErrorObjective_backwardStep_eq h_tsvd n fTrue μ η b c p q σ
+    expectedSqErrorObjective_backwardStep_eq_of_modeVariance h_tsvd n fTrue μ η b c p q σ
       (Nat.succ_pos m) h_noise_memLp (by simpa using h_noise_modeVariance)
       h_singularDecay h_fourierDecay
 

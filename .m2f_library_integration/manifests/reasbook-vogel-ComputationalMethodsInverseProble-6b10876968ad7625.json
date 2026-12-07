@@ -1,0 +1,64 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "76acb61717dfbc9cd2627bc2aaa6f1410916f6a88c243ef961bbed1ceb6657e0",
+      "before_sha256": "d73fa603281f1f62a390b8342122d080ab4f734c69fc8aec9486567b5d9f0aed",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Remark_1_2/Operator.lean"
+    },
+    {
+      "after_sha256": "31d79297a518ee7af2e34c2fe5c3cc763342cddbda03049ff2e830c86bf5b2c6",
+      "before_sha256": "1dace285177f82dc034f6d1d45e28ecda631a1ff7289cd4a44756486c1cace2f",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralReconstruction.lean"
+    },
+    {
+      "after_sha256": "930638fe1051e1d82af4e475b32879977d94a7482f1125673bc5237a7cada935",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralReconstruction/Operator.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.reconstructionMatrix",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralReconstruction/Operator.lean",
+      "source_name": "FilterRegularization.operatorMatrix"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.reconstructionMatrix_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralReconstruction/Operator.lean",
+      "source_name": "FilterRegularization.operatorMatrix_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.reconstruction",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralReconstruction/Operator.lean",
+      "source_name": "FilterRegularization.operator"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.reconstruction_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralReconstruction/Operator.lean",
+      "source_name": "FilterRegularization.operator_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Remark_1_2.Operator",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "76acb61717dfbc9cd2627bc2aaa6f1410916f6a88c243ef961bbed1ceb6657e0",
+  "source_digest_before": "d73fa603281f1f62a390b8342122d080ab4f734c69fc8aec9486567b5d9f0aed",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Remark_1_2/Operator.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Remark_1_2/Operator.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralReconstruction.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralReconstruction/Operator.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

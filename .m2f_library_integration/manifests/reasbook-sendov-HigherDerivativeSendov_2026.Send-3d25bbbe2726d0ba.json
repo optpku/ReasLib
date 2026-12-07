@@ -1,0 +1,117 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "da28ac292008346a43dba651c38ee1cc46ae99358d87a28967146baf5d60c507",
+      "before_sha256": "0a5c35457e0d90e18a9f2f5bc3f8a5d6240a7e55aacdac2c2ec29952139303e4",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree10_11.lean"
+    },
+    {
+      "after_sha256": "ac4eba9554886107fca904cf692ca272154cec7a193123b7a8e3064c0ce5b484",
+      "before_sha256": "4a67d7e500c1ffe3ea4ae00b9e44be04fe8ebd54c527ba12eb50a0e04411b075",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.M_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.M_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.M_hi",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.M_hi"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.A_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.A_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.A_hi",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.A_hi"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.c_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.c_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.c_lo_nonneg",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.c_lo_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.Lc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.Lc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.betac",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.betac"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.tauc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.tauc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.Nmomc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.Nmomc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.pev_Nmomc",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.pev_Nmomc"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.integral_lo",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.integral_lo"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.B10_11.P_pos",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.P_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.finite_range_ten_eleven",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean",
+      "source_name": "Sendov.Classical.B10_11.finite_range"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Degree10_11",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "da28ac292008346a43dba651c38ee1cc46ae99358d87a28967146baf5d60c507",
+  "source_digest_before": "0a5c35457e0d90e18a9f2f5bc3f8a5d6240a7e55aacdac2c2ec29952139303e4",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree10_11.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Degree10_11.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/LowDegreeBounds.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

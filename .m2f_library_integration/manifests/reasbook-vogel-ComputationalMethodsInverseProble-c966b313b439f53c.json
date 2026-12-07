@@ -1,0 +1,70 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "98ba1eb9b447469a82f66d67be31308b8df350307b6cd8d48f1cd7e89db06f70",
+      "before_sha256": "112142fdda27741956fe3989b20678a82fc04a336139f424ed5e0eaa70fe3b03",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Exercise_4_21.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.emUpdate_mem_stdSimplex",
+      "owner_file": "ReasLib/Probability/StochasticEM.lean",
+      "source_name": "NonnegativeEM.emUpdate_isProbabilityVector"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.emUpdate_apply_eq_sum_posteriorQuotient",
+      "owner_file": "ReasLib/Probability/StochasticEM.lean",
+      "source_name": "NonnegativeEM.emUpdate_eq_weightedPosteriorQuotientSum"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "NonnegativeEM.candidatePos_of_emUpdatePos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Real.sum_mul_log_le_sum_mul_log_self",
+      "owner_file": "ReasLib/Analysis/Convex/MulLog.lean",
+      "source_name": "NonnegativeEM.weightedLog_le_self_of_stdSimplex"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "NonnegativeEM.exerciseObjective_eq_const_add_weightedLog"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.emUpdate_maximizes_weightedPosteriorQuotientSum",
+      "owner_file": "ReasLib/Probability/StochasticEM.lean",
+      "source_name": "NonnegativeEM.exercise_4_21"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.emUpdate_isMaxOn_emQFunction",
+      "owner_file": "ReasLib/Probability/StochasticEM.lean",
+      "source_name": "NonnegativeEM.emUpdate_isMaxOn_qFunction"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Exercise_4_21",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "98ba1eb9b447469a82f66d67be31308b8df350307b6cd8d48f1cd7e89db06f70",
+  "source_digest_before": "112142fdda27741956fe3989b20678a82fc04a336139f424ed5e0eaa70fe3b03",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Exercise_4_21.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Exercise_4_21.lean",
+      "ReasLib/Analysis/Convex/MulLog.lean",
+      "ReasLib/Probability/StochasticEM.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

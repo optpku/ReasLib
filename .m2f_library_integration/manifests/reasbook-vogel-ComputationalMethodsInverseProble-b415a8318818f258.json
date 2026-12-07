@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "01473056fb65e3302ec0342d9daf8914ae2bdd1b9bca3ff5119bb30b99046065",
+      "before_sha256": "9c90592d0cd6692b5aa6e1ca7debc30b6997e6d81f4a1c6e102b596326aaf5f2",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_12/Nullspace.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.HasVanishingNullspaceComponent",
+      "owner_file": "ReasLib/Analysis/InverseProblems/NullspaceConvergence.lean",
+      "source_name": "FilterRegularization.HasVanishingNullspaceComponent"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.hasVanishingNullspaceComponent_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/NullspaceConvergence.lean",
+      "source_name": "FilterRegularization.hasVanishingNullspaceComponent_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_12.Nullspace",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "01473056fb65e3302ec0342d9daf8914ae2bdd1b9bca3ff5119bb30b99046065",
+  "source_digest_before": "9c90592d0cd6692b5aa6e1ca7debc30b6997e6d81f4a1c6e102b596326aaf5f2",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_12/Nullspace.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_12/Nullspace.lean",
+      "ReasLib/Analysis/InverseProblems/NullspaceConvergence.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

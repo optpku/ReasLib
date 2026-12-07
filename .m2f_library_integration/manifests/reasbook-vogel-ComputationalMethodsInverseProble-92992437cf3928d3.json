@@ -1,0 +1,177 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "8d7bcf35286e9eb5b516dd2d87791316d4cee375135ecc4de29dc3d8293d9cb0",
+      "before_sha256": "98887822d65773945346ec87832180d43428eab477f3819b9c912cbb8d37e01e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_23.lean"
+    },
+    {
+      "after_sha256": "bcc9d359631f77b36dbb4e132b63d2a9206666e7a607fe91da1e373722afafd7",
+      "before_sha256": "b6b317d9d82796c9804b62ed78a0e399636fc85cc85728864dd57415e8900de8",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Embedding.lean"
+    },
+    {
+      "after_sha256": "cf78b4cef582dc2220c59a61dc980f86886bc0965f1dece3be7c501e245cb881",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TVApproximation.lean"
+    },
+    {
+      "after_sha256": "0643060b44eea930e72785c77b09a379de283329c995390a6f955e4b406cc0fb",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TVConvergence.lean"
+    },
+    {
+      "after_sha256": "1df1711af441745daa3856446ca808c3afb485639c084983ead67e5b47789e98",
+      "before_sha256": "12f0ce5eb57e7f9727e16ccae308b16ff493c719f4f4cc24c0db344d27f0e657",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TVSublevel.lean"
+    },
+    {
+      "after_sha256": "1486cdce8e6cb07a1a9cbcabac1003b845150cf5066cd6f7baae07d5aa380c78",
+      "before_sha256": "2bac64669736a0d4c6e307e3ec3ef427a4a127c527b9f2eed0dcbf1a1b1563b9",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.Lp.inclusionContinuousLinear",
+      "owner_file": "ReasLib/MeasureTheory/Function/Lp.lean",
+      "source_name": "VariationalRegularization.lpToL1ContinuousLinearMap"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "MeasureTheory.Lp.inclusionContinuousLinear_apply",
+      "owner_file": "ReasLib/MeasureTheory/Function/Lp.lean",
+      "source_name": "VariationalRegularization.lpToL1ContinuousLinearMap_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.regularizedPullback_le_tvPullback_add_of_penalty_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "source_name": "VariationalRegularization.regularizedFunctional_le_tvRegularized_of_penalty_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.tvPullback_le_regularizedPullback_add_of_tv_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "source_name": "VariationalRegularization.tvRegularized_le_regularizedFunctional_of_tv_le_penalty"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.smoothNormApprox_tvObjective_gap",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "source_name": "VariationalRegularization.smoothNormApprox_exactObjectiveGap"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.huberApprox_tvObjective_gap",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "source_name": "VariationalRegularization.huberApprox_exactObjectiveGap"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.smoothNormApprox_seq_tvObjective_gap",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "source_name": "VariationalRegularization.smoothNormApprox_seq_exactObjectiveGap"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.huberApprox_seq_tvObjective_gap",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "source_name": "VariationalRegularization.huberApprox_seq_exactObjectiveGap"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.eq_tvMinimizer_of_tendsto_of_eventually_gap",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVConvergence.lean",
+      "source_name": "VariationalRegularization.eq_tvSolution_of_tendsto_of_eventually_exactObjectiveGap"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "VariationalRegularization.tvObjective_le_of_tendsto_of_eventually_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVConvergence.lean",
+      "source_name": "VariationalRegularization.tvObjective_le_of_tendsto_of_eventually_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BVCompactness.criticalExponent_eq_div_of_ne_one",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Sobolev.lean",
+      "source_name": "VariationalRegularization.criticalExponent_eq_sourceRatio_of_ne_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "VariationalRegularization.lt_criticalExponent_of_lt_ratio",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVConvergence.lean",
+      "source_name": "VariationalRegularization.ltCriticalExponentOfLtSourceRatio"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.BVCompactness.toLp_ofLp_inclusion",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Embedding.lean",
+      "source_name": "VariationalRegularization.toLp_of_bvLift_eq"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.isBVBounded_of_norm_add_totalVariation_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.exists_isBVBounded_tail_of_tvSublevel",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVSublevel.lean",
+      "source_name": "VariationalRegularization.exactGapSequence_isBVBounded"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "VariationalRegularization.eq_tvMinimizer_of_mem_of_objective_eq_top",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVConvergence.lean",
+      "source_name": "VariationalRegularization.eq_tvSolution_of_mem_of_tvObjective_eq_top"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.exists_subseq_tendsto_of_tvSublevel",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVConvergence.lean",
+      "source_name": "VariationalRegularization.exactGapSequence_subseq_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.tendsto_smoothNormApprox_tvMinimizers",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "source_name": "VariationalRegularization.smoothNormApproxRegularizedSolutions_tendsto_tvSolution"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.tendsto_huberApprox_tvMinimizers",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "source_name": "VariationalRegularization.huberApproxRegularizedSolutions_tendsto_tvSolution"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_23",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "8d7bcf35286e9eb5b516dd2d87791316d4cee375135ecc4de29dc3d8293d9cb0",
+  "source_digest_before": "98887822d65773945346ec87832180d43428eab477f3819b9c912cbb8d37e01e",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_23.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_23.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Embedding.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Sobolev.lean",
+      "ReasLib/Analysis/InverseProblems/TVApproximation.lean",
+      "ReasLib/Analysis/InverseProblems/TVConvergence.lean",
+      "ReasLib/Analysis/InverseProblems/TVSublevel.lean",
+      "ReasLib/Analysis/InverseProblems/VariationalObjective.lean",
+      "ReasLib/MeasureTheory/Function/Lp.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

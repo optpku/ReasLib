@@ -50,6 +50,19 @@ theorem operator_apply (k f : ℝ → ℝ) (x : ℝ) :
 theorem gaussianKernel_apply (C γ x : ℝ) :
     gaussianKernel C γ x = C * Real.exp (-(x ^ 2) / (2 * γ ^ 2)) := rfl
 
+/-- The Gaussian kernel is even in its displacement. -/
+theorem gaussianKernel_neg (C γ s : ℝ) : gaussianKernel C γ (-s) = gaussianKernel C γ s := by
+  rw [gaussianKernel_apply, gaussianKernel_apply, neg_sq]
+
+/-- The Gaussian kernel with amplitude `C` is uniformly bounded in norm by `|C|`. -/
+theorem norm_gaussianKernel_le (C γ x : ℝ) : ‖gaussianKernel C γ x‖ ≤ |C| := by
+  rw [gaussianKernel_apply, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs,
+    abs_of_pos (Real.exp_pos _)]
+  have hexp : Real.exp (-(x ^ 2) / (2 * γ ^ 2)) ≤ 1 :=
+    Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg
+      (neg_nonpos.mpr (sq_nonneg x)) (mul_nonneg (by norm_num) (sq_nonneg γ)))
+  simpa only [mul_one] using mul_le_mul_of_nonneg_left hexp (abs_nonneg C)
+
 /-- The midpoint-quadrature matrix for Gaussian blur on `[0, 1]`,
 with each sampled kernel value weighted by the grid spacing `1 / n`. -/
 @[expose] def midpointMatrix (n : ℕ) (C γ : ℝ) : Matrix (Fin n) (Fin n) ℝ :=

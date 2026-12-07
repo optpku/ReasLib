@@ -1,0 +1,96 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "8b35957013a8b3de08be8c620eca5ce11d3fabadf1bd7ed6b7b2b74817becd95",
+      "before_sha256": "140e70333e914c385af8785606e0e64b57e14fc60884863bdb09a388959c025a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Lemma_5_21.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.cyclicRightShift",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.chapterRightShift"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.cyclicRightShift_apply",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.chapterRightShift_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.normalizedDFT_normalizedInvDFT",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.dft_invDFT"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.fourierDiagonalForm_mem_circulantMatrices",
+      "owner_file": "ReasLib/Analysis/Matrix/CirculantApproximation.lean",
+      "source_name": "Matrix.fourierDiagonalForm_mem_circulantMatrices"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.exists_fourierDiagonalForm_of_mem_circulantMatrices",
+      "owner_file": "ReasLib/Analysis/Matrix/CirculantApproximation.lean",
+      "source_name": "Matrix.exists_fourierDiagonalForm_of_mem_circulantMatrices"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.fourierDiagonalProjection_fourierCoordinates",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.fourierDiagonalProjection_fourierCoordinates"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.frobenius_norm_right_mul_eq_of_mem_unitary",
+      "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "source_name": "Matrix.frobeniusNorm_mul_fourier"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.frobenius_norm_sub_unitaryConj_eq",
+      "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "source_name": "Matrix.fourierDiagonalResidual_norm_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.frobenius_norm_sq_sub_diagonal",
+      "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "source_name": "Matrix.diagonalResidual_normSq_split"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.eq_diag_of_frobenius_norm_sub_diagonal_le",
+      "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "source_name": "Matrix.diag_eq_of_diagonalResidual_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.bestCirculantApproximation_eq_fourierDiagonalProjection",
+      "owner_file": "ReasLib/Analysis/Matrix/CirculantApproximation.lean",
+      "source_name": "Matrix.bestCirculantApproximation_eq_fourierDiagonalProjection"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Lemma_5_21",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "8b35957013a8b3de08be8c620eca5ce11d3fabadf1bd7ed6b7b2b74817becd95",
+  "source_digest_before": "140e70333e914c385af8785606e0e64b57e14fc60884863bdb09a388959c025a",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Lemma_5_21.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Lemma_5_21.lean",
+      "ReasLib/Analysis/Fourier/Matrix.lean",
+      "ReasLib/Analysis/Matrix/CirculantApproximation.lean",
+      "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "ReasLib/LinearAlgebra/Matrix/Circulant.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

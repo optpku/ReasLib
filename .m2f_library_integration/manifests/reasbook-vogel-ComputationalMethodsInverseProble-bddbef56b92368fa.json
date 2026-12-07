@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "667df17268e9eaaa0e51a7f8b9eb34bbfe32708d1887754027a1090db18d07ac",
+      "before_sha256": "b5e133d14f287c52d04713e77d1cbfb8209df669e4ed91eb89e94ec0622364bf",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/DualPairBidual.lean"
+    },
+    {
+      "after_sha256": "779dff17db98f5505d447cf9ce99738f30f6cf58c479117c82a25ef13b6b0a67",
+      "before_sha256": "1fa3fad561104b714047d2fa7e3a4ea9724158b69c633daa89440defa295407d",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Normed/DoubleDual.lean"
+    },
+    {
+      "after_sha256": "0a30e8991f38581734338a132e7f11ddf0c1f3696d044b928da692407c65a101",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/MeasureTheory/Function/LpBidual.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "NormedSpace.inclusionInDoubleDual_surjective_of_dualPair",
+      "owner_file": "ReasLib/Analysis/Normed/DoubleDual.lean",
+      "source_name": "VariationalRegularization.BVCompactness.inclusionInDoubleDual_surjective_of_dualPair"
+    },
+    {
+      "action": "promote",
+      "final_name": "NormedSpace.isClosed_range_inclusionInDoubleDualWeak_of_dualPair",
+      "owner_file": "ReasLib/Analysis/Normed/DoubleDual.lean",
+      "source_name": "VariationalRegularization.BVCompactness.inclusionInDoubleDualWeak_range_isClosed_of_dualPair"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.isClosed_range_inclusionInDoubleDualWeak_of_pairingSurjective",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpBidual.lean",
+      "source_name": "VariationalRegularization.BVCompactness.lp_inclusionInDoubleDualWeak_range_isClosed_of_pairingSurjective"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.DualPairBidual",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "667df17268e9eaaa0e51a7f8b9eb34bbfe32708d1887754027a1090db18d07ac",
+  "source_digest_before": "b5e133d14f287c52d04713e77d1cbfb8209df669e4ed91eb89e94ec0622364bf",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/DualPairBidual.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/DualPairBidual.lean",
+      "ReasLib/Analysis/Normed/DoubleDual.lean",
+      "ReasLib/MeasureTheory/Function/LpBidual.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

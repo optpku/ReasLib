@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen
 -/
 
 module
@@ -19,6 +19,8 @@ Rayleigh quotient.
 
 For a bounded operator, `IsStronglyPositive` expresses a uniform positive
 quadratic lower bound `c * ‖x‖ ^ 2 ≤ ⟪L x, x⟫_ℝ` for all `x`.
+On a real Hilbert space, `SelfAdjointStronglyPositive` combines this bound
+with self-adjointness and implies positivity of the operator.
 
 ## References
 
@@ -151,6 +153,70 @@ theorem exists_inner_lowerBound {L : H →L[ℝ] H} (hL : L.IsStronglyPositive) 
     ∃ c0 : ℝ, 0 < c0 ∧ ∀ f : H, c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f := by
   exact hL
 
+/-- A strongly positive operator has strictly positive quadratic form on nonzero vectors. -/
+theorem inner_pos {L : H →L[ℝ] H} (hL : L.IsStronglyPositive) {f : H} (hf : f ≠ 0) :
+    0 < inner ℝ (L f) f := by
+  obtain ⟨c0, hc0, hbound⟩ := hL.exists_inner_lowerBound
+  have hnorm : 0 < ‖f‖ ^ 2 := by
+    have hpos : 0 < ‖f‖ := norm_pos_iff.mpr hf
+    positivity
+  exact lt_of_lt_of_le (mul_pos hc0 hnorm) (hbound f)
+
 end IsStronglyPositive
+
+section
+
+variable [CompleteSpace H]
+
+/-- A bounded operator `L` on a real Hilbert space is self-adjoint and strongly positive
+if it is self-adjoint and its quadratic form has a uniform positive lower bound
+by a multiple of the squared norm. -/
+structure SelfAdjointStronglyPositive (L : H →L[ℝ] H) : Prop where
+  /-- The operator `L` is self-adjoint. -/
+  isSelfAdjoint : IsSelfAdjoint L
+  /-- The operator `L` satisfies a uniform positive quadratic lower bound on `inner ℝ (L f) f`. -/
+  stronglyPositive : L.IsStronglyPositive
+
+/-- A bounded operator on a real Hilbert space satisfies the combined predicate exactly when
+it is self-adjoint and strongly positive. -/
+theorem selfAdjointStronglyPositive_iff (L : H →L[ℝ] H) :
+    L.SelfAdjointStronglyPositive ↔ IsSelfAdjoint L ∧ L.IsStronglyPositive :=
+  ⟨fun hL => ⟨hL.isSelfAdjoint, hL.stronglyPositive⟩, fun hL => ⟨hL.1, hL.2⟩⟩
+
+namespace SelfAdjointStronglyPositive
+
+set_option linter.defProp false in
+/-- Combine self-adjointness and strong positivity of `L` into `SelfAdjointStronglyPositive L`. -/
+def ofSelfAdjoint_isStronglyPositive {L : H →L[ℝ] H}
+    (hSelfAdjoint : IsSelfAdjoint L) (hStronglyPositive : L.IsStronglyPositive) :
+    SelfAdjointStronglyPositive L :=
+  ⟨hSelfAdjoint, hStronglyPositive⟩
+
+/-- A self-adjoint strongly positive operator admits a constant `c0 > 0` such that
+`c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f` for every `f`. -/
+theorem exists_inner_lowerBound {L : H →L[ℝ] H} (hL : SelfAdjointStronglyPositive L) :
+    ∃ c0 : ℝ, 0 < c0 ∧ ∀ f : H, c0 * ‖f‖ ^ 2 ≤ inner ℝ (L f) f :=
+  hL.stronglyPositive.exists_inner_lowerBound
+
+/-- A self-adjoint strongly positive operator is positive in mathlib's sense. -/
+theorem isPositive {L : H →L[ℝ] H} (hL : SelfAdjointStronglyPositive L) :
+    L.IsPositive := by
+  rw [ContinuousLinearMap.isPositive_def']
+  obtain ⟨c0, hc0, hbound⟩ := hL.exists_inner_lowerBound
+  refine ⟨hL.isSelfAdjoint, fun f => ?_⟩
+  have hnonneg : 0 ≤ inner ℝ (L f) f :=
+    le_trans (mul_nonneg hc0.le (sq_nonneg _)) (hbound f)
+  rw [ContinuousLinearMap.reApplyInnerSelf_apply]
+  simpa using hnonneg
+
+/-- A self-adjoint strongly positive operator has strictly positive quadratic form on nonzero
+vectors. -/
+theorem inner_pos {L : H →L[ℝ] H} (hL : SelfAdjointStronglyPositive L) {f : H} (hf : f ≠ 0) :
+    0 < inner ℝ (L f) f :=
+  hL.stronglyPositive.inner_pos hf
+
+end SelfAdjointStronglyPositive
+
+end
 
 end ContinuousLinearMap

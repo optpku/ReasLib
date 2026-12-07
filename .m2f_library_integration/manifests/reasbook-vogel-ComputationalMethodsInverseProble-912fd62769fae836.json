@@ -1,0 +1,125 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "87443aa5f21c6c2b1dba96e28f896e3faf5a38c117aa94e259d760cf161d93ea",
+      "before_sha256": "ff0293d312d316c8ccb553e1134c27b9e70e4709e03a34c2c5481abd4e6c9247",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Definition_7_1.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "predictiveRisk",
+      "owner_file": "ReasLib/Analysis/InverseProblems/PredictiveRisk.lean",
+      "source_name": "predictiveRisk"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "predictiveRisk_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/PredictiveRisk.lean",
+      "source_name": "predictiveRisk_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "predictiveRisk_smul",
+      "owner_file": "ReasLib/Analysis/InverseProblems/PredictiveRisk.lean",
+      "source_name": "predictiveRisk_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedSolution",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "regularizedSolution"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedSolution_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "regularizedSolution_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "influenceMatrix",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "influenceMatrix"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "influenceMatrix_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "influenceMatrix_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedResidual",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "regularizedResidual"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedResidual_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "regularizedResidual_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "UPRE.value",
+      "owner_file": "ReasLib/Analysis/InverseProblems/UPRE.lean",
+      "source_name": "upreValue"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "UPRE.value_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/UPRE.lean",
+      "source_name": "upreValue_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "UPRE.objective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/UPRE.lean",
+      "source_name": "upre"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "UPRE.objective_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/UPRE.lean",
+      "source_name": "upre_eq_upreValue"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "UPRE.IsMinimizer",
+      "owner_file": "ReasLib/Analysis/InverseProblems/UPRE.lean",
+      "source_name": "IsUPREParameter"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "UPRE.isMinimizer_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/UPRE.lean",
+      "source_name": "IsUPREParameter_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedResidual_influenceMatrix",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "regularizedResidual_influenceMatrix"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Definition_7_1",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "87443aa5f21c6c2b1dba96e28f896e3faf5a38c117aa94e259d760cf161d93ea",
+  "source_digest_before": "ff0293d312d316c8ccb553e1134c27b9e70e4709e03a34c2c5481abd4e6c9247",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Definition_7_1.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Definition_7_1.lean",
+      "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "ReasLib/Analysis/InverseProblems/PredictiveRisk.lean",
+      "ReasLib/Analysis/InverseProblems/UPRE.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

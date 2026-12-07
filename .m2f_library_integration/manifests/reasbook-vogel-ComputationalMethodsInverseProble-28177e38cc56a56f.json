@@ -1,0 +1,57 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0e7a4031ec2edd1a8acf7a231c47f61611a9f4ec92e8650a6eade5fa68da9bc9",
+      "before_sha256": "6e917c8b680c298202dc0ecefffbc925634d36bb09ce03cca6dde9a29d3df418",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/SpectralError.lean"
+    },
+    {
+      "after_sha256": "0ef88c03d82c4f017ca96794788865ba954530c1093b176cedaa7c20a72382c1",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/SpectralError.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "TsvdEstimation.orthonormal_partial_error_sq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/SpectralError.lean",
+      "source_name": "TsvdEstimation.orthonormal_partial_error_sq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.norm_sq_eq_nullspace_add_coefficients",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/SpectralError.lean",
+      "source_name": "TsvdEstimation.norm_sq_eq_nullspace_add_coefficients"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective_eq_finite_power_sums",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/SpectralError.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorObjective_eq_norm_sub_sum_add_sum"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective_eq_nullspace_add_tail_add_sum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/SpectralError.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorObjective_eq_nullspace_add_tail_add_sum"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_16.SpectralError",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0e7a4031ec2edd1a8acf7a231c47f61611a9f4ec92e8650a6eade5fa68da9bc9",
+  "source_digest_before": "6e917c8b680c298202dc0ecefffbc925634d36bb09ce03cca6dde9a29d3df418",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/SpectralError.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_16/SpectralError.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/SpectralError.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "3b41d01785633fd7e33ef1d163315d5f0e3e61a4026ca31fa76ce627c55a7c73",
+      "before_sha256": "530d770053f9e0aced4cf30f8e8c84bb25dd2d71fb66535be006e46f2fddc468",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Definition_4_15/Likelihood.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.likelihood",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.likelihood"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.likelihood_apply",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.likelihood_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.logLikelihood",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.logLikelihood"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.logLikelihood_apply",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.logLikelihood_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.IsMLEOn",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.IsMLEOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.isMLEOn_iff",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.isMLEOn_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.IsMLEOn.mem",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.IsMLEOn.mem"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.IsMLEOn.isMaxOn",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.IsMLEOn.isMaxOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.IsMLE",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.IsMLE"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.isMLE_iff",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.isMLE_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.isMLEOn_iff_isMaxOn_logLikelihood",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.isMLEOn_iff_isMaxOn_logLikelihood"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.isMLE_iff_isMaxOn_logLikelihood",
+      "owner_file": "ReasLib/Probability/Likelihood.lean",
+      "source_name": "ProbabilityTheory.isMLE_iff_isMaxOn_logLikelihood"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Definition_4_15.Likelihood",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "3b41d01785633fd7e33ef1d163315d5f0e3e61a4026ca31fa76ce627c55a7c73",
+  "source_digest_before": "530d770053f9e0aced4cf30f8e8c84bb25dd2d71fb66535be006e46f2fddc468",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Definition_4_15/Likelihood.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Definition_4_15/Likelihood.lean",
+      "ReasLib/Probability/Likelihood.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

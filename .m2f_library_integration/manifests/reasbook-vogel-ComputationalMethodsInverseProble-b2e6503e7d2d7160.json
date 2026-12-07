@@ -1,0 +1,105 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "ae42454207adea0d72f02f79114974ff4080d0482b64dff5dc6b3aa7544682ed",
+      "before_sha256": "61f153e241f669e19a0183115478524792248332f586a4bad31b82b18b4f419c",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Definition_2_15.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.Index",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.Index"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.index_lt_length",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.index_lt_length"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.spec",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.spec"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.nat_lt_length_of_length_eq_top",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.nat_lt_length_of_length_eq_top"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.natIndex",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.natIndex"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.coe_natIndex",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.coe_natIndex"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.natIndex_strictMono",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.natIndex_strictMono"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.finiteIndexOfLengthNeTop",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.finiteIndexOfLengthNeTop"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.finiteDimensional_rangeClosure_of_length_ne_top",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.finiteDimensionalRangeClosureOfLengthNeTop"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.length_eq_top_of_infiniteRange",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.length_eq_top_of_infiniteRange"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.norm_sub_map_natIndex_sq",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.normSubMapNatIndex_sq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.tendsto_zero_of_length_eq_top",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.tendsto_zero_of_length_eq_top"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_15",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "ae42454207adea0d72f02f79114974ff4080d0482b64dff5dc6b3aa7544682ed",
+  "source_digest_before": "61f153e241f669e19a0183115478524792248332f586a4bad31b82b18b4f419c",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Definition_2_15.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Definition_2_15.lean",
+      "ReasLib/Analysis/InnerProductSpace/SingularSystem.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "21c48bb82e01707489ba9f98acce1bd43aa5975bfd31e464ed495214c2e9c298",
+      "before_sha256": "77a700e8fda39d22dc0780cd3eb6bfb0dd4646fb2bc8bc5920684e0082010524",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_15.lean"
+    },
+    {
+      "after_sha256": "87e67aca968e0ca81d8cf7264a2831e99c8049388e6ac5fd9bfc7321c58aa001",
+      "before_sha256": "0c4c22290116898db04d9b63b563654cdd89b30d5afed6e5c792b5c508d6be26",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean"
+    },
+    {
+      "after_sha256": "0f3552f8040d383f02910224894e4cb256aa1f8d9803bcf7e0e08abc1d2a19e2",
+      "before_sha256": "746d7723e7eec8da19607e562d319459740393546445c9fbadead90114b7a388",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean"
+    },
+    {
+      "after_sha256": "649be9a3314ce395d00e2f532ed319f3866ffab9d0cb28f23b0991efe1d6c7a9",
+      "before_sha256": "f418a07d40ced8dd17a4c9cdd957c4c68e30d4e347020c375ae27da49ecfe5ff",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/RiskIncrement.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.tsvdReconstructionStep_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.tsvdReconstructionStep_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.inner_stepMode_reconstructionPrev_eq_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "source_name": "TsvdEstimation.inner_stepMode_reconstructionPrev_eq_zero"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TsvdEstimation.stepMode_signalCoefficient_eq"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TsvdEstimation.previousError_stepModeCoefficient_eq_negSignal"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.backwardErrors_commonRemainder_of_perturbation",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/RiskIncrement.lean",
+      "source_name": "TsvdEstimation.backwardErrors_commonRemainder"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.backwardErrorStep_pointwise",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/RiskIncrement.lean",
+      "source_name": "TsvdEstimation.backwardErrorStep_pointwise"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective_backwardStep_eq_of_modeVariance",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/RiskIncrement.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorObjective_backwardStep_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective_forwardStep_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/RiskIncrement.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorObjective_forwardStep_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.le_benchmark_of_stepExpr_nonpos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.stepExpr_nonpos_implies_benchmarkUpper"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.benchmark_le_of_stepExpr_nonneg",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "source_name": "TsvdEstimation.stepExpr_nonneg_implies_benchmarkLower"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.backwardDiffNonpos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean",
+      "source_name": "TsvdEstimation.backwardDiffNonpos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.forwardDiffNonneg",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean",
+      "source_name": "TsvdEstimation.forwardDiffNonneg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexLowerBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean",
+      "source_name": "TsvdEstimation.optimalIndexLowerBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.optimalIndexUpperBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean",
+      "source_name": "TsvdEstimation.optimalIndexUpperBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.interiorMinimizer_le_optimalIndex_bounds",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean",
+      "source_name": "TsvdEstimation.interiorMinimizer_eq_optimalIndex"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_15",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "21c48bb82e01707489ba9f98acce1bd43aa5975bfd31e464ed495214c2e9c298",
+  "source_digest_before": "77a700e8fda39d22dc0780cd3eb6bfb0dd4646fb2bc8bc5920684e0082010524",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_15.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_15.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Benchmark.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndex.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Reconstruction.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/RiskIncrement.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

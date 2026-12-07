@@ -1,0 +1,53 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "286a18e26552c452b53e903cb1c33233fb0dcc648ad375ef57967260f8437a9f",
+      "before_sha256": "fcf123243c4563fea26aaa1f073ee72be8be3c31d230eb0e9357d2adc71fd0dd",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Theorem_2_42/Taylor.lean"
+    },
+    {
+      "after_sha256": "5d95de139f73e167d725168f6b63ba0c3bb9eb8d5d4575632cfc35193c7e99a0",
+      "before_sha256": "82cd80b46915219fb1219579f8c291ea5625c95bebfadb31ab0448388cd8be43",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Calculus/Gradient/Taylor.lean"
+    },
+    {
+      "after_sha256": "ec00fe50f93e211276e946000347e773c52e484eddece4fcf8bba9102a43bbb2",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Calculus/Gradient/Taylor/Formula.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "secondOrderTaylorFormulaAt",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Taylor/Formula.lean",
+      "source_name": "secondOrderTaylorFormulaAt"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "hasSecondDerivativeData_of_contDiffAt",
+      "owner_file": "ReasLib/Analysis/Calculus/FDeriv/Second.lean",
+      "source_name": "hasSecondDerivativeData_of_contDiffAt"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Theorem_2_42.Taylor",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "286a18e26552c452b53e903cb1c33233fb0dcc648ad375ef57967260f8437a9f",
+  "source_digest_before": "fcf123243c4563fea26aaa1f073ee72be8be3c31d230eb0e9357d2adc71fd0dd",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Theorem_2_42/Taylor.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Theorem_2_42/Taylor.lean",
+      "ReasLib/Analysis/Calculus/FDeriv/Second.lean",
+      "ReasLib/Analysis/Calculus/Gradient/Taylor.lean",
+      "ReasLib/Analysis/Calculus/Gradient/Taylor/Formula.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

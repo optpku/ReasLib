@@ -1,0 +1,70 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "5c96dfe5942885cd51e19c696b0a54459317defdb4a93712aa05057141846031",
+      "before_sha256": "b8a601bb4ed073e37b98ac2408b5329fa00026c1223d6a1f5080a14eef3f556a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31.lean"
+    },
+    {
+      "after_sha256": "a4bc19aaf06be21e68ee95e4a28d725d3a00c519da4e4992d0694041e5bab7d8",
+      "before_sha256": "70fdd79fdf99850be2b7f81fa85d606d3a54fbfd0d58dc4c7a6b5e9de6f1b5f3",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Function.mt",
+      "owner_file": null,
+      "source_name": "TikhonovExpectedCurve.not_meanSquareConvergent_of_not_tendsto_expectedCurvature"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ParameterChoice.isMeanSquareNonconvergent_of_not_meanSquareConvergent",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ParameterChoice.lean",
+      "source_name": "TikhonovExpectedCurve.isMeanSquareNonconvergent_of_not_meanSquareConvergent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedCurvatureAlong_tendsto_zero_of_normalizedTerms",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.expectedCurvatureAlong_tendsto_zero_of_normalizedTerms"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedCurvatureAlong_tendsto_zero_of_meanSquareConvergent",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.expectedCurvatureAlong_tendsto_zero_of_meanSquareConvergent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.meanSquareNonconvergent_of_cornerCurvature_not_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.meanSquareNonconvergent_of_cornerCurvature_not_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.meanSquareNonconvergent_of_cornerFamily_curvature_not_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.meanSquareNonconvergent_of_cornerFamily_curvature_not_tendsto_zero"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_31",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "5c96dfe5942885cd51e19c696b0a54459317defdb4a93712aa05057141846031",
+  "source_digest_before": "b8a601bb4ed073e37b98ac2408b5329fa00026c1223d6a1f5080a14eef3f556a",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_31.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "ReasLib/Analysis/InverseProblems/ParameterChoice.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

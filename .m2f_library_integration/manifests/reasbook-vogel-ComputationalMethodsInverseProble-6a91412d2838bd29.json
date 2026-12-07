@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "e87023557327b4c7093f3f5a523f08f522cddb20260cfdadf4e31a79ccab0a7e",
+      "before_sha256": "bb1073ce6f40d3b85c2598a7b7d60203e5a1bfa9425feec27926d6ad1c401137",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Exercise_5_28.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.vecTransposePermMatrix_apply",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/VecPermutation.lean",
+      "source_name": "Matrix.columnToRowPermMatrix_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Exercise_5_28",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "e87023557327b4c7093f3f5a523f08f522cddb20260cfdadf4e31a79ccab0a7e",
+  "source_digest_before": "bb1073ce6f40d3b85c2598a7b7d60203e5a1bfa9425feec27926d6ad1c401137",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Exercise_5_28.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Exercise_5_28.lean",
+      "ReasLib/LinearAlgebra/Matrix/VecPermutation.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

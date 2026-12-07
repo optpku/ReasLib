@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "88967a9ee847328862b3072d9d6b8b96d6692aef14b00d6c9f983ffacb6528ae",
+      "before_sha256": "690f5503bec70bd28eb00d5ab60338bac23999ba4c1a11df72c8efb32fe7ea80",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Theorem_2_43/StrictLocalMin.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ReasLib.IsStrictLocalMin",
+      "owner_file": "ReasLib/Topology/Order/StrictLocalMin.lean",
+      "source_name": "IsStrictLocalMin"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ReasLib.IsStrictLocalMin.isLocalMin",
+      "owner_file": "ReasLib/Topology/Order/StrictLocalMin.lean",
+      "source_name": "IsStrictLocalMin.isLocalMin"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ReasLib.IsStrictLocalMin.eventually_lt",
+      "owner_file": "ReasLib/Topology/Order/StrictLocalMin.lean",
+      "source_name": "IsStrictLocalMin.eventually_lt"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ReasLib.isStrictLocalMin_iff",
+      "owner_file": "ReasLib/Topology/Order/StrictLocalMin.lean",
+      "source_name": "isStrictLocalMin_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Theorem_2_43.StrictLocalMin",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "88967a9ee847328862b3072d9d6b8b96d6692aef14b00d6c9f983ffacb6528ae",
+  "source_digest_before": "690f5503bec70bd28eb00d5ab60338bac23999ba4c1a11df72c8efb32fe7ea80",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Theorem_2_43/StrictLocalMin.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Theorem_2_43/StrictLocalMin.lean",
+      "ReasLib/Topology/Order/StrictLocalMin.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

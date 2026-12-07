@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Diagonal
 
 public import ReasLib.Analysis.InverseProblems.RegularizationError
 public import ReasLib.Analysis.InverseProblems.SpectralFilter
+public import ReasLib.Analysis.InverseProblems.SpectralReconstruction.Operator
 public import ReasLib.Analysis.Matrix.EuclideanAction
 public import ReasLib.Analysis.SpecialFunctions.Pow
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
@@ -45,39 +46,6 @@ namespace FilterRegularization
 universe u
 
 variable {n : Type u} [Fintype n] [DecidableEq n]
-
-/-- The square finite-dimensional spectral-filter reconstruction matrix for factors `U` and `V`,
-singular-value data `s`, filter `w`, and parameter `α`. When `U` and `V` are orthogonal SVD
-factors, the diagonal entries `w α (s i ^ 2) / s i` weight the singular directions. -/
-@[expose]
-def reconstructionMatrix (U V : Matrix n n ℝ) (s : n → ℝ) (w : ℝ → ℝ → ℝ) (α : ℝ) :
-    Matrix n n ℝ :=
-  V * Matrix.diagonal (fun i ↦ w α (s i ^ 2) / s i) * Uᵀ
-
-/-- The spectral-filter reconstruction matrix is the product of `V`, the diagonal matrix with
-entries `w α (s i ^ 2) / s i`, and the transpose of `U`. -/
-theorem reconstructionMatrix_def
-    (U V : Matrix n n ℝ) (s : n → ℝ) (w : ℝ → ℝ → ℝ) (α : ℝ) :
-    reconstructionMatrix U V s w α =
-      V * Matrix.diagonal (fun i ↦ w α (s i ^ 2) / s i) * Uᵀ := by
-  unfold reconstructionMatrix
-  rfl
-
-/-- The square finite-dimensional spectral-filter reconstruction operator on `EuclideanSpace`
-is the continuous linear endomorphism induced by `reconstructionMatrix U V s w α`. -/
-@[expose]
-def reconstruction (U V : Matrix n n ℝ) (s : n → ℝ) (w : ℝ → ℝ → ℝ) (α : ℝ) :
-    EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n :=
-  LinearMap.toContinuousLinearMap <| Matrix.toEuclideanLin (reconstructionMatrix U V s w α)
-
-/-- Applying the spectral-filter reconstruction to a datum `d` agrees with the action of
-`reconstructionMatrix U V s w α` on `d` through `Matrix.toEuclideanLin`. -/
-theorem reconstruction_apply
-    (U V : Matrix n n ℝ) (s : n → ℝ) (w : ℝ → ℝ → ℝ) (α : ℝ)
-    (d : EuclideanSpace ℝ n) :
-    reconstruction U V s w α d = Matrix.toEuclideanLin (reconstructionMatrix U V s w α) d := by
-  unfold reconstruction
-  rfl
 
 /-- For any square real factors `U` and `V` and diagonal data `s`, the explicit SVD inverse
 matrix `V * Matrix.diagonal (fun i ↦ (s i)⁻¹) * Uᵀ` is the constant-one spectral-filter

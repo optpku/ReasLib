@@ -1,0 +1,190 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "150039918c6ba7a289d4cce37807bb383af753be9628f1c0c7b22bca79e96008",
+      "before_sha256": "33aa155ca474373b61e1ffd2adc62f18708c218c5496693ccbe50ec87ea4642c",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Prop_8_13/Sobolev.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.integrable_mul_admissibleDivergence",
+      "owner_file": "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "source_name": "VariationalRegularization.integrable_divergencePairingDensity"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.integrable_weakGradientPairingDensity"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.w11Submodule",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.w11Submodule"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.ofLp",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.ofLp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.ofLp_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.ofLp_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.ofLp_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.ofLp_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.pairing_eq_neg_integral_inner",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.pairing_eq_neg_integral_inner"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.ext",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.ext"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.zero_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.zero_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.zero_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.zero_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.add_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.add_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.add_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.add_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.neg_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.neg_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.neg_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.neg_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.smul_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.smul_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.smul_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.smul_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.sub_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.sub_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.sub_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.sub_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.nsmul_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.nsmul_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.nsmul_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.nsmul_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.zsmul_toL1",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.zsmul_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.zsmul_weakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.zsmul_weakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.integralNormWeakGradient",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.integralNormWeakGradient"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.W11.integralNormWeakGradient_def",
+      "owner_file": "ReasLib/Analysis/Sobolev/W11.lean",
+      "source_name": "VariationalRegularization.W11.integralNormWeakGradient_def"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Prop_8_13.Sobolev",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "150039918c6ba7a289d4cce37807bb383af753be9628f1c0c7b22bca79e96008",
+  "source_digest_before": "33aa155ca474373b61e1ffd2adc62f18708c218c5496693ccbe50ec87ea4642c",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Prop_8_13/Sobolev.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Prop_8_13/Sobolev.lean",
+      "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "ReasLib/Analysis/Sobolev/W11.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

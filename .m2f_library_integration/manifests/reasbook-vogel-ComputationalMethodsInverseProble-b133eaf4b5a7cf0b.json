@@ -1,0 +1,111 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "84e74d5196b5ea4ff86694aa366f5a2f71be65cf318849ae957f57d892be85f7",
+      "before_sha256": "a4e407d7677ab98f3a8b7162cbea1219bdad07b6bda799ec704399196daee310",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Example_8_12/Boundary/CylinderFlux.lean"
+    },
+    {
+      "after_sha256": "eb7184e99d3b639cd9819f3fc2f4a6cd402599b9d5ae337b920cb135da7aae61",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.divProd",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.divProd"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.integral_fderiv_eq_zero",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.integral_fderiv_eq_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.compact_slice_left",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.compact_slice_left"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.compact_slice_right",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.compact_slice_right"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.horizontal_integral_eq_zero",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.horizontal_integral_eq_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.vertical_integral_eq_top",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.vertical_integral_eq_top"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.horizontal_projection_derivative",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.horizontal_projection_derivative"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.vertical_projection_derivative",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.vertical_projection_derivative"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.horizontal_derivative_integrable",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.horizontal_derivative_integrable"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "MeasureTheory.vertical_derivative_integrable",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.vertical_derivative_integrable"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.integral_divProd_halfSpace",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.integral_divProd_halfSpace"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.integral_divProd_cylinder",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.integral_divProd_cylinder"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.integral_divProd_cylinder_of_tsupport_subset_interior",
+      "owner_file": "ReasLib/MeasureTheory/Integral/ProductDivergence.lean",
+      "source_name": "VariationalRegularization.CylinderFlux.integral_divProd_cylinder_of_tsupport_subset_interior"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Example_8_12.Boundary.CylinderFlux",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "84e74d5196b5ea4ff86694aa366f5a2f71be65cf318849ae957f57d892be85f7",
+  "source_digest_before": "a4e407d7677ab98f3a8b7162cbea1219bdad07b6bda799ec704399196daee310",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Example_8_12/Boundary/CylinderFlux.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Example_8_12/Boundary/CylinderFlux.lean",
+      "ReasLib/MeasureTheory/Integral/ProductDivergence.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

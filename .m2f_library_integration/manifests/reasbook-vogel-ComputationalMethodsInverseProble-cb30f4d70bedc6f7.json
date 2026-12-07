@@ -1,0 +1,131 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "1a3d3c21aa65d8f5b168830e2231b841551789bb103b8e6bc56ca1026f371f6d",
+      "before_sha256": "5e80aa5c3e2c5190d86ccb7ccafd71b6e395f154fae2ab995e084b01b7dac861",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Definition_8_9/TestFields.lean"
+    },
+    {
+      "after_sha256": "fbe7e4b22b9e114ec5e6d3112f4cf8174c4a28fc79d9857c0fc966a1151d11ad",
+      "before_sha256": "a54fcb08f37cd6c64ec9bfca8f4dd73a074709f7a185d9cecaf6ac78b42ddb9a",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean"
+    },
+    {
+      "after_sha256": "d831e9dd0d7b26622466ff5e9d73df5a4ce4dec7de3d0919ec754dff463980c2",
+      "before_sha256": "a1d008e6a7976f3bea653deb47bde4506d59d93097ee6c4d8e45bd5055537f0b",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.domainMeasure",
+      "owner_file": "ReasLib/MeasureTheory/Measure/EuclideanDomain.lean",
+      "source_name": "VariationalRegularization.domainMeasure"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.domainMeasure_def",
+      "owner_file": "ReasLib/MeasureTheory/Measure/EuclideanDomain.lean",
+      "source_name": "VariationalRegularization.domainMeasure_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.ofTestFunction",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.ofTestFunction"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.ofTestFunction_toTestFunction",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.ofTestFunction_toTestFunction"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.spec",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.spec"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.zero_norm_le_one",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.zero_norm_le_one"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.zero",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.zero_toTestFunction",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.zero_toTestFunction"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.admissibleDivergence",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergence"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.admissibleDivergence_def",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergence_def"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.admissibleDivergence_negate",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergence_negate"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.AdmissibleTestField.divergence_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.divergence_zero"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "VariationalRegularization.admissibleDivergencePairing",
+      "owner_file": "Incoming/ReasBook/vogel/Chap08/Definition_8_9/Pairing.lean",
+      "source_name": "VariationalRegularization.admissibleDivergencePairing"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "VariationalRegularization.admissibleDivergencePairing_def",
+      "owner_file": "Incoming/ReasBook/vogel/Chap08/Definition_8_9/Pairing.lean",
+      "source_name": "VariationalRegularization.admissibleDivergencePairing_def"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_9.TestFields",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "1a3d3c21aa65d8f5b168830e2231b841551789bb103b8e6bc56ca1026f371f6d",
+  "source_digest_before": "5e80aa5c3e2c5190d86ccb7ccafd71b6e395f154fae2ab995e084b01b7dac861",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Definition_8_9/TestFields.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Definition_8_9/TestFields.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "ReasLib/MeasureTheory/Measure/EuclideanDomain.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

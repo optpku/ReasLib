@@ -1,0 +1,94 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d64219097a18f6c5d8783e610ca94fce987c059b85c0bdad2c4535db0911ebeb",
+      "before_sha256": "f3fa4d0d905154223635b13a85fefa2fe7b2b93cabd4b06f71035ab8e153f573",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_18/PredictiveRiskBoundary.lean"
+    },
+    {
+      "after_sha256": "945560c62bae72fee76d1b6a7ae35090e1623958b68c3345d03f6cbb797d38cb",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexBalance.lean"
+    },
+    {
+      "after_sha256": "7606f73895f76f0ce903bae5b8ab24e3d9b64db9bb0a3a62edc1cf3e391f6e87",
+      "before_sha256": "a8a1824ac75d15d2958a57b6f3dc1d9d3f91afd445868591566984dbf75940af",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.balancePoint_eq_optimalIndexProfile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexBalance.lean",
+      "source_name": "TsvdEstimation.benchmark_rpow_profile_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveStep_eq_mul_estimationStep",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_step_eq_smul_stepExpr"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveStep_mono",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_step_mono"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveStep_diagonal_pos_eventually",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_step_self_pos_eventually"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRisk_one_lt_zero_eventually",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_one_lt_zero_eventually"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRisk_le_of_diagonalStep_pos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_mono_of_step_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRisk_pred_lt_self_eventually",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.expectedPredictiveRiskObjective_pred_lt_self_eventually"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRisk_interiorMinimizer_window",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.predictiveRisk_interiorMinimizer_window"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveRisk_minimizer_interior_eventually",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.predictiveRisk_minimizer_interior_eventually"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_18.PredictiveRiskBoundary",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d64219097a18f6c5d8783e610ca94fce987c059b85c0bdad2c4535db0911ebeb",
+  "source_digest_before": "f3fa4d0d905154223635b13a85fefa2fe7b2b93cabd4b06f71035ab8e153f573",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_18/PredictiveRiskBoundary.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_18/PredictiveRiskBoundary.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/OptimalIndexBalance.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

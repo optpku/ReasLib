@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "63d4ac4489f066866027e6deba2c239d2eb6f4d5505a4d0a4e1f8a62e7a8e336",
+      "before_sha256": "4cef1a68fac11471ad249296809e1039072f2288941f2127ce2c29deed975fb6",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Exercise_3_8.lean"
+    },
+    {
+      "after_sha256": "90238781ff846688c7cf305de55a39aa37eb6348827dd719a0e32e6a2285fac4",
+      "before_sha256": "18a22203ec7eeb6710a199e2e448b95a1c5c0c94e8e165f66435d97cca2e86c5",
+      "operation": "edit",
+      "path": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Newton.iterate_quadratic_error_bound_of_stronglyPositiveHessian",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "source_name": "Newton.quadraticEstimate_of_sourceHypotheses"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Exercise_3_8",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "63d4ac4489f066866027e6deba2c239d2eb6f4d5505a4d0a4e1f8a62e7a8e336",
+  "source_digest_before": "4cef1a68fac11471ad249296809e1039072f2288941f2127ce2c29deed975fb6",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Exercise_3_8.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Exercise_3_8.lean",
+      "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

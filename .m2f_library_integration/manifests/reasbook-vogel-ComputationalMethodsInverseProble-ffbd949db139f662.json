@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "8e4ec7b7332fb8accc4d7015ea7d7d9872cab3dde284002db6656a9f6c73eaf2",
+      "before_sha256": "bb8338e1faaeb49fd339ff457a910c1387a58ec6eabda80c617ed93d4c2c3b2f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Exercise_7_1.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "singularValueMul_filterQuotient_eq_weight",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "singularValueMul_filterQuotient_eq_weight"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "singularValueDiagonal_mul_filterDiagonal_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "influenceMatrix_eq_spectralRep",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "influenceMatrix_eq_spectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "influenceMatrix_isSymm_of_filterRep",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "influenceMatrix_isSymm_of_filterRep"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Exercise_7_1",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "8e4ec7b7332fb8accc4d7015ea7d7d9872cab3dde284002db6656a9f6c73eaf2",
+  "source_digest_before": "bb8338e1faaeb49fd339ff457a910c1387a58ec6eabda80c617ed93d4c2c3b2f",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Exercise_7_1.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Exercise_7_1.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "63313424a57b09b3de6c639486992a34c9b96098eb70323bd284e8ec28c82b54",
+      "before_sha256": "03be8a6ffc766eaf4eaeb33ad831ccceb6590094ae31404874f1c0e6c12afc7c",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Theorem_2_43/Comparison.lean"
+    },
+    {
+      "after_sha256": "6b50ca270c5600cbe0b2d54fb89bd11a101e4c5fcde436978a8ee5f0f020bec2",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Calculus/Gradient/Hessian/StrongPositivity.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "ContDiffAt.hessian_selfAdjointStronglyPositive",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Hessian/StrongPositivity.lean",
+      "source_name": "hessian_selfAdjointStronglyPositive_of_contDiffAt"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Theorem_2_43.Comparison",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "63313424a57b09b3de6c639486992a34c9b96098eb70323bd284e8ec28c82b54",
+  "source_digest_before": "03be8a6ffc766eaf4eaeb33ad831ccceb6590094ae31404874f1c0e6c12afc7c",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Theorem_2_43/Comparison.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Theorem_2_43/Comparison.lean",
+      "ReasLib/Analysis/Calculus/Gradient/Hessian/StrongPositivity.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "870a262f7acac07d10d55a058c09cdaaff6757a1ece2df3537df0f3e9ca5e7da",
+      "before_sha256": "eb7c2482e564cf4f10805504f633b442fdf5b692726c562598c97f6fd54b785d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16.lean"
+    },
+    {
+      "after_sha256": "8ed712a39589c26acf07c840a71c468258458c775a0ca765e44b83f9b6ef968e",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/EstimationOptimality.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.expectedSqErrorObjective_minimizer_interior_eventually",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationBoundary.lean",
+      "source_name": "TsvdEstimation.optimalFamily_eventuallyAvoidsBoundary"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.optimalFamily_eventually_optimalIndexWindow",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationOptimality.lean",
+      "source_name": "TsvdEstimation.optimalFamily_eq_optimalIndex_eventually"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.expectedSqErrorAlong_isEquivalent_of_optimalFamily",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationOptimality.lean",
+      "source_name": "TsvdEstimation.expectedSqErrorAtOptimalFamily_isEquivalent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.estimationOptimalFamily_spec",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/EstimationOptimality.lean",
+      "source_name": "TsvdEstimation.estimationOptimalFamily_spec"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_16",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "870a262f7acac07d10d55a058c09cdaaff6757a1ece2df3537df0f3e9ca5e7da",
+  "source_digest_before": "eb7c2482e564cf4f10805504f633b442fdf5b692726c562598c97f6fd54b785d",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_16.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_16.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/EstimationBoundary.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/EstimationOptimality.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "a0642c31e7d6640801ecbdf3863a91c4760ab1fe32c69e0a3610ed68e2c57e58",
+      "before_sha256": "dbbc87d26ba1d5544d2eac02e5bc8cf764bae40585cf63cbe13dd906631bb76c",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Common/Sinh.lean"
+    },
+    {
+      "after_sha256": "9c99a944890d37eab7bb10d7de2a77bfc2bb2a658bcd485b40f6cf1ef13426a6",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.nonneg_of_deriv",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.nonneg_of_deriv"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.quad_le_exp",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.quad_le_exp"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.Sf",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.Sf"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.hasDerivAt_Sf",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.hasDerivAt_Sf"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step8",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step8"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step7",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step7"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step6",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step6"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step5",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step5"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step4",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step4"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step3",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step3"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step2",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step2"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step1",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step1"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.step0",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.step0"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.Sf_eq",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.Sf_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.mul_cosh_sub_sinh_sq_le",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.sinh_sq_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Real.sinh_le_mul_cosh",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.sinh_le_mul_cosh"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.sqrt_mul_mul_cosh_sub_sinh_le",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.sqrt_mul_sub_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.log_sinh_div_le",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.log_sinh_div_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.sinh_le_mul_exp_sqrt",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean",
+      "source_name": "Sendov.Classical.sinh_le_mul_exp"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Common.Sinh",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "a0642c31e7d6640801ecbdf3863a91c4760ab1fe32c69e0a3610ed68e2c57e58",
+  "source_digest_before": "dbbc87d26ba1d5544d2eac02e5bc8cf764bae40585cf63cbe13dd906631bb76c",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Common/Sinh.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Common/Sinh.lean",
+      "ReasLib/Analysis/SpecialFunctions/SinhBounds.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

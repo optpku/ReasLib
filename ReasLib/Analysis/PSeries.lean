@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Zichen Wang
+Authors: Zichen Wang, Yifan Bai, Wanli Ma, ReasBook
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -151,6 +151,64 @@ theorem rpowTail_error {q : ℝ} (hq : q < -1) (N : ℕ) (hN : 0 < N) :
   constructor
   · linarith
   · linarith
+
+section
+
+open scoped Topology
+
+/-- For `q > 1` and a positive natural cutoff `m`, the sum of `n ^ (-q)` for
+`n > m` is at most `m ^ (1 - q) / (q - 1)` and falls short by at most `m ^ (-q)`. -/
+theorem tsum_nat_add_succ_rpow_bounds {q : ℝ} (hq : 1 < q) {m : ℕ} (hm : 0 < m) :
+    (m : ℝ) ^ (1 - q) / (q - 1) - (m : ℝ) ^ (-q) ≤
+      ∑' k : ℕ, ((k + m + 1 : ℕ) : ℝ) ^ (-q) ∧
+    (∑' k : ℕ, ((k + m + 1 : ℕ) : ℝ) ^ (-q)) ≤
+      (m : ℝ) ^ (1 - q) / (q - 1) := by
+  have hneg : -q < -1 := by linarith
+  have hs : Summable (fun k : ℕ ↦ (k : ℝ) ^ (-q)) := Real.summable_nat_rpow.mpr hneg
+  have hshift : Summable (fun k : ℕ ↦ ((k + m : ℕ) : ℝ) ^ (-q)) :=
+    (summable_nat_add_iff m).mpr hs
+  have hsplit : (∑' k : ℕ, ((k + m : ℕ) : ℝ) ^ (-q)) =
+      (m : ℝ) ^ (-q) + ∑' k : ℕ, ((k + m + 1 : ℕ) : ℝ) ^ (-q) := by
+    simpa only [Nat.zero_add, Nat.add_right_comm] using hshift.tsum_eq_zero_add
+  have hIntegral : -(m : ℝ) ^ (-q + 1) / (-q + 1) = (m : ℝ) ^ (1 - q) / (q - 1) := by
+    have hPower : (m : ℝ) ^ (-q + 1) = (m : ℝ) ^ (1 - q) := by
+      congr 1
+      ring
+    rw [hPower, show -q + 1 = -(q - 1) by ring, div_neg, neg_div, neg_neg]
+  have h := Real.rpowTail_error hneg m hm
+  rw [hsplit, hIntegral] at h
+  exact ⟨by linarith [h.1], by linarith [h.2]⟩
+
+/-- For `q > 1`, the sum of `n ^ (-q)` for `n > m`, divided by `m ^ (1 - q)`,
+tends to `1 / (q - 1)`. For positive `m`, the normalized shortfall is at most `1 / m`. -/
+theorem tendsto_tsum_nat_add_succ_rpow_div {q : ℝ} (hq : 1 < q) :
+    Tendsto (fun m : ℕ ↦ (∑' k : ℕ, ((k + m + 1 : ℕ) : ℝ) ^ (-q)) /
+      (m : ℝ) ^ (1 - q)) atTop (𝓝 (1 / (q - 1))) := by
+  have hInv : Tendsto (fun m : ℕ ↦ 1 / (m : ℝ)) atTop (𝓝 0) := by
+    simpa only [one_div] using tendsto_inv_atTop_nhds_zero_nat
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (g := fun m : ℕ ↦ 1 / (q - 1) - 1 / (m : ℝ))
+    (h := fun _ : ℕ ↦ 1 / (q - 1))
+    (by simpa using tendsto_const_nhds.sub hInv) tendsto_const_nhds
+  · filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
+    have hmreal : (0 : ℝ) < m := by exact_mod_cast hm
+    have h := div_le_div_of_nonneg_right (tsum_nat_add_succ_rpow_bounds hq hm).1
+      (Real.rpow_nonneg hmreal.le (1 - q))
+    have heq : (m : ℝ) ^ (-q) / (m : ℝ) ^ (1 - q) = 1 / (m : ℝ) := by
+      rw [show 1 - q = -q + 1 by ring, Real.rpow_add_one hmreal.ne']
+      field_simp
+    have heq' : ((m : ℝ) ^ (1 - q) / (q - 1)) / (m : ℝ) ^ (1 - q) = 1 / (q - 1) := by
+      field_simp
+    rwa [sub_div, heq', heq] at h
+  · filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
+    have hmreal : (0 : ℝ) < m := by exact_mod_cast hm
+    have h := div_le_div_of_nonneg_right (tsum_nat_add_succ_rpow_bounds hq hm).2
+      (Real.rpow_nonneg hmreal.le (1 - q))
+    have heq : ((m : ℝ) ^ (1 - q) / (q - 1)) / (m : ℝ) ^ (1 - q) = 1 / (q - 1) := by
+      field_simp
+    rwa [heq] at h
+
+end
 
 /-- For `q < -1` and natural endpoints `0 < A ≤ B`, the real-power
 sum over `[A, B)` differs from the integral between its endpoints by at most

@@ -44,19 +44,6 @@ universe u
 
 variable {n : Type u}
 
-/-- For positive cutoff `α` and singular value `s`, the squared TSVD residual
-coefficient at `s ^ 2` is at most `α ^ 2`. -/
-private theorem tsvd_residual_sq_le
-    {α s : ℝ} (hα_pos : 0 < α) (_hs_pos : 0 < s) :
-    (((1 - SpectralFilter.tsvd α (s ^ 2)) * s ^ 2) ^ 2) ≤ α ^ 2 := by
-  by_cases hcut : α ≤ s ^ 2
-  · -- In the retained branch the TSVD residual coefficient vanishes.
-    simpa [SpectralFilter.tsvd_eq_one_of_le hcut] using (sq_nonneg α)
-  · -- In the truncated branch the residual is exactly `s ^ 2`, which is `< α`.
-    have hsq_lt : s ^ 2 < α := lt_of_not_ge hcut
-    simpa [SpectralFilter.tsvd_eq_zero_of_lt hsq_lt] using
-      (sq_le_sq₀ (sq_nonneg s) hα_pos.le).2 hsq_lt.le
-
 /-- For `K = U * Matrix.diagonal s * Vᵀ` with orthogonal `U` and positive singular values,
 TSVD reconstruction after the forward map acts by the filter weights in the right singular basis. -/
 theorem tsvd_reconstructionMatrix_mul
@@ -174,40 +161,6 @@ theorem tsvd_noiseError_norm_le
   -- The squared estimate upgrades to the desired norm estimate.
   exact (sq_le_sq₀ (norm_nonneg _) hrhs_nonneg).1 hbound_sq
 
-/-- In an orthogonal SVD, the Gramian source condition acts in the right singular
-coordinates by multiplying each coordinate of the witness by `s i ^ 2`. -/
-private theorem gramian_source_to_right_coordinates
-    [Fintype n] [DecidableEq n]
-    (K U V : Matrix n n ℝ) (s : n → ℝ)
-    (fTrue w : EuclideanSpace ℝ n)
-    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
-    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
-    (hK : K = U * Matrix.diagonal s * Vᵀ)
-    (h_source : fTrue = (Kᵀ * K).toEuclideanLin w) :
-    Matrix.toEuclideanLin Vᵀ fTrue =
-      Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2))
-        (Matrix.toEuclideanLin Vᵀ w) := by
-  -- Rewrite the Gramian through the right-singular basis before canceling the outer `V`.
-  rw [h_source, Matrix.transpose_mul_self_eq_svd_sq K U V s hU hK]
-  calc
-    Matrix.toEuclideanLin Vᵀ
-        (Matrix.toEuclideanLin (V * Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w) =
-      Matrix.toEuclideanLin Vᵀ
-        (Matrix.toEuclideanLin V
-          (Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w)) := by
-            congr 1
-            symm
-            simpa [Matrix.mul_assoc] using
-              (Matrix.toEuclideanLin_mul_apply V
-                (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w)
-    _ = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w := by
-          exact Matrix.toEuclideanLin_transpose_apply_of_orthogonal V hV _
-    _ = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2))
-          (Matrix.toEuclideanLin Vᵀ w) := by
-            symm
-            simpa [Matrix.mul_assoc] using
-              (Matrix.toEuclideanLin_mul_apply (Matrix.diagonal (fun i ↦ s i ^ 2)) Vᵀ w)
-
 /-- For a square orthogonal SVD with positive singular values and Gramian source witness `w`,
 the TSVD bias acts on the right singular coordinates of `w` by the signed coefficients
 `(SpectralFilter.tsvd α (s i ^ 2) - 1) * s i ^ 2`, then returns to the original basis. -/
@@ -272,7 +225,7 @@ theorem tsvd_gramian_truncationError_eq_diagonal
       y = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2)) u := by
     -- Transport the Gramian source condition into the `Vᵀ` basis once and for all.
     simpa [y, u] using
-      gramian_source_to_right_coordinates K U V s fTrue w hU hV hK h_source
+      Matrix.toEuclideanLin_gramian_in_right_coordinates K U V s fTrue w hU hV hK h_source
   -- Keep the subtraction under the outer orthogonal map and rewrite the diagonal bias.
   rw [truncationError_eq, _root_.sub_apply, ContinuousLinearMap.comp_apply, one_apply_eq_self]
   calc
@@ -354,7 +307,7 @@ theorem tsvd_gramian_truncationError_norm_le
     -- The scalar TSVD residual bound applies coordinatewise after diagonalization.
     refine Matrix.toEuclideanLin_diagonal_norm_sq_le coeff u ?_
     intro i
-    have hscalar := tsvd_residual_sq_le hα_pos (hs_pos i)
+    have hscalar := SpectralFilter.tsvd_residual_sq_le hα_pos (hs_pos i)
     calc
       (coeff i) ^ 2 = ((1 - SpectralFilter.tsvd α (s i ^ 2)) * s i ^ 2) ^ 2 := by
         dsimp [coeff]

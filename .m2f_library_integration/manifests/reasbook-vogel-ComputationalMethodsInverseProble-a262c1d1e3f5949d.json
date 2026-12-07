@@ -1,0 +1,152 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "22c6e66ec4ae0c3c1fe7f1166298361007373177b29e1743e5afc7310fc1dc40",
+      "before_sha256": "04b21ed747216acdfd04e198c86668532a907632191e6b76753eb06c08db71f8",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Prop_7_8.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "influenceMatrix",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "FilterRegularization.Aα"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "influenceMatrix_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "FilterRegularization.Aα_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.predictiveError",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.pα"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "FilterRegularization.pα_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "regularizedResidual",
+      "owner_file": "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "source_name": "FilterRegularization.rα"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "FilterRegularization.rα_apply",
+      "owner_file": "Incoming/ReasBook/vogel/Chap07/Prop_7_8.lean",
+      "source_name": "FilterRegularization.rα_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedPredictiveRisk_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk_Aα_eq_integral_pα"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedResidualRisk_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk_Aα_eq_integral_rα"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasReconstructionSpectralRep.influenceMatrix",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "FilterRegularization.Aα_hasInfluenceMatrixSpectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.sub_one_eq_orthogonalDiagonal",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "FilterRegularization.sub_one_eq_orthogonalDiagonal_sub_one"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.sub_one_mul_forward_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "FilterRegularization.sub_one_mul_forward_eq_orthogonalDiagonal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.toEuclideanLin_norm_sq_eq_of_orthogonal",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "FilterRegularization.orthogonalGroup_toEuclideanLin_norm_sq_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedPredictiveRisk_eq_bias_add_trace_sq_of_isSymm",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedRisk.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk_eq_bias_add_trace_sq_of_isSymm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedResidualRisk_eq_bias_add_trace_sub_one_sq_of_isSymm",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedRisk.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk_eq_bias_add_trace_sub_one_sq_of_isSymm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.predictiveRisk_residual_forward_eq_sum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "FilterRegularization.predictiveRisk_regularizedResidual_eq_spectralBias_of_spectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.trace_sub_one_sq_eq_sum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "source_name": "FilterRegularization.influenceMatrix_trace_sub_one_sq_of_spectralRep"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "FilterRegularization.expectedPredictiveRisk_pα_eq_bias_add_trace_sq",
+      "owner_file": "Incoming/ReasBook/vogel/Chap07/Prop_7_8.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk_pα_eq_bias_add_trace_sq"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "FilterRegularization.expectedResidualRisk_rα_eq_bias_add_trace_sub_one_sq",
+      "owner_file": "Incoming/ReasBook/vogel/Chap07/Prop_7_8.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk_rα_eq_bias_add_trace_sub_one_sq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedPredictiveRisk_eq_spectralSum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralExpectedRisk.lean",
+      "source_name": "FilterRegularization.expectedPredictiveRisk_pα_eq_spectralSum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "FilterRegularization.expectedResidualRisk_eq_spectralSum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralExpectedRisk.lean",
+      "source_name": "FilterRegularization.expectedResidualRisk_rα_eq_spectralSum"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Prop_7_8",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "22c6e66ec4ae0c3c1fe7f1166298361007373177b29e1743e5afc7310fc1dc40",
+  "source_digest_before": "04b21ed747216acdfd04e198c86668532a907632191e6b76753eb06c08db71f8",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Prop_7_8.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Prop_7_8.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedRisk.lean",
+      "ReasLib/Analysis/InverseProblems/FixedMatrixRisk.lean",
+      "ReasLib/Analysis/InverseProblems/InfluenceMatrix.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralExpectedRisk.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "ReasLib/Analysis/Matrix/EuclideanAction.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "5bcb016ac56751f17e60de3ad0e14f6aae9d11ab59bfcb3907a2dbdad5c9afe9",
+      "before_sha256": "05a668f38a0777bb1248adff816a1c8d6824b4c582fd675f35ac61ea1628cbb4",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Assumption_A3/Comparison.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "IsBoundedLinearMap.toContinuousLinearMap_apply",
+      "owner_file": "ReasLib/Analysis/Normed/Operator/BoundedLinearMap.lean",
+      "source_name": "IsBoundedLinearMap.toContinuousLinearMap_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.toContinuousLinearMap_isBoundedLinearMap",
+      "owner_file": "ReasLib/Analysis/Normed/Operator/BoundedLinearMap.lean",
+      "source_name": "ContinuousLinearMap.toContinuousLinearMap_isBoundedLinearMap"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Assumption_A3.Comparison",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "5bcb016ac56751f17e60de3ad0e14f6aae9d11ab59bfcb3907a2dbdad5c9afe9",
+  "source_digest_before": "05a668f38a0777bb1248adff816a1c8d6824b4c582fd675f35ac61ea1628cbb4",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Assumption_A3/Comparison.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Assumption_A3/Comparison.lean",
+      "ReasLib/Analysis/Normed/Operator/BoundedLinearMap.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

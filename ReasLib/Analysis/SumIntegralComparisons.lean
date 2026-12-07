@@ -1,15 +1,19 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zaiwen Wen
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zaiwen Wen, ReasBook
 -/
 
 module
 
 public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Data.Int.Interval
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 public import ReasLib.Analysis.Convex.IntervalIntegral
 public import ReasLib.MeasureTheory.Integral.Improper
 
@@ -191,6 +195,83 @@ public lemma rpow_sum_Ico_lower_bound
     _ = Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := hShift
     _ ≤ Finset.sum (Finset.Ico K (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := hInsert
 
+
+namespace Real
+
+open Filter MeasureTheory
+open scoped Topology BigOperators
+
+/-- For `p > 0`, the sum of the `p`th powers from `1` through `m` lies between
+`m ^ (p + 1) / (p + 1)` and that integral approximation plus `m ^ p`. -/
+theorem sum_range_succ_rpow_bounds {p : ℝ} (hp : 0 < p) (m : ℕ) :
+    (m : ℝ) ^ (p + 1) / (p + 1) ≤ ∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p ∧
+    (∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p) ≤
+      (m : ℝ) ^ (p + 1) / (p + 1) + (m : ℝ) ^ p := by
+  have hmono : MonotoneOn (fun x : ℝ ↦ x ^ p) (Set.Icc 0 (0 + (m : ℝ))) := by
+    intro x hx y hy hxy
+    exact Real.rpow_le_rpow hx.1 hxy hp.le
+  have hInt : ∫ x in (0 : ℝ)..m, x ^ p = (m : ℝ) ^ (p + 1) / (p + 1) := by
+    rw [integral_rpow (Or.inl (by linarith)), Real.zero_rpow (by linarith : p + 1 ≠ 0), sub_zero]
+  have hlo := hmono.integral_le_sum
+  have hhi := hmono.sum_le_integral
+  simp only [zero_add, Nat.cast_add, Nat.cast_one] at hlo hhi
+  rw [hInt] at hlo hhi
+  refine ⟨hlo, ?_⟩
+  have hshift : (∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p) =
+      (∑ k ∈ Finset.range m, (k : ℝ) ^ p) + (m : ℝ) ^ p := by
+    simpa [Real.zero_rpow hp.ne', Nat.cast_add, Nat.cast_one] using
+      (Finset.sum_range_succ' (f := fun k : ℕ ↦ (k : ℝ) ^ p) m).symm.trans
+        (Finset.sum_range_succ (fun k : ℕ ↦ (k : ℝ) ^ p) m)
+  rw [hshift]
+  linarith
+
+/-- For `p > 0`, the sum of the `p`th powers from `1` through `m`, divided by
+`m ^ (p + 1)`, tends to `1 / (p + 1)`. For positive `m`, the normalized excess is at most `1 / m`. -/
+theorem tendsto_sum_range_succ_rpow_div {p : ℝ} (hp : 0 < p) :
+    Tendsto (fun m : ℕ ↦ (∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p) /
+      (m : ℝ) ^ (p + 1)) atTop (𝓝 (1 / (p + 1))) := by
+  have hInv : Tendsto (fun m : ℕ ↦ 1 / (m : ℝ)) atTop (𝓝 0) := by
+    simpa only [one_div] using tendsto_inv_atTop_nhds_zero_nat
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    (g := fun _ : ℕ ↦ 1 / (p + 1))
+    (h := fun m : ℕ ↦ 1 / (p + 1) + 1 / (m : ℝ)) tendsto_const_nhds
+    (by simpa using tendsto_const_nhds.add hInv)
+  · filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
+    have hmreal : (0 : ℝ) < m := by exact_mod_cast hm
+    have h := div_le_div_of_nonneg_right (sum_range_succ_rpow_bounds hp m).1
+      (Real.rpow_nonneg hmreal.le (p + 1))
+    have heq : ((m : ℝ) ^ (p + 1) / (p + 1)) / (m : ℝ) ^ (p + 1) = 1 / (p + 1) := by
+      field_simp
+    rwa [heq] at h
+  · filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm
+    have hmreal : (0 : ℝ) < m := by exact_mod_cast hm
+    have h := div_le_div_of_nonneg_right (sum_range_succ_rpow_bounds hp m).2
+      (Real.rpow_nonneg hmreal.le (p + 1))
+    have heq : (m : ℝ) ^ p / (m : ℝ) ^ (p + 1) = 1 / (m : ℝ) := by
+      rw [Real.rpow_add_one hmreal.ne' p]
+      field_simp
+    have heq' : ((m : ℝ) ^ (p + 1) / (p + 1)) / (m : ℝ) ^ (p + 1) = 1 / (p + 1) := by
+      field_simp
+    rwa [add_div, heq', heq] at h
+
+/-- For `p > 0`, the sum of the `p`th powers from `1` through `m` is
+asymptotically equivalent to `m ^ (p + 1) / (p + 1)` as `m` tends to infinity. -/
+theorem sum_range_succ_rpow_isEquivalent {p : ℝ} (hp : 0 < p) :
+    Asymptotics.IsEquivalent atTop (fun m : ℕ ↦ ∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p)
+      (fun m ↦ (m : ℝ) ^ (p + 1) / (p + 1)) := by
+  apply Asymptotics.isEquivalent_of_tendsto_one
+  have ht : Tendsto (fun m : ℕ ↦
+      ((∑ k ∈ Finset.range m, ((k : ℝ) + 1) ^ p) / (m : ℝ) ^ (p + 1)) * (p + 1))
+      atTop (𝓝 1) := by
+    simpa only [one_div_mul_cancel (by linarith : p + 1 ≠ 0)] using
+      (tendsto_sum_range_succ_rpow_div hp).mul_const (p + 1)
+  convert ht using 1
+  funext m
+  dsimp
+  rw [div_div_eq_mul_div]
+  ring
+
+end Real
 
 open MeasureTheory
 

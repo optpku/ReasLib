@@ -1,0 +1,113 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "935fe9432e8e110dbf2e4bd5d7bcb83040f245379db1cc28caf084c529c7de65",
+      "before_sha256": "8c7f2ab58f8c1e5fbcf4844a7990b1407950201f847bd23a0ad58349f274d356",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_12/SingularSystem.lean"
+    },
+    {
+      "after_sha256": "2109e291648b7cad7825ef57e25b155c879be2df706c669776f5ae1ed1469218",
+      "before_sha256": "18e5272af40e483809d2a86c00ac0753d187ea813067406846fd2da016fc3706",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/FilterSeries.lean"
+    },
+    {
+      "after_sha256": "83b8bc1558591cae717324ce784232bb170c38be9236cea2d1a42dac4946c48b",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.generalizedFourierCoefficientSequence",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SingularFourierDecay.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.generalizedFourierCoefficientSequence"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.generalizedFourierCoefficientSequence_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SingularFourierDecay.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.generalizedFourierCoefficientSequence_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.HasAlgebraicFourierCoefficientSquareDecay",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SingularFourierDecay.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.HasAlgebraicFourierCoefficientSquareDecay"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.hasAlgebraicFourierCoefficientSquareDecay_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SingularFourierDecay.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.hasAlgebraicFourierCoefficientSquareDecay_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.filterSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.filterSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.filterSeries_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.filterSeries_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.HasFilterRepresentation",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.HasFilterRepresentation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.hasFilterRepresentation_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.hasFilterRepresentation_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.HasTikhonovFilterRepresentation",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.HasTikhonovFilterRepresentation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.hasTikhonovFilterRepresentation_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.hasTikhonovFilterRepresentation_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.HasFilterRepresentation.hasSum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.HasFilterRepresentation.hasSum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.HasTikhonovFilterRepresentation.hasSum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.HasTikhonovFilterRepresentation.hasSum"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_12.SingularSystem",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "935fe9432e8e110dbf2e4bd5d7bcb83040f245379db1cc28caf084c529c7de65",
+  "source_digest_before": "8c7f2ab58f8c1e5fbcf4844a7990b1407950201f847bd23a0ad58349f274d356",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_12/SingularSystem.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_12/SingularSystem.lean",
+      "ReasLib/Analysis/InverseProblems/FilterSeries.lean",
+      "ReasLib/Analysis/InverseProblems/FilterSeries/Basic.lean",
+      "ReasLib/Analysis/InverseProblems/SingularFourierDecay.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

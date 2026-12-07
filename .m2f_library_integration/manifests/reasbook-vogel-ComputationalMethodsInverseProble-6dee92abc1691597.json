@@ -1,0 +1,52 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "3e4918156886ade6720c13bdd64da3b3c1ee1b641235868e91aaea2ec0f178f0",
+      "before_sha256": "77a9812297cc2015456ba98e15f43bc135babdbbac6620fad8d3e8a0cb12c595",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual.lean"
+    },
+    {
+      "after_sha256": "0b6b051f92a40d6f6ac269cccf02cd32e4b20a9ad79d38c47097ab4b0aff4069",
+      "before_sha256": "0a30e8991f38581734338a132e7f11ddf0c1f3696d044b928da692407c65a101",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Function/LpBidual.lean"
+    },
+    {
+      "after_sha256": "6cbd3022790ed653962e31bd97b1d2355d03181ad1cb203337fc42bccdd3d275",
+      "before_sha256": "d59290a4760a3ea98863c830a60f82dc23d79d691d3c3ff5c3ee928be66a1f3b",
+      "operation": "edit",
+      "path": "ReasLib/MeasureTheory/Function/LpDual.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.surjective_mul_lpPairing_of_isFiniteMeasure",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpDual.lean",
+      "source_name": "VariationalRegularization.LpDual.pairing_surjective"
+    },
+    {
+      "action": "promote",
+      "final_name": "MeasureTheory.Lp.isClosed_range_inclusionInDoubleDualWeak",
+      "owner_file": "ReasLib/MeasureTheory/Function/LpBidual.lean",
+      "source_name": "VariationalRegularization.LpDual.inclusionInDoubleDualWeak_range_isClosed"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_16.LpDual",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "3e4918156886ade6720c13bdd64da3b3c1ee1b641235868e91aaea2ec0f178f0",
+  "source_digest_before": "77a9812297cc2015456ba98e15f43bc135babdbbac6620fad8d3e8a0cb12c595",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_16/LpDual.lean",
+      "ReasLib/MeasureTheory/Function/LpBidual.lean",
+      "ReasLib/MeasureTheory/Function/LpDual.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

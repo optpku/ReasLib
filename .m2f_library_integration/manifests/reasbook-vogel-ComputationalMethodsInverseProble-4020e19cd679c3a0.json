@@ -1,0 +1,33 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "b2f8ef4aee4e66f5c53b1348934f592b5ef32cffccfd9e285ad67fbdf83940f7",
+      "before_sha256": "a752806107a23d3c3f55f6cb41100074987c8cd68b963c9009110c5c3797af27",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Exercise_2_19/EuclideanQuadrant.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "EuclideanQuadrant.isClosed_nonnegativeOrthant",
+      "owner_file": "ReasLib/Analysis/Order/NonnegativeOrthant.lean",
+      "source_name": "EuclideanQuadrant.isClosed_nonnegativeOrthant"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Exercise_2_19.EuclideanQuadrant",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "b2f8ef4aee4e66f5c53b1348934f592b5ef32cffccfd9e285ad67fbdf83940f7",
+  "source_digest_before": "a752806107a23d3c3f55f6cb41100074987c8cd68b963c9009110c5c3797af27",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Exercise_2_19/EuclideanQuadrant.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Exercise_2_19/EuclideanQuadrant.lean",
+      "ReasLib/Analysis/Order/NonnegativeOrthant.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

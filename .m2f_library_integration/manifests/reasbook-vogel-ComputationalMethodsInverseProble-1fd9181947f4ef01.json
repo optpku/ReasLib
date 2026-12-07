@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d8253f9dea6e7fccf894d0f6a2abc308786f7d6d72d90c4725d0f064245b60a6",
+      "before_sha256": "1f4a0b557f3af3d49809b7282454edabc69ad32103c699b79314e500fcf4fed3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Definition_3_3_1/Step.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Newton.IsStep",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/Step.lean",
+      "source_name": "Newton.IsStep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Newton.isStep_iff",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/Step.lean",
+      "source_name": "Newton.isStep_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Definition_3_3_1.Step",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d8253f9dea6e7fccf894d0f6a2abc308786f7d6d72d90c4725d0f064245b60a6",
+  "source_digest_before": "1f4a0b557f3af3d49809b7282454edabc69ad32103c699b79314e500fcf4fed3",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Definition_3_3_1/Step.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Definition_3_3_1/Step.lean",
+      "ReasLib/Optimization/Algorithms/Newton/Step.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

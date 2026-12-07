@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "a89d073ed9ea7065d8dd2d13f864aca2f56ae96003b79a11d458062399745a2b",
+      "before_sha256": "12fa9c4985423cdd8b21d43332351902fb1997d1d4f09497f856161a798a2214",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Definition_2_16/MinimumNorm.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsLeastSquaresMinimumNormSolution",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.IsLeastSquaresMinimumNormSolution"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsLeastSquaresMinimumNormSolution.ofLeastSquaresAndNormLE",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.IsLeastSquaresMinimumNormSolution.ofLeastSquaresAndNormLE"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.isLeastSquaresMinimumNormSolution_iff",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.isLeastSquaresMinimumNormSolution_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_16.MinimumNorm",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "a89d073ed9ea7065d8dd2d13f864aca2f56ae96003b79a11d458062399745a2b",
+  "source_digest_before": "12fa9c4985423cdd8b21d43332351902fb1997d1d4f09497f856161a798a2214",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Definition_2_16/MinimumNorm.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Definition_2_16/MinimumNorm.lean",
+      "ReasLib/Analysis/Normed/LeastSquares.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d443e5ac4637bd3e8c85753860124e88fd2b16ba2ca55a60118683b63087cb21",
+      "before_sha256": "7293b9bbe4a083127147abfc2a3b68b38e930372fd587e7ed6f7db9b10504257",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/PowerMoments.lean"
+    },
+    {
+      "after_sha256": "03e6413ef60c29066ee50c3657e0b3fd23624c3c3c4e415335c7d7a9b25396c6",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean"
+    },
+    {
+      "after_sha256": "60bbefd78499d734d764132a4394df21929bea4eabb631c4709a1ac2d929ec93",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Series.lean"
+    },
+    {
+      "after_sha256": "40f97d6f8906f51d8401303b90533d26d9145326cd14ae1c5fb92fde557f0bff",
+      "before_sha256": "d339c970fe5879682fc47a413c004a5788bae28e2dfec5164c12fb964c0fe6a5",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.powerSequence",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.coeff"
+    },
+    {
+      "action": "remove",
+      "final_name": "TikhonovEstimation.PowerRisk.powerSequence",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.eigenvalue"
+    },
+    {
+      "action": "promote",
+      "final_name": "KernelMoment.series",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Series.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.moment"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.scalarSourceNormSq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.source"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.summable_powerSequence",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.coeff_summable"
+    },
+    {
+      "action": "remove",
+      "final_name": "TikhonovEstimation.PowerRisk.summable_powerSequence",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.eigenvalue_summable"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.powerSequence_le",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.eigenvalue_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "KernelMoment.series_eq_quadrature",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Series.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.moment_eq_quadrature"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.rescaledStep_tendsto",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.step_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "KernelMoment.quadrature_tendsto",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.quadrature_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "KernelMoment.series_tendsto_at_zero",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMoment/Series.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.moment_saturated_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.biasMoment_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.biasMoment_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.varianceMoment_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.varianceMoment_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.PowerRisk.risk_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.risk_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "KernelMoment.integral_pos",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/KernelMomentEvaluation.lean",
+      "source_name": "TikhonovEstimation.PowerRisk.integral_pos"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_21.PowerMoments",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d443e5ac4637bd3e8c85753860124e88fd2b16ba2ca55a60118683b63087cb21",
+  "source_digest_before": "7293b9bbe4a083127147abfc2a3b68b38e930372fd587e7ed6f7db9b10504257",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/PowerMoments.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_21/PowerMoments.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/Benchmark.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelMoment/Series.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelMomentEvaluation.lean",
+      "ReasLib/Analysis/SpecialFunctions/KernelQuadrature.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -9,15 +9,13 @@ module
 public import ReasLib.Analysis.InverseProblems.TSVD.Benchmark
 public import ReasLib.Analysis.InverseProblems.TSVD.RiskIncrement
 public import ReasLib.Order.Minimizer.FiniteDifference
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /-!
 # Bounds on an optimal TSVD truncation index
 
 Under exact power laws for the squared singular values and squared signal
-coefficients, and the stated noise moment assumptions, an interior
+coefficients, and the second-moment law for observed modes, an interior
 minimizer of the expected squared estimation error has a nonpositive
 backward difference and a nonnegative forward difference. The balance
 point at which the risk increment vanishes lies between the minimizing
@@ -37,110 +35,6 @@ namespace TsvdEstimation
 
 universe u v w
 
-section
-
-variable {b c p q σ : ℝ} {n : ℕ}
-
-/-- For positive scale parameters and positive sample size, a nonpositive
-power-law risk increment puts the cutoff below the real balance point. -/
-private theorem stepExpr_nonpos_implies_benchmarkUpper
-    (h_b : 0 < b) (h_c : 0 < c) (h_pq : 0 < p + q) (h_σ : 0 < σ)
-    {x : ℝ} (hx_pos : 0 < x) (hn_pos : 0 < n)
-    (h_step :
-      -b * x ^ (-q) + ((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p ≤ 0) :
-    x ≤ (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ))) ^ (-(1 / (p + q)))) := by
-  have hx_nonneg : 0 ≤ x := le_of_lt hx_pos
-  have hstep_mul :
-      (((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p) * x ^ q ≤
-        (b * x ^ (-q)) * x ^ q := by
-    -- Multiply the step inequality by the positive factor `x ^ q`.
-    have hmain :
-        ((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p ≤ b * x ^ (-q) := by
-      linarith
-    exact mul_le_mul_of_nonneg_right hmain (Real.rpow_nonneg hx_nonneg q)
-  have hpow_le :
-      x ^ (p + q) ≤ (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) := by
-    have haux :
-        (((σ ^ 2) / (n : ℝ)) * (1 / c)) * x ^ (p + q) ≤ b := by
-      calc
-        (((σ ^ 2) / (n : ℝ)) * (1 / c)) * x ^ (p + q)
-            = ((((σ ^ 2) / (n : ℝ)) * (1 / c)) * x ^ p) * x ^ q := by
-                rw [Real.rpow_add hx_pos]
-                ring_nf
-        _ ≤ (b * x ^ (-q)) * x ^ q := hstep_mul
-        _ = b * (x ^ (-q) * x ^ q) := by rw [mul_assoc]
-        _ = b * x ^ (0 : ℝ) := by
-              simp only [← Real.rpow_add hx_pos, neg_add_cancel]
-        _ = b := by simp
-    have hdiv :
-        x ^ (p + q) ≤ b / (((σ ^ 2) / (n : ℝ)) * (1 / c)) := by
-      exact (le_div_iff₀ (show 0 < ((σ ^ 2) / (n : ℝ)) * (1 / c) by positivity)).2 <|
-        by simpa [mul_comm, mul_left_comm, mul_assoc] using haux
-    calc
-      x ^ (p + q) ≤ b / (((σ ^ 2) / (n : ℝ)) * (1 / c)) := hdiv
-      _ = (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) := by
-            field_simp [h_b.ne', h_c.ne', h_σ.ne', (show (n : ℝ) ≠ 0 by exact_mod_cast hn_pos.ne')]
-  have hroot :
-      x ≤ ((((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) ^ ((p + q)⁻¹)) := by
-    -- Take the positive `(p + q)`-th root of the power inequality.
-    simpa [one_div] using
-      (Real.le_rpow_inv_iff_of_pos
-        (show 0 ≤ x by exact hx_nonneg)
-        (show 0 ≤ (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) by positivity)
-        h_pq).2 hpow_le
-  simpa [one_div, Real.rpow_neg_eq_inv_rpow] using hroot
-
-/-- For positive scale parameters and positive sample size, a nonnegative
-power-law risk increment puts the cutoff above the real balance point. -/
-private theorem stepExpr_nonneg_implies_benchmarkLower
-    (h_b : 0 < b) (h_c : 0 < c) (h_pq : 0 < p + q) (h_σ : 0 < σ)
-    {x : ℝ} (hx_pos : 0 < x) (hn_pos : 0 < n)
-    (h_step :
-      0 ≤ -b * x ^ (-q) + ((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p) :
-    (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ))) ^ (-(1 / (p + q)))) ≤ x := by
-  have hx_nonneg : 0 ≤ x := le_of_lt hx_pos
-  have hstep_mul :
-      (b * x ^ (-q)) * x ^ q ≤
-        (((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p) * x ^ q := by
-    -- Multiply the reversed step inequality by the positive factor `x ^ q`.
-    have hmain :
-        b * x ^ (-q) ≤ ((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p := by
-      linarith
-    exact mul_le_mul_of_nonneg_right hmain (Real.rpow_nonneg hx_nonneg q)
-  have hpow_le :
-      (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) ≤ x ^ (p + q) := by
-    have haux :
-        b ≤ (((σ ^ 2) / (n : ℝ)) * (1 / c)) * x ^ (p + q) := by
-      calc
-        b = b * x ^ (0 : ℝ) := by simp
-        _ = b * (x ^ (-q) * x ^ q) := by
-              simp only [← Real.rpow_add hx_pos, neg_add_cancel]
-        _ = (b * x ^ (-q)) * x ^ q := by rw [mul_assoc]
-        _ ≤ (((σ ^ 2) / (n : ℝ)) * (1 / c) * x ^ p) * x ^ q := hstep_mul
-        _ = (((σ ^ 2) / (n : ℝ)) * (1 / c)) * x ^ (p + q) := by
-              rw [Real.rpow_add hx_pos]
-              ring_nf
-    have hdiv :
-        b / (((σ ^ 2) / (n : ℝ)) * (1 / c)) ≤ x ^ (p + q) := by
-      exact (div_le_iff₀ (show 0 < ((σ ^ 2) / (n : ℝ)) * (1 / c) by positivity)).2 <|
-        by simpa [mul_comm, mul_left_comm, mul_assoc] using haux
-    calc
-      (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹)
-          = b / (((σ ^ 2) / (n : ℝ)) * (1 / c)) := by
-              field_simp [h_b.ne', h_c.ne', h_σ.ne', (show (n : ℝ) ≠ 0 by exact_mod_cast hn_pos.ne')]
-      _ ≤ x ^ (p + q) := hdiv
-  have hroot :
-      ((((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) ^ ((p + q)⁻¹)) ≤ x := by
-    -- Convert the power inequality back to a bound on `x`.
-    simpa [one_div] using
-      (Real.rpow_inv_le_iff_of_pos
-        (show 0 ≤ (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ)))⁻¹) by positivity)
-        (show 0 ≤ x by exact hx_nonneg)
-        h_pq).2 hpow_le
-  simpa [one_div, Real.rpow_neg_eq_inv_rpow] using hroot
-
-end
-
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {H : Type v} {F : Type w}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -159,7 +53,7 @@ variable (h_noise_memLp : ∀ k, MeasureTheory.MemLp (η k) 2 μ)
 variable (h_noise_meanZero : ∀ k, ∫ ω, η k ω ∂μ = 0)
 variable
   (h_noise_modeVariance :
-    ∀ k i,
+    ∀ k i, i < k →
       ∫ ω,
         (inner ℝ ((S k).leftBasis ((S k).natIndex (h_length k) i) : F) (η k ω)) ^ 2 ∂μ =
           σ ^ 2 / (k : ℝ))
@@ -190,8 +84,9 @@ theorem backwardDiffNonpos :
         expectedSqErrorObjective μ K Rtsvd fTrue η n (mStar - 1) =
       -b * (mStar : ℝ) ^ (-q) + ((σ ^ 2) / (n : ℝ)) * (1 / c) * (mStar : ℝ) ^ p ∧
         -b * (mStar : ℝ) ^ (-q) + ((σ ^ 2) / (n : ℝ)) * (1 / c) * (mStar : ℝ) ^ p ≤ 0 := by
-  have hStep := expectedSqErrorObjective_backwardStep_eq h_tsvd n fTrue μ η b c p q σ
-    hm_pos (h_noise_memLp n) (h_noise_modeVariance n (mStar - 1))
+  have hStep := expectedSqErrorObjective_backwardStep_eq_of_modeVariance h_tsvd n fTrue μ η b c p q σ
+    hm_pos (h_noise_memLp n) (h_noise_modeVariance n (mStar - 1)
+      (lt_trans (Nat.sub_lt hm_pos (Nat.succ_pos 0)) hm_lt))
     (h_singularDecay n) (h_fourierDecay n)
   exact ⟨hStep, hStep ▸ IsMinOn.backwardDiff_nonpos
     (expectedSqErrorObjective μ K Rtsvd fTrue η n) n mStar h_min hm_lt⟩
@@ -207,7 +102,7 @@ theorem forwardDiffNonneg :
           -b * ((mStar + 1 : ℕ) : ℝ) ^ (-q) +
             ((σ ^ 2) / (n : ℝ)) * (1 / c) * ((mStar + 1 : ℕ) : ℝ) ^ p := by
   have hStep := expectedSqErrorObjective_forwardStep_eq h_tsvd n fTrue μ η b c p q σ
-    mStar (h_noise_memLp n) (h_noise_modeVariance n mStar)
+    mStar (h_noise_memLp n) (h_noise_modeVariance n mStar hm_lt)
     (h_singularDecay n) (h_fourierDecay n)
   exact ⟨hStep, hStep ▸ IsMinOn.fwdDiff_nonneg
     (expectedSqErrorObjective μ K Rtsvd fTrue η n) n mStar h_min hm_lt⟩
@@ -233,7 +128,7 @@ theorem optimalIndexLowerBound :
       (((1 / (b * c)) * ((σ ^ 2) / (n : ℝ))) ^ (-(1 / (p + q)))) ≤
         (((mStar + 1 : ℕ) : ℝ)) := by
     -- Apply the scalar lower benchmark to the successor forward step.
-    exact stepExpr_nonneg_implies_benchmarkLower
+    exact benchmark_le_of_stepExpr_nonneg
       h_b h_c (by linarith) h_σ
       (x := ((mStar + 1 : ℕ) : ℝ)) (hx_pos := by positivity) (hn_pos := hn_pos)
       (h_step := h_forward)
@@ -259,7 +154,7 @@ theorem optimalIndexUpperBound :
     (h_singularDecay := h_singularDecay) (h_fourierDecay := h_fourierDecay)
     (h_tsvd := h_tsvd) (h_min := h_min) (hm_pos := hm_pos) (hm_lt := hm_lt)).2
   -- Apply the scalar upper benchmark to the backward step at `mStar`.
-  exact stepExpr_nonpos_implies_benchmarkUpper
+  exact le_benchmark_of_stepExpr_nonpos
       h_b h_c (by linarith) h_σ
     (x := mStar) (hx_pos := by exact_mod_cast hm_pos) (hn_pos := hn_pos)
     (h_step := h_backward)

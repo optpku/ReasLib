@@ -1,0 +1,52 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "63fcf52aba4fe74b491f41850b0f724ebf869ccbe787c5949f927a935322a2aa",
+      "before_sha256": "7d6920e85dd4fbc2c4375cdeae98466644fae5eb638dcb410ae913cab78209ab",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Prop_5_28.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.bttb_periodicExtension_eq_bccb",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.periodicExtension_httb_eq_bccb"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.of_bccb_col_zero",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/BlockCirculant.lean",
+      "source_name": "Matrix.of_firstColumn_bccb"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.bccb_block_zero_eq_circulant",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/BlockCirculant.lean",
+      "source_name": "Matrix.firstBlockColumn_bccb_eq_circulant"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "Matrix.periodicIndex_sub_eq_finSub",
+      "owner_file": "Incoming/ReasBook/vogel/Chap05/Prop_5_28/HTTB.lean",
+      "source_name": "Matrix.periodicIndex_sub_eq_finSub"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Prop_5_28",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "63fcf52aba4fe74b491f41850b0f724ebf869ccbe787c5949f927a935322a2aa",
+  "source_digest_before": "7d6920e85dd4fbc2c4375cdeae98466644fae5eb638dcb410ae913cab78209ab",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Prop_5_28.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Prop_5_28.lean",
+      "ReasLib/LinearAlgebra/Matrix/BlockCirculant.lean",
+      "ReasLib/LinearAlgebra/Matrix/Circulant.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

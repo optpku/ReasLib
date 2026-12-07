@@ -1,8 +1,9 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Authors: Terence Tao, ReasBook, ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
 module
@@ -138,6 +139,15 @@ theorem exists_unique_log_function :
 
 namespace Real
 
+open scoped Topology in
+/-- If `f` tends to zero along `l` and is eventually positive, its negative
+logarithm tends to positive infinity along `l`. -/
+lemma tendsto_neg_log_of_pos {ι : Type*} {l : Filter ι} {f : ι → ℝ}
+    (hf : Tendsto f l (𝓝 0)) (hfpos : ∀ᶠ i in l, 0 < f i) :
+    Tendsto (fun i ↦ -Real.log (f i)) l atTop := by
+  exact tendsto_neg_atBot_atTop.comp
+    (Real.tendsto_log_nhdsGT_zero.comp (tendsto_nhdsWithin_iff.2 ⟨hf, hfpos⟩))
+
 /-- For `a > 0`, the scalar objective `v ↦ log v + a / v` on positive `v` is minimized at `v = a`. -/
 lemma log_add_one_le_log_add_div (a v : ℝ) (ha : 0 < a) (hv : 0 < v) :
     Real.log a + 1 ≤ Real.log v + a / v := by
@@ -146,6 +156,12 @@ lemma log_add_one_le_log_add_div (a v : ℝ) (ha : 0 < a) (hv : 0 < v) :
   -- Apply the standard tangent-line upper bound for `log` to the ratio `a / v`.
   have hlog : Real.log (a / v) ≤ a / v - 1 := Real.log_le_sub_one_of_pos hratio
   rw [Real.log_div ha.ne' hv.ne'] at hlog
+  linarith
+
+/-- `log t ≤ t / e`, the tangent bound at `t = e`. -/
+lemma log_le_div_exp_one {t : ℝ} (ht : 0 < t) : Real.log t ≤ t / exp 1 := by
+  have h := Real.log_le_sub_one_of_pos (x := t / exp 1) (by positivity)
+  rw [Real.log_div ht.ne' (Real.exp_pos 1).ne', Real.log_exp] at h
   linarith
 
 /-- If `F` is twice continuously differentiable at `α` and `F α > 0`, the second derivative

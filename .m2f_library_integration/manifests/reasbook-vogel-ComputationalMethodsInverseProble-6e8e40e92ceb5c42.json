@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "e17401180d20ff04f28cf85eaf06aae860cafd4ec242373b0f6bb84d7b8fa100",
+      "before_sha256": "2af939dcb3f238b0b730962abc27f601a6e0e0b8da0533f6d3d049b2fae90738",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Lemma_7_14.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "IsMinOn.backwardDiff_nonpos",
+      "owner_file": "ReasLib/Order/Minimizer/FiniteDifference.lean",
+      "source_name": "backwardDiff_nonpos_of_isMinOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "IsMinOn.fwdDiff_nonneg",
+      "owner_file": "ReasLib/Order/Minimizer/FiniteDifference.lean",
+      "source_name": "forwardDiff_nonneg_of_isMinOn"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Lemma_7_14",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "e17401180d20ff04f28cf85eaf06aae860cafd4ec242373b0f6bb84d7b8fa100",
+  "source_digest_before": "2af939dcb3f238b0b730962abc27f601a6e0e0b8da0533f6d3d049b2fae90738",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Lemma_7_14.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Lemma_7_14.lean",
+      "ReasLib/Order/Minimizer/FiniteDifference.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

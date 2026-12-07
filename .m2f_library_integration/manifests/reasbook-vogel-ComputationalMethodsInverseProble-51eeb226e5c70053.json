@@ -1,0 +1,133 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "4f6e2434e41656b44bbf752f3d5c78e1c092099e8a8989da7087c3d2e4e16647",
+      "before_sha256": "d4f1e957ac36c2e386581dfb8ffa0a206db369b7c10eeef993ed336990db9ebf",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Prop_5_14.lean"
+    },
+    {
+      "after_sha256": "35a11e7e76671f7f4dd6d5dcf9cb07547991f688969079c5188de0ca0842b343",
+      "before_sha256": "6dd739f6d5a3138a1142a0aa79f870be9b61d13ba4bfb7a7f227e200cc281f3c",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Matrix/CirculantFrobenius.lean"
+    },
+    {
+      "after_sha256": "73727f9169eb7a33e25e7688706a2c400703560731cd5e35801a81f820dbe53f",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Matrix/CirculantFrobeniusReal.lean"
+    },
+    {
+      "after_sha256": "895e5f6fbc203040936eb98bd305cf33c7b048428c97fc741afdc34c71729f91",
+      "before_sha256": "7fe7773ad0aae533e71372dcb8b803b64a41365b5d836b2f148638e702fa8101",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Matrix/Frobenius.lean"
+    },
+    {
+      "after_sha256": "582ba02074780e97852f0c202463d7a8b50aa374aef11b5946058d70981b9514",
+      "before_sha256": "b5f224bfa4055d2cd523dd6010f91bf2236508c92b16ccf47b79fa5bacbb69fb",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Matrix/FrobeniusInner.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.frobeniusToLp",
+      "owner_file": "ReasLib/Analysis/Matrix/FrobeniusInner.lean",
+      "source_name": "Matrix.Norms.Frobenius.toFrobeniusVecReal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.frobeniusInner",
+      "owner_file": "ReasLib/Analysis/Matrix/FrobeniusInner.lean",
+      "source_name": "Matrix.Norms.Frobenius.frobeniusInnerReal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.frobeniusInnerProductSpace",
+      "owner_file": "ReasLib/Analysis/Matrix/FrobeniusInner.lean",
+      "source_name": "Matrix.Norms.Frobenius.frobeniusInnerProductSpaceReal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.circulantRightShift_mulVec_single_one",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.circulantRightShift_mulVec_single"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.circulantRightShift_pow_mulVec_single",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.rightShiftPow_mulVec_single"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.circulant_single_one_apply",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.circulantSingle_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.circulant_single_one_mulVec_single",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.circulantSingle_mulVec_single"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.circulantRightShift_pow_eq_circulant_single_one",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.circulantRightShift_pow_eq_circulant_single"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.sum_smul_circulant_single_one_eq",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.sum_smul_circulant_single_eq_circulant"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.inner_circulant_single_circulant_single",
+      "owner_file": "ReasLib/Analysis/Matrix/CirculantFrobeniusReal.lean",
+      "source_name": "Matrix.inner_circulant_single_circulant_single"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.circulant_eq_sum_circulantRightShift_pow",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/Circulant.lean",
+      "source_name": "Matrix.circulant_eq_sum_rightShift_pow"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.orthonormal_circulantRightShift_powers",
+      "owner_file": "ReasLib/Analysis/Matrix/CirculantFrobeniusReal.lean",
+      "source_name": "Matrix.orthonormal_circulantRightShift_powers"
+    },
+    {
+      "action": "promote",
+      "final_name": "Matrix.frobenius_inner_eq_sum_mul",
+      "owner_file": "ReasLib/Analysis/Matrix/FrobeniusInner.lean",
+      "source_name": "Matrix.frobenius_inner_eq_sum_mul"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Prop_5_14",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "4f6e2434e41656b44bbf752f3d5c78e1c092099e8a8989da7087c3d2e4e16647",
+  "source_digest_before": "d4f1e957ac36c2e386581dfb8ffa0a206db369b7c10eeef993ed336990db9ebf",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Prop_5_14.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Prop_5_14.lean",
+      "ReasLib/Analysis/Matrix/CirculantFrobenius.lean",
+      "ReasLib/Analysis/Matrix/CirculantFrobeniusReal.lean",
+      "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "ReasLib/Analysis/Matrix/FrobeniusInner.lean",
+      "ReasLib/LinearAlgebra/Matrix/Circulant.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

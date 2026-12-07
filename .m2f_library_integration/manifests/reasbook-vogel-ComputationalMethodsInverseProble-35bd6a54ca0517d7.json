@@ -1,0 +1,51 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "4dce52392b9dc96a122fc560e75c83081bdf1fc7a1a95456f4f0b83e76f5bbb7",
+      "before_sha256": "0279628d4c1b0afa4d760c9558109f64671035d6ea4832b3bf21eb739b3573db",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Theorem_2_39/Monotonicity.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "GradientMonotoneOn",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Monotonicity.lean",
+      "source_name": "GradientMonotoneOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "gradientMonotoneOn_iff",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Monotonicity.lean",
+      "source_name": "gradientMonotoneOn_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "GradientStrictMonotoneOn",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Monotonicity.lean",
+      "source_name": "GradientStrictMonotoneOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "gradientStrictMonotoneOn_iff",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/Monotonicity.lean",
+      "source_name": "gradientStrictMonotoneOn_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Theorem_2_39.Monotonicity",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "4dce52392b9dc96a122fc560e75c83081bdf1fc7a1a95456f4f0b83e76f5bbb7",
+  "source_digest_before": "0279628d4c1b0afa4d760c9558109f64671035d6ea4832b3bf21eb739b3573db",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Theorem_2_39/Monotonicity.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Theorem_2_39/Monotonicity.lean",
+      "ReasLib/Analysis/Calculus/Gradient/Monotonicity.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

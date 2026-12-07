@@ -1,0 +1,83 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "379fd98da9e5c2091f40c73ac6da4eeae47d3cc92c82bc651424d149fce9c7ad",
+      "before_sha256": "c81e5076339ad521ecace1f68b892ff2fdb4dd0bba956d20cec20a28fdbdb76e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/Alpha17.lean"
+    },
+    {
+      "after_sha256": "3bc51436c8584ad3c41225b2a55e6ad4b766d7ff837773a64546feee531c623e",
+      "before_sha256": "67bffa92abdd1470e43467f7e6492ab88cf551fa5217a5374c6396de8307c3f4",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginBounds.lean"
+    },
+    {
+      "after_sha256": "962d9ab766d761fd70db70659b1f40df1d06b72b86153440e59fc1cce3b3f11f",
+      "before_sha256": "e573c30fb38aae39606edba13c549a3d39c8bdfbea9269c55754aed3345b8f0d",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SpecialFunctions/Exponential.lean"
+    },
+    {
+      "after_sha256": "94a849d44308a3f94d09fa28b73002838da3d08e28b682adf4b46db250d06fe1",
+      "before_sha256": "8312096a77f3fe8f1c6a561da9adb007aa10ed2ff6616974d53557816904b472",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/SpecialFunctions/Logarithm.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.cubic_le_exp",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginBounds.lean",
+      "source_name": "Sendov.Classical.quartic_le_exp"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.log_le_div_exp_one",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/Logarithm.lean",
+      "source_name": "Sendov.Classical.log_le_div_exp_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Real.exp_le_one_div_one_sub",
+      "owner_file": "ReasLib/Analysis/SpecialFunctions/Exponential.lean",
+      "source_name": "Sendov.Classical.exp_le_one_div_one_sub"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.log_seventeen_ge",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginBounds.lean",
+      "source_name": "Sendov.Classical.log_seventeen_ge"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Sendov.Classical.tail_poly_bound",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginBounds.lean",
+      "source_name": "Sendov.Classical.tail_poly_bound"
+    },
+    {
+      "action": "promote",
+      "final_name": "Sendov.Classical.alpha_le_seventeen",
+      "owner_file": "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginBounds.lean",
+      "source_name": "Sendov.Classical.alpha_le_seventeen"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Reduction.Alpha17",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "379fd98da9e5c2091f40c73ac6da4eeae47d3cc92c82bc651424d149fce9c7ad",
+  "source_digest_before": "c81e5076339ad521ecace1f68b892ff2fdb4dd0bba956d20cec20a28fdbdb76e",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/Alpha17.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Reduction/Alpha17.lean",
+      "ReasLib/Analysis/Complex/Polynomial/Sendov/Classical/OriginBounds.lean",
+      "ReasLib/Analysis/SpecialFunctions/Exponential.lean",
+      "ReasLib/Analysis/SpecialFunctions/Logarithm.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

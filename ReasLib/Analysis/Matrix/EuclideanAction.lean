@@ -2,7 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu, ReasBook
 -/
 
 module
@@ -264,6 +264,40 @@ theorem toEuclideanLin_transpose_apply_of_orthogonal
     _ = x := by
       rw [hVtV]
       simp [Matrix.toEuclideanLin]
+
+/-- In an orthogonal SVD, the Gramian source condition acts in the right singular
+coordinates by multiplying each coordinate of the witness by `s i ^ 2`. -/
+theorem toEuclideanLin_gramian_in_right_coordinates
+    [Fintype n] [DecidableEq n]
+    (K U V : Matrix n n ℝ) (s : n → ℝ)
+    (fTrue w : EuclideanSpace ℝ n)
+    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
+    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
+    (hK : K = U * Matrix.diagonal s * Vᵀ)
+    (h_source : fTrue = (Kᵀ * K).toEuclideanLin w) :
+    Matrix.toEuclideanLin Vᵀ fTrue =
+      Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2))
+        (Matrix.toEuclideanLin Vᵀ w) := by
+  -- Rewrite the Gramian through the right-singular basis before canceling the outer `V`.
+  rw [h_source, Matrix.transpose_mul_self_eq_svd_sq K U V s hU hK]
+  calc
+    Matrix.toEuclideanLin Vᵀ
+        (Matrix.toEuclideanLin (V * Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w) =
+      Matrix.toEuclideanLin Vᵀ
+        (Matrix.toEuclideanLin V
+          (Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w)) := by
+            congr 1
+            symm
+            simpa [Matrix.mul_assoc] using
+              (Matrix.toEuclideanLin_mul_apply V
+                (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w)
+    _ = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w := by
+          exact Matrix.toEuclideanLin_transpose_apply_of_orthogonal V hV _
+    _ = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2))
+          (Matrix.toEuclideanLin Vᵀ w) := by
+            symm
+            simpa [Matrix.mul_assoc] using
+              (Matrix.toEuclideanLin_mul_apply (Matrix.diagonal (fun i ↦ s i ^ 2)) Vᵀ w)
 
 /-- The rank-one matrix `ggᵀ` contributes exactly the square
 of `⟪g, z⟫`. -/

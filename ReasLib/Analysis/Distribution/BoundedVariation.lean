@@ -6,7 +6,7 @@ Authors: ReasBook Team
 
 module
 
-public import ReasLib.Analysis.Distribution.TotalVariation
+public import ReasLib.Analysis.Distribution.TotalVariation.Basic
 
 /-!
 # Functions of bounded variation

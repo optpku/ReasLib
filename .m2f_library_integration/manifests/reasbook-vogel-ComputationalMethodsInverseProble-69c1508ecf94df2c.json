@@ -1,0 +1,87 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "47620a9f37797250f980d2d8af52e280626fd9e39fd28bdb60dee4b8d136e6d9",
+      "before_sha256": "b73215d7d6b48c59901281f1ae3c89487af15402912da209899c2833b8cfdf11",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Definition_7_4/Curve.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.logEnergy",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.logResidualSq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.logEnergy_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.logResidualSq_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.logEnergy",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.logSolutionSq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.logEnergy_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.logSolutionSq_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.curvatureOfLogs",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.curvatureOfLogs"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.curvatureOfLogs_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.curvatureOfLogs_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.curvatureFromEnergies",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.curvatureFromEnergies"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.curvatureFromEnergies_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.curvatureFromEnergies_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.IsCornerParameter",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.IsCornerParameter"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LCurve.IsCornerParameter_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "LCurve.IsCornerParameter_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Definition_7_4.Curve",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "47620a9f37797250f980d2d8af52e280626fd9e39fd28bdb60dee4b8d136e6d9",
+  "source_digest_before": "b73215d7d6b48c59901281f1ae3c89487af15402912da209899c2833b8cfdf11",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Definition_7_4/Curve.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Definition_7_4/Curve.lean",
+      "ReasLib/Analysis/InverseProblems/LCurve.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

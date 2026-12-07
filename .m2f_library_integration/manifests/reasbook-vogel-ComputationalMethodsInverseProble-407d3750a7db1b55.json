@@ -1,0 +1,63 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "f7f96235b0f9e2abaeba46bb2173581ea2db12f23dddbe942b1b86c25f369e7d",
+      "before_sha256": "5dbb0d65de6b51c8600a239d4da720b5ac5945a0806325fa97dfb4fc382a8744",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap09/Prop_9_15/Projector.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "NonnegativeOrthant.feasibleSet_nonempty",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean",
+      "source_name": "NonnegativeOrthant.feasibleSet_nonempty"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "NonnegativeOrthant.closedConvex_feasibleSet",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean",
+      "source_name": "NonnegativeOrthant.closedConvex_feasibleSet"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "NonnegativeOrthant.projector",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean",
+      "source_name": "NonnegativeOrthant.projector"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "NonnegativeOrthant.projector_mem_feasibleSet",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean",
+      "source_name": "NonnegativeOrthant.projector_mem_feasibleSet"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "NonnegativeOrthant.projector_eq_proj",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean",
+      "source_name": "NonnegativeOrthant.projector_eq_proj"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "NonnegativeOrthant.projector_eq_self_of_mem",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean",
+      "source_name": "NonnegativeOrthant.projector_eq_self_of_mem"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap09.Prop_9_15.Projector",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "f7f96235b0f9e2abaeba46bb2173581ea2db12f23dddbe942b1b86c25f369e7d",
+  "source_digest_before": "5dbb0d65de6b51c8600a239d4da720b5ac5945a0806325fa97dfb4fc382a8744",
+  "source_target": "Incoming/ReasBook/vogel/Chap09/Prop_9_15/Projector.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap09/Prop_9_15/Projector.lean",
+      "ReasLib/Analysis/InnerProductSpace/OrthantProjection.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

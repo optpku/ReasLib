@@ -56,6 +56,7 @@ residual norm for the noisy datum at data size `n` and parameter `α`. -/
   fun n α ↦
     ∫ ω, ‖K n (Rtikh n α (K n fTrue + η n ω)) - (K n fTrue + η n ω)‖ ^ 2 ∂μ
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- The expected residual energy at `n` and `α` equals the integral of the squared residual norm. -/
 theorem expectedResidualSq_apply (n : ℕ) (α : ℝ) :
     expectedResidualSq μ K Rtikh fTrue η n α =
@@ -63,18 +64,35 @@ theorem expectedResidualSq_apply (n : ℕ) (α : ℝ) :
   -- Expose the owner wrapper once to recover the defining integral.
   rfl
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- The expected residual energy at `n` and `α` is nonnegative because it is the
+integral of a squared norm. -/
+theorem expectedResidualSq_nonnegative (n : ℕ) (α : ℝ) :
+    0 ≤ expectedResidualSq μ K Rtikh fTrue η n α := by
+  rw [expectedResidualSq_apply]
+  exact MeasureTheory.integral_nonneg fun _ ↦ sq_nonneg _
+
 /-- The expected solution energy of the Tikhonov L-curve is the integral of the squared
 norm of the reconstruction from noisy data at data size `n` and parameter `α`. -/
 @[expose] def expectedSolutionSq : ℕ → ℝ → ℝ :=
   fun n α ↦
     ∫ ω, ‖Rtikh n α (K n fTrue + η n ω)‖ ^ 2 ∂μ
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- The expected solution energy at `n` and `α` equals the integral of the squared reconstruction norm. -/
 theorem expectedSolutionSq_apply (n : ℕ) (α : ℝ) :
     expectedSolutionSq μ K Rtikh fTrue η n α =
       ∫ ω, ‖Rtikh n α (K n fTrue + η n ω)‖ ^ 2 ∂μ := by
   -- Expose the owner wrapper once to recover the defining integral.
   rfl
+
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- The expected solution energy at `n` and `α` is nonnegative because it
+is the integral of the squared reconstruction norm. -/
+theorem expectedSolutionSq_nonnegative (n : ℕ) (α : ℝ) :
+    0 ≤ expectedSolutionSq μ K Rtikh fTrue η n α := by
+  rw [expectedSolutionSq_apply]
+  exact MeasureTheory.integral_nonneg fun _ ↦ sq_nonneg _
 
 /-- At each data size, apply the signed L-curve curvature formula to the expected residual
 and solution energies, using the parameter derivative of the expected solution energy. -/
@@ -84,6 +102,7 @@ and solution energies, using the parameter derivative of the expected solution e
       (expectedResidualSq μ K Rtikh fTrue η n)
       (expectedSolutionSq μ K Rtikh fTrue η n) α
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- The expected curvature at `n` and `α` is the signed energy formula evaluated at `α`. -/
 theorem expectedCurvature_apply (n : ℕ) (α : ℝ) :
     expectedCurvature μ K Rtikh fTrue η n α =
@@ -92,6 +111,81 @@ theorem expectedCurvature_apply (n : ℕ) (α : ℝ) :
         (expectedSolutionSq μ K Rtikh fTrue η n) α := by
   -- Expose the curvature owner once before rewriting through the energy API.
   rfl
+
+section
+
+variable (alphaL : ℕ → ℝ)
+
+/-- The common denominator of the normalized expected curvature at each index
+along the regularization parameter sequence `alphaL`. -/
+@[expose] def expectedCurvatureDenominatorAlong : ℕ → ℝ :=
+  fun n ↦
+    Real.rpow
+      ((expectedResidualSq μ K Rtikh fTrue η n (alphaL n)) ^ 2 +
+        (alphaL n) ^ 2 * (expectedSolutionSq μ K Rtikh fTrue η n (alphaL n)) ^ 2)
+      (3 / 2 : ℝ)
+
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- At index `n`, the common curvature denominator is the three-halves power of
+the squared residual energy plus the squared parameter times the squared solution energy. -/
+theorem expectedCurvatureDenominatorAlong_apply (n : ℕ) :
+    expectedCurvatureDenominatorAlong μ K Rtikh fTrue η alphaL n =
+      Real.rpow
+        ((expectedResidualSq μ K Rtikh fTrue η n (alphaL n)) ^ 2 +
+          (alphaL n) ^ 2 * (expectedSolutionSq μ K Rtikh fTrue η n (alphaL n)) ^ 2)
+        (3 / 2 : ℝ) := rfl
+
+/-- The leading normalized term of the expected L-curve curvature, evaluated
+at each parameter `alphaL n` from the residual and solution energies. -/
+@[expose] def expectedCurvatureLeadingNormalizedAlong : ℕ → ℝ :=
+  fun n ↦
+    LCurve.leadingEnergyCurvatureTerm
+      (expectedResidualSq μ K Rtikh fTrue η n)
+      (expectedSolutionSq μ K Rtikh fTrue η n) (alphaL n)
+
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- At index `n`, the leading normalized term is the energy product times the
+weighted sum of the energies, divided by the common curvature denominator. -/
+theorem expectedCurvatureLeadingNormalizedAlong_apply (n : ℕ) :
+    expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n =
+      (expectedResidualSq μ K Rtikh fTrue η n (alphaL n) *
+          expectedSolutionSq μ K Rtikh fTrue η n (alphaL n) *
+          (alphaL n * expectedResidualSq μ K Rtikh fTrue η n (alphaL n) +
+            (alphaL n) ^ 2 * expectedSolutionSq μ K Rtikh fTrue η n (alphaL n))) /
+        expectedCurvatureDenominatorAlong μ K Rtikh fTrue η alphaL n := rfl
+
+/-- The derivative-dependent normalized term of the expected L-curve curvature,
+evaluated at each parameter `alphaL n` using the solution-energy derivative. -/
+@[expose] def expectedCurvatureDerivativeNormalizedAlong : ℕ → ℝ :=
+  fun n ↦
+    LCurve.derivativeEnergyCurvatureTerm
+      (expectedResidualSq μ K Rtikh fTrue η n)
+      (expectedSolutionSq μ K Rtikh fTrue η n) (alphaL n)
+
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- At index `n`, the derivative-dependent term divides the squared energy product
+by the solution-energy derivative and then by the common curvature denominator. -/
+theorem expectedCurvatureDerivativeNormalizedAlong_apply (n : ℕ) :
+    expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n =
+      (((expectedResidualSq μ K Rtikh fTrue η n (alphaL n) *
+            expectedSolutionSq μ K Rtikh fTrue η n (alphaL n)) ^ 2) /
+          deriv (expectedSolutionSq μ K Rtikh fTrue η n) (alphaL n)) /
+        expectedCurvatureDenominatorAlong μ K Rtikh fTrue η alphaL n := rfl
+
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
+/-- Along any parameter sequence `alphaL`, the signed expected curvature is
+the negative of the sum of its leading and derivative-dependent normalized terms. -/
+theorem expectedCurvatureAlong_eq_neg_add :
+    (fun n ↦ expectedCurvature μ K Rtikh fTrue η n (alphaL n)) =
+      fun n ↦
+        -(expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n +
+          expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n) := by
+  funext n
+  rw [expectedCurvature_apply]
+  exact LCurve.curvatureFromEnergies_eq_neg_add
+    (expectedResidualSq μ K Rtikh fTrue η n) (expectedSolutionSq μ K Rtikh fTrue η n) (alphaL n)
+
+end
 
 /-- Scalar profiles for the two normalized terms of the expected Tikhonov L-curve
 curvature along `alphaL`. Both sequences `u` and `z` tend to zero. At index
@@ -103,15 +197,11 @@ structure NormalizedCurvatureProfile (alphaL : ℕ → ℝ) where
   z : ℕ → ℝ
   leading_profile :
     ∀ n,
-      LCurve.leadingEnergyCurvatureTerm
-          (expectedResidualSq μ K Rtikh fTrue η n)
-          (expectedSolutionSq μ K Rtikh fTrue η n) (alphaL n) =
+      expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n =
         u n * (1 + u n) / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ)
   derivative_profile :
     ∀ n,
-      LCurve.derivativeEnergyCurvatureTerm
-          (expectedResidualSq μ K Rtikh fTrue η n)
-          (expectedSolutionSq μ K Rtikh fTrue η n) (alphaL n) =
+      expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n =
         z n / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ)
   hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ))
   hz : Filter.Tendsto z Filter.atTop (nhds (0 : ℝ))
@@ -152,11 +242,16 @@ scalar profile at index `n`. -/
 theorem expectedCurvature_eq_signedProfile
     (profile : NormalizedCurvatureProfile μ K Rtikh fTrue η alphaL) (n : ℕ) :
     expectedCurvature μ K Rtikh fTrue η n (alphaL n) = profile.signedProfile n := by
-  rw [expectedCurvature_apply, LCurve.curvatureFromEnergies_eq_neg_add,
-    profile.leading_profile n, profile.derivative_profile n, signedProfile]
+  rw [expectedCurvature_apply, LCurve.curvatureFromEnergies_eq_neg_add]
+  change
+    -(expectedCurvatureLeadingNormalizedAlong μ K Rtikh fTrue η alphaL n +
+      expectedCurvatureDerivativeNormalizedAlong μ K Rtikh fTrue η alphaL n) =
+      profile.signedProfile n
+  rw [profile.leading_profile n, profile.derivative_profile n, signedProfile]
 
 end NormalizedCurvatureProfile
 
+omit [CompleteSpace H] [CompleteSpace F] [MeasureTheory.IsProbabilityMeasure μ] in
 /-- A family minimizes negated expected curvature over positive competitors exactly when,
 at each index, its expected curvature is at least that of every positive parameter.
 The comparison allows the chosen parameter to lie outside the competitor set. -/

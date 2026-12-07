@@ -1,13 +1,16 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
-Authors: Xuanzhi Ren
+Authors: ReasLib, ReasBook, Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 module
 
 public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import ReasLib.Data.ENNReal.Holder
+public import Mathlib.MeasureTheory.VectorMeasure.Basic
+public import ReasLib.MeasureTheory.Function.LpIndicator
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import ReasLib.MeasureTheory.BorelSpace.Real
@@ -16,6 +19,7 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 import ReasLib.MeasureTheory.Integral.Holder
+import ReasLib.Analysis.SpecialFunctions.Pow
 
 /-!
 # The continuous dual of real `Lᵖ`
@@ -26,7 +30,10 @@ for `1 ≤ p ≤ ∞`. For finite `p` this map is surjective, so every
 continuous real-linear functional is represented by a unique density.
 The proof takes Radon–Nikodym derivatives of signed measures obtained by
 testing the functional on indicators in finite-measure pieces, then
-assembles them into a global density.
+assembles them into a global density. For a finite measure, evaluating the
+functional on unit indicators also defines a global signed measure directly.
+The resulting density gives surjectivity for the pairing at any supplied
+pair of finite Hölder-conjugate exponents.
 -/
 
 open MeasureTheory ENNReal
@@ -2989,5 +2996,291 @@ public theorem bijective_mul_lpPairing {p : ℝ≥0∞} [Fact (1 ≤ p)] [SigmaF
       ((mul ℝ ℝ).lpPairing μ (conjExponent p) p :
         Lp ℝ (conjExponent p) μ → StrongDual ℝ (Lp ℝ p μ)) :=
   ⟨isometry_mul_lpPairing.injective, surjective_mul_lpPairing⟩
+
+end ContinuousLinearMap
+
+namespace ContinuousLinearMap
+
+variable {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ]
+  (p q : ENNReal) [Fact (1 ≤ p)]
+
+/-- On a finite measure space with `1 ≤ p < ∞`, evaluation of a bounded linear
+functional on the real `Lp` unit indicators defines a signed measure. -/
+@[expose] public def indicatorSignedMeasure (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ)) : SignedMeasure α where
+  measureOf' s := ℓ (Lp.unitIndicator μ p s)
+  empty' := by simp
+  not_measurable' s hs := by simp only [Lp.unitIndicator, dif_neg hs, map_zero]
+  m_iUnion' s hs hd := (Lp.hasSum_unitIndicator μ p hs hd hp).mapL ℓ
+
+/-- On any set, the signed measure evaluates to the functional applied to
+the total unit indicator of that set. -/
+public lemma indicatorSignedMeasure_apply (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ))
+    (s : Set α) : indicatorSignedMeasure μ p hp ℓ s = ℓ (Lp.unitIndicator μ p s) := rfl
+
+/-- Null sets have zero unit indicator in `Lp`, hence zero functional measure. -/
+public lemma indicatorSignedMeasure_absolutelyContinuous (hp : p ≠ ∞)
+    (ℓ : StrongDual ℝ (Lp ℝ p μ)) :
+    indicatorSignedMeasure μ p hp ℓ ≪ᵥ μ.toENNRealVectorMeasure := by
+  intro s hs0
+  by_cases hs : MeasurableSet s
+  · have hμs : μ s = 0 := by simpa only [Measure.toENNRealVectorMeasure_apply_measurable hs] using hs0
+    rw [indicatorSignedMeasure_apply, Lp.unitIndicator_of_measurable μ p hs]
+    have hi : indicatorConstLp p hs (measure_ne_top μ s) (1 : ℝ) = 0 := by
+      have hp0 : 0 < p := lt_of_lt_of_le zero_lt_one Fact.out
+      have hpr : 0 < p.toReal := ENNReal.toReal_pos hp0.ne' hp
+      apply norm_eq_zero.mp
+      rw [norm_indicatorConstLp hp0.ne' hp]
+      simp only [measureReal_def, hμs, ENNReal.toReal_zero, norm_one, one_mul]
+      exact Real.zero_rpow (one_div_pos.mpr hpr).ne'
+    rw [hi, map_zero]
+  · exact VectorMeasure.not_measurable _ hs
+
+/-- On a finite measure space with `1 ≤ p < ∞`, a continuous real-linear functional
+on `Lp` has a measurable, integrable Radon–Nikodym density whose set integrals
+give its values on all measurable unit indicators. -/
+public theorem exists_integrable_density_on_indicators (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ)) :
+    ∃ g : α → ℝ, Measurable g ∧ Integrable g μ ∧
+      ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ := by
+  let ν := indicatorSignedMeasure μ p hp ℓ
+  refine ⟨ν.rnDeriv μ, SignedMeasure.measurable_rnDeriv ν μ,
+    SignedMeasure.integrable_rnDeriv ν μ, ?_⟩
+  intro s hs
+  have h := congrArg (fun v : SignedMeasure α ↦ v s)
+    (SignedMeasure.withDensityᵥ_rnDeriv_eq ν μ (indicatorSignedMeasure_absolutelyContinuous μ p hp ℓ))
+  rw [withDensityᵥ_apply (SignedMeasure.integrable_rnDeriv ν μ) hs] at h
+  exact h.symm
+
+open Filter
+open scoped Topology
+
+/-- On a finite measure space with `1 ≤ p`, a continuous real-linear functional on `Lp`
+whose values on measurable unit indicators are set integrals of an integrable density
+agrees algebraically with integration against that density on every real simple function. -/
+public lemma apply_simpleFunc_eq_integral_of_unitIndicator (ℓ : StrongDual ℝ (Lp ℝ p μ))
+    {g : α → ℝ} (hg : Integrable g μ)
+    (hrep : ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ)
+    (f : SimpleFunc α ℝ) :
+    ℓ ((f.memLp_of_isFiniteMeasure p μ).toLp f) = ∫ x, f x * g x ∂μ := by
+  classical
+  induction f using SimpleFunc.induction with
+  | @const c s hs =>
+    let f := SimpleFunc.piecewise s hs (SimpleFunc.const α c) (SimpleFunc.const α 0)
+    have hfun : (f : α → ℝ) = c • (s.indicator fun _ ↦ (1 : ℝ)) := by
+      ext x
+      by_cases hx : x ∈ s <;> simp [f, hx]
+    have hLp : (f.memLp_of_isFiniteMeasure p μ).toLp f = c • Lp.unitIndicator μ p s := by
+      rw [Lp.unitIndicator_of_measurable μ p hs, indicatorConstLp, ← MemLp.toLp_const_smul]
+      apply MemLp.toLp_congr
+      exact Filter.EventuallyEq.of_eq hfun
+    change ℓ ((f.memLp_of_isFiniteMeasure p μ).toLp f) = _
+    rw [hLp, map_smul, smul_eq_mul, hrep s hs]
+    have hint : (fun x ↦ f x * g x) = s.indicator (fun x ↦ c * g x) := by
+      funext x
+      by_cases hx : x ∈ s <;> simp [f, hx]
+    rw [hint, integral_indicator hs, integral_const_mul]
+  | @add f k hd ihf ihk =>
+    have hLp : ((f + k).memLp_of_isFiniteMeasure p μ).toLp (f + k) =
+        (f.memLp_of_isFiniteMeasure p μ).toLp f + (k.memLp_of_isFiniteMeasure p μ).toLp k := by
+      exact MemLp.toLp_add (f.memLp_of_isFiniteMeasure p μ) (k.memLp_of_isFiniteMeasure p μ)
+    obtain ⟨C, hC⟩ := f.exists_forall_norm_le
+    obtain ⟨D, hD⟩ := k.exists_forall_norm_le
+    have hfi := hg.bdd_mul f.aestronglyMeasurable (Filter.Eventually.of_forall hC)
+    have hki := hg.bdd_mul k.aestronglyMeasurable (Filter.Eventually.of_forall hD)
+    rw [hLp, map_add, ihf, ihk, ← integral_add hfi hki]
+    congr 1
+    funext x
+    exact (add_mul (f x) (k x) (g x)).symm
+
+/-- On a finite measure space with `1 ≤ p < ∞`, a continuous real-linear functional on
+`Lp` whose values on measurable unit indicators are set integrals of an integrable density
+agrees with integration against that density on every bounded real measurable function.
+Both limits use the same uniformly bounded simple approximants. -/
+public theorem apply_bounded_eq_integral_of_unitIndicator (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ))
+    {g : α → ℝ} (hg : Integrable g μ)
+    (hrep : ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ)
+    {f : α → ℝ} (hf : Measurable f) {C : ℝ}
+    (hbound : ∀ x, ‖f x‖ ≤ C) :
+    ℓ ((MemLp.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hbound)).toLp f) =
+      ∫ x, f x * g x ∂μ := by
+  let hfLp : MemLp f p μ :=
+    MemLp.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hbound)
+  let F : ℕ → SimpleFunc α ℝ :=
+    fun n ↦ SimpleFunc.approxOn f hf (Set.range f ∪ {0}) 0 (by simp) n
+  have hFn : ∀ n x, ‖F n x‖ ≤ 2 * C := by
+    intro n x
+    have h := SimpleFunc.norm_approxOn_zero_le hf
+      (s := Set.range f ∪ {0}) (by simp) x n
+    exact h.trans (by nlinarith [hbound x])
+  have hpoint : ∀ x, Tendsto (fun n ↦ F n x) atTop (𝓝 (f x)) := by
+    intro x
+    exact SimpleFunc.tendsto_approxOn hf (s := Set.range f ∪ {0}) (y₀ := 0) (by simp)
+      (subset_closure (Or.inl (Set.mem_range_self x)))
+  have hLp : Tendsto (fun n ↦ ((F n).memLp_of_isFiniteMeasure p μ).toLp (F n))
+      atTop (𝓝 (hfLp.toLp f)) :=
+    SimpleFunc.tendsto_approxOn_range_Lp hp hf hfLp
+  have hℓ := ℓ.continuous.tendsto (hfLp.toLp f) |>.comp hLp
+  have hint : Tendsto (fun n ↦ ∫ x, F n x * g x ∂μ) atTop (𝓝 (∫ x, f x * g x ∂μ)) := by
+    apply tendsto_integral_of_dominated_convergence (fun x ↦ (2 * C) * ‖g x‖)
+    · exact fun n ↦ (F n).aestronglyMeasurable.mul hg.aestronglyMeasurable
+    · exact hg.norm.const_mul (2 * C)
+    · intro n
+      exact Filter.Eventually.of_forall (fun x ↦ by
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_right (hFn n x) (norm_nonneg _))
+    · exact Filter.Eventually.of_forall (fun x ↦ (hpoint x).mul_const (g x))
+  have heq : (fun n ↦ ℓ (((F n).memLp_of_isFiniteMeasure p μ).toLp (F n))) =
+      (fun n ↦ ∫ x, F n x * g x ∂μ) := by
+    funext n
+    exact apply_simpleFunc_eq_integral_of_unitIndicator μ p ℓ hg hrep (F n)
+  simp only [Function.comp_def] at hℓ
+  rw [heq] at hℓ
+  exact tendsto_nhds_unique hℓ hint
+
+/-- On a finite measure space, a measurable, integrable density whose set integrals give a
+continuous real-linear functional's values on measurable unit indicators in `Lp` lies in
+the Hölder-conjugate space when both exponents are finite. The argument uses bounded
+measurable tests to establish conjugate integrability. -/
+public theorem memLp_conjugate_of_unitIndicator (hp : p ≠ ∞) (hq : q ≠ ∞)
+    (hpq : p.toReal.HolderConjugate q.toReal)
+    (ℓ : StrongDual ℝ (Lp ℝ p μ)) {g : α → ℝ} (hgm : Measurable g) (hg : Integrable g μ)
+    (hrep : ∀ s, MeasurableSet s → ℓ (Lp.unitIndicator μ p s) = ∫ x in s, g x ∂μ) :
+    MemLp g q μ := by
+  classical
+  have hp0 : p ≠ 0 := by intro h; simpa [h] using hpq.pos
+  have hq0 : q ≠ 0 := by intro h; simpa [h] using hpq.symm.pos
+  let S : ℕ → Set α := fun n ↦ {x | ‖g x‖ ≤ (n : ℝ) + 1}
+  have hS : ∀ n, MeasurableSet (S n) := fun n ↦ measurableSet_le hgm.norm measurable_const
+  let F : ℕ → α → ℝ := fun n ↦ (S n).indicator (fun x ↦ Real.dualPower q.toReal (g x))
+  have hFm : ∀ n, Measurable (F n) := by
+    intro n
+    apply Measurable.indicator _ (hS n)
+    unfold Real.dualPower
+    exact Measurable.ite (measurableSet_lt hgm measurable_const)
+      (hgm.norm.pow_const _).neg (hgm.norm.pow_const _)
+  have hFnorm : ∀ n x, ‖F n x‖ ≤ ((n : ℝ) + 1) ^ (q.toReal - 1) := by
+    intro n x
+    by_cases hx : x ∈ S n
+    · change ‖(S n).indicator (fun x ↦ Real.dualPower q.toReal (g x)) x‖ ≤ _
+      rw [Set.indicator_of_mem hx, Real.norm_dualPower]
+      exact Real.rpow_le_rpow (norm_nonneg _) hx hpq.symm.sub_one_pos.le
+    · change ‖(S n).indicator (fun x ↦ Real.dualPower q.toReal (g x)) x‖ ≤ _
+      rw [Set.indicator_of_notMem hx, norm_zero]
+      exact Real.rpow_nonneg (by positivity) _
+  let hFLp : ∀ n, MemLp (F n) p μ := fun n ↦
+    MemLp.of_bound (hFm n).aestronglyMeasurable _ (Filter.Eventually.of_forall (hFnorm n))
+  let I : ℕ → ℝ := fun n ↦ ∫ x in S n, ‖g x‖ ^ q.toReal ∂μ
+  have hI0 : ∀ n, 0 ≤ I n := fun n ↦ integral_nonneg (fun x ↦ Real.rpow_nonneg (norm_nonneg _) _)
+  have hprod : ∀ n, (fun x ↦ F n x * g x) = (S n).indicator (fun x ↦ ‖g x‖ ^ q.toReal) := by
+    intro n
+    funext x
+    by_cases hx : x ∈ S n
+    · simp only [F, Set.indicator_of_mem hx, Real.dualPower_mul hpq.symm.lt]
+    · simp only [F, Set.indicator_of_notMem hx, zero_mul]
+  have hpower : ∀ n, (fun x ↦ ‖F n x‖ ^ p.toReal) =
+      (S n).indicator (fun x ↦ ‖g x‖ ^ q.toReal) := by
+    intro n
+    funext x
+    by_cases hx : x ∈ S n
+    · simp only [F, Set.indicator_of_mem hx, Real.norm_dualPower]
+      rw [← Real.rpow_mul (norm_nonneg _), hpq.symm.sub_one_mul_conj]
+    · simp only [F, Set.indicator_of_notMem hx, norm_zero, Real.zero_rpow hpq.pos.ne']
+  have hnorm : ∀ n, ‖(hFLp n).toLp (F n)‖ = I n ^ p.toReal⁻¹ := by
+    intro n
+    rw [Lp.norm_toLp, (hFLp n).eLpNorm_eq_integral_rpow_norm hp0 hp, hpower n,
+      integral_indicator (hS n), ENNReal.toReal_ofReal (Real.rpow_nonneg (hI0 n) _)]
+  have hI : ∀ n, I n ≤ ‖ℓ‖ ^ q.toReal := by
+    intro n
+    have htest := apply_bounded_eq_integral_of_unitIndicator μ p hp ℓ hg hrep (hFm n) (hFnorm n)
+    rw [hprod n, integral_indicator (hS n)] at htest
+    have hle : I n ≤ ‖ℓ‖ * I n ^ p.toReal⁻¹ := by
+      calc
+        I n = ℓ ((hFLp n).toLp (F n)) := htest.symm
+        _ ≤ ‖ℓ ((hFLp n).toLp (F n))‖ := le_abs_self _
+        _ ≤ ‖ℓ‖ * ‖(hFLp n).toLp (F n)‖ := ℓ.le_opNorm _
+        _ = _ := by rw [hnorm n]
+    exact Real.rpow_bound_of_le_mul_rpow (hI0 n) (norm_nonneg _) hpq hle
+  have hpowerInt : ∀ n, Integrable ((S n).indicator (fun x ↦ ‖g x‖ ^ q.toReal)) μ := by
+    intro n
+    apply (MemLp.of_bound ((hgm.norm.pow_const _).indicator (hS n)).aestronglyMeasurable
+      (((n : ℝ) + 1) ^ q.toReal) _ : MemLp _ 1 μ).integrable (by rfl)
+    apply Filter.Eventually.of_forall
+    intro x
+    by_cases hx : x ∈ S n
+    · rw [Set.indicator_of_mem hx, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)]
+      exact Real.rpow_le_rpow (norm_nonneg _) hx hpq.symm.pos.le
+    · rw [Set.indicator_of_notMem hx, norm_zero]
+      exact Real.rpow_nonneg (by positivity) _
+  let ν := μ.withDensity (fun x ↦ ENNReal.ofReal (‖g x‖ ^ q.toReal))
+  have hν : ∀ n, ν (S n) ≤ ENNReal.ofReal (‖ℓ‖ ^ q.toReal) := by
+    intro n
+    change μ.withDensity _ (S n) ≤ _
+    rw [withDensity_apply _ (hS n)]
+    have he : (∫⁻ x in S n, ENNReal.ofReal (‖g x‖ ^ q.toReal) ∂μ) = ENNReal.ofReal (I n) := by
+      exact (ofReal_integral_eq_lintegral_ofReal
+        ((integrable_indicator_iff (hS n)).mp (hpowerInt n))
+        (Filter.Eventually.of_forall (fun x ↦ Real.rpow_nonneg (norm_nonneg _) _))).symm
+    rw [he]
+    exact ENNReal.ofReal_le_ofReal (hI n)
+  have hmono : Monotone S := by
+    intro n m hnm x hx
+    change ‖g x‖ ≤ (n : ℝ) + 1 at hx
+    change ‖g x‖ ≤ (m : ℝ) + 1
+    exact hx.trans (by exact_mod_cast Nat.add_le_add_right hnm 1)
+  have hcover : ⋃ n, S n = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro x
+    obtain ⟨n, hn⟩ := exists_nat_gt ‖g x‖
+    refine Set.mem_iUnion.mpr ⟨n, ?_⟩
+    change ‖g x‖ ≤ (n : ℝ) + 1
+    linarith only [hn]
+  have hfull : ν Set.univ ≤ ENNReal.ofReal (‖ℓ‖ ^ q.toReal) := by
+    rw [← hcover, hmono.measure_iUnion]
+    exact iSup_le hν
+  have hfinite : (∫⁻ x, ENNReal.ofReal (‖g x‖ ^ q.toReal) ∂μ) < ∞ := by
+    have h := hfull.trans_lt ENNReal.ofReal_lt_top
+    simpa only [ν, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ] using h
+  apply (integrable_norm_rpow_iff hgm.aestronglyMeasurable hq0 hq).mp
+  refine ⟨(hgm.norm.pow_const _).aestronglyMeasurable, ?_⟩
+  change (∫⁻ x, ‖‖g x‖ ^ q.toReal‖ₑ ∂μ) < ∞
+  simpa only [← ofReal_norm, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)] using hfinite
+
+/-- On a finite measure space, every continuous real-linear functional on `Lp`
+for `1 < p < ∞` is integration against a function in `Lq`, where `q` is
+the supplied finite Hölder conjugate of `p`. -/
+public theorem surjective_mul_lpPairing_of_isFiniteMeasure [Fact (1 ≤ q)]
+    [p.HolderConjugate q] (hp : p ≠ ∞) (hq : q ≠ ∞)
+    (hpq : p.toReal.HolderConjugate q.toReal) :
+    Function.Surjective ((ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p) := by
+  intro ℓ
+  obtain ⟨g, hgm, hg, hrep⟩ := exists_integrable_density_on_indicators μ p hp ℓ
+  have hgq : MemLp g q μ := memLp_conjugate_of_unitIndicator μ p q hp hq hpq ℓ hgm hg hrep
+  let J : StrongDual ℝ (Lp ℝ p μ) :=
+    (ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p (hgq.toLp g)
+  refine ⟨hgq.toLp g, ?_⟩
+  have hsimple : ∀ f : SimpleFunc α ℝ,
+      J ((f.memLp_of_isFiniteMeasure p μ).toLp f) =
+        ℓ ((f.memLp_of_isFiniteMeasure p μ).toLp f) := by
+    intro f
+    rw [apply_simpleFunc_eq_integral_of_unitIndicator μ p ℓ hg hrep f]
+    change (ContinuousLinearMap.mul ℝ ℝ).lpPairing μ q p (hgq.toLp g)
+      ((f.memLp_of_isFiniteMeasure p μ).toLp f) = _
+    rw [ContinuousLinearMap.lpPairing_eq_integral]
+    apply integral_congr_ae
+    filter_upwards [hgq.coeFn_toLp, (f.memLp_of_isFiniteMeasure p μ).coeFn_toLp]
+      with x hx hy
+    simpa only [ContinuousLinearMap.mul_apply', hx, hy] using mul_comm (g x) (f x)
+  apply ContinuousLinearMap.ext
+  intro f
+  refine (Lp.simpleFunc.denseRange (E := ℝ) (μ := μ) hp).induction_on
+    (p := fun f ↦ J f = ℓ f) f (isClosed_eq J.continuous ℓ.continuous) ?_
+  intro s
+  let t := Lp.simpleFunc.toSimpleFunc s
+  have hs : ((t.memLp_of_isFiniteMeasure p μ).toLp t : Lp ℝ p μ) =
+      (s : Lp ℝ p μ) := by
+    have h := congrArg (fun t : Lp.simpleFunc ℝ p μ ↦ (t : Lp ℝ p μ))
+      (Lp.simpleFunc.toLp_toSimpleFunc s)
+    simpa only [Lp.simpleFunc.toLp_eq_toLp] using h
+  rw [← hs]
+  exact hsimple t
 
 end ContinuousLinearMap

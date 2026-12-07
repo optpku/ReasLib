@@ -1,0 +1,75 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "fea1fa35efd8fb0871b23211d91c8779fa0e9b35a9cd4ec56575f68d514dbba7",
+      "before_sha256": "07949c1f33a5aa699e03c61ba7b2915e977ea1eec2a5cf5d2d8190fa6a12ff77",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/ExpectedCurve.lean"
+    },
+    {
+      "after_sha256": "6e0ea873939fd0acd7205a7b989455cc702440d8ce7a6d812d61b9d6680b8e1d",
+      "before_sha256": "08dfea88c7d0ad8e89650dfb85a541f62214b09269797bc9cb09bcc829ddb348",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovExpectedCurve.expectedResidualSq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedResidualSq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedResidualSq_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedResidualSq_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovExpectedCurve.expectedSolutionSq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedSolutionSq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedSolutionSq_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedSolutionSq_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovExpectedCurve.expectedCurvature",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedCurvature"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedCurvature_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedCurvature_apply"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.cornerFamily_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.cornerFamily_iff"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_31.ExpectedCurve",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "fea1fa35efd8fb0871b23211d91c8779fa0e9b35a9cd4ec56575f68d514dbba7",
+  "source_digest_before": "07949c1f33a5aa699e03c61ba7b2915e977ea1eec2a5cf5d2d8190fa6a12ff77",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/ExpectedCurve.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/ExpectedCurve.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

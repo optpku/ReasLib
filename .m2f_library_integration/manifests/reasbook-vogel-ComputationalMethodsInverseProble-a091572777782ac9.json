@@ -1,0 +1,76 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "dd1e29eceba7fa92ffc4609771d639480b0c4b00bf484609441cd7a752d6c412",
+      "before_sha256": "e83aa862b1bce582315625cba5a4114df7f4db32637bc0bf8b3a0f90405d18c3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Definition_2_16/LeastSquares.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.leastSquaresObjective",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.leastSquaresObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.leastSquaresObjective_apply",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.leastSquaresObjective_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsLeastSquaresSolution",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.IsLeastSquaresSolution"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.isLeastSquaresSolution_iff",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.isLeastSquaresSolution_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.isMinOn_residualNormSq_iff_isLeastSquaresSolution",
+      "owner_file": "ReasLib/Analysis/Normed/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.isMinOn_residualNormSq_iff_isLeastSquaresSolution"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.residualNorm_eq_iInf_range",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.residualNorm_eq_iInf_range"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.residual_mem_range_orthogonal",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.residual_mem_range_orthogonal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.isLeastSquaresSolution_iff_mem_affineSubspace",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/LeastSquares.lean",
+      "source_name": "ContinuousLinearMap.isLeastSquaresSolution_iff_mem_affineSubspace"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Definition_2_16.LeastSquares",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "dd1e29eceba7fa92ffc4609771d639480b0c4b00bf484609441cd7a752d6c412",
+  "source_digest_before": "e83aa862b1bce582315625cba5a4114df7f4db32637bc0bf8b3a0f90405d18c3",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Definition_2_16/LeastSquares.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Definition_2_16/LeastSquares.lean",
+      "ReasLib/Analysis/InnerProductSpace/LeastSquares.lean",
+      "ReasLib/Analysis/Normed/LeastSquares.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

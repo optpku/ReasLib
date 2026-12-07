@@ -11,6 +11,8 @@ import ReasLib.Analysis.Matrix.EuclideanAction
 
 public import ReasLib.Analysis.InverseProblems.InfluenceMatrix
 public import ReasLib.Analysis.InverseProblems.PredictiveRisk
+public import ReasLib.Analysis.InverseProblems.SpectralRepresentation.Basic
+public import ReasLib.Analysis.InverseProblems.SpectralRepresentation.Trace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
@@ -48,82 +50,7 @@ section
 
 variable {n : Type u} [Fintype n] [DecidableEq n]
 
-/-- An influence matrix `A` has this spectral representation when `U` is orthogonal
-and diagonalizes `A` with weights `w (s i ^ 2)`. -/
-structure HasInfluenceMatrixSpectralRep
-    (A U : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) : Prop where
-  orthogonal : U ∈ Matrix.orthogonalGroup n ℝ
-  eq_spectralRep : A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ
-
 namespace HasInfluenceMatrixSpectralRep
-
-set_option linter.defProp false in
-/-- Certify the influence matrix representation from orthogonality of `U` and
-the diagonalization of `A` with weights `w (s i ^ 2)`. -/
-def ofOrthogonalEq
-    {U A : Matrix n n ℝ} {w : ℝ → ℝ} {s : n → ℝ}
-    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
-    (hA : A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ) :
-    HasInfluenceMatrixSpectralRep A U w s :=
-  ⟨hU, hA⟩
-
-/-- The influence matrix representation is equivalent to orthogonality of `U`
-and the weighted diagonalization of `A`. -/
-theorem iff
-    (A U : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) :
-    HasInfluenceMatrixSpectralRep A U w s ↔
-      U ∈ Matrix.orthogonalGroup n ℝ ∧
-        A = U * Matrix.diagonal (fun i ↦ w (s i ^ 2)) * Uᵀ := by
-  constructor
-  · intro h
-    exact ⟨h.orthogonal, h.eq_spectralRep⟩
-  · rintro ⟨hU, hA⟩
-    exact ofOrthogonalEq hU hA
-
-/-- An influence matrix with an orthogonal spectral representation is symmetric. -/
-theorem isSymm
-    {Aα U : Matrix n n ℝ} {wα : ℝ → ℝ} {s : n → ℝ}
-    (hAα : HasInfluenceMatrixSpectralRep Aα U wα s) :
-    Matrix.IsSymm Aα := by
-  -- Expand the stored spectral representation and transpose it directly.
-  rw [Matrix.IsSymm, hAα.eq_spectralRep]
-  simp only [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.diagonal_transpose,
-    Matrix.mul_assoc]
-
-/-- The trace of an influence matrix with an orthogonal spectral representation
-is the sum of its filter weights `wα (s i ^ 2)`. -/
-theorem trace_eq_sum
-    {Aα U : Matrix n n ℝ} {wα : ℝ → ℝ} {s : n → ℝ}
-    (hAα : HasInfluenceMatrixSpectralRep Aα U wα s) :
-    Matrix.trace Aα = ∑ i, wα (s i ^ 2) := by
-  rw [hAα.eq_spectralRep]
-  exact
-    Matrix.trace_orthogonal_conj_diagonal (U := U) (fun i ↦ wα (s i ^ 2)) hAα.orthogonal
-
-/-- For an influence matrix with an orthogonal spectral representation, the trace
-of its Gram matrix equals the trace of its square. -/
-theorem trace_transpose_mul_eq_trace_sq
-    {Aα U : Matrix n n ℝ} {wα : ℝ → ℝ} {s : n → ℝ}
-    (hAα : HasInfluenceMatrixSpectralRep Aα U wα s) :
-    Matrix.trace (Aαᵀ * Aα) = Matrix.trace (Aα ^ 2) := by
-  have hsymm : Matrix.IsSymm Aα := hAα.isSymm
-  -- Symmetry identifies `Aαᵀ` with `Aα`, after which the product is exactly `Aα ^ 2`.
-  calc
-    Matrix.trace (Aαᵀ * Aα) = Matrix.trace (Aα * Aα) := by
-      rw [hsymm.eq]
-    _ = Matrix.trace (Aα ^ 2) := by
-      rw [pow_two]
-
-/-- The trace of the square of an influence matrix with an orthogonal spectral
-representation is the sum of the squared filter weights `(wα (s i ^ 2)) ^ 2`. -/
-theorem trace_sq_eq_sum
-    {Aα U : Matrix n n ℝ} {wα : ℝ → ℝ} {s : n → ℝ}
-    (hAα : HasInfluenceMatrixSpectralRep Aα U wα s) :
-    Matrix.trace (Aα ^ 2) = ∑ i, (wα (s i ^ 2)) ^ 2 := by
-  -- Normalize the square to the same orthogonal basis with squared diagonal weights.
-  rw [hAα.eq_spectralRep, Matrix.sq_orthogonal_conj_diagonal (U := U) (hU := hAα.orthogonal)]
-  exact
-    Matrix.trace_orthogonal_conj_diagonal (U := U) (fun i ↦ (wα (s i ^ 2)) ^ 2) hAα.orthogonal
 
 /-- Subtracting the identity from a spectrally represented influence matrix
 subtracts one from each filter weight in the same orthogonal basis. -/
@@ -202,67 +129,6 @@ theorem Matrix.trace_one_sub_eq_card_sub_sum_of_spectralRep
     HasInfluenceMatrixSpectralRep.ofOrthogonalEq hU hAα
   rw [Matrix.trace_sub, Matrix.trace_one,
     HasInfluenceMatrixSpectralRep.trace_eq_sum hRep]
-
-/-- A reconstruction matrix `R` has this filter representation when `w 0 = 0`,
-`U` and `V` are orthogonal, and `R = V * diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ`. -/
-structure HasReconstructionSpectralRep
-    (R U V : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) : Prop where
-  filter_zero : w 0 = 0
-  orthogonalU : U ∈ Matrix.orthogonalGroup n ℝ
-  orthogonalV : V ∈ Matrix.orthogonalGroup n ℝ
-  eq_spectralRep : R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ
-
-namespace HasReconstructionSpectralRep
-
-set_option linter.defProp false in
-/-- Certify the reconstruction matrix representation from `w 0 = 0`, orthogonality
-of `U` and `V`, and the matrix formula with weights `w (s i ^ 2) / s i`. -/
-def ofOrthogonalEq
-    {w : ℝ → ℝ} {U V R : Matrix n n ℝ} {s : n → ℝ}
-    (hw0 : w 0 = 0)
-    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
-    (hV : V ∈ Matrix.orthogonalGroup n ℝ)
-    (hR : R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ) :
-    HasReconstructionSpectralRep R U V w s :=
-  ⟨hw0, hU, hV, hR⟩
-
-/-- The reconstruction matrix representation is equivalent to `w 0 = 0`,
-orthogonality of both factors, and the weighted matrix formula for `R`. -/
-theorem iff
-    (R U V : Matrix n n ℝ) (w : ℝ → ℝ) (s : n → ℝ) :
-    HasReconstructionSpectralRep R U V w s ↔
-      w 0 = 0 ∧
-        U ∈ Matrix.orthogonalGroup n ℝ ∧
-          V ∈ Matrix.orthogonalGroup n ℝ ∧
-            R = V * Matrix.diagonal (fun i ↦ w (s i ^ 2) / s i) * Uᵀ := by
-  constructor
-  · intro h
-    exact ⟨h.filter_zero, h.orthogonalU, h.orthogonalV, h.eq_spectralRep⟩
-  · rintro ⟨hw0, hU, hV, hR⟩
-    exact ofOrthogonalEq hw0 hU hV hR
-
-/-- For a reconstruction matrix with the filter representation, the trace of its
-Gram matrix is the sum of `(wα (s i ^ 2)) ^ 2 / (s i ^ 2)` over the singular values. -/
-theorem trace_transpose_mul_eq_sum
-    {Rα U V : Matrix n n ℝ} {wα : ℝ → ℝ} {s : n → ℝ}
-    (hRα : HasReconstructionSpectralRep Rα U V wα s) :
-    Matrix.trace (Rαᵀ * Rα) = ∑ i, (wα (s i ^ 2)) ^ 2 / (s i ^ 2) := by
-  rw [hRα.eq_spectralRep,
-    Matrix.transpose_mul_self_orthogonal_diagonal (U := U) (V := V)
-      (c := fun i ↦ wα (s i ^ 2) / s i) hRα.orthogonalV]
-  calc
-    Matrix.trace
-        (U * Matrix.diagonal (fun i ↦ (wα (s i ^ 2) / s i) ^ 2) * Uᵀ)
-        = ∑ i, (wα (s i ^ 2) / s i) ^ 2 := by
-            exact
-              Matrix.trace_orthogonal_conj_diagonal (U := U)
-                (fun i ↦ (wα (s i ^ 2) / s i) ^ 2) hRα.orthogonalU
-    _ = ∑ i, (wα (s i ^ 2)) ^ 2 / (s i ^ 2) := by
-          -- Normalize each scalar square quotient to the source expression.
-          refine Finset.sum_congr rfl fun i _ ↦ ?_
-          rw [div_pow]
-
-end HasReconstructionSpectralRep
 
 omit [Fintype n] [DecidableEq n] in
 /-- Multiplying a singular value by its filter quotient recovers the filter

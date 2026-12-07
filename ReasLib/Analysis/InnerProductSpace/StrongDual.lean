@@ -1,11 +1,12 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Xuanzhi Ren
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang, Xuanzhi Ren, ReasBook, Yifan Bai
 -/
 
 module
 
+public import ReasLib.Analysis.Normed.DoubleDual
 public import ReasLib.Analysis.Normed.StrongDual
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
@@ -28,7 +29,8 @@ passing through the separation quotient.
 
 The module also identifies the Riesz map on the real line, evaluates
 bidual functionals after pullback along the Riesz map, and computes the
-pairing of a gradient with its normalized direction.
+pairing of a gradient with its normalized direction. It proves surjectivity
+of the canonical continuous bidual map for real Hilbert spaces.
 
 ## References
 
@@ -254,3 +256,34 @@ lemma InnerProductSpace.dualMap_riesz_eval_eq_riesz (x : E) :
   rw [real_inner_comm]
 
 end
+
+namespace InnerProductSpace
+
+/-- Every element of the continuous bidual of a real Hilbert space is evaluation at a vector.
+The result follows by applying Riesz representation twice and requires no finite-dimensional
+hypothesis. -/
+theorem surjective_inclusionInDoubleDual
+    (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] :
+    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E) := by
+  intro Φ
+  let J := InnerProductSpace.toDual ℝ E
+  let ψ : StrongDual ℝ E := Φ.comp J.toContinuousLinearEquiv.toContinuousLinearMap
+  refine ⟨J.symm ψ, ?_⟩
+  ext g
+  obtain ⟨x, rfl⟩ := J.surjective g
+  change J x (J.symm ψ) = Φ (J x)
+  rw [InnerProductSpace.toDual_apply_apply, real_inner_comm,
+    InnerProductSpace.toDual_symm_apply]
+  rfl
+
+/-- The canonical map from a real Hilbert space with the weak topology into its weak-star
+bidual has closed range because its range is the entire bidual. -/
+theorem isClosed_range_inclusionInDoubleDualWeak
+    (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] :
+    IsClosed (Set.range (NormedSpace.inclusionInDoubleDualWeak ℝ E)) := by
+  have hsurj := (NormedSpace.surjective_inclusionInDoubleDualWeak_iff ℝ E).mpr
+    (surjective_inclusionInDoubleDual E)
+  rw [Set.range_eq_univ.mpr hsurj]
+  exact isClosed_univ
+
+end InnerProductSpace

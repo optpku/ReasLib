@@ -1,0 +1,89 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "bc3a692163b2618fd668b4f585d87aed97c4a82fe2b2aed12d26ac02a077ef68",
+      "before_sha256": "99cdc648e95df745a0ca38fd6bc28597c9ee00b3aa3aa6af99844e326c67a9b0",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Lemma_7_5.lean"
+    },
+    {
+      "after_sha256": "f6ec9daa0303dd5661921e300d275fc54a8206680589f4371c4c5c298b364637",
+      "before_sha256": "164ea1fbff8c402fe2643b110e26270cdbd0b67e492fd5a1c67db9f0a503a5da",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean"
+    },
+    {
+      "after_sha256": "8ad8c18bec5118e3f14a3cd771a4bb92a91fc4a79d94907b3f9d4bc00bd77be7",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.trace_orthogonal_conj_diagonal",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+      "source_name": "trace_orthogonalDiagonal_eq_sum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.sq_orthogonal_conj_diagonal",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+      "source_name": "orthogonalDiagonal_sq_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.transpose_mul_self_orthogonal_diagonal",
+      "owner_file": "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+      "source_name": "transposeMul_biorthogonalDiagonal_eq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.isSymm",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean",
+      "source_name": "influenceMatrix_isSymm_of_spectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.trace_eq_sum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean",
+      "source_name": "influenceMatrix_trace_of_spectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.trace_transpose_mul_eq_trace_sq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean",
+      "source_name": "influenceMatrix_trace_transpose_mul_eq_trace_sq_of_spectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasInfluenceMatrixSpectralRep.trace_sq_eq_sum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean",
+      "source_name": "influenceMatrix_trace_sq_of_spectralRep"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "HasReconstructionSpectralRep.trace_transpose_mul_eq_sum",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean",
+      "source_name": "reconstruction_trace_transpose_mul_of_spectralRep"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Lemma_7_5",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "bc3a692163b2618fd668b4f585d87aed97c4a82fe2b2aed12d26ac02a077ef68",
+  "source_digest_before": "99cdc648e95df745a0ca38fd6bc28597c9ee00b3aa3aa6af99844e326c67a9b0",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Lemma_7_5.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Lemma_7_5.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralRepresentation.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralRepresentation/Trace.lean",
+      "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

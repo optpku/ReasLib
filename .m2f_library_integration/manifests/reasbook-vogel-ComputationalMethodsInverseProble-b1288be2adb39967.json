@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "47a305bc2f7b1045ad2e9f77a4751b45648bb882384605c18dcc3c3164ce2b9e",
+      "before_sha256": "68a593c42a0b18af9aa8111d478f8798ccd4fa49e863ae683fb88dc56e8cad83",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Prop_8_22/BVBounded.lean"
+    },
+    {
+      "after_sha256": "8a06fa192101f9b16c9a4bd1dde349ae86878179e2533294914e630234624d4f",
+      "before_sha256": "01bc89914f1afb1c2e7c21b330043599a4641ccc778888bdd446c98693852289",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation.lean"
+    },
+    {
+      "after_sha256": "5a60ce9528e6bc918890265da7165dad41ba7af2c76a1886d9284fe834b0cfaf",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation/BoundedSets.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.IsBVBounded",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/BoundedSets.lean",
+      "source_name": "VariationalRegularization.IsBVBounded"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.IsBVBounded.norm_add_totalVariation_le",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/BoundedSets.lean",
+      "source_name": "VariationalRegularization.IsBVBounded.norm_add_totalVariation_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.IsBVBounded.mono",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/BoundedSets.lean",
+      "source_name": "VariationalRegularization.IsBVBounded.mono"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Prop_8_22.BVBounded",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "47a305bc2f7b1045ad2e9f77a4751b45648bb882384605c18dcc3c3164ce2b9e",
+  "source_digest_before": "68a593c42a0b18af9aa8111d478f8798ccd4fa49e863ae683fb88dc56e8cad83",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Prop_8_22/BVBounded.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Prop_8_22/BVBounded.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/BoundedSets.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "4c13f331c852cd6624d0fafaf47f5c6878d256a782d8bf6ce2bf393ea070c82f",
+      "before_sha256": "78dadf1a3badada20f7be6f073ef84cf95badec13cc83523a99e7375ce05a56c",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_23/PredictiveRisk.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.predictiveRiskC1",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.predictiveRiskC1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.predictiveRiskC2",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.predictiveRiskC2"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.objective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.objective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.sourceConditionObjective",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.sourceConditionObjective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.betaPredConstant",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.betaPredConstant"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.betaPred",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.betaPred"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.BetaPredRootEquation",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.BetaPredRootEquation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.predictiveRiskC1_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.predictiveRiskC1_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.predictiveRiskC2_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.predictiveRiskC2_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.objective_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.objective_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.sourceConditionObjective_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.sourceConditionObjective_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.betaPredConstant_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.betaPredConstant_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.betaPred_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.betaPred_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.betaPredRootEquation_iff",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.betaPredRootEquation_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovPredictiveRisk.betaPred_rootEquation",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean",
+      "source_name": "TikhonovPredictiveRisk.betaPred_rootEquation"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_23.PredictiveRisk",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "4c13f331c852cd6624d0fafaf47f5c6878d256a782d8bf6ce2bf393ea070c82f",
+  "source_digest_before": "78dadf1a3badada20f7be6f073ef84cf95badec13cc83523a99e7375ce05a56c",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_23/PredictiveRisk.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_23/PredictiveRisk.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/PredictiveRisk.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

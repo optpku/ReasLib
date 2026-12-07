@@ -1,0 +1,113 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "aeeda0ae23e822c88131a57e9acbbb4cb822c4e43a882fcd3c09fa5ffb0fb994",
+      "before_sha256": "57ff3299d3be98a6276a6f567bc23318551e5a2bba38bd694dab92f58089f781",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/Flatness.lean"
+    },
+    {
+      "after_sha256": "e859bb8440b84999007c787b71060183f0d4b106828488e32fd3198f2c9526b9",
+      "before_sha256": "5fd96ba8f391d5bde7c72975ead75a3f3c0e15b7453172331d11b03318848229",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean"
+    },
+    {
+      "after_sha256": "70fdd79fdf99850be2b7f81fa85d606d3a54fbfd0d58dc4c7a6b5e9de6f1b5f3",
+      "before_sha256": "26afda31d1ba4b9080a73e2975eca60e0b16914a7bef5a17130d144f6c15295b",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean"
+    },
+    {
+      "after_sha256": "07800334c8702acd943fa9053339312b13ad37d025b6de8fdeb05f01f504080a",
+      "before_sha256": "3d0fcfbe390bf010cc8a4a019c18ccfc54025c8994b21d1d4b6c38f90eeddb59",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/LCurve.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedCurvatureAlong_eq_neg_add",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedCurvatureAlong_eq_normalizedTerms"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovExpectedCurve.expectedResidualSq_nonnegative",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedResidualSq_nonneg"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.expectedSolutionSq_nonnegative",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "source_name": "TikhonovExpectedCurve.expectedSolutionSq_nonneg"
+    },
+    {
+      "action": "promote",
+      "final_name": "LCurve.leadingCurvatureProfile_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "TikhonovExpectedCurve.leadingCurvatureProfile_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "LCurve.derivativeCurvatureProfile_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/LCurve.lean",
+      "source_name": "TikhonovExpectedCurve.derivativeCurvatureProfile_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.leadingNormalizedAlong_tendsto_zero_of_profile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.leadingNormalizedAlong_tendsto_zero_of_profile"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.derivativeNormalizedAlong_tendsto_zero_of_profile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.derivativeNormalizedAlong_tendsto_zero_of_profile"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.normalizedTerms_tendsto_zero_of_profiles",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.normalizedCurvatureTerms_tendsto_zero_of_profiles"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.NormalizedCurvatureProfile.normalizedTerms_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.normalizedCurvatureTerms_tendsto_zero_of_profilePackage"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "TikhonovExpectedCurve.sourceProfilePackage_of_cornerMeanSquareConvergent",
+      "owner_file": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.sourceProfilePackage_of_cornerMeanSquareConvergent"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovExpectedCurve.normalizedTerms_tendsto_zero_of_cornerMeanSquareConvergent",
+      "owner_file": "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "source_name": "TikhonovExpectedCurve.normalizedCurvatureTerms_tendsto_zero_of_cornerMeanSquareConvergent"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_31.Flatness",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "aeeda0ae23e822c88131a57e9acbbb4cb822c4e43a882fcd3c09fa5ffb0fb994",
+  "source_digest_before": "57ff3299d3be98a6276a6f567bc23318551e5a2bba38bd694dab92f58089f781",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/Flatness.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_31/Flatness.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedLCurve.lean",
+      "ReasLib/Analysis/InverseProblems/ExpectedLCurve/Flatness.lean",
+      "ReasLib/Analysis/InverseProblems/LCurve.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

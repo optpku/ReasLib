@@ -1,8 +1,9 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Zichen Wang, Wanli Ma, Zaiwen Wen, ReasLib, lean-stat-learning-theory,
+Authors: Terence Tao, ReasBook, Zichen Wang, Wanli Ma, Zaiwen Wen, ReasLib, lean-stat-learning-theory,
   Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
 
@@ -82,6 +83,12 @@ lemma hasDerivAt_expSeriesSum (x : ℝ) :
     HasDerivAt expSeriesSum (expSeriesSum x) x := by
   rw [show expSeriesSum = exp from funext expSeriesSum_eq_exp]
   exact Real.hasDerivAt_exp x
+
+/-- For `z < 1`, `exp z ≤ 1 / (1 - z)` follows from `1 - z ≤ exp (-z)`. -/
+lemma exp_le_one_div_one_sub {z : ℝ} (hz : z < 1) : exp z ≤ 1 / (1 - z) := by
+  have h := mul_le_mul_of_nonneg_right (one_sub_le_exp_neg z) (exp_pos z).le
+  rw [exp_neg, inv_mul_cancel₀ (exp_pos z).ne'] at h
+  exact (le_div_iff₀ (sub_pos.mpr hz)).2 (by simpa only [mul_comm] using h)
 
 private lemma exp_le_taylor_four_add_abs_fifth_of_abs_le_three {u : ℝ}
     (hu : |u| ≤ 3) :

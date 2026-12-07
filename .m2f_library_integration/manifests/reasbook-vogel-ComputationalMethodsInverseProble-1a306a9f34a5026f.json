@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "61d470e982058274b56bba0b5b97e345c6858ac5e5b0fa43bc2438f3fc5c3e04",
+      "before_sha256": "f01ffe9eb926a0500a05132bdd15b18c03aef470abb5b7cb689fdd5b32cd98e9",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap03/Theorem_3_11/ErrorBounds.lean"
+    },
+    {
+      "after_sha256": "f8a381c77cc74f5ae115d230c0c470b6fde21d40f006fc2449418da711a6380d",
+      "before_sha256": "6fb8c8881da4fd2cb6e084bea8097b26410e49f2a5db9789d3c02dbf71548107",
+      "operation": "edit",
+      "path": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "norm_sub_sub_fderiv_le_of_lipschitzOnWith",
+      "owner_file": "ReasLib/Analysis/Calculus/FDeriv/Estimates.lean",
+      "source_name": "Newton.norm_remainder_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Newton.norm_hessian_lowerBound",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "source_name": "Newton.norm_hessian_lowerBound"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Newton.newton_step_error",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "source_name": "Newton.newton_step_error"
+    },
+    {
+      "action": "promote",
+      "final_name": "Newton.iterate_quadratic_and_half_error_bounds",
+      "owner_file": "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean",
+      "source_name": "Newton.quadraticErrorBound_and_halfErrorBound"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap03.Theorem_3_11.ErrorBounds",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "61d470e982058274b56bba0b5b97e345c6858ac5e5b0fa43bc2438f3fc5c3e04",
+  "source_digest_before": "f01ffe9eb926a0500a05132bdd15b18c03aef470abb5b7cb689fdd5b32cd98e9",
+  "source_target": "Incoming/ReasBook/vogel/Chap03/Theorem_3_11/ErrorBounds.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap03/Theorem_3_11/ErrorBounds.lean",
+      "ReasLib/Analysis/Calculus/FDeriv/Estimates.lean",
+      "ReasLib/Optimization/Algorithms/Newton/LocalConvergence.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

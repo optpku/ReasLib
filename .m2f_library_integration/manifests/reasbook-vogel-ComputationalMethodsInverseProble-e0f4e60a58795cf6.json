@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "9e32d63861bc67db685c589c294fa2d70d4043278637ae0c5f3913e57c3cad26",
+      "before_sha256": "acd20aa10b18a475ea2d1cc152dd5e8430920787d1cdb2d1969846529409251d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Theorem_4_32/Operator.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "LinearGaussian.gaussMarkovOperator",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GaussMarkov.lean",
+      "source_name": "LinearGaussian.gaussMarkovOperator"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "LinearGaussian.gaussMarkovOperator_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/GaussMarkov.lean",
+      "source_name": "LinearGaussian.gaussMarkovOperator_def"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Theorem_4_32.Operator",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "9e32d63861bc67db685c589c294fa2d70d4043278637ae0c5f3913e57c3cad26",
+  "source_digest_before": "acd20aa10b18a475ea2d1cc152dd5e8430920787d1cdb2d1969846529409251d",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Theorem_4_32/Operator.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Theorem_4_32/Operator.lean",
+      "ReasLib/Analysis/InverseProblems/GaussMarkov.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

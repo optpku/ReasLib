@@ -1,10 +1,12 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 The natural absolute-power derivative proofs are released under the MIT license
 as described in LICENSES/LeanRLTheory.LICENSE.
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
-Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren, Shangtong Zhang, LeanRLTheory
+Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen, Xuanzhi Ren, Shangtong Zhang, LeanRLTheory,
+  Terence Tao, sendov
 -/
 
 module
@@ -13,6 +15,7 @@ public import Mathlib.Analysis.InnerProductSpace.NormPow
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Data.Real.ConjExponents
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Tactic.Ring
@@ -27,6 +30,8 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Data.Real.Sign
 import Mathlib.Tactic.GRewrite
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.MeanInequalities
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
 # Real powers, roots, and the absolute cube
@@ -40,7 +45,8 @@ second derivative fails to be differentiable at zero.
 
 Further lemmas give limits of powers and roots, identities for powers of cubes,
 a logarithmic criterion for bounding a geometric term, and a bound on a
-truncated square by a higher absolute power.
+truncated square by a higher absolute power. Bernoulli's inequality also gives
+a tangent bound for the real power of a sum.
 
 ## References
 
@@ -55,6 +61,36 @@ public section
 open scoped Topology
 
 open Filter
+
+/-- For `0 ≤ P`, `0 < P + Q`, and `1 ≤ p`, the tangent bound at `P + Q` gives
+`(P + Q)^p ≤ P^p + p * Q * (P + Q)^(p - 1)`. Dividing by the positive
+power `(P + Q)^p` reduces the estimate to Bernoulli's inequality. -/
+lemma Real.rpow_add_le_of_one_le {P Q p : ℝ} (hP : 0 ≤ P) (hPQ : 0 < P + Q) (hp : 1 ≤ p) :
+    (P + Q) ^ p ≤ P ^ p + p * Q * (P + Q) ^ (p - 1) := by
+  have hθ : 0 ≤ P / (P + Q) := div_nonneg hP hPQ.le
+  have hb := one_add_mul_self_le_rpow_one_add (s := P / (P + Q) - 1) (by linarith) hp
+  rw [show (1 : ℝ) + (P / (P + Q) - 1) = P / (P + Q) by ring] at hb
+  have hpow : 0 < (P + Q) ^ p := Real.rpow_pos_of_pos hPQ p
+  have hfrac : (P / (P + Q)) ^ p * (P + Q) ^ p = P ^ p := by
+    rw [← Real.mul_rpow hθ hPQ.le, div_mul_cancel₀ _ hPQ.ne']
+  have hsub : (P + Q) ^ (p - 1) = (P + Q) ^ p / (P + Q) := by
+    rw [Real.rpow_sub hPQ, Real.rpow_one]
+  have hbound : (P + Q) ^ p - p * Q * ((P + Q) ^ p / (P + Q)) ≤ P ^ p := by
+    calc
+      (P + Q) ^ p - p * Q * ((P + Q) ^ p / (P + Q)) =
+          (1 + p * (P / (P + Q) - 1)) * (P + Q) ^ p := by
+        field_simp [hPQ.ne']
+        ring
+      _ ≤ (P / (P + Q)) ^ p * (P + Q) ^ p := mul_le_mul_of_nonneg_right hb hpow.le
+      _ = P ^ p := hfrac
+  rw [hsub]
+  linarith
+
+/-- For a positive real base `x`, a real exponent `s`, and a natural exponent `m`,
+the real power `x ^ (s + (m : ℝ))` splits as `x ^ s * x ^ m`. -/
+lemma Real.rpow_add_natCast_of_pos {x : ℝ} (hx : 0 < x) (s : ℝ) (m : ℕ) :
+    x ^ (s + (m : ℝ)) = x ^ s * x ^ m := by
+  rw [Real.rpow_add hx, Real.rpow_natCast]
 
 /-- For `0 < p < 2`, the quotient `δ / √(δ ^ p)` tends to zero as `δ` tends
 to zero from above. -/
@@ -596,3 +632,170 @@ theorem Real.sq_le_mul_rpow_abs_of_lt_scaled_sq
     _ = ε ^ (-δ) * (Real.rpow v (δ / 2))⁻¹ * Real.rpow |x| (2 + δ) := by
       rw [mul_inv_rev, Real.rpow_neg hε.le]
       ac_rfl
+
+namespace Real
+
+/-- The signed power used in Hölder duality tests is the real power `‖t‖ ^ (q - 1)`,
+negated when `t < 0`. -/
+noncomputable def dualPower (q t : ℝ) : ℝ :=
+  if t < 0 then -(‖t‖ ^ (q - 1)) else ‖t‖ ^ (q - 1)
+
+/-- The norm of a signed power is the `(q - 1)`st power of the norm. -/
+lemma norm_dualPower (q t : ℝ) : ‖dualPower q t‖ = ‖t‖ ^ (q - 1) := by
+  unfold dualPower
+  split <;> simp only [norm_neg, Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg t) _)]
+
+/-- For `1 < q`, multiplying the signed power of `t` by `t` gives `‖t‖ ^ q`. -/
+lemma dualPower_mul {q : ℝ} (hq : 1 < q) (t : ℝ) :
+    dualPower q t * t = ‖t‖ ^ q := by
+  have h : dualPower q t * t = ‖t‖ ^ (q - 1) * ‖t‖ := by
+    by_cases ht : t < 0
+    · simp only [dualPower, if_pos ht, Real.norm_of_nonpos ht.le]
+      ring
+    · simp only [dualPower, if_neg ht, Real.norm_of_nonneg (le_of_not_gt ht)]
+  rw [h]
+  by_cases ht : t = 0
+  · subst t
+    simp [Real.zero_rpow (by linarith : q ≠ 0)]
+  · have htpos : 0 < ‖t‖ := norm_pos_iff.mpr ht
+    calc
+      _ = ‖t‖ ^ (q - 1) * ‖t‖ ^ (1 : ℝ) := by rw [Real.rpow_one]
+      _ = ‖t‖ ^ ((q - 1) + 1) := (Real.rpow_add htpos _ _).symm
+      _ = _ := by rw [sub_add_cancel]
+
+/-- For Hölder-conjugate exponents `p` and `q`, if nonnegative `I` and `C` satisfy
+`I ≤ C * I ^ p⁻¹`, then `I ≤ C ^ q`. -/
+lemma rpow_bound_of_le_mul_rpow {I C p q : ℝ} (hI : 0 ≤ I) (hC : 0 ≤ C)
+    (hpq : p.HolderConjugate q) (h : I ≤ C * I ^ p⁻¹) : I ≤ C ^ q := by
+  rcases eq_or_lt_of_le hI with hzero | hpos
+  · rw [← hzero]
+    exact Real.rpow_nonneg hC _
+  have hsplit : I ^ p⁻¹ * I ^ q⁻¹ = I := by
+    rw [← Real.rpow_add hpos, hpq.inv_add_inv_eq_one, Real.rpow_one]
+  have hroot : I ^ q⁻¹ ≤ C := by
+    nlinarith [Real.rpow_pos_of_pos hpos p⁻¹]
+  have hp := Real.rpow_le_rpow (Real.rpow_nonneg hI _) hroot hpq.symm.pos.le
+  rwa [← Real.rpow_mul hI, inv_mul_cancel₀ hpq.symm.ne_zero, Real.rpow_one] at hp
+
+/-- For positive scale `A` and base `δ`, multiplying the real power
+`-r` of `A * δ ^ k` by `C * δ` gives the noise exponent `1 - k * r` and factor
+`C * A ^ (-r)`. -/
+lemma mul_mul_scaled_rpow {C A δ k r : ℝ} (hA : 0 < A) (hδ : 0 < δ) :
+    C * δ * (A * δ ^ k) ^ (-r) = C * A ^ (-r) * δ ^ (1 - k * r) := by
+  rw [Real.mul_rpow hA.le (Real.rpow_nonneg hδ.le k), ← Real.rpow_mul hδ.le]
+  have hpw : δ * δ ^ (k * -r) = δ ^ (1 - k * r) := by
+    calc
+      _ = δ ^ (1 : ℝ) * δ ^ (k * -r) := by rw [Real.rpow_one]
+      _ = _ := by rw [← Real.rpow_add hδ]; congr 1; ring
+  calc
+    _ = C * A ^ (-r) * (δ * δ ^ (k * -r)) := by ring
+    _ = _ := by rw [hpw]
+
+/-- A balanced weighted sum of opposite powers on positive inputs is bounded
+below by its value at unit scale. -/
+lemma weightedPowerProfile_ge
+    {A B a b t : ℝ}
+    (hA : 0 < A) (hB : 0 < B) (_ha : 0 < a) (_hb : 0 < b)
+    (h_balance : A * a = B * b) (ht : 0 < t) :
+    A + B ≤ A * t ^ a + B * t ^ (-b) := by
+  have hAB_pos : 0 < A + B := add_pos hA hB
+  have hAB_ne : A + B ≠ 0 := ne_of_gt hAB_pos
+  have hw :
+      A / (A + B) + B / (A + B) = 1 := by
+    field_simp [hAB_ne]
+  have hgeom_one :
+      (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) = 1 := by
+    rw [← Real.rpow_mul ht.le a (A / (A + B))]
+    rw [← Real.rpow_mul ht.le (-b) (B / (A + B))]
+    rw [← Real.rpow_add ht]
+    have hexp :
+        a * (A / (A + B)) + (-b) * (B / (A + B)) = 0 := by
+      field_simp [hAB_ne]
+      linarith
+    rw [hexp, Real.rpow_zero]
+  have hweighted :
+      1 ≤
+        (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) := by
+    have hgm :
+        (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) ≤
+          (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) :=
+      Real.geom_mean_le_arith_mean2_weighted
+        (show 0 ≤ A / (A + B) by positivity)
+        (show 0 ≤ B / (A + B) by positivity)
+        (show 0 ≤ t ^ a by positivity)
+        (show 0 ≤ t ^ (-b) by positivity)
+        hw
+    calc
+      1 = (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) := by
+            exact hgeom_one.symm
+      _ ≤
+          (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) := hgm
+  -- Multiply the weighted-AM-GM lower bound by the common positive denominator.
+  calc
+    A + B = (A + B) * 1 := by ring
+    _ ≤
+        (A + B) *
+          ((A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b)) :=
+      mul_le_mul_of_nonneg_left hweighted hAB_pos.le
+    _ = A * t ^ a + B * t ^ (-b) := by
+      field_simp [hAB_ne]
+
+/-- A balanced weighted sum of opposite powers with positive weights and
+exponents attains its unit-scale value exactly at unit scale. -/
+lemma weightedPowerProfile_eq_iff
+    {A B a b t : ℝ}
+    (hA : 0 < A) (hB : 0 < B) (ha : 0 < a) (hb : 0 < b)
+    (h_balance : A * a = B * b) (ht : 0 < t) :
+    A * t ^ a + B * t ^ (-b) = A + B ↔ t = 1 := by
+  have hAB_pos : 0 < A + B := add_pos hA hB
+  have hAB_ne : A + B ≠ 0 := ne_of_gt hAB_pos
+  have hw1 : 0 < A / (A + B) := div_pos hA hAB_pos
+  have hw2 : 0 < B / (A + B) := div_pos hB hAB_pos
+  have hw :
+      A / (A + B) + B / (A + B) = 1 := by
+    field_simp [hAB_ne]
+  have hgeom_one :
+      (t ^ a) ^ (A / (A + B)) * (t ^ (-b)) ^ (B / (A + B)) = 1 := by
+    rw [← Real.rpow_mul ht.le a (A / (A + B))]
+    rw [← Real.rpow_mul ht.le (-b) (B / (A + B))]
+    rw [← Real.rpow_add ht]
+    have hexp :
+        a * (A / (A + B)) + (-b) * (B / (A + B)) = 0 := by
+      field_simp [hAB_ne]
+      linarith
+    rw [hexp, Real.rpow_zero]
+  have hab_ne : a + b ≠ 0 := by
+    linarith
+  constructor
+  · intro h_eq
+    -- Convert equality of the source profile to equality in weighted AM-GM.
+    have hweighted_eq :
+        (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b) = 1 := by
+      calc
+        (A / (A + B)) * t ^ a + (B / (A + B)) * t ^ (-b)
+            = (A * t ^ a + B * t ^ (-b)) / (A + B) := by
+                field_simp [hAB_ne]
+        _ = (A + B) / (A + B) := by rw [h_eq]
+        _ = 1 := by field_simp [hAB_ne]
+    have hpow_eq :
+        t ^ a = t ^ (-b) := by
+      refine
+        (Real.geom_mean_eq_arith_mean2_weighted_iff_of_pos
+          hw1 hw2 (by positivity) (by positivity) hw).mp ?_
+      rw [hgeom_one, hweighted_eq]
+    have hpow_one :
+        t ^ (a + b) = 1 := by
+      calc
+        t ^ (a + b) = t ^ a * t ^ b := by
+          rw [← Real.rpow_add ht]
+        _ = t ^ (-b) * t ^ b := by rw [hpow_eq]
+        _ = t ^ (-b + b) := by rw [← Real.rpow_add ht]
+        _ = 1 := by rw [neg_add_cancel, Real.rpow_zero]
+    exact
+      (Real.rpow_left_inj ht.le (show 0 ≤ (1 : ℝ) by positivity) hab_ne).mp
+        (by simpa using hpow_one)
+  · intro ht_eq
+    -- Substituting `t = 1` collapses both powers in the profile.
+    simp [ht_eq]
+
+end Real

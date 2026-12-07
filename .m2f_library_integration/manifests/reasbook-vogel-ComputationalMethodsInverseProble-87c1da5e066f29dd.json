@@ -1,0 +1,39 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "accc7265dd26651f18d23088e6318e8dacd787c0eb20350618fa09e7d25e234e",
+      "before_sha256": "ada3d883ddd964329af2e8c08621814c924c2bb095af3b6f14cefe45296cfd85",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/SourceCondition.lean"
+    },
+    {
+      "after_sha256": "3486a3431426b3aa191e061636c70a425a656012fac579f6cbbb44db3ccbb987",
+      "before_sha256": "1316bff9ad76b70592003554be9ecbcc1605c2e777151513eda5201ed39495d2",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Fredholm1D.sourceCondition_hasSmoothRepresentative",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean",
+      "source_name": "Fredholm1D.sourceCondition_hasSmoothRepresentative"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_11.SourceCondition",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "accc7265dd26651f18d23088e6318e8dacd787c0eb20350618fa09e7d25e234e",
+  "source_digest_before": "ada3d883ddd964329af2e8c08621814c924c2bb095af3b6f14cefe45296cfd85",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/SourceCondition.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Exercise_1_11/SourceCondition.lean",
+      "ReasLib/Analysis/InverseProblems/Fredholm/Regularity.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

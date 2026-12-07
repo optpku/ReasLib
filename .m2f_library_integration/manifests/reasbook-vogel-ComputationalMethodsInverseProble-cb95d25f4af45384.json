@@ -1,0 +1,100 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "33be5eb103d16c80612b70049f011814439160e15b1d98b49d00f0e6e0b4aaed",
+      "before_sha256": "1731940cb0c946b6207610880746ca16ba72d469f9bf4d8185346c981994889f",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Definition_8_14/BV.lean"
+    },
+    {
+      "after_sha256": "25c9848aa74f99f44214d58e3d9c98f35323aac4dc5aa16ec1d1f4359b47f2c5",
+      "before_sha256": "6e68cffa39f04b663cbeb6dbd7646779383ec223652707306fbed0db65a18975",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation.lean"
+    },
+    {
+      "after_sha256": "9ce76706ca469659fb4d2043a255ad1ae6f9729491b01d40b8c15f2f7ac4bee4",
+      "before_sha256": "0a4e488aa2e3511339043626390c018e95cb09a454e9fdb8ad369ec8489c5f51",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.IsBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.IsBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.isBV_iff",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.isBV_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.ofLp",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV.ofLp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV.toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.ofLp_toL1",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV.ofLp_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_toL1",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV.isBV_toL1"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNormBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.instNormBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_def",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV.norm_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_add_totalVariation_lt_top",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "source_name": "VariationalRegularization.BV.norm_add_totalVariation_lt_top"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Definition_8_14.BV",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "33be5eb103d16c80612b70049f011814439160e15b1d98b49d00f0e6e0b4aaed",
+  "source_digest_before": "1731940cb0c946b6207610880746ca16ba72d469f9bf4d8185346c981994889f",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Definition_8_14/BV.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Definition_8_14/BV.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

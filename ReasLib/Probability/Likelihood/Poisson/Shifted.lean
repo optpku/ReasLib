@@ -11,6 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Diagonal
+import ReasLib.Analysis.Calculus.Gradient.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -402,5 +403,91 @@ theorem hessian_shiftedObjective_apply (n : ℕ)
     hlocalEq.hasFDerivAt_iff.mpr hgradRep
   change hessian J f h = hessMatrixOp h
   rw [hessian_def, hgrad.fderiv]
+
+/-- The quadratically penalized Poisson negative log-likelihood with observations
+clipped at zero and shift `σ2` added to each linear prediction. The log arguments
+are the shifted predictions and their weights are the shifted clipped observations. -/
+def coordinateShiftedObjective (n : ℕ) (K : Matrix (Fin n) (Fin n) ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) (σ2 α : ℝ) :
+    EuclideanSpace ℝ (Fin n) → ℝ :=
+  fun f ↦
+    (∑ i : Fin n, (Matrix.toEuclideanLin K f i + σ2)) -
+      (∑ i : Fin n, (max (d i) 0 + σ2) * Real.log (Matrix.toEuclideanLin K f i + σ2)) +
+        (α / 2) * ‖f‖ ^ 2
+
+/-- The coordinate-shifted objective at `f` sums the shifted predictions, subtracts
+the log terms weighted by the shifted clipped observations, and adds the quadratic penalty. -/
+theorem coordinateShiftedObjective_apply (n : ℕ) (K : Matrix (Fin n) (Fin n) ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) (σ2 α : ℝ) (f : EuclideanSpace ℝ (Fin n)) :
+    coordinateShiftedObjective n K d σ2 α f =
+      (∑ i : Fin n, (Matrix.toEuclideanLin K f i + σ2)) -
+        (∑ i : Fin n, (max (d i) 0 + σ2) * Real.log (Matrix.toEuclideanLin K f i + σ2)) +
+          (α / 2) * ‖f‖ ^ 2 := by
+  rfl
+
+/-- Adding the shift to each of `n` linear predictions increases the objective
+with one additive shift by the constant `((n : ℝ) - 1) * σ2`. -/
+theorem coordinateShiftedObjective_eq_add_const (n : ℕ) (K : Matrix (Fin n) (Fin n) ℝ)
+    (d : EuclideanSpace ℝ (Fin n)) (σ2 α : ℝ) (f : EuclideanSpace ℝ (Fin n)) :
+    coordinateShiftedObjective n K d σ2 α f =
+      shiftedObjective n K d σ2 α f + ((n : ℝ) - 1) * σ2 := by
+  rw [coordinateShiftedObjective_apply, shiftedObjective_apply, Finset.sum_add_distrib]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  ring
+
+private theorem coordinateShiftedObjective_eq_fun_add_const (n : ℕ)
+    (K : Matrix (Fin n) (Fin n) ℝ) (d : EuclideanSpace ℝ (Fin n)) (σ2 α : ℝ) :
+    coordinateShiftedObjective n K d σ2 α =
+      fun f ↦ shiftedObjective n K d σ2 α f + ((n : ℝ) - 1) * σ2 :=
+  funext (coordinateShiftedObjective_eq_add_const n K d σ2 α)
+
+/-- At positive shifted predictions, the Fréchet derivative of the coordinate-shifted
+objective in direction `h` sums the predictions of `h` weighted by the clipped residual
+ratios and adds `α * inner ℝ f h`. -/
+theorem fderiv_coordinateShiftedObjective_apply (n : ℕ)
+    (K : Matrix (Fin n) (Fin n) ℝ) (d : EuclideanSpace ℝ (Fin n))
+    (σ2 α : ℝ) (f h : EuclideanSpace ℝ (Fin n))
+    (hpos : ∀ i : Fin n, 0 < Matrix.toEuclideanLin K f i + σ2) :
+    fderiv ℝ (coordinateShiftedObjective n K d σ2 α) f h =
+      (∑ i : Fin n,
+        ((Matrix.toEuclideanLin K f i - max (d i) 0) /
+            (Matrix.toEuclideanLin K f i + σ2)) *
+          Matrix.toEuclideanLin K h i) +
+      α * inner ℝ f h := by
+  rw [coordinateShiftedObjective_eq_fun_add_const, fderiv_add_const]
+  exact fderiv_shiftedObjective_apply n K d σ2 α f h hpos
+
+/-- At positive shifted predictions, the gradient of the coordinate-shifted objective
+applies the transpose of `K` to the clipped residual ratios and adds `α • f`. -/
+theorem gradient_coordinateShiftedObjective (n : ℕ)
+    (K : Matrix (Fin n) (Fin n) ℝ) (d : EuclideanSpace ℝ (Fin n))
+    (σ2 α : ℝ) (f : EuclideanSpace ℝ (Fin n))
+    (hpos : ∀ i : Fin n, 0 < Matrix.toEuclideanLin K f i + σ2) :
+    gradient (coordinateShiftedObjective n K d σ2 α) f =
+      Matrix.toEuclideanLin K.transpose
+        (WithLp.toLp 2
+          (fun i ↦
+            (Matrix.toEuclideanLin K f i - max (d i) 0) /
+              (Matrix.toEuclideanLin K f i + σ2))) +
+        α • f := by
+  rw [coordinateShiftedObjective_eq_fun_add_const, gradient_add_const]
+  exact gradient_shiftedObjective n K d σ2 α f hpos
+
+/-- At positive shifted predictions, the Hessian of the coordinate-shifted objective
+acts by `Kᵀ D(f) K + α I`, with `D(f)` the shifted Poisson curvature diagonal. -/
+theorem hessian_coordinateShiftedObjective_apply (n : ℕ)
+    (K : Matrix (Fin n) (Fin n) ℝ) (d : EuclideanSpace ℝ (Fin n))
+    (σ2 α : ℝ) (f h : EuclideanSpace ℝ (Fin n))
+    (hpos : ∀ i : Fin n, 0 < Matrix.toEuclideanLin K f i + σ2) :
+    hessian (coordinateShiftedObjective n K d σ2 α) f h =
+      Matrix.toEuclideanLin
+        (K.transpose * shiftedHessianDiagonal n K d σ2 f * K +
+          α • (1 : Matrix (Fin n) (Fin n) ℝ)) h := by
+  have hgrad : gradient (coordinateShiftedObjective n K d σ2 α) =
+      gradient (shiftedObjective n K d σ2 α) := by
+    funext x
+    rw [coordinateShiftedObjective_eq_fun_add_const, gradient_add_const]
+  rw [hessian_def, hgrad, ← hessian_def]
+  exact hessian_shiftedObjective_apply n K d σ2 α f h hpos
 
 end PoissonInverse

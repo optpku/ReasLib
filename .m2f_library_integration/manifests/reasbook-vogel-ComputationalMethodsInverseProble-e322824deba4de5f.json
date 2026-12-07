@@ -1,0 +1,417 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "7ea1156dc55288a7610b9e80e88872274befe55d41dbf8ce0e8f61fc8ce532ed",
+      "before_sha256": "f3a47ea47a7f9e7bb782e58df78ef4eea4b362609dc61d722b40922ce77de97d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_15/Normed.lean"
+    },
+    {
+      "after_sha256": "f9afb0236a5cdfb3febbf0f1238eeee4ccdb3278fb9b72af31139d5c928dc24c",
+      "before_sha256": "e921a7861b8bd0c164fbef4d15ded977a2984a6dcf01ce2194affd1607f283bb",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Complete.lean"
+    },
+    {
+      "after_sha256": "7a964ccdd51b7c17d166927414facd8dbcf7b02db8228fb15f9b4e34318b05be",
+      "before_sha256": "9ce76706ca469659fb4d2043a255ad1ae6f9729491b01d40b8c15f2f7ac4bee4",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean"
+    },
+    {
+      "after_sha256": "53e8c4b5a24cbf7802216975fbec5173cd82ebf186df6f7bc13a272d7e8dc958",
+      "before_sha256": "8a06fa192101f9b16c9a4bd1dde349ae86878179e2533294914e630234624d4f",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation.lean"
+    },
+    {
+      "after_sha256": "d1a40af0236fdd7296bd9d5d8217adf065047aa4c749434bbe45e9fff06bdeb0",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.admissibleTestFieldNegNormLeOne"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.negate",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.negate_toTestFunction",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "source_name": "VariationalRegularization.AdmissibleTestField.neg_toTestFunction"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.AdmissibleTestField.divergence_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergence_zero"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.admissibleDivergence_eq_sum_ofLpFDeriv"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.admissibleDivergenceSummandContinuous"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.admissibleDivergenceSummandHasCompactSupport"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergenceContinuous",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergenceContinuous"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "VariationalRegularization.admissibleDivergenceNormalizedHasCompactSupport"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergenceHasCompactSupport",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergenceHasCompactSupport"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergenceMemLpTop",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergenceMemLpTop"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergence_negate",
+      "owner_file": "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "source_name": "VariationalRegularization.admissibleDivergence_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergencePairingL1CLM",
+      "owner_file": "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "source_name": "VariationalRegularization.totalVariationPairingCLM"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergencePairingL1CLM_apply",
+      "owner_file": "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "source_name": "VariationalRegularization.totalVariationPairingCLM_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.admissibleDivergencePairing_neg_left",
+      "owner_file": "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "source_name": "VariationalRegularization.admissibleDivergencePairing_neg_eq_pairing_negField"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.totalVariation_nonneg",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "source_name": "VariationalRegularization.lpTotalVariationNonneg"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.totalVariation_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "source_name": "VariationalRegularization.lpTotalVariationZero"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.totalVariation_add_le",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "source_name": "VariationalRegularization.lpTotalVariationAddLe"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.totalVariation_neg",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "source_name": "VariationalRegularization.lpTotalVariationNeg"
+    },
+    {
+      "action": "promote",
+      "final_name": "VariationalRegularization.totalVariation_smul_le",
+      "owner_file": "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean",
+      "source_name": "VariationalRegularization.lpTotalVariationSmulLe"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.ext",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.ext"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_injective",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_injective"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_add",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_add"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_neg",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_sub",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_sub"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_nsmul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_nsmul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_zsmul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_zsmul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.isBV_smul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.isBV_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instZeroBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instZeroBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instAddBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instAddBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNegBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instNegBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instSubBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instSubBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNSMulBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instSMulNatBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instZSMulBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instSMulIntBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instSMulRealBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instSMulRealBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.lpTotalVariation_ne_top",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.lpTotalVariation_ne_top"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.lpTotalVariation_ne_bot",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.lpTotalVariation_ne_bot"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_eq_normToL1_add_lpTotalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.norm_eq_normToL1_add_lpTotalVariation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_add",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_add"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_neg",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_sub",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_sub"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_nsmul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_nsmul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_zsmul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_zsmul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.toL1_smul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.toL1_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.totalVariation_toReal_add_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.lpTotalVariationToReal_add_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.totalVariation_toReal_smul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.lpTotalVariationToReal_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.normToL1_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.normToL1_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.lpTotalVariationToReal_le_norm",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.lpTotalVariationToReal_le_norm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.lpTotalVariation_le_coe_norm",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.lpTotalVariation_le_coe_norm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_zero",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.norm_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_neg",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.norm_neg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_add_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.norm_add_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_eq_zero_iff",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.norm_eq_zero_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.norm_smul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.norm_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instAddCommGroupBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instAddCommGroupBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instModuleBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instModuleBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNormedAddCommGroupBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instNormedAddCommGroupBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNormedSpaceBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instNormedSpaceBV"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_15.Normed",
+  "plan_version": 3,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "7ea1156dc55288a7610b9e80e88872274befe55d41dbf8ce0e8f61fc8ce532ed",
+  "source_digest_before": "f3a47ea47a7f9e7bb782e58df78ef4eea4b362609dc61d722b40922ce77de97d",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_15/Normed.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_15/Normed.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleDivergence.lean",
+      "ReasLib/Analysis/Distribution/AdmissibleTestField.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Complete.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "ReasLib/Analysis/Distribution/DivergencePairing.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation.lean",
+      "ReasLib/Analysis/Distribution/TotalVariation/Algebra.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

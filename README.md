@@ -27,14 +27,14 @@ shared place for definitions and results that can be used across projects.
 
 ## Library at a glance
 
-The library contains 32,169 Lean modules, with source and declaration counts as follows.
+The library contains 32,418 Lean modules, with source and declaration counts as follows.
 
 | Lean source inventory | Count |
 | --- | ---: |
-| Modules | 32,169 |
-| Lean source lines | 3,995,252 |
-| Definitions and abbreviations | 51,780 |
-| Theorems and lemmas | 112,542 |
+| Modules | 32,418 |
+| Lean source lines | 4,073,773 |
+| Definitions and abbreviations | 52,252 |
+| Theorems and lemmas | 115,157 |
 
 ## Mathematical coverage
 

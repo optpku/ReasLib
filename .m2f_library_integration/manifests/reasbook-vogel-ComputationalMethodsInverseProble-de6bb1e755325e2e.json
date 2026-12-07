@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "5ca4110ea8a02aaa5b1f12deaff9a804e7fe73433d57a8cf02a28cb076d4447b",
+      "before_sha256": "e02ccbc3201ad74eefd5c5d64cf7bc68f8cc4065a3e203e1af6c57035309ebb9",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Prop_4_37.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "DiscreteEM.sum_posteriorPmf_toReal_eq_one",
+      "owner_file": "ReasLib/Probability/ExpectationMaximization.lean",
+      "source_name": "DiscreteEM.sum_posteriorPmf_toReal_eq_one"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DiscreteEM.posteriorPmf_toReal_pos_of_reference_pos",
+      "owner_file": "ReasLib/Probability/ExpectationMaximization.lean",
+      "source_name": "DiscreteEM.posteriorPmf_toReal_pos_of_reference_pos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Real.sub_le_mul_log_sub_log",
+      "owner_file": "ReasLib/Analysis/Convex/MulLog.lean",
+      "source_name": "DiscreteEM.weightedLogDiff_ge_massDiff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DiscreteEM.hFunction_le_self",
+      "owner_file": "ReasLib/Probability/ExpectationMaximization.lean",
+      "source_name": "DiscreteEM.hFunction_le_self"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DiscreteEM.observedLogLikelihood_ge_of_qFunction_ge",
+      "owner_file": "ReasLib/Probability/ExpectationMaximization.lean",
+      "source_name": "DiscreteEM.observedLogLikelihood_ge_of_qFunction_ge"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Prop_4_37",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "5ca4110ea8a02aaa5b1f12deaff9a804e7fe73433d57a8cf02a28cb076d4447b",
+  "source_digest_before": "e02ccbc3201ad74eefd5c5d64cf7bc68f8cc4065a3e203e1af6c57035309ebb9",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Prop_4_37.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Prop_4_37.lean",
+      "ReasLib/Analysis/Convex/MulLog.lean",
+      "ReasLib/Probability/ExpectationMaximization.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

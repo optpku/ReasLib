@@ -1,0 +1,197 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "44c7cf3fe4a5036ee75d43ad920f2ea4b1b962fd1f2f42bdef9667d6ea107df9",
+      "before_sha256": "7ec0b0392b0de6a59f709a4257bcffb53d92a16a972e7409c1fee9c4f851ada7",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Pack.lean"
+    },
+    {
+      "after_sha256": "ea198cb126d7f9eb3d831bd653495c9ed2c68b096519c1a33283d946f6352b63",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Algebra/Polynomial/BalancedDigits.lean"
+    },
+    {
+      "after_sha256": "bf98c218ba680f9e546411026f6a50e3988a8d4e45f04e09263c70ad0cac6acb",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Nat.ofDigits",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.npev"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Nat.ofDigits_nil",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.npev_nil"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Nat.ofDigits_cons",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.npev_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.unpack",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.unpackN"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.unpack_zero",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.unpackN_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.unpack_succ",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.unpackN_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.unpack_ofDigits",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.unpackN_npev"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Nat.ofDigits_append",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.npev_append"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.add",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.paddN"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.mul",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.pmulN"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.pow",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.ppowN"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.ofDigits_add",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.npev_paddN"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Nat.mul_ofDigits",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.npev_map_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.ofDigits_mul",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.npev_pmulN"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.ofDigits_pow",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.npev_ppowN"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.mem_le_ofDigits_one",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.mem_le_npev_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Nat.unpack_pow",
+      "owner_file": "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean",
+      "source_name": "Sendov.Classical.unpackN_pow"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.encoded",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pevZ"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.encoded_nil",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pevZ_nil"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.Int.encoded_cons",
+      "owner_file": "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "source_name": "Sendov.Classical.pevZ_cons"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.balancedDigit",
+      "owner_file": "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "source_name": "Sendov.Classical.bdig"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.unpackBalanced",
+      "owner_file": "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "source_name": "Sendov.Classical.unpackZ"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.unpackBalanced_zero",
+      "owner_file": "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "source_name": "Sendov.Classical.unpackZ_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.unpackBalanced_succ",
+      "owner_file": "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "source_name": "Sendov.Classical.unpackZ_succ"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.balancedDigit_add_mul",
+      "owner_file": "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "source_name": "Sendov.Classical.bdig_add_mul"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.Int.unpackBalanced_encoded",
+      "owner_file": "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "source_name": "Sendov.Classical.unpackZ_pevZ"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.FiniteRange.Pack",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "44c7cf3fe4a5036ee75d43ad920f2ea4b1b962fd1f2f42bdef9667d6ea107df9",
+  "source_digest_before": "7ec0b0392b0de6a59f709a4257bcffb53d92a16a972e7409c1fee9c4f851ada7",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Pack.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/FiniteRange/Pack.lean",
+      "ReasLib/Algebra/Polynomial/BalancedDigits.lean",
+      "ReasLib/Algebra/Polynomial/IntCoefficients.lean",
+      "ReasLib/Algebra/Polynomial/KroneckerSubstitution.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

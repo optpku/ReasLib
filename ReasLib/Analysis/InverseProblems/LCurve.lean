@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Filter.Extr
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import ReasLib.Analysis.SpecialFunctions.Logarithm
 import ReasLib.Analysis.SpecialFunctions.Pow
 import Mathlib.Tactic.FieldSimp
@@ -105,6 +106,78 @@ theorem derivativeEnergyCurvatureTerm_apply (R S : ℝ → ℝ) (α : ℝ) :
     derivativeEnergyCurvatureTerm R S α =
       ((R α * S α) ^ 2 / deriv S α) /
         Real.rpow (R α ^ 2 + α ^ 2 * S α ^ 2) (3 / 2 : ℝ) := rfl
+
+/-- For positive residual energy `R`, the curvature denominator
+`(R ^ 2 + α ^ 2 * S ^ 2) ^ (3 / 2)` factors through the normalized ratio
+`u = α * S / R` as `R ^ 3 * (1 + u ^ 2) ^ (3 / 2)`. -/
+lemma curvatureDenominator_factor {R S a : ℝ} (hR : 0 < R) :
+    Real.rpow (R ^ 2 + a ^ 2 * S ^ 2) (3 / 2 : ℝ) =
+      R ^ 3 * Real.rpow (1 + (a * S / R) ^ 2) (3 / 2 : ℝ) := by
+  show (R ^ 2 + a ^ 2 * S ^ 2) ^ (3 / 2 : ℝ) =
+      R ^ 3 * (1 + (a * S / R) ^ 2) ^ (3 / 2 : ℝ)
+  have hfac : R ^ 2 + a ^ 2 * S ^ 2 = R ^ 2 * (1 + (a * S / R) ^ 2) := by
+    field_simp [hR.ne']
+  rw [hfac,
+    Real.mul_rpow (x := R ^ 2) (y := 1 + (a * S / R) ^ 2) (z := (3 / 2 : ℝ))
+      (by positivity) (by positivity)]
+  rw [show (R ^ 2) ^ (3 / 2 : ℝ) = R ^ 3 from Real.rpow_sq_three_halves_of_pos hR]
+
+/-- For positive residual energy `R`, the leading normalized curvature term
+is the scalar profile of `u = a * S / R`. -/
+lemma leadingCurvature_eq_profile {R S a : ℝ} (hR : 0 < R) :
+    R * S * (a * R + a ^ 2 * S) / Real.rpow (R ^ 2 + a ^ 2 * S ^ 2) (3 / 2 : ℝ) =
+      (a * S / R) * (1 + a * S / R) / Real.rpow (1 + (a * S / R) ^ 2) (3 / 2 : ℝ) := by
+  have hnum : R * S * (a * R + a ^ 2 * S) = R ^ 3 * ((a * S / R) * (1 + a * S / R)) := by
+    field_simp [hR.ne']
+  rw [hnum, curvatureDenominator_factor hR]
+  have hR3 : (R : ℝ) ^ 3 ≠ 0 := pow_ne_zero 3 hR.ne'
+  field_simp
+
+/-- For positive residual energy `R` and signed solution-energy derivative `d`,
+the derivative-dependent normalized curvature term has numerator
+`z = S ^ 2 / (R * d)` over the denominator `(1 + (a * S / R) ^ 2) ^ (3 / 2)`. -/
+lemma derivativeCurvature_eq_profile {R S d a : ℝ} (hR : 0 < R) :
+    ((R * S) ^ 2 / d) / Real.rpow (R ^ 2 + a ^ 2 * S ^ 2) (3 / 2 : ℝ) =
+      (S ^ 2 / (R * d)) / Real.rpow (1 + (a * S / R) ^ 2) (3 / 2 : ℝ) := by
+  rw [curvatureDenominator_factor hR]
+  by_cases hd : d = 0
+  · rw [hd]
+    simp
+  · have hR3 : (R : ℝ) ^ 3 ≠ 0 := pow_ne_zero 3 hR.ne'
+    field_simp
+
+/-- If the scalar ratios `u` and `z` tend to zero, the derivative-dependent
+curvature profile tends to zero because its denominator tends to one. -/
+theorem derivativeCurvatureProfile_tendsto_zero {u z : ℕ → ℝ}
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ)))
+    (hz : Filter.Tendsto z Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (fun n ↦ z n / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_base :
+      Filter.Tendsto (fun n ↦ 1 + u n ^ 2) Filter.atTop (nhds (1 : ℝ)) := by
+    simpa [pow_two] using tendsto_const_nhds.add (hu.mul hu)
+  have h_den :
+      Filter.Tendsto (fun n ↦ Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+        Filter.atTop (nhds (1 : ℝ)) := by
+    simpa using h_base.rpow_const (Or.inl one_ne_zero)
+  change Filter.Tendsto (z / fun n ↦ Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+    Filter.atTop (nhds (0 : ℝ))
+  simpa only [zero_div] using hz.div h_den one_ne_zero
+
+/-- The leading scalar curvature profile tends to zero when its normalized
+ratio `u` tends to zero, since the numerator `u · (1 + u)` tends to zero. -/
+theorem leadingCurvatureProfile_tendsto_zero {u : ℕ → ℝ}
+    (hu : Filter.Tendsto u Filter.atTop (nhds (0 : ℝ))) :
+    Filter.Tendsto
+      (fun n ↦ u n * (1 + u n) / Real.rpow (1 + u n ^ 2) (3 / 2 : ℝ))
+      Filter.atTop (nhds (0 : ℝ)) := by
+  have h_one_add : Filter.Tendsto (fun n ↦ 1 + u n) Filter.atTop (nhds (1 : ℝ)) := by
+    simpa using tendsto_const_nhds.add hu
+  have h_num :
+      Filter.Tendsto (fun n ↦ u n * (1 + u n)) Filter.atTop (nhds (0 : ℝ)) := by
+    simpa using hu.mul h_one_add
+  exact derivativeCurvatureProfile_tendsto_zero hu h_num
 
 /-- The signed energy curvature at `α` is the negative of the sum of the
 leading and derivative-dependent normalized terms. -/

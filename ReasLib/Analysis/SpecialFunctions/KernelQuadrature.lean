@@ -1346,6 +1346,29 @@ theorem quadratureApproxNonpos_isBigO {l : Filter (ℕ × ℝ)} {p s : ℝ} {j :
     simpa using hx
   exact hEq'.trans_isBigO (hTail.add_add hStep)
 
+/-- If the kernel exponents satisfy `-1 < s` and `s + 1 < j * p`, the infinite-grid
+quadrature tends to the kernel integral as the mesh sequence tends to zero from above. -/
+lemma quadrature_tendsto {α : ℕ → ℝ} {p s : ℝ} {j : ℕ}
+    (hs : -1 < s) (hd : 0 < (j : ℝ) * p - s - 1)
+    (hα : Tendsto α atTop (𝓝[>] 0)) :
+    Tendsto (fun n ↦ KernelMoment.quadratureSeries p j s (α n)) atTop
+      (𝓝 (KernelMoment.integral p j s)) := by
+  let l : Filter (ℕ × ℝ) := Filter.map (fun n ↦ (0, α n)) atTop
+  have hh : Tendsto Prod.snd l (𝓝[>] 0) := by simpa [l, Filter.tendsto_map'_iff, Function.comp_def] using! hα
+  have ht : Tendsto (fun n ↦ KernelMoment.quadratureSeries p j s (α n) -
+      KernelMoment.integral p j s) atTop (𝓝 0) := by
+    by_cases hs0 : 0 < s
+    · have hb := (KernelMoment.quadratureSeriesGap_pos_isBigO hd hs0 hh).comp_tendsto
+        (tendsto_map : Tendsto (fun n ↦ (0, α n)) atTop l)
+      exact hb.trans_tendsto (tendsto_nhds_of_tendsto_nhdsWithin hα)
+    · have hb := (KernelMoment.quadratureSeriesGap_nonpos_isBigO hd hs (le_of_not_gt hs0) hh).comp_tendsto
+        (tendsto_map : Tendsto (fun n ↦ (0, α n)) atTop l)
+      have hpow := (tendsto_nhds_of_tendsto_nhdsWithin hα).rpow_const
+        (p := s + 1) (Or.inr (by linarith))
+      apply hb.trans_tendsto
+      simpa [Function.comp_def, Real.zero_rpow (by linarith : s + 1 ≠ 0)] using! hpow
+  simpa using ht.add_const (KernelMoment.integral p j s)
+
 /-- If `s = -1`, then the quadrature error
 `S_{p,j}^{-1}(n,h) + log h` is `O(1)` along any filter with `n → ∞`,
 `h → 0+`, and `n * h → ∞`. -/

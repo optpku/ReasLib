@@ -145,6 +145,58 @@ theorem factoredHessianStep_conjugate {n : Type*} [Fintype n] [DecidableEq n]
   simp only [Matrix.mul_assoc, ← Matrix.mul_assoc R.transpose R, hRTR,
     Matrix.one_mul]
 
+/-- For symmetric mutual inverses `S` and `T`, the factored Hessian update
+commutes with congruence by `S` when the displacement is transported by `T`
+and the gradient change by `S`. -/
+theorem factoredHessianStep_congr_symm {n : Type*} [Fintype n] [DecidableEq n]
+    (S T X : Matrix n n ℝ) (v w : n → ℝ)
+    (hST : S * T = 1) (hTS : T * S = 1)
+    (hS : S.transpose = S) (hT : T.transpose = T) :
+    factoredHessianStep (S * X * S) (T *ᵥ v) (S *ᵥ w) =
+      S * factoredHessianStep X v w * S := by
+  have hpair : (T *ᵥ v) ⬝ᵥ (S *ᵥ w) = v ⬝ᵥ w := by
+    rw [Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec, hT, hTS, Matrix.vecMul_one]
+  -- Transport each rank-one term through the two matrix actions.
+  have hwv :
+      Matrix.vecMulVec (S *ᵥ w) (T *ᵥ v) =
+        S * Matrix.vecMulVec w v * T := by
+    rw [Matrix.mul_vecMulVec, Matrix.vecMulVec_mul]
+    rw [← Matrix.vecMul_transpose T v, hT]
+  have hvw :
+      Matrix.vecMulVec (T *ᵥ v) (S *ᵥ w) =
+        T * Matrix.vecMulVec v w * S := by
+    rw [Matrix.mul_vecMulVec, Matrix.vecMulVec_mul]
+    rw [← Matrix.vecMul_transpose S w, hS]
+  have hww :
+      Matrix.vecMulVec (S *ᵥ w) (S *ᵥ w) =
+        S * Matrix.vecMulVec w w * S := by
+    rw [Matrix.mul_vecMulVec, Matrix.vecMulVec_mul]
+    rw [← Matrix.vecMul_transpose S w, hS]
+  -- Factor each transformed rank-one correction before cancelling S and T.
+  have hfactor (A : Matrix n n ℝ) :
+      1 - (v ⬝ᵥ w)⁻¹ • (S * A * T) =
+        S * (1 - (v ⬝ᵥ w)⁻¹ • A) * T := by
+    calc
+      1 - (v ⬝ᵥ w)⁻¹ • (S * A * T) =
+          S * T - (v ⬝ᵥ w)⁻¹ • (S * A * T) := by rw [hST]
+      _ = S * (1 - (v ⬝ᵥ w)⁻¹ • A) * T := by
+        simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul,
+          Matrix.smul_mul, Matrix.mul_one]
+  have hfactor' (A : Matrix n n ℝ) :
+      1 - (v ⬝ᵥ w)⁻¹ • (T * A * S) =
+        T * (1 - (v ⬝ᵥ w)⁻¹ • A) * S := by
+    calc
+      1 - (v ⬝ᵥ w)⁻¹ • (T * A * S) =
+          T * S - (v ⬝ᵥ w)⁻¹ • (T * A * S) := by rw [hTS]
+      _ = T * (1 - (v ⬝ᵥ w)⁻¹ • A) * S := by
+        simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul,
+          Matrix.smul_mul, Matrix.mul_one]
+  rw [factoredHessianStep_def, factoredHessianStep_def, hpair,
+    hwv, hvw, hww, hfactor, hfactor']
+  simp only [Matrix.mul_assoc, Matrix.mul_add, Matrix.mul_smul]
+  simp only [← Matrix.mul_assoc, hTS, hST, Matrix.one_mul]
+  rw [Matrix.add_mul, Matrix.smul_mul]
+
 /-- inversion commutes with orthogonal
 conjugation, including the canonical inverse at singular matrices. -/
 theorem conjugate_inv {n : Type*} [Fintype n] [DecidableEq n]

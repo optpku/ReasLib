@@ -1,0 +1,89 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "2fb8162ec84ed7c2880774ed965c3125de671fc71ea25d0e096ecafb6fc069d1",
+      "before_sha256": "de3193aa67f6e8591bc9cde4a1ffaa2f1c6f4c3e5f5bf21e2c463f87f6444768",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_15.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNormedAddCommGroupBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instNormedAddCommGroupBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.instNormedSpaceBV",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.instNormedSpaceBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.completeSpace",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Complete.lean",
+      "source_name": "VariationalRegularization.completeSpaceBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.instCompleteSpace",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Complete.lean",
+      "source_name": "VariationalRegularization.instCompleteSpaceBV"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.totalVariation",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Seminorm.lean",
+      "source_name": "VariationalRegularization.BV.totalVariation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.totalVariation_def",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Seminorm.lean",
+      "source_name": "VariationalRegularization.BV.totalVariation_def"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.totalVariation_toReal_add_le",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "source_name": "VariationalRegularization.BV.totalVariation_add_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.totalVariation_smul",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Seminorm.lean",
+      "source_name": "VariationalRegularization.BV.totalVariation_smul"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.tvSeminorm",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Seminorm.lean",
+      "source_name": "VariationalRegularization.BV.tvSeminorm"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "VariationalRegularization.BV.tvSeminorm_apply",
+      "owner_file": "ReasLib/Analysis/Distribution/BoundedVariation/Seminorm.lean",
+      "source_name": "VariationalRegularization.BV.tvSeminorm_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_15",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "2fb8162ec84ed7c2880774ed965c3125de671fc71ea25d0e096ecafb6fc069d1",
+  "source_digest_before": "de3193aa67f6e8591bc9cde4a1ffaa2f1c6f4c3e5f5bf21e2c463f87f6444768",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_15.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_15.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Complete.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Normed.lean",
+      "ReasLib/Analysis/Distribution/BoundedVariation/Seminorm.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

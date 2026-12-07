@@ -6,9 +6,11 @@ Authors: Yifan Bai, Wanli Ma, Zichen Wang
 
 module
 
+public import ReasLib.Analysis.InverseProblems.Tikhonov.DiscrepancyConstants
 public import ReasLib.Analysis.SpecialFunctions.KernelMoment
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Data.PNat.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # The discrepancy principle for Tikhonov regularization
@@ -32,36 +34,6 @@ public section
 noncomputable section
 
 namespace TikhonovDiscrepancy
-
-/-- The nonsaturated Tikhonov discrepancy-principle coefficient `C₁^discrep`,
-expressed using the kernel moment `I_{p,2}^{p - q}`. -/
-@[expose]
-def nonsaturatedConstant (b c p q : ℝ) : ℝ :=
-  (((2 * KernelMoment.integral p 2 p + KernelMoment.integral p 2 0) /
-      KernelMoment.integral p 2 (p - q)) *
-    (c ^ (q / p) / b)) ^ (p / (p + q))
-
-/-- The nonsaturated coefficient is the kernel-moment ratio times
-`c ^ (q / p) / b`, raised to the power `p / (p + q)`. -/
-theorem nonsaturatedConstant_def (b c p q : ℝ) :
-    nonsaturatedConstant b c p q =
-      (((2 * KernelMoment.integral p 2 p + KernelMoment.integral p 2 0) /
-          KernelMoment.integral p 2 (p - q)) *
-        (c ^ (q / p) / b)) ^ (p / (p + q)) := rfl
-
-/-- The saturated Tikhonov discrepancy-principle coefficient `C₂^discrep`,
-parameterized by the squared source norm `‖f_true‖_{K*}^2`. -/
-@[expose]
-def saturatedConstant (c p normKStarSq : ℝ) : ℝ :=
-  ((c ^ (1 / p) * (2 * KernelMoment.integral p 2 p + KernelMoment.integral p 2 0)) /
-    normKStarSq) ^ (p / (2 * p + 1))
-
-/-- The saturated coefficient is the kernel-moment sum scaled by `c ^ (1 / p)`
-and divided by the squared source norm, then raised to the power `p / (2 * p + 1)`. -/
-theorem saturatedConstant_def (c p normKStarSq : ℝ) :
-    saturatedConstant c p normKStarSq =
-      ((c ^ (1 / p) * (2 * KernelMoment.integral p 2 p + KernelMoment.integral p 2 0)) /
-        normKStarSq) ^ (p / (2 * p + 1)) := rfl
 
 universe u v
 
@@ -111,6 +83,26 @@ theorem isTikhonovDiscrepancyParameterFamily_iff
         IsTikhonovDiscrepancyParameter K d Rtikh σ n (alphaDiscrep n) := by
   -- The family owner is definitionally pointwise.
   rfl
+
+/-- At a positive data size, a Tikhonov discrepancy parameter family gives a
+nonnegative parameter that solves the normalized squared residual equation. -/
+theorem IsTikhonovDiscrepancyParameterFamily.spec
+    {K : ℕ → H →L[ℝ] F} {d : ℕ → F} {Rtikh : ℕ → ℝ → F →L[ℝ] H}
+    {σ : ℝ} {α : ℕ → ℝ}
+    (h : IsTikhonovDiscrepancyParameterFamily K d Rtikh σ α) (n : ℕ+) :
+    0 ≤ α n ∧ IsTikhonovDiscrepancyParameter K d Rtikh σ n (α n) :=
+  (isTikhonovDiscrepancyParameterFamily_iff K d Rtikh σ α).mp h n
+
+/-- A discrepancy parameter family specified at each positive sample size
+is eventually nonnegative along the natural numbers. -/
+lemma discrepancyParameterFamily_eventually_nonneg
+    {K : ℕ → H →L[ℝ] F} {d : ℕ → F} {Rtikh : ℕ → ℝ → F →L[ℝ] H}
+    {σ : ℝ} {alphaDiscrep : ℕ → ℝ}
+    (h_alphaDiscrep : IsTikhonovDiscrepancyParameterFamily K d Rtikh σ alphaDiscrep) :
+    ∀ᶠ n : ℕ in Filter.atTop, 0 ≤ alphaDiscrep n := by
+  filter_upwards [Filter.Ici_mem_atTop 1] with n hn
+  exact ((isTikhonovDiscrepancyParameterFamily_iff K d Rtikh σ alphaDiscrep).mp
+    h_alphaDiscrep ⟨n, lt_of_lt_of_le Nat.zero_lt_one hn⟩).1
 
 end DiscrepancyEquation
 

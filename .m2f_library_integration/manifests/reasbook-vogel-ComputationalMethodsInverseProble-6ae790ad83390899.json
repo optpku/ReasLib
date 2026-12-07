@@ -1,0 +1,84 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "97f63f1b6d864e20672a1bcd101273a3e239d2b7e1a24a5830d7aca57142cca0",
+      "before_sha256": "0f3138e40624c50b4c7457de32cc36c6cf854526f8d14de19199c244cc44049d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_22.lean"
+    },
+    {
+      "after_sha256": "9e5384e5876b559c5fe91c108f4df31f71e568e3a55345f228843f171a769e18",
+      "before_sha256": "1ecf5402b777a7f69c95499b92db7fc934d9e59dcd5131aa35d443746583f84c",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/AdjointRange.lean"
+    },
+    {
+      "after_sha256": "82c382ea17aa30b1d1a31f4e4034cc0e30b18bd395b1da46f7595027f526e490",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/EstimationComparison.lean"
+    },
+    {
+      "after_sha256": "19ee38f21d7a5b5f213ed11f3bc0730a4434bf0c72787bd656ade301aa7fdb6c",
+      "before_sha256": "8f61e10a9f709e26b3a903bd946623add8b9a2c6c37d7ca99b03106ef7dac61c",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/Tikhonov/EstimationRates.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovEstimation.orderOptimalWith_of_pos_and_isEquivalent"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovEstimation.PowerRisk.parameter_nonsaturated",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk/Rates.lean",
+      "source_name": "TikhonovEstimation.optimalFamily_nonsaturated_isEquivalent_scaledRate"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.optimalParameter_nonsaturated_isOrderOptimalWith",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EstimationRates.lean",
+      "source_name": "TikhonovEstimation.optimalFamily_nonsaturated_isOrderOptimalWith"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.optimalParameter_saturated_isOrderOptimalWith",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/EstimationRates.lean",
+      "source_name": "Remark 7.22 saturated Tikhonov parameter rate"
+    },
+    {
+      "action": "promote",
+      "final_name": "ContinuousLinearMap.SingularSystem.mem_adjointComp_range_of_sourceSeries_summable",
+      "owner_file": "ReasLib/Analysis/InverseProblems/AdjointRange.lean",
+      "source_name": "Remark 7.22 normal-operator source-range implication"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovEstimation.compareOptimalParameterRates",
+      "owner_file": "ReasLib/Analysis/InverseProblems/EstimationComparison.lean",
+      "source_name": "vogel | Chap07.Remark_7_22 | ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_22"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_22",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "97f63f1b6d864e20672a1bcd101273a3e239d2b7e1a24a5830d7aca57142cca0",
+  "source_digest_before": "0f3138e40624c50b4c7457de32cc36c6cf854526f8d14de19199c244cc44049d",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_22.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_22.lean",
+      "ReasLib/Analysis/InverseProblems/AdjointRange.lean",
+      "ReasLib/Analysis/InverseProblems/EstimationComparison.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/EstimationRates.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/PowerRisk/Rates.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

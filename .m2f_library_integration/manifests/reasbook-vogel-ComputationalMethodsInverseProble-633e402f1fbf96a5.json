@@ -1,0 +1,75 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "b1bb8e22d3bce5abe9c5efe0a591040437c769208ac4f3a703d2f46a02974a80",
+      "before_sha256": "7c7cc60061c125ee1d6601c4e0f0f0683946ad8dcf1e19a9d4e6d766708d224e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap05/Definition_5_7/Fourier2D.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.dft2D",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.dft2D"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.dft2D_def",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.dft2D_def"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "Matrix.dft2DKernel_mul_eq_exp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.dft2D_apply_exp",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.dft2D_apply_exp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.invDFT2D",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.invDFT2D"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.invDFT2D_def",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.invDFT2D_def"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "Matrix.invDFT2DKernel_mul_eq_exp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.invDFT2D_apply_exp",
+      "owner_file": "ReasLib/Analysis/Fourier/Matrix.lean",
+      "source_name": "Matrix.invDFT2D_apply_exp"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap05.Definition_5_7.Fourier2D",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "b1bb8e22d3bce5abe9c5efe0a591040437c769208ac4f3a703d2f46a02974a80",
+  "source_digest_before": "7c7cc60061c125ee1d6601c4e0f0f0683946ad8dcf1e19a9d4e6d766708d224e",
+  "source_target": "Incoming/ReasBook/vogel/Chap05/Definition_5_7/Fourier2D.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap05/Definition_5_7/Fourier2D.lean",
+      "ReasLib/Analysis/Fourier/Matrix.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

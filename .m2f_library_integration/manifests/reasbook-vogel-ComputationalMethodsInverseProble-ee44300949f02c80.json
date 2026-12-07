@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "fb4942c62d3281c306f0b94ec8914772b6772afa8142fef20cb1ca4fae7a00d4",
+      "before_sha256": "aaa36191ff936ceb5b755e2800a328ba819970f78b8920a2d7a1e203d1b232a6",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Remark_1_1.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.operator_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm.lean",
+      "source_name": "Fredholm1D.operator_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.gaussianKernel_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm.lean",
+      "source_name": "Fredholm1D.gaussianKernel_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Fredholm1D.midpointMatrix_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Fredholm.lean",
+      "source_name": "Fredholm1D.midpointMatrix_apply"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Remark_1_1",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "fb4942c62d3281c306f0b94ec8914772b6772afa8142fef20cb1ca4fae7a00d4",
+  "source_digest_before": "aaa36191ff936ceb5b755e2800a328ba819970f78b8920a2d7a1e203d1b232a6",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Remark_1_1.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Remark_1_1.lean",
+      "ReasLib/Analysis/InverseProblems/Fredholm.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

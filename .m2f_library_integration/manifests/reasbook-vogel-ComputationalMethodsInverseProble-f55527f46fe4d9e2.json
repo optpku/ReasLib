@@ -1,0 +1,63 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "2c08bdeb9853583f230e26db217a1d1824a531c596a80ffa21cf4f23f3b38209",
+      "before_sha256": "a9417181858118db09d486fa1cdc09712c91976b53cb6418a8d0a768086a25aa",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Exercise_1_5.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "SpectralFilter.one_div_le_one_div_sqrt_of_le_sq"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "SpectralFilter.tikhonovAtSquare_div_eq_ratio",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "source_name": "SpectralFilter.tikhonovAtSquare_div_eq_ratio"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "SpectralFilter.tikhonovRatio_le_one_div_sqrt"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "SpectralFilter.tsvdInverseBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "source_name": "SpectralFilter.tsvdInverseBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "SpectralFilter.tikhonovInverseBound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "source_name": "SpectralFilter.tikhonovInverseBound"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "SpectralFilter.inverseBound_of_eq_tsvd_or_tikhonov",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "source_name": "SpectralFilter.inverseBound_of_eq_tsvd_or_tikhonov"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_5",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "2c08bdeb9853583f230e26db217a1d1824a531c596a80ffa21cf4f23f3b38209",
+  "source_digest_before": "a9417181858118db09d486fa1cdc09712c91976b53cb6418a8d0a768086a25aa",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Exercise_1_5.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Exercise_1_5.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralFilter.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

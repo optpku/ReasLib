@@ -1,0 +1,111 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "614bfed05a57d882926e7b18e364570b9ab6dda62a2dd0ebc3a8b694a98aea37",
+      "before_sha256": "4f5821f651f9e01954450fb1175dabf4081fe91c560c73c91af6d035e07986a6",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_28/CriticalProfile.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfileExponent_pos_local"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfileUpper_pos_local"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfileUpper_lt_one_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovDiscrepancy.criticalProfile",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean",
+      "source_name": "TikhonovDiscrepancy.criticalProfileLocal"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovDiscrepancy.criticalProfile_def",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean",
+      "source_name": "TikhonovDiscrepancy.criticalProfileLocal_def"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfile_eq_scaled_negMulLog_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovDiscrepancy.criticalProfile_scale_exact",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean",
+      "source_name": "TikhonovDiscrepancy.criticalProfile_scale_exact_local"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfileUpper_rpow_eq_local"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfileUpper_value_local"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfileUpper_value_pos_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovDiscrepancy.criticalProfile_strictMonoOn_smallBranch",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean",
+      "source_name": "TikhonovDiscrepancy.criticalProfile_strictMonoOn_smallBranch_local"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "TikhonovDiscrepancy.criticalProfile_div_self_tendsto_zero_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovDiscrepancy.criticalProfile_lt_self_eventually_small",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean",
+      "source_name": "TikhonovDiscrepancy.criticalProfile_lt_self_eventually_small_local"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "TikhonovDiscrepancy.criticalProfileUpper_value_pos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean",
+      "source_name": "TikhonovDiscrepancy.criticalProfileUpper_value_pos_local_export"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_28.CriticalProfile",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "614bfed05a57d882926e7b18e364570b9ab6dda62a2dd0ebc3a8b694a98aea37",
+  "source_digest_before": "4f5821f651f9e01954450fb1175dabf4081fe91c560c73c91af6d035e07986a6",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_28/CriticalProfile.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_28/CriticalProfile.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyBenchmark.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

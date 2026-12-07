@@ -1,0 +1,52 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "703c06dd130f2292a450fd80a48c1f76241c58b408f7e024a92ef5bf91357600",
+      "before_sha256": "3d2025999a28c3324d3f0062f6effcaec5a7f72b0c1c0f1d74186347cd07f14e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_18.lean"
+    },
+    {
+      "after_sha256": "68844c80325c77389583ff0752bf0086fb2eee8b12c62ba3a9a64719c1df2000",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveOptimality.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "TsvdEstimation.predictiveRisk_minimizer_interior_eventually",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean",
+      "source_name": "TsvdEstimation.predictiveOptimalFamily_eventuallyAvoidsBoundary"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveOptimalFamily_eventually_optimalIndexWindow",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveOptimality.lean",
+      "source_name": "TsvdEstimation.predictiveOptimalFamily_eq_optimalIndex_eventually"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdEstimation.predictiveOptimalFamily_eventually_within_one",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/PredictiveOptimality.lean",
+      "source_name": "TsvdEstimation.predictiveOptimalFamily_eq_estimationOptimalFamily_eventually"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_18",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "703c06dd130f2292a450fd80a48c1f76241c58b408f7e024a92ef5bf91357600",
+  "source_digest_before": "3d2025999a28c3324d3f0062f6effcaec5a7f72b0c1c0f1d74186347cd07f14e",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_18.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_18.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/PredictiveOptimality.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/PredictiveRisk.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

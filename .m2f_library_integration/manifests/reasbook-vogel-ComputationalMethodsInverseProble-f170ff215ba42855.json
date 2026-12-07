@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "5986e9546d06ff8338d7dff1eff710f2939b569f3046c941f016113a99b8bf38",
+      "before_sha256": "58819e1b52b3d5392f69a48a771e502e522a4eee9a33fad3e3fbe2ce51fe0606",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Assumption_A2/StronglyPositive.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsStronglyPositive",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/Positive.lean",
+      "source_name": "ContinuousLinearMap.IsStronglyPositive"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.isStronglyPositive_iff",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/Positive.lean",
+      "source_name": "ContinuousLinearMap.isStronglyPositive_iff"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.IsStronglyPositive.exists_inner_lowerBound",
+      "owner_file": "ReasLib/Analysis/InnerProductSpace/Positive.lean",
+      "source_name": "ContinuousLinearMap.IsStronglyPositive.exists_inner_lowerBound"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Assumption_A2.StronglyPositive",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "5986e9546d06ff8338d7dff1eff710f2939b569f3046c941f016113a99b8bf38",
+  "source_digest_before": "58819e1b52b3d5392f69a48a771e502e522a4eee9a33fad3e3fbe2ce51fe0606",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Assumption_A2/StronglyPositive.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Assumption_A2/StronglyPositive.lean",
+      "ReasLib/Analysis/InnerProductSpace/Positive.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

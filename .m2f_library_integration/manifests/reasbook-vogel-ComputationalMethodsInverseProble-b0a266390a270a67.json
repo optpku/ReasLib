@@ -1,0 +1,70 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "8d107bced511592dbbff2707ab3ab2b6d4ad94923d6b3105a218141a0e2ab429",
+      "before_sha256": "f4a42ac653293db0a018d49b2413729db50ea7e09f41a2af9fb51aa7aa2a6549",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Prop_4_35.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.MinimumVarianceLinear.crossCorrelationMatrix_linearEstimator_right",
+      "owner_file": "ReasLib/Probability/Moments/SecondMomentMatrix.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.crossCorrelationMatrix_linearEstimator_right"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.MinimumVarianceLinear.secondMomentMatrix_linearEstimator",
+      "owner_file": "ReasLib/Probability/Moments/SecondMomentMatrix.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.secondMomentMatrix_linearEstimator"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.secondMomentMatrix_sub",
+      "owner_file": "ReasLib/Probability/Moments/SecondMomentMatrix.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.secondMomentMatrix_sub"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.MinimumVarianceLinear.coefficientObjective_eq_trace_quadratic",
+      "owner_file": "ReasLib/Probability/LinearLeastSquares.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.coefficientObjective_eq_trace_quadratic"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.MinimumVarianceLinear.coefficientObjective_eq_add_of_normalEquation",
+      "owner_file": "ReasLib/Probability/LinearLeastSquares.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.quadraticTrace_completion_of_normalEquation"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.MinimumVarianceLinear.isOptimalCoefficient_crossCorrelationFormula",
+      "owner_file": "ReasLib/Probability/LinearLeastSquares.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.isOptimalCoefficient_crossCorrelationFormula"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.MinimumVarianceLinear.isEstimator_crossCorrelation_mul_inv",
+      "owner_file": "ReasLib/Probability/LinearLeastSquares.lean",
+      "source_name": "ProbabilityTheory.MinimumVarianceLinear.isEstimator_crossCorrelationFormula"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Prop_4_35",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "8d107bced511592dbbff2707ab3ab2b6d4ad94923d6b3105a218141a0e2ab429",
+  "source_digest_before": "f4a42ac653293db0a018d49b2413729db50ea7e09f41a2af9fb51aa7aa2a6549",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Prop_4_35.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Prop_4_35.lean",
+      "ReasLib/Probability/LinearLeastSquares.lean",
+      "ReasLib/Probability/Moments/SecondMomentMatrix.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

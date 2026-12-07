@@ -1,0 +1,58 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "10d14696acbdd0afb99a0cbfb89d74f6c6667caa05bff898c59e751950246930",
+      "before_sha256": "56fb633125b4c799b1796027341d00c6f5350d92ed9511161171f847c6ac6758",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Remark_7_11/WeightedSeries.lean"
+    },
+    {
+      "after_sha256": "bcd0d435996624b2ecb7673d8625048512570210dd7ac2291c5c4c1674dc7095",
+      "before_sha256": "cfd505c7b9dbe49bac48febeeec434931a6642bb7cd1ac6ed6d3410a3136a5f2",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/SourceCondition.lean"
+    },
+    {
+      "after_sha256": "6d39aee9219f0a78f318334efdee0143ba07ac4c8e0f65f0e6f772d96f9b9d7e",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/WeightedSourceSeries.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.weightedSourceSeries",
+      "owner_file": "ReasLib/Analysis/InverseProblems/WeightedSourceSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.weightedSourceSeries"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.weightedSourceSeries_apply",
+      "owner_file": "ReasLib/Analysis/InverseProblems/WeightedSourceSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.weightedSourceSeries_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ContinuousLinearMap.SingularSystem.weightedSourceSeriesSummable_iff_decayThreshold",
+      "owner_file": "ReasLib/Analysis/InverseProblems/WeightedSourceSeries.lean",
+      "source_name": "ContinuousLinearMap.SingularSystem.weightedSourceSeriesSummable_iff_decayThreshold"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Remark_7_11.WeightedSeries",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "10d14696acbdd0afb99a0cbfb89d74f6c6667caa05bff898c59e751950246930",
+  "source_digest_before": "56fb633125b4c799b1796027341d00c6f5350d92ed9511161171f847c6ac6758",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Remark_7_11/WeightedSeries.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Remark_7_11/WeightedSeries.lean",
+      "ReasLib/Analysis/InverseProblems/SourceCondition.lean",
+      "ReasLib/Analysis/InverseProblems/WeightedSourceSeries.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

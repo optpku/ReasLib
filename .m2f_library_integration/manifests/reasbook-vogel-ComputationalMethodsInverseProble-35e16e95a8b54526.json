@@ -1,0 +1,141 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "20e1d43ef767cd7e74170ed095444e6a2c5c98d9bc0fdfc0a04f8e581cff894b",
+      "before_sha256": "6dfe08a1cbb469c384f790d1a4bea3c53b82b72337e50bb307cb35e53157786d",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_27/Asymptotics.lean"
+    },
+    {
+      "after_sha256": "036d6679527e6db81c1c0f38efc4a71f7dbccce51cd0466709cfad01b8d18384",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.bias",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.bias"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.noise",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.noise"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.HasBalance",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.HasBalance"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.summable_bias",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.summable_bias"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.noise_term_bound",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.noise_term_bound"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.summable_noise",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.summable_noise"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.balance_tendsto_zero",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.balance_tendsto_zero"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.bias_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.bias_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.noise_eq",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.noise_eq"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.noiseConstant",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.noiseConstant"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.noiseConstant_pos",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.noiseConstant_pos"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.noise_normalized_tendsto",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.noise_normalized_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.divided_noise_tendsto",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.divided_noise_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.divided_balance",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.divided_balance"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.nonsaturated",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.nonsaturated"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.critical",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.critical"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.source",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.source"
+    },
+    {
+      "action": "promote",
+      "final_name": "TikhonovDiscrepancy.SequenceModel.saturated",
+      "owner_file": "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean",
+      "source_name": "TikhonovDiscrepancy.SequenceModel.saturated"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_27.Asymptotics",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "20e1d43ef767cd7e74170ed095444e6a2c5c98d9bc0fdfc0a04f8e581cff894b",
+  "source_digest_before": "6dfe08a1cbb469c384f790d1a4bea3c53b82b72337e50bb307cb35e53157786d",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_27/Asymptotics.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_27/Asymptotics.lean",
+      "ReasLib/Analysis/InverseProblems/Tikhonov/DiscrepancyAsymptotics.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

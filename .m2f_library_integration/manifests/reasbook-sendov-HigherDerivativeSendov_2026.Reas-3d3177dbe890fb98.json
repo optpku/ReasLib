@@ -1,0 +1,84 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "416e797e594b6a89d80bae5591baebfe8fbd77a0d613779e393f5a67373e2f02",
+      "before_sha256": "edf5b3e5def266a1c517daf8b9f64ce0b1dc669ef21be05fa218b0b80c8c5233",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Sendov.lean"
+    },
+    {
+      "after_sha256": "2edc4cb2e9814f86520eb52eee85de0b5311d063747e97f658656f29286c68fa",
+      "before_sha256": "b3b0aa83c4e8732280f992d22d682cd8264dc23f85253b46898353cae541f269",
+      "operation": "edit",
+      "path": "ReasLib/Algebra/Polynomial/DerivativeRoots.lean"
+    },
+    {
+      "after_sha256": "321fb01d61850473134a2608c5edaf99a6056e1aadbb9b98625b5371a4c47dd9",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean"
+    },
+    {
+      "after_sha256": "3247bf895d09f2f2e48df66e882d2df02a2ca5e8eb591a0446e235ac345e7412",
+      "before_sha256": "b3254fdf06d8f41dfc77a77e00c75580f22fad94f2394395896961b2c1e114e6",
+      "operation": "edit",
+      "path": "ReasLib/Topology/MetricSpace/Excess.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Metric.excess_le_of_witness",
+      "owner_file": "ReasLib/Topology/MetricSpace/Excess.lean",
+      "source_name": "excess_le_of_witness"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.natDegree_iterate_derivative_eq",
+      "owner_file": "ReasLib/Algebra/Polynomial/DerivativeRoots.lean",
+      "source_name": "Polynomial.iterate_natDegree"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.iterate_roots_in_disk",
+      "owner_file": "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean",
+      "source_name": "Polynomial.iterate_roots_in_disk"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.existsRootNearIterateDerivative",
+      "owner_file": "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean",
+      "source_name": "Polynomial.existsRootNearIterateDerivative"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.rootExcess_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean",
+      "source_name": "Polynomial.rootExcess_le"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Polynomial.sendov",
+      "owner_file": "ReasLib/Analysis/Polynomial/Sendov.lean",
+      "source_name": "Sendov.Classical.sendov"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.Sendov",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "416e797e594b6a89d80bae5591baebfe8fbd77a0d613779e393f5a67373e2f02",
+  "source_digest_before": "edf5b3e5def266a1c517daf8b9f64ce0b1dc669ef21be05fa218b0b80c8c5233",
+  "source_target": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Sendov.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/Sendov.lean",
+      "ReasLib/Algebra/Polynomial/DerivativeRoots.lean",
+      "ReasLib/Analysis/Polynomial/HigherDerivativeSendov.lean",
+      "ReasLib/Analysis/Polynomial/Sendov.lean",
+      "ReasLib/Topology/MetricSpace/Excess.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

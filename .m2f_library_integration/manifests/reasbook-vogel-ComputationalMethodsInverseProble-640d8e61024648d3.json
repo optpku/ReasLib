@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "0fe0ff76a32282936e50a630bfb552e04435a2b427d0029d54b99d7c4da18576",
+      "before_sha256": "b5efe791bc1d7b7ab99706d1c2e4e06b010d07d9d41bd1c69c9e1c1f69f49582",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap08/Theorem_8_7.lean"
+    },
+    {
+      "after_sha256": "cea6a01a37f24768e78afdd44b48fa675ee1f08f83c7023038724f52c434c105",
+      "before_sha256": "0023c577cd6dc814851bdfd3b81c746f302421c11a5bc8f279f68fad6fc98a13",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Convex/Conjugate/Optimizer.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "keep_source",
+      "final_name": "VariationalRegularization.eventually_toReal_conjugateRepresentation",
+      "owner_file": "Incoming/ReasBook/vogel/Chap08/Theorem_8_7.lean",
+      "source_name": "VariationalRegularization.eventually_toReal_conjugateRepresentation"
+    },
+    {
+      "action": "promote",
+      "final_name": "ConvexAnalysis.eventually_hasGradientAt_conjugateFunctionalToReal_of_localOptimizer",
+      "owner_file": "ReasLib/Analysis/Convex/Conjugate/Optimizer.lean",
+      "source_name": "VariationalRegularization.hasGradientAt_conjugateFunctionalToReal_of_gradient_localInverse"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap08.Theorem_8_7",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "0fe0ff76a32282936e50a630bfb552e04435a2b427d0029d54b99d7c4da18576",
+  "source_digest_before": "b5efe791bc1d7b7ab99706d1c2e4e06b010d07d9d41bd1c69c9e1c1f69f49582",
+  "source_target": "Incoming/ReasBook/vogel/Chap08/Theorem_8_7.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap08/Theorem_8_7.lean",
+      "ReasLib/Analysis/Convex/Conjugate/Optimizer.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

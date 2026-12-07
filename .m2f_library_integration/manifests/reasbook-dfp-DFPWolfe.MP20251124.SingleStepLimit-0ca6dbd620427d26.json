@@ -1,0 +1,150 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "48d5370ae72eb954dd6fef6b3baae4325bae2a53311f746bbf682ad7ce88e048",
+      "before_sha256": "97e2f64ec23a9ec3c324b6589deafc1f393152a7ddcf11cb8990609db32b3b16",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/dfp/DFPWolfe/MP20251124/SingleStepLimit.lean"
+    },
+    {
+      "after_sha256": "6c19dfa54e22949ebd0709fce76483e7e0885a52c10d8d7cb7dba69b4a67063d",
+      "before_sha256": "7f2859fd3eaeb61710e5ce00bc2b802320eb0730ad0e817167272a7789a1a571",
+      "operation": "edit",
+      "path": "ReasLib/Optimization/DFP/InverseUpdate/FactoredHessian.lean"
+    },
+    {
+      "after_sha256": "d5bf90a6bb36350dbe85b36b71d8b1847a5ebdc53a816639153eb7d0225172cc",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.StageFeasibility.stateMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/StageFeasibility.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stateMatrix"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.Normalized.AngularScale.rawMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/AngularScale.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.rawMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.rawMatrix_eq_congruence",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.rawMatrix_eq_congruence"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.Normalized.AngularScale.coordinates_rawMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/AngularScale.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.coordinates_rawMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.linearStageSigma_zero",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stageSigma_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.linearStage_joint_analyticAt",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stage_joint_analyticAt"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.linearStage_tendsto",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stage_tendsto"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.linearCotFactor_tendsto",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.cotFactor_tendsto"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.linearStageSigma_tendsto",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stageSigma_tendsto"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.linearStageMatrix_eq_stateMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stageMatrix_eq_stateMatrix"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "DFP.Polar.StageFeasibility.continuous_stateMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/StageFeasibility.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.continuous_stateMatrix"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.scaledRawUpdate_eq_linearStageMatrix",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.scaledRawUpdate_eq_stageMatrix"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.limitMatrix_det",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.limitMatrix_det"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.limitMatrix_quadratic",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.limitMatrix_quadratic"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.limitMatrix_posDef",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.limitMatrix_posDef"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.singleStepLimitCoordinates",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.singleStepLimit"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "DFP.Polar.Normalized.stateMatrix_entries",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.stateMatrix_entries"
+    },
+    {
+      "action": "promote",
+      "final_name": "DFP.Polar.Normalized.singleStepLimit",
+      "owner_file": "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "source_name": "DFPWolfe.MP20251124.SingleStepLimit.singleStepLimitMatrix"
+    }
+  ],
+  "item_key": "reasbook:dfp:DFPWolfe.MP20251124.SingleStepLimit",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "48d5370ae72eb954dd6fef6b3baae4325bae2a53311f746bbf682ad7ce88e048",
+  "source_digest_before": "97e2f64ec23a9ec3c324b6589deafc1f393152a7ddcf11cb8990609db32b3b16",
+  "source_target": "Incoming/ReasBook/dfp/DFPWolfe/MP20251124/SingleStepLimit.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/dfp/DFPWolfe/MP20251124/SingleStepLimit.lean",
+      "ReasLib/Optimization/DFP/InverseUpdate/FactoredHessian.lean",
+      "ReasLib/Optimization/DFP/Polar/Normalized/AngularScale.lean",
+      "ReasLib/Optimization/DFP/Polar/Normalized/SingleStep.lean",
+      "ReasLib/Optimization/DFP/Polar/StageFeasibility.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "d4dc8b3a0505ba719dd58ce43b5460e3af44cd9f6fba17b7913d83513c487ed1",
+      "before_sha256": "468548e406d6757110c4748358a18d21cf9446d55b09baa30083de8fccde5dcf",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap01/Exercise_1_5/Filters.lean"
+    },
+    {
+      "after_sha256": "97bb2f9263de2a66c212902903bafdd08b51001163530de054da070c4f44ed83",
+      "before_sha256": "f525ec5860e23ab0a9ff33fb786bea75c9497a399bbdea9628e8a74041aacd14",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralFilter.lean"
+    },
+    {
+      "after_sha256": "8e11e2057e664e8af443302257862d96e3a7c713f40c87fef2b71628aa1b2476",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/InverseProblems/SpectralFilter/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "SpectralFilter.tsvd",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter/Basic.lean",
+      "source_name": "SpectralFilter.tsvd"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "SpectralFilter.tikhonov",
+      "owner_file": "ReasLib/Analysis/InverseProblems/SpectralFilter/Basic.lean",
+      "source_name": "SpectralFilter.tikhonov"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap01.Exercise_1_5.Filters",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "d4dc8b3a0505ba719dd58ce43b5460e3af44cd9f6fba17b7913d83513c487ed1",
+  "source_digest_before": "468548e406d6757110c4748358a18d21cf9446d55b09baa30083de8fccde5dcf",
+  "source_target": "Incoming/ReasBook/vogel/Chap01/Exercise_1_5/Filters.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap01/Exercise_1_5/Filters.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralFilter.lean",
+      "ReasLib/Analysis/InverseProblems/SpectralFilter/Basic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

@@ -1,14 +1,16 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
 
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import ReasLib.MeasureTheory.Function.LpSeminorm
+import Mathlib.Tactic.Linarith
 
 /-!
 # Inner products and norms of square-integrable functions
@@ -168,6 +170,76 @@ theorem lpNorm_two_eq_sqrt_inner_memLpSubmodule (f : mem_lp_submodule 2 μ) :
     inner_memLp_two_eq_integral_mul, pow_two]
 
 end
+
+
+/-- A square-integrable function into a real inner product space cannot have the
+same strictly positive integrated squared coordinate along every vector of an
+infinite orthonormal sequence. Finite Bessel bounds constrain the partial sums
+of these coordinates by the integral of the squared norm. -/
+theorem MemLp.false_of_constant_pos_orthonormal_secondMoment
+    {Ω F : Type*} [MeasurableSpace Ω] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {μ : Measure Ω} {f : Ω → F} (hf : MemLp f 2 μ)
+    {v : ℕ → F} (hv : Orthonormal ℝ v) {c : ℝ} (hc : 0 < c)
+    (hmoment : ∀ i, ∫ ω, (inner ℝ (v i) (f ω)) ^ 2 ∂μ = c) : False := by
+  let coeff : ℕ → Ω → ℝ := fun i ω ↦ inner ℝ (v i) (f ω)
+  have hCoeffInt (i : ℕ) :
+      MeasureTheory.Integrable (fun ω ↦ ‖coeff i ω‖ ^ 2) μ := by
+    have hCoeffLp : MeasureTheory.MemLp (coeff i) 2 μ := by
+      simpa [coeff] using
+        (MeasureTheory.MemLp.const_inner (v i) hf)
+    simpa using MeasureTheory.MemLp.integrable_norm_pow (p := 2) hCoeffLp (by decide)
+  have hfSqInt :
+      MeasureTheory.Integrable (fun ω ↦ ‖f ω‖ ^ 2) μ := by
+    simpa using MeasureTheory.MemLp.integrable_norm_pow (p := 2) hf (by decide)
+  have hCoeffIntegral (i : ℕ) :
+      ∫ ω, ‖coeff i ω‖ ^ 2 ∂μ = c := by
+    calc
+      ∫ ω, ‖coeff i ω‖ ^ 2 ∂μ = ∫ ω, (coeff i ω) ^ 2 ∂μ := by
+          refine MeasureTheory.integral_congr_ae ?_
+          filter_upwards with ω
+          rw [Real.norm_eq_abs, sq_abs]
+      _ = c := hmoment i
+  have hpartial (N : ℕ) :
+      (N : ℝ) * c ≤ ∫ ω, ‖f ω‖ ^ 2 ∂μ := by
+    have hsumInt :
+        ∫ ω, Finset.sum (Finset.range N) (fun i ↦ ‖coeff i ω‖ ^ 2) ∂μ = (N : ℝ) * c := by
+      calc
+        ∫ ω, Finset.sum (Finset.range N) (fun i ↦ ‖coeff i ω‖ ^ 2) ∂μ
+            =
+          Finset.sum (Finset.range N) (fun i ↦ ∫ ω, ‖coeff i ω‖ ^ 2 ∂μ) := by
+                simpa using
+                  (MeasureTheory.integral_finsetSum
+                    (s := Finset.range N)
+                    (f := fun i ω ↦ ‖coeff i ω‖ ^ 2)
+                    (fun i hi ↦ hCoeffInt i))
+        _ = Finset.sum (Finset.range N) (fun _ ↦ c) := by
+              refine Finset.sum_congr rfl ?_
+              intro i hi
+              exact hCoeffIntegral i
+        _ = (N : ℝ) * c := by
+              simp
+    have hsumIntegrable :
+        MeasureTheory.Integrable
+          (fun ω ↦ Finset.sum (Finset.range N) (fun i ↦ ‖coeff i ω‖ ^ 2)) μ := by
+      exact MeasureTheory.integrable_finsetSum (Finset.range N) fun i hi ↦ hCoeffInt i
+    have hmono :
+        (fun ω ↦ Finset.sum (Finset.range N) (fun i ↦ ‖coeff i ω‖ ^ 2)) ≤ᵐ[μ]
+          fun ω ↦ ‖f ω‖ ^ 2 := by
+      exact Filter.Eventually.of_forall fun ω ↦ by
+        simpa [coeff] using (hv.sum_inner_products_le (s := Finset.range N) (x := f ω))
+    calc
+      (N : ℝ) * c =
+          ∫ ω, Finset.sum (Finset.range N) (fun i ↦ ‖coeff i ω‖ ^ 2) ∂μ := by
+            symm
+            exact hsumInt
+      _ ≤ ∫ ω, ‖f ω‖ ^ 2 ∂μ :=
+            MeasureTheory.integral_mono_ae hsumIntegrable hfSqInt hmono
+  obtain ⟨N, hN⟩ := exists_nat_gt ((∫ ω, ‖f ω‖ ^ 2 ∂μ) / c)
+  have hstrict : ∫ ω, ‖f ω‖ ^ 2 ∂μ < (N : ℝ) * c := by
+    have hmul := (div_lt_iff₀ hc).mp hN
+    simpa [mul_comm] using hmul
+  have hle := hpartial N
+  linarith
 
 end MeasureTheory
 

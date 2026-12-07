@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 the contributors to this file and Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, Terence Tao, sendov
+ReasBook module-path adaptation: Chengliang Tan.
 -/
 
 module
@@ -187,6 +188,12 @@ def multiply : List ℤ → List ℤ → List ℤ
   | [], _ => []
   | _, [] => []
   | a :: p, q => add (scale a q) (0 :: multiply p q)
+
+/-- Convolve ascending integer coefficient lists, retaining the zero padding
+from each left coefficient even when the right list is empty. -/
+def multiplyPadded : List ℤ → List ℤ → List ℤ
+  | [], _ => []
+  | a :: p, q => add (q.map (fun b => a * b)) (0 :: multiplyPadded p q)
 
 /-- Subtract ascending integer coefficient lists by adding the negated second list. -/
 def subtract (p q : List ℤ) : List ℤ := add p (scale (-1) q)
@@ -574,6 +581,38 @@ def horner {R : Type*} [Ring R] (x : R) (p : List ℤ) : R :=
 @[simp] theorem horner_cons {R : Type*} [Ring R] (x : R) (a : ℤ) (p : List ℤ) :
     horner x (a :: p) = (a : R) + x * horner x p := rfl
 
+/-- Horner evaluation at a point of a commutative ring preserves zero-padded addition. -/
+theorem horner_add {R : Type*} [CommRing R] (x : R) (p q : List ℤ) :
+    horner x (add p q) = horner x p + horner x q := by
+  induction p generalizing q with
+  | nil => simp [add]
+  | cons a p ih =>
+    cases q with
+    | nil => simp [add]
+    | cons b q =>
+      simp only [add, horner_cons, ih, _root_.Int.cast_add]
+      ring
+
+/-- Horner evaluation of coefficients multiplied by an integer is the original
+evaluation multiplied by that integer's cast. -/
+theorem horner_map_mul {R : Type*} [CommRing R] (x : R) (a : ℤ) (q : List ℤ) :
+    horner x (q.map (fun b => a * b)) = (a : R) * horner x q := by
+  induction q with
+  | nil => simp
+  | cons b q ih =>
+    simp only [List.map_cons, horner_cons, ih, _root_.Int.cast_mul]
+    ring
+
+/-- Horner evaluation at a point of a commutative ring turns padded convolution
+into multiplication. -/
+theorem horner_multiplyPadded {R : Type*} [CommRing R] (x : R) (p q : List ℤ) :
+    horner x (multiplyPadded p q) = horner x p * horner x q := by
+  induction p with
+  | nil => simp [multiplyPadded]
+  | cons a p ih =>
+    simp only [multiplyPadded, horner_add, horner_map_mul, horner_cons, ih, _root_.Int.cast_zero]
+    ring
+
 /-- The computable integer encoding is exact Horner evaluation after casting. -/
 theorem cast_encoded {R : Type*} [Ring R] (b : ℤ) (p : List ℤ) :
     (encoded b p : R) = horner (b : R) p := by
@@ -699,5 +738,114 @@ theorem Bounded.scale {p : List ℤ} {M : ℤ} (hp : Bounded p M) (a : ℤ) :
 /-- Increasing a coefficient bound preserves boundedness of the list. -/
 theorem Bounded.mono {p : List ℤ} {M N : ℤ} (hp : Bounded p M) (hMN : M ≤ N) :
     Bounded p N := fun a ha ↦ (hp a ha).trans hMN
+
+/-- Sum of absolute values of the coefficients. -/
+def l1 : List ℤ → ℤ
+  | [] => 0
+  | a :: p => |a| + l1 p
+
+/-- The empty coefficient list has norm zero. -/
+@[simp] lemma l1_nil : l1 [] = 0 := rfl
+
+/-- The coefficient norm is the absolute value of the head plus the norm of the tail. -/
+@[simp] lemma l1_cons (a : ℤ) (p : List ℤ) : l1 (a :: p) = |a| + l1 p := rfl
+
+/-- The integer coefficient norm is nonnegative. -/
+lemma l1_nonneg (p : List ℤ) : 0 ≤ l1 p := by
+  induction p with
+  | nil => simp
+  | cons a p ih => have := abs_nonneg a; simp only [l1_cons]; omega
+
+/-- The absolute value of each coefficient is at most the coefficient norm. -/
+lemma abs_le_l1 : ∀ (p : List ℤ) (a : ℤ), a ∈ p → |a| ≤ l1 p := by
+  intro p
+  induction p with
+  | nil => intro a ha; cases ha
+  | cons c p ih =>
+    intro a ha
+    rcases List.mem_cons.1 ha with h | h
+    · subst h; have := l1_nonneg p; simp only [l1_cons]; omega
+    · have := ih a h; have := abs_nonneg c; simp only [l1_cons]; omega
+
+/-- Zero-padded addition satisfies the triangle inequality for the coefficient norm. -/
+lemma l1_add_le (p q : List ℤ) : l1 (add p q) ≤ l1 p + l1 q := by
+  induction p generalizing q with
+  | nil => simp [add]
+  | cons a p ih =>
+    cases q with
+    | nil => simp [add]
+    | cons b q =>
+      have h1 := ih q
+      have h2 := abs_add_le a b
+      simp only [add, l1_cons]
+      omega
+
+/-- Integer scaling multiplies the coefficient norm by the absolute value of the scalar. -/
+lemma l1_scale (c : ℤ) (q : List ℤ) : l1 (scale c q) = |c| * l1 q := by
+  unfold scale
+  induction q with
+  | nil => simp
+  | cons b q ih =>
+    simp only [List.map_cons, l1_cons, ih, abs_mul]
+    ring
+
+/-- The norm of padded convolution is at most the product of the coefficient norms. -/
+lemma l1_multiplyPadded_le (p q : List ℤ) : l1 (multiplyPadded p q) ≤ l1 p * l1 q := by
+  induction p with
+  | nil => simp [multiplyPadded]
+  | cons a p ih =>
+    have hstep : l1 (add (scale a q) (0 :: multiplyPadded p q))
+        ≤ |a| * l1 q + l1 (multiplyPadded p q) := by
+      have := l1_add_le (scale a q) (0 :: multiplyPadded p q)
+      rw [l1_scale] at this
+      simpa using this
+    simp only [multiplyPadded, l1_cons]
+    rw [add_mul]
+    exact hstep.trans (add_le_add le_rfl ih)
+
+/-- Padded convolution has length at most the sum of the input lengths, including empty inputs. -/
+lemma length_multiplyPadded_le (p q : List ℤ) : (multiplyPadded p q).length ≤ p.length + q.length := by
+  induction p with
+  | nil => simp [multiplyPadded]
+  | cons a p ih =>
+    simp only [multiplyPadded, length_add, List.length_map, List.length_cons]
+    omega
+
+/-- At base `b ≥ 1`, the absolute value of the encoding is at most the
+coefficient norm times `b ^ p.length`. -/
+lemma abs_encoded_le (b : ℤ) (hb : 1 ≤ b) :
+    ∀ p : List ℤ, |encoded b p| ≤ l1 p * b ^ p.length := by
+  intro p
+  induction p with
+  | nil => simp
+  | cons a p ih =>
+    have hb0 : (0 : ℤ) < b := by omega
+    have hpowSucc : (1 : ℤ) ≤ b ^ (p.length + 1) := one_le_pow₀ hb
+    calc |encoded b (a :: p)| = |a + b * encoded b p| := rfl
+      _ ≤ |a| + |b * encoded b p| := abs_add_le _ _
+      _ = |a| + b * |encoded b p| := by rw [abs_mul, abs_of_pos hb0]
+      _ ≤ |a| + b * (l1 p * b ^ p.length) :=
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left ih hb0.le)
+      _ ≤ (|a| + l1 p) * b ^ (p.length + 1) := by
+        have ha : |a| ≤ |a| * b ^ (p.length + 1) := by
+          simpa only [mul_one] using mul_le_mul_of_nonneg_left hpowSucc (abs_nonneg a)
+        have hp : b * (l1 p * b ^ p.length) = l1 p * b ^ (p.length + 1) := by
+          rw [pow_succ]
+          ring
+        rw [hp, add_mul]
+        exact add_le_add ha le_rfl
+      _ = l1 (a :: p) * b ^ (a :: p).length := by simp [l1_cons]
+
+/-- Horner evaluation in any ring ignores trailing zero coefficients. -/
+lemma horner_append_zeros {R : Type*} [Ring R] (p : List ℤ) (j : ℕ) (x : R) :
+    horner x (p ++ List.replicate j 0) = horner x p := by
+  induction p with
+  | nil =>
+    induction j with
+    | zero => rfl
+    | succ j ih =>
+      simp only [List.nil_append, horner_nil] at ih ⊢
+      simp [List.replicate_succ, ih]
+  | cons a p ih => simp only [List.cons_append, horner_cons, ih]
 
 end Polynomial.Int

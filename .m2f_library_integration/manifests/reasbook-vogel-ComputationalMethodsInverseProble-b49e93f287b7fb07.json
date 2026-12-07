@@ -1,0 +1,83 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "ad8f03abef90d6c9c11be0bf19486d991add372a18db74d58d9e7f4f0c7b7b25",
+      "before_sha256": "369de33eb3cf899e35366135236f76f78ffa0eecd19c7e4e9ed5deda7944de0e",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Theorem_2_39.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "AffineMap.lineMap_sub_lineMap",
+      "owner_file": "ReasLib/LinearAlgebra/AffineMap.lean",
+      "source_name": "lineMap_sub_lineMap_eq_smul_sub"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "deriv_lineMap_eq_inner_gradient",
+      "owner_file": "ReasLib/Analysis/Calculus/Gradient/LineDeriv.lean",
+      "source_name": "deriv_lineRestriction_eq_inner_gradient_sub"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "monotoneOn_deriv_lineMap_of_gradientMonotoneOn",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "monotoneOnDeriv_lineRestriction_of_gradientMonotoneOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "strictMonoOn_deriv_lineMap_of_gradientStrictMonotoneOn",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "strictMonoOnDeriv_lineRestriction_of_gradientStrictMonotoneOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "convexOn_iff_inner_gradient_sub_nonneg",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "convexOn_iff_inner_gradient_sub_nonneg"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "convexOn_iff_gradientMonotoneOn",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "convexOn_iff_gradientMonotoneOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "strictConvexOn_iff_inner_gradient_sub_pos",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "strictConvexOn_iff_inner_gradient_sub_pos"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "strictConvexOn_iff_gradientStrictMonotoneOn",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "strictConvexOn_iff_gradientStrictMonotoneOn"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "convexAndStrictConvexOn_iff_gradientMonotonicityOn",
+      "owner_file": "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "source_name": "convexAndStrictConvexOn_iff_gradientMonotonicityOn"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Theorem_2_39",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "ad8f03abef90d6c9c11be0bf19486d991add372a18db74d58d9e7f4f0c7b7b25",
+  "source_digest_before": "369de33eb3cf899e35366135236f76f78ffa0eecd19c7e4e9ed5deda7944de0e",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Theorem_2_39.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Theorem_2_39.lean",
+      "ReasLib/Analysis/Calculus/Gradient/LineDeriv.lean",
+      "ReasLib/Analysis/Convex/GradientMonotonicity.lean",
+      "ReasLib/LinearAlgebra/AffineMap.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

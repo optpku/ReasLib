@@ -67,6 +67,44 @@ theorem saturatedParameterBenchmark_def
       saturatedConstant c p normKStarSq * (((σ ^ 2) / (n : ℝ)) ^ (p / (2 * p + 1))) :=
   rfl
 
+/-- For positive `b`, `c` and noise amplitude, `p, q > 1` and
+`p - q > -1`, the nonsaturated discrepancy benchmark is eventually positive. -/
+lemma nonsaturatedParameterBenchmark_eventually_pos
+    {b c p q σ : ℝ} (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q)
+    (h_σ : 0 < σ) (h_nonsaturated : p - q > -1) :
+    ∀ᶠ n : ℕ in Filter.atTop, 0 < nonsaturatedParameterBenchmark b c p q σ n := by
+  have hC1_pos : 0 < nonsaturatedConstant b c p q :=
+    nonsaturatedConstant_pos h_b h_c h_p h_q h_nonsaturated
+  filter_upwards [Filter.Ici_mem_atTop 1] with n hn
+  have hn_pos : 0 < (n : ℝ) := by
+    exact Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hn)
+  have hRatioPos : 0 < (σ ^ 2) / (n : ℝ) := by
+    have hSigmaSqPos : 0 < σ ^ 2 := by
+      nlinarith [sq_pos_of_pos h_σ]
+    exact div_pos hSigmaSqPos hn_pos
+  -- Expand the benchmark and prove positivity factor by factor.
+  rw [nonsaturatedParameterBenchmark_def]
+  exact mul_pos hC1_pos (Real.rpow_pos_of_pos hRatioPos (p / (p + q)))
+
+/-- For positive `c`, noise amplitude and squared adjoint source norm, and
+`p > 1`, the saturated discrepancy benchmark is eventually positive. -/
+lemma saturatedParameterBenchmark_eventually_pos
+    {c p σ normKStarSq : ℝ} (h_c : 0 < c) (h_p : 1 < p) (h_σ : 0 < σ)
+    (h_normKStarSq_pos : 0 < normKStarSq) :
+    ∀ᶠ n : ℕ in Filter.atTop, 0 < saturatedParameterBenchmark c p σ normKStarSq n := by
+  have hC2_pos : 0 < saturatedConstant c p normKStarSq :=
+    saturatedConstant_pos h_c h_p h_normKStarSq_pos
+  filter_upwards [Filter.Ici_mem_atTop 1] with n hn
+  have hn_pos : 0 < (n : ℝ) := by
+    exact Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hn)
+  have hRatioPos : 0 < (σ ^ 2) / (n : ℝ) := by
+    have hSigmaSqPos : 0 < σ ^ 2 := by
+      nlinarith [sq_pos_of_pos h_σ]
+    exact div_pos hSigmaSqPos hn_pos
+  -- Expand the benchmark and prove positivity factor by factor.
+  rw [saturatedParameterBenchmark_def]
+  exact mul_pos hC2_pos (Real.rpow_pos_of_pos hRatioPos (p / (2 * p + 1)))
+
 /-- The critical Tikhonov discrepancy root equation equates a logarithmic power
 profile to the noise variance per sample scaled by a quadratic kernel-moment factor. -/
 @[expose]
@@ -650,6 +688,14 @@ theorem betaDiscrep_eventually_pos
   exact (hN ⟨n, hn_pos⟩ (le_trans (Nat.le_max_left N 1) hbound)).1
 
 /-- For positive `b`, `c`, and `σ` and `p > 1`, the critical discrepancy benchmark
+is nonzero for all sufficiently large data sizes. -/
+theorem betaDiscrep_eventually_ne
+    (b c p σ : ℝ)
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_σ : 0 < σ) :
+    ∀ᶠ n : ℕ in Filter.atTop, betaDiscrep b c p σ n ≠ 0 :=
+  (betaDiscrep_eventually_pos b c p σ h_b h_c h_p h_σ).mono (fun _ hn ↦ ne_of_gt hn)
+
+/-- For positive `b`, `c`, and `σ` and `p > 1`, the critical discrepancy benchmark
 converges to zero as the data size tends to infinity. -/
 theorem betaDiscrep_tendsto_zero
     (b c p σ : ℝ)
@@ -743,5 +789,26 @@ theorem isCriticalBenchmark_iff
       ∀ n : ℕ+, BetaDiscrepRootEquation b c p σ n (betaDiscrep n) := by
   -- The benchmark owner is definitionally pointwise.
   rfl
+
+/-- For positive `b`, `c` and noise amplitude and `p > 1`, the critical
+benchmark eventually lies on the small positive branch and its logarithmic
+profile equals the scaled noise variance per sample. -/
+theorem betaDiscrep_eventually_smallBranch_and_profile
+    (b c p σ : ℝ)
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_σ : 0 < σ) :
+    ∀ᶠ n : ℕ in Filter.atTop,
+      0 < betaDiscrep b c p σ n ∧
+        betaDiscrep b c p σ n ≤ Real.exp (-(p / (2 * p + 1))) ∧
+        criticalProfile p (betaDiscrep b c p σ n) =
+          ((σ ^ 2) / (n : ℝ)) * b⁻¹ * c ^ ((p + 1) / p) * p *
+            (2 * KernelMoment.integral p 2 p + KernelMoment.integral p 2 0) := by
+  rcases betaDiscrep_spec_largeIndex b c p σ h_b h_c h_p h_σ with ⟨N, hN⟩
+  filter_upwards [Filter.Ici_mem_atTop (max N 1)] with n hn
+  have hN_bound : N ≤ n := le_trans (Nat.le_max_left N 1) hn
+  have hn_pos : 0 < n := lt_of_lt_of_le Nat.zero_lt_one (le_trans (Nat.le_max_right N 1) hn)
+  rcases hN ⟨n, hn_pos⟩ hN_bound with ⟨hbeta_pos, hbeta_upper, hbeta_root⟩
+  refine ⟨hbeta_pos, hbeta_upper, ?_⟩
+  simpa only [criticalProfile_def, neg_mul, PNat.mk_coe] using
+    (betaDiscrepRootEquation_iff b c p σ ⟨n, hn_pos⟩ (betaDiscrep b c p σ n)).mp hbeta_root
 
 end TikhonovDiscrepancy

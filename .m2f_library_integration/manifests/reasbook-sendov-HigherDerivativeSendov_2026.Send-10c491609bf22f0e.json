@@ -1,0 +1,95 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "4e8024f98145abe75d3317dcefc3b80bc57b7d0d554469f8e85626995a925e2a",
+      "before_sha256": "21a8bc71f7be5c0650f69db15d354cdbe3164d9c302c65fcccda8aa49326872a",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Jsum.lean"
+    },
+    {
+      "after_sha256": "722a95573ba7891411c78e56f23037a606303c4bd5f4a94df865c1d3bb4bdcb0",
+      "before_sha256": "66245b9cac3779e839f5d6d3870a35408796e36ff90bde796e45bda147eebc79",
+      "operation": "edit",
+      "path": "ReasLib/Algebra/BigOperators/MultisetProducts.lean"
+    },
+    {
+      "after_sha256": "a2ad64fc26a2e432ecaa6a072ae23d6b32ed21d1c3b0ed05a493ad8f6a00dcac",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Complex/ReciprocalSums.lean"
+    },
+    {
+      "after_sha256": "015bfd287c943a5cbe7893842fca65a68dc46e2c5a3f33a83a1a009eaeec81ea",
+      "before_sha256": "e8ba05c47ff0a6ea50bc290d1bc0028d8a27facb21ce620dba3497654c38dd1c",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/Normed/MultisetProducts.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Multiset.sum_map_sub",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.sum_map_sub"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Complex.sum_map_const_sub",
+      "owner_file": "ReasLib/Analysis/Complex/ReciprocalSums.lean",
+      "source_name": "Sendov.Classical.sum_map_const_sub"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "map_multiset_sum",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.sum_map_re"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "norm_multiset_sum_le",
+      "owner_file": null,
+      "source_name": "Sendov.Classical.norm_sum_map_le"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.norm_prod_le_one",
+      "owner_file": "ReasLib/Analysis/Normed/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.norm_prod_le_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.prod_mul_sum_inv",
+      "owner_file": "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.prod_mul_sum_inv"
+    },
+    {
+      "action": "promote",
+      "final_name": "Multiset.norm_sumEraseProd_le_one_of_prod_eq_zero",
+      "owner_file": "ReasLib/Analysis/Normed/MultisetProducts.lean",
+      "source_name": "Sendov.Classical.sumEraseProd_norm_le_one"
+    },
+    {
+      "action": "promote",
+      "final_name": "Complex.norm_mul_sumEraseProd_sub_le_of_centroid",
+      "owner_file": "ReasLib/Analysis/Complex/ReciprocalSums.lean",
+      "source_name": "Sendov.Classical.Jsum_estimate"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.Sendov.Classical.Analytic.Jsum",
+  "plan_version": 2,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "4e8024f98145abe75d3317dcefc3b80bc57b7d0d554469f8e85626995a925e2a",
+  "source_digest_before": "21a8bc71f7be5c0650f69db15d354cdbe3164d9c302c65fcccda8aa49326872a",
+  "source_target": "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Jsum.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/Sendov/Classical/Analytic/Jsum.lean",
+      "ReasLib/Algebra/BigOperators/MultisetProducts.lean",
+      "ReasLib/Analysis/Complex/ReciprocalSums.lean",
+      "ReasLib/Analysis/Normed/MultisetProducts.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

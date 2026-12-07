@@ -545,4 +545,224 @@ theorem isAsymptoticallyOptimal_of_optimalFamily
     simpa [npos] using h_eq_point
   exact ParameterChoice.IsAsymptoticallyOptimal.of_isEquivalent h_eventually_eq.isEquivalent
 
+section
+
+variable (b c p q σ : ℝ)
+
+/-- Every positive minimizer of the nonsaturated predictive proxy at sample size
+`n.succ` equals the predictive benchmark at that size. -/
+lemma optimalFamily_eq_betaPredSucc
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q)
+    (h_σ : 0 < σ) (h_nonsaturated : p - q > -1)
+    {alphaPred : ℕ → ℝ}
+    (h_alphaPred_pos : ∀ n, alphaPred n ∈ Set.Ioi (0 : ℝ))
+    (h_alphaPred :
+      ParameterChoice.IsOptimalParameterFamily
+        (fun n ↦ TikhonovPredictiveRisk.objective b c p q σ n.succ)
+        (fun _ ↦ Set.Ioi (0 : ℝ))
+        alphaPred) :
+    ∀ n, alphaPred n = TikhonovPredictiveRisk.betaPred b c p q σ n.succ := by
+  have h_alphaPred_min :=
+    (ParameterChoice.isOptimalParameterFamily_iff
+      (fun n ↦ TikhonovPredictiveRisk.objective b c p q σ n.succ)
+      (fun _ ↦ Set.Ioi (0 : ℝ))
+      alphaPred).1 h_alphaPred
+  intro n
+  let npos : ℕ+ := ⟨n.succ, Nat.succ_pos n⟩
+  have h_alpha_mem : 0 < alphaPred n := h_alphaPred_pos n
+  have h_beta_mem :
+      0 < TikhonovPredictiveRisk.betaPred b c p q σ npos :=
+    betaPred_pos b c p q σ h_b h_c h_p h_q h_σ h_nonsaturated npos
+  have h_beta_root :
+      TikhonovPredictiveRisk.BetaPredRootEquation b c p q σ npos
+        (TikhonovPredictiveRisk.betaPred b c p q σ npos) :=
+    TikhonovPredictiveRisk.betaPred_satisfiesRootEquation
+      b c p q σ h_b h_c h_p h_q h_σ h_nonsaturated npos
+  have h_beta_min :
+      IsMinOn
+        (TikhonovPredictiveRisk.objective b c p q σ n.succ)
+        (Set.Ioi (0 : ℝ))
+        (TikhonovPredictiveRisk.betaPred b c p q σ n.succ) :=
+    TikhonovPredictiveRisk.betaPred_isMinOn b c p q σ
+      h_b h_c h_p h_q h_σ h_nonsaturated npos
+  have h_eq_obj :
+      TikhonovPredictiveRisk.objective b c p q σ n.succ (alphaPred n) =
+        TikhonovPredictiveRisk.objective b c p q σ n.succ
+          (TikhonovPredictiveRisk.betaPred b c p q σ n.succ) := by
+    have h_alpha_min_n := h_alphaPred_min n
+    rw [isMinOn_iff] at h_alpha_min_n h_beta_min
+    apply le_antisymm
+    · exact h_alpha_min_n _ h_beta_mem
+    · exact h_beta_min _ h_alpha_mem
+  have h_eq_point :
+      alphaPred n = TikhonovPredictiveRisk.betaPred b c p q σ npos := by
+    exact
+      (objective_eq_of_rootEquation_iff
+        b c p q σ h_b h_c h_p h_q h_nonsaturated npos h_beta_mem h_alpha_mem
+        h_beta_root).mp
+        h_eq_obj
+  simpa [npos] using h_eq_point
+
+/-- On the fixed `t * β_pred` scale, the predictive
+objective factors into the weighted bracket times the positive root
+value at `β_pred`. -/
+lemma objective_atScaledBeta_eq_bracket_mul_rootValue
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q)
+    (h_σ : 0 < σ) (h_nonsaturated : p - q > -1)
+    {t : ℝ} (h_t : 0 < t) (n : ℕ) :
+    TikhonovPredictiveRisk.objective b c p q σ n.succ
+        (t * TikhonovPredictiveRisk.betaPred b c p q σ n.succ) =
+      (t ^ ((q - 1) / p) + (q - 1) * t ^ (-(1 / p))) *
+        (TikhonovPredictiveRisk.predictiveRiskC1 b c p q *
+          (TikhonovPredictiveRisk.betaPred b c p q σ n.succ) ^ ((q - 1) / p)) := by
+  let β := TikhonovPredictiveRisk.betaPred b c p q σ n.succ
+  have hβ_pos : 0 < β := by
+    -- The predictive benchmark stays in the positive admissible region.
+    dsimp [β]
+    exact
+      betaPred_pos b c p q σ h_b h_c h_p h_q h_σ h_nonsaturated
+        ⟨n.succ, Nat.succ_pos n⟩
+  let npos : ℕ+ := ⟨n.succ, Nat.succ_pos n⟩
+  have hroot :
+      TikhonovPredictiveRisk.BetaPredRootEquation b c p q σ n.succ β := by
+    -- Use the earlier benchmark root equation at the shifted positive size `n.succ`.
+    dsimp [β, npos]
+    exact
+      TikhonovPredictiveRisk.betaPred_satisfiesRootEquation
+        b c p q σ h_b h_c h_p h_q h_σ h_nonsaturated npos
+  have hroot_scaled :
+      TikhonovPredictiveRisk.predictiveRiskC2 c p * ((σ ^ 2) / (n.succ : ℝ)) * β ^ (-(1 / p)) =
+        (q - 1) * TikhonovPredictiveRisk.predictiveRiskC1 b c p q * β ^ ((q - 1) / p) := by
+    -- Rewrite the benchmark root equation so the variance term is ready to factor.
+    rw [TikhonovPredictiveRisk.betaPredRootEquation_iff] at hroot
+    calc
+      TikhonovPredictiveRisk.predictiveRiskC2 c p * ((σ ^ 2) / (n.succ : ℝ)) * β ^ (-(1 / p))
+          =
+            ((q - 1) * TikhonovPredictiveRisk.predictiveRiskC1 b c p q * β ^ (q / p)) *
+              β ^ (-(1 / p)) := by
+                rw [← hroot]
+      _ =
+            (q - 1) * TikhonovPredictiveRisk.predictiveRiskC1 b c p q *
+              (β ^ (q / p) * β ^ (-(1 / p))) := by
+                ring
+      _ =
+            (q - 1) * TikhonovPredictiveRisk.predictiveRiskC1 b c p q *
+              β ^ ((q - 1) / p) := by
+                rw [← Real.rpow_add hβ_pos]
+                congr 2
+                ring
+  -- Rewrite the scaled objective at `α = t * β_pred` and factor out the positive root value.
+  rw [TikhonovPredictiveRisk.objective_def]
+  calc
+    TikhonovPredictiveRisk.predictiveRiskC1 b c p q * (t * β) ^ ((q - 1) / p) +
+        TikhonovPredictiveRisk.predictiveRiskC2 c p * ((σ ^ 2) / (n.succ : ℝ)) *
+          (t * β) ^ (-(1 / p))
+        =
+      TikhonovPredictiveRisk.predictiveRiskC1 b c p q *
+          (β ^ ((q - 1) / p) * t ^ ((q - 1) / p)) +
+        TikhonovPredictiveRisk.predictiveRiskC2 c p * ((σ ^ 2) / (n.succ : ℝ)) *
+          (β ^ (-(1 / p)) * t ^ (-(1 / p))) := by
+            rw [show t * β = β * t by ring]
+            rw [Real.mul_rpow hβ_pos.le h_t.le]
+            rw [Real.mul_rpow hβ_pos.le h_t.le]
+    _ =
+      TikhonovPredictiveRisk.predictiveRiskC1 b c p q * β ^ ((q - 1) / p) *
+          t ^ ((q - 1) / p) +
+        (TikhonovPredictiveRisk.predictiveRiskC2 c p * ((σ ^ 2) / (n.succ : ℝ)) *
+          β ^ (-(1 / p))) * t ^ (-(1 / p)) := by
+            ring
+    _ =
+      TikhonovPredictiveRisk.predictiveRiskC1 b c p q * β ^ ((q - 1) / p) *
+          t ^ ((q - 1) / p) +
+        ((q - 1) * TikhonovPredictiveRisk.predictiveRiskC1 b c p q *
+          β ^ ((q - 1) / p)) * t ^ (-(1 / p)) := by
+            rw [hroot_scaled]
+    _ =
+      (t ^ ((q - 1) / p) + (q - 1) * t ^ (-(1 / p))) *
+        (TikhonovPredictiveRisk.predictiveRiskC1 b c p q * β ^ ((q - 1) / p)) := by
+            ring
+
+/-- At the predictive benchmark itself, the weighted
+bracket collapses to `q`. -/
+lemma objective_atBetaPred_eq_q_mul_rootValue
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q)
+    (h_σ : 0 < σ) (h_nonsaturated : p - q > -1)
+    (n : ℕ) :
+    TikhonovPredictiveRisk.objective b c p q σ n.succ
+        (TikhonovPredictiveRisk.betaPred b c p q σ n.succ) =
+      q *
+        (TikhonovPredictiveRisk.predictiveRiskC1 b c p q *
+          (TikhonovPredictiveRisk.betaPred b c p q σ n.succ) ^ ((q - 1) / p)) := by
+  -- Specialize the fixed-scale factorization to `t = 1`.
+  simpa using
+    objective_atScaledBeta_eq_bracket_mul_rootValue
+      (b := b) (c := c) (p := p) (q := q) (σ := σ)
+      h_b h_c h_p h_q h_σ h_nonsaturated (t := 1) (by positivity) n
+
+/-- Every fixed positive scale `t ≠ 1` is strictly
+worse than `β_pred` for the predictive objective. -/
+lemma objective_atBetaPred_lt_atScaledBeta
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q)
+    (h_σ : 0 < σ) (h_nonsaturated : p - q > -1)
+    {t : ℝ} (h_t : 0 < t) (h_t_ne : t ≠ 1) (n : ℕ) :
+    TikhonovPredictiveRisk.objective b c p q σ n.succ
+        (TikhonovPredictiveRisk.betaPred b c p q σ n.succ) <
+      TikhonovPredictiveRisk.objective b c p q σ n.succ
+        (t * TikhonovPredictiveRisk.betaPred b c p q σ n.succ) := by
+  let β := TikhonovPredictiveRisk.betaPred b c p q σ n.succ
+  let pref :=
+    TikhonovPredictiveRisk.predictiveRiskC1 b c p q * β ^ ((q - 1) / p)
+  have hp_pos : 0 < p := by
+    linarith
+  have hβ_pos : 0 < β := by
+    -- The predictive benchmark remains positive at every shifted size `n.succ`.
+    dsimp [β]
+    exact
+      betaPred_pos b c p q σ h_b h_c h_p h_q h_σ h_nonsaturated
+        ⟨n.succ, Nat.succ_pos n⟩
+  have hpref_pos : 0 < pref := by
+    -- The common factor in both fixed-scale objective values is strictly positive.
+    dsimp [pref]
+    exact mul_pos
+      (predictiveRiskC1_pos b c p q h_b h_c h_p h_q h_nonsaturated)
+      (Real.rpow_pos_of_pos hβ_pos _)
+  have hbracket_ge :
+      q ≤ t ^ ((q - 1) / p) + (q - 1) * t ^ (-(1 / p)) :=
+    predictiveObjectiveBracket_ge hp_pos h_q h_t
+  have hbracket_ne :
+      t ^ ((q - 1) / p) + (q - 1) * t ^ (-(1 / p)) ≠ q := by
+    -- Equality in the weighted bracket would force the excluded scale `t = 1`.
+    intro h_eq
+    exact h_t_ne ((predictiveObjectiveBracket_eq_iff hp_pos h_q h_t).mp h_eq)
+  have hbracket_gt :
+      q < t ^ ((q - 1) / p) + (q - 1) * t ^ (-(1 / p)) :=
+    lt_of_le_of_ne hbracket_ge (by
+      intro h_eq
+      exact hbracket_ne h_eq.symm)
+  -- Compare the benchmark value and the fixed-scale value after factoring out
+  -- the same positive root term.
+  rw [objective_atBetaPred_eq_q_mul_rootValue
+    (b := b) (c := c) (p := p) (q := q) (σ := σ)
+    h_b h_c h_p h_q h_σ h_nonsaturated n]
+  rw [objective_atScaledBeta_eq_bracket_mul_rootValue
+    (b := b) (c := c) (p := p) (q := q) (σ := σ)
+    h_b h_c h_p h_q h_σ h_nonsaturated h_t n]
+  exact mul_lt_mul_of_pos_right hbracket_gt hpref_pos
+
+/-- The predictive benchmark scale
+`t * β_pred(n.succ)` is always a positive admissible parameter. -/
+lemma scaledBetaPred_pos
+    (h_b : 0 < b) (h_c : 0 < c) (h_p : 1 < p) (h_q : 1 < q)
+    (h_σ : 0 < σ) (h_nonsaturated : p - q > -1)
+    {t : ℝ} (h_t : 0 < t) (n : ℕ) :
+    0 <
+      t * TikhonovPredictiveRisk.betaPred b c p q σ n.succ := by
+  -- The scaled parameter is a product of the positive scale `t` and the
+  -- positive predictive benchmark `β_pred`.
+  exact mul_pos h_t
+    (betaPred_pos b c p q σ h_b h_c h_p h_q h_σ h_nonsaturated
+      ⟨n.succ, Nat.succ_pos n⟩)
+
+end
+
 end TikhonovPredictiveRisk

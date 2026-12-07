@@ -136,6 +136,14 @@ theorem hessian_inner {E : Type u} [NormedAddCommGroup E]
   simpa only [iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one] using
     hessian_apply_inner f x u v
 
+/-- For a real-valued functional `J` on a real Hilbert space, the totalized curried second
+Fréchet derivative at `f` in directions `h` and `k` equals the inner product of the Hessian
+applied to `h` with `k`. -/
+theorem fderiv_fderiv_eq_inner_hessian {H : Type u} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] (J : H → ℝ) (f h k : H) :
+    fderiv ℝ (fderiv ℝ J) f h k = inner ℝ (hessian J f h) k :=
+  (hessian_inner J f h k).symm
+
 /-- The Hessian is the bounded operator representing the bilinear second Fréchet derivative
 under the Fréchet–Riesz correspondence. -/
 theorem hessian_eq_continuousLinearMapOfBilin {E : Type u} [NormedAddCommGroup E]

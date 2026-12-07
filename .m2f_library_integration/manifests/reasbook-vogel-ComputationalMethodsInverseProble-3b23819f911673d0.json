@@ -1,0 +1,179 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "fea01a66567ede1041c91648d18db1228f2b4dfb11c602b5010b89c96f7141a9",
+      "before_sha256": "0ade811a00c02cd21f56b84a0ab518f8dc04f24d567e2dc8799ab93022688358",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap02/Example_2_1/Spectrum.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMin",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMin"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMax",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMax"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMin_eq_sInf_spectrum",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMin_eq_sInf_spectrum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMax_eq_sSup_spectrum",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMax_eq_sSup_spectrum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.realSpectrum_nonempty",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.realSpectrum_nonempty"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.lambdaMin_mem_spectrum",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.lambdaMin_mem_spectrum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.lambdaMax_mem_spectrum",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.lambdaMax_mem_spectrum"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.hasEigenvalue_lambdaMin",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.hasEigenvalue_lambdaMin"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.hasEigenvalue_lambdaMax",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.hasEigenvalue_lambdaMax"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.eigenvalues_mem_Icc_spectralExtrema",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.eigenvalue_mem_Icc_lambdaMin_lambdaMax"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.repr_toEuclideanLin_apply",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.repr_toEuclideanLin_eq_eigenvalue_mul_repr"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.IsHermitian.inner_toEuclideanLin_eq_sum_eigenvalues",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.IsHermitian.inner_toEuclideanLin_eq_sum_eigenvalues_mul_sq_repr"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.spectralInf_nonneg_of_posDef",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.spectralInf_nonneg_of_posDef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.spectralSup_nonneg_of_posDef",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.spectralSup_nonneg_of_posDef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMin_pos_of_posDef",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMin_pos_of_posDef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMax_pos_of_posDef",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMax_pos_of_posDef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lowerShift_toEuclideanLin_apply",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "Matrix.lowerShift_toEuclideanLin_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.upperShift_toEuclideanLin_apply",
+      "owner_file": "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "source_name": "Matrix.upperShift_toEuclideanLin_apply"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.inner_toEuclideanLin_nonneg_of_posSemidef",
+      "owner_file": "ReasLib/Analysis/Matrix/Positive.lean",
+      "source_name": "Matrix.inner_toEuclideanLin_nonneg_of_posSemidef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.spectralLowerShift_posSemidef",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.spectralLowerShift_posSemidef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.spectralUpperShift_posSemidef",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.spectralUpperShift_posSemidef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.inner_toEuclideanLin_ge_normSq_of_sub_posSemidef",
+      "owner_file": "ReasLib/Analysis/Matrix/Positive.lean",
+      "source_name": "Matrix.inner_toEuclideanLin_ge_normSq_of_sub_posSemidef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.inner_toEuclideanLin_le_normSq_of_sub_posSemidef",
+      "owner_file": "ReasLib/Analysis/Matrix/Positive.lean",
+      "source_name": "Matrix.inner_toEuclideanLin_le_normSq_of_sub_posSemidef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.lambdaMin_mul_normSq_le_inner_toEuclideanLin",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.lambdaMin_mul_normSq_le_inner_toEuclideanLin"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "Matrix.inner_toEuclideanLin_le_lambdaMax_mul_normSq",
+      "owner_file": "ReasLib/Analysis/Matrix/SpectrumExtrema.lean",
+      "source_name": "Matrix.inner_toEuclideanLin_le_lambdaMax_mul_normSq"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap02.Example_2_1.Spectrum",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "fea01a66567ede1041c91648d18db1228f2b4dfb11c602b5010b89c96f7141a9",
+  "source_digest_before": "0ade811a00c02cd21f56b84a0ab518f8dc04f24d567e2dc8799ab93022688358",
+  "source_target": "Incoming/ReasBook/vogel/Chap02/Example_2_1/Spectrum.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap02/Example_2_1/Spectrum.lean",
+      "ReasLib/Analysis/Matrix/EuclideanAction.lean",
+      "ReasLib/Analysis/Matrix/Positive.lean",
+      "ReasLib/Analysis/Matrix/SpectrumExtrema.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

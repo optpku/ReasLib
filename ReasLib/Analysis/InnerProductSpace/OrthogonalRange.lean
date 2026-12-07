@@ -111,6 +111,7 @@ theorem kerOrthogonalRangeRestrict_bijective
 
 /-- If the domain and range of `K` are complete, its restriction to the kernel complement
 is a continuous linear equivalence onto the range. -/
+@[expose]
 noncomputable def kerOrthogonalRangeContinuousEquiv
     (K : H₁ →L[𝕜] H₂) [CompleteSpace K.range] :
     K.kerᗮ ≃L[𝕜] K.range :=

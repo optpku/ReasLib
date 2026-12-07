@@ -1,0 +1,1443 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "7282aad802c1b1bc067195063684166489b9339a7cbb75205259f2c99a596a18",
+      "before_sha256": "00cb0fe0663b15e32274c655e966340a85ac68f35badf04c2f836ce072f52092",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/WeightedDerivative.lean"
+    },
+    {
+      "after_sha256": "15d292d4393372e9dec0f656603a1ecadf5d87a754b12dd9901345d9f6fc0f7e",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative_eval",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_eval"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_topCoeff",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_topCoeff"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative_natDegree",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_natDegree"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative_leadingCoeff",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_leadingCoeff"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.derivative_weightedPower",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.derivative_weightedPower"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative_roots_subset",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_roots_subset"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative_covariant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_covariant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.normalizedWeightedDerivative",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.normalizedWeightedDerivative"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.derivative_weightedPath",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.derivative_weightedPath"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.weightedDerivative_integral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_integral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_normalizedIntegral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_normalizedIntegral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.evalRatio_eq_rootProduct",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.evalRatio_eq_rootProduct"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.reciprocalRoot_halfPlane",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.reciprocalRoot_halfPlane"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.reciprocalRoot_boundary",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.reciprocalRoot_boundary"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.reciprocalRoot_norm_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.reciprocalRoot_norm_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.re_multiset_sum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.re_multiset_sum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.logDerivative_boundary_lower",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.logDerivative_boundary_lower"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.logDerivative_re_upper",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.logDerivative_re_upper"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_derivative_eval",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_derivative_eval"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_boundaryRoot",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_boundaryRoot"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedCounterexampleBounds",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedCounterexampleBounds"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.normProduct_le_meanSquare",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.normProduct_le_meanSquare"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.evalRatio_eq_finiteRootProduct",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.evalRatio_eq_finiteRootProduct"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.reciprocalMean_bounds",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.reciprocalMean_bounds"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadraticMajorant_bounds",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadraticMajorant_bounds"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_multiset_prod",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_multiset_prod"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_sub_le_polarFactor",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_sub_le_polarFactor"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.scaledPolar_eval",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.scaledPolar_eval"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_eval_le_scaledPolar",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_eval_le_scaledPolar"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_productIntegral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_productIntegral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_polarIntegral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_polarIntegral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_polarNorm_lower",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_polarNorm_lower"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_affine_sq",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_affine_sq"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.normAffineProduct_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.normAffineProduct_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_polarMoment_lower",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_polarMoment_lower"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_eval_zero_le_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_eval_zero_le_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_inv_eval_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_inv_eval_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedDerivative_originMoment_bound",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedDerivative_originMoment_bound"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.normAffineProduct_le_power",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.normAffineProduct_le_power"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedAffine_integral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedAffine_integral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedPolar_single_lt_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedPolar_single_lt_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMonomial_integral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMonomial_integral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedQuadratic_integral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedQuadratic_integral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedPolar_pair_lt_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedPolar_pair_lt_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaCovarianceKernel",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaCovarianceKernel"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.hasDerivAt_betaCovarianceKernel",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.hasDerivAt_betaCovarianceKernel"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_betaCovarianceKernel",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_betaCovarianceKernel"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_betaCovarianceKernel_mul_nonneg",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_betaCovarianceKernel_mul_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaSteinCovariance_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaSteinCovariance_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaSteinIdentity",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaSteinIdentity"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffinePowerCovariance_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffinePowerCovariance_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineSteinIdentity",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineSteinIdentity"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_recurrence",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_recurrence"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_zero",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_two",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_two"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_weighted_rpow_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_weighted_rpow_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.hasDerivAt_unitIntegral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.hasDerivAt_unitIntegral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_hasDerivAt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_hasDerivAt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_pos",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_pos"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_powerMean",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_powerMean"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_deriv_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_deriv_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMomentRoot_deriv_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMomentRoot_deriv_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_zeroCoefficient",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_zeroCoefficient"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaAffineMoment_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaAffineMoment_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedPolar_le_betaAffineMoment",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedPolar_le_betaAffineMoment"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedPolar_small_lt_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedPolar_small_lt_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaExponential_recurrence",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaExponential_recurrence"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_unitExponential_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_unitExponential_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaLaplace_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaLaplace_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaExponentialDeficit_pos",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaExponentialDeficit_pos"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.betaExponentialMoment_lt_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.betaExponentialMoment_lt_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.rpow_le_tangentExponential",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.rpow_le_tangentExponential"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedPolarMean_improved",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedPolarMean_improved"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineMeanSquare_nonneg",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.affineMeanSquare_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedPolarQuadratic_lower",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedPolarQuadratic_lower"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.factorialMomentTelescoping",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.factorialMomentTelescoping"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.hasDerivAt_affineProduct",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.hasDerivAt_affineProduct"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integralProductEquation_zero",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integralProductEquation_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integralProductEquation_succ",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integralProductEquation_succ"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineProduct",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.affineProduct"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineProductRemainder",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.affineProductRemainder"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.continuous_affineProduct",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.continuous_affineProduct"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineProduct_zero",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.affineProduct_zero"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedProductTelescoping",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedProductTelescoping"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.hasDerivAt_translatedProduct",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.hasDerivAt_translatedProduct"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum_insert",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum_insert"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum_congr",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum_congr"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum_pair",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum_pair"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum_smoothing",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum_smoothing"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum_le_card",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum_le_card"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.omittedProductSum_le_arithmeticMean",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.omittedProductSum_le_arithmeticMean"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.arithmeticMean_sq_le_meanSquare",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.arithmeticMean_sq_le_meanSquare"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sumOmittedProducts_le_meanSquare",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.sumOmittedProducts_le_meanSquare"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.truncatedExponentialSum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.truncatedExponentialSum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.truncatedExponentialSum_nonneg",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.truncatedExponentialSum_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.truncatedExponentialSum_mono",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.truncatedExponentialSum_mono"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_truncatedExponentialSum_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_truncatedExponentialSum_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sumFactorialMoments_eq_integral",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.sumFactorialMoments_eq_integral"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_sumFactorialMoments_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_sumFactorialMoments_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_affineProductRemainder_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_affineProductRemainder_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedProduct_normMajorant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedProduct_normMajorant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.productQuadraticMajorant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.productQuadraticMajorant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.affineProduct_realScale",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.affineProduct_realScale"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.scaledAffineMeanSquare_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.scaledAffineMeanSquare_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_scaledAffineProduct_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_scaledAffineProduct_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.norm_scaledAffineRemainder_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.norm_scaledAffineRemainder_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedEndpointMajorant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedEndpointMajorant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedIntegralMajorant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedIntegralMajorant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedEndpointMajorant_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedEndpointMajorant_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedProductMajorants_ge_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedProductMajorants_ge_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialMoment_succ",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialMoment_succ"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialMoment_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialMoment_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_truncatedExponential_mul_exp_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_truncatedExponential_mul_exp_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_truncatedExponential_rpow_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_truncatedExponential_rpow_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedRemainder_le_exponentialMajorant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedRemainder_le_exponentialMajorant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadratic_le_gaussian",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadratic_le_gaussian"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.productQuadraticMajorant_le_gaussian",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.productQuadraticMajorant_le_gaussian"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exp_neg_le_quadratic",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exp_neg_le_quadratic"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.rpow_le_gaussianCorrection",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.rpow_le_gaussianCorrection"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integrableOn_exponentialMoment",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integrableOn_exponentialMoment"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_exponentialMoment",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_exponentialMoment"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.gaussianCorrection_expand",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.gaussianCorrection_expand"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integrableOn_gaussianCorrectionMoment",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integrableOn_gaussianCorrectionMoment"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_gaussianCorrectionMoment",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_gaussianCorrectionMoment"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.truncatedGaussian_expand",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.truncatedGaussian_expand"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integrableOn_truncatedGaussian",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integrableOn_truncatedGaussian"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.integral_truncatedGaussian",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.integral_truncatedGaussian"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.gaussianCorrection_nonneg",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.gaussianCorrection_nonneg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.correctedGaussianRemainder_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.correctedGaussianRemainder_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.upwardQuadratic_nonpos_between",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.upwardQuadratic_nonpos_between"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.upwardQuadratic_nonneg_after",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.upwardQuadratic_nonneg_after"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadratic_le_exp_of_endpoint",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadratic_le_exp_of_endpoint"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quintic_le_exp_neg",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quintic_le_exp_neg"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadraticDecayRate",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadraticDecayRate"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.productQuadraticMajorant_smallWeight_decay",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.productQuadraticMajorant_smallWeight_decay"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.rationalMomentFactor_antitone",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.rationalMomentFactor_antitone"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedGeometricSum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedGeometricSum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedRatioSum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedRatioSum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.one_add_pow_le_reciprocal",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.one_add_pow_le_reciprocal"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.degreePower_step",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.degreePower_step"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.degreePower_antitone",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.degreePower_antitone"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointMajorantSequence_antitone",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointMajorantSequence_antitone"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialRemainderMajorant",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialRemainderMajorant"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialRemainderMajorant_expansion",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialRemainderMajorant_expansion"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialRemainderMajorant_antitone",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialRemainderMajorant_antitone"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialDecayDegreeThreshold",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialDecayDegreeThreshold"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.exponentialRemainder_at_threshold",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.exponentialRemainder_at_threshold"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointMajorant_at_threshold",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointMajorant_at_threshold"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_above_decayThreshold",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_above_decayThreshold"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedCovarianceDoubleSum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedCovarianceDoubleSum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedChebyshevOfPairwise",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedChebyshevOfPairwise"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sumPositiveIndices",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.sumPositiveIndices"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.sumRisingCubic",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.sumRisingCubic"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.risingQuadraticWeightedMean_ge",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.risingQuadraticWeightedMean_ge"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.correctedGeometricSum_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.correctedGeometricSum_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.truncatedExponentialSum_le_power",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.truncatedExponentialSum_le_power"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointMajorantSequence_le_power",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointMajorantSequence_le_power"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.geometricWeightMajorant_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.geometricWeightMajorant_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightEndpointEnvelope",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightEndpointEnvelope"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadraticGeometricDecay",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadraticGeometricDecay"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.shiftedPower_le_nine_mul",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.shiftedPower_le_nine_mul"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadraticGeometricDecay_step",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadraticGeometricDecay_step"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadraticGeometricDecay_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadraticGeometricDecay_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightEndpointEnvelope_succ",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightEndpointEnvelope_succ"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightEndpointEnvelope_step",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightEndpointEnvelope_step"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightEndpointEnvelope_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightEndpointEnvelope_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.gaussianRationalMajorant_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.gaussianRationalMajorant_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedIntegralMajorant_largeWeight_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedIntegralMajorant_largeWeight_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedEndpointMajorant_largeWeight_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedEndpointMajorant_largeWeight_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.positiveBernsteinSum",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.positiveBernsteinSum"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.positive_of_bernsteinExpansion",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.positive_of_bernsteinExpansion"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.decaySlopePolynomial",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.decaySlopePolynomial"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.decayEndpointPolynomial",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.decayEndpointPolynomial"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree10Interval1",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree10Interval1"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree10Interval2",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree10Interval2"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree12Interval3",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree12Interval3"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree12Interval4",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree12Interval4"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree24Interval5",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree24Interval5"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree29Interval6",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree29Interval6"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate2Degree149Interval7",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate2Degree149Interval7"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate3Degree119Interval8",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate3Degree119Interval8"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate3Degree119Interval9",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate3Degree119Interval9"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate3Degree119Interval10",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate3Degree119Interval10"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate4Degree109Interval11",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate4Degree109Interval11"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate4Degree109Interval12",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate4Degree109Interval12"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate5Degree71Interval13",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate5Degree71Interval13"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate6Degree97Interval14",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate6Degree97Interval14"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate7Degree127Interval15",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate7Degree127Interval15"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate7Degree127Interval16",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate7Degree127Interval16"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate8Degree161Interval17",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate8Degree161Interval17"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate8Degree161Interval18",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate8Degree161Interval18"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.slopeCertificate8Degree161Interval19",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.slopeCertificate8Degree161Interval19"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree10Interval20",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree10Interval20"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree12Interval21",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree12Interval21"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree24Interval22",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree24Interval22"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree24Interval23",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree24Interval23"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree29Interval24",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree29Interval24"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree29Interval25",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree29Interval25"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree149Interval26",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree149Interval26"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate2Degree149Interval27",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate2Degree149Interval27"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate3Degree119Interval28",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate3Degree119Interval28"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate3Degree119Interval29",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate3Degree119Interval29"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate3Degree119Interval30",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate3Degree119Interval30"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate3Degree119Interval31",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate3Degree119Interval31"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate3Degree119Interval32",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate3Degree119Interval32"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate4Degree109Interval33",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate4Degree109Interval33"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate5Degree71Interval34",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate5Degree71Interval34"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate6Degree97Interval35",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate6Degree97Interval35"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate7Degree127Interval36",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate7Degree127Interval36"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.endpointCertificate8Degree161Interval37",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.endpointCertificate8Degree161Interval37"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.decaySlopePolynomial_positive",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.decaySlopePolynomial_positive"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.decayEndpointPolynomial_positive",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.decayEndpointPolynomial_positive"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.quadraticDecay_of_polynomialCertificates",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.quadraticDecay_of_polynomialCertificates"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedEndpointMajorant_two_le",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedEndpointMajorant_two_le"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_lt_of_decayCertificates",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_lt_of_decayCertificates"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_two_lt_of_decayCertificates",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_two_lt_of_decayCertificates"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_twoMiddle_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_twoMiddle_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_twoUpper_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_twoUpper_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_three_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_three_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_four_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_four_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_five_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_five_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_six_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_six_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_seven_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_seven_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_eight_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_eight_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_twoLowest_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_twoLowest_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_twoLower_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_twoLower_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_twoLow_lt",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_twoLow_lt"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedMajorants_lt_one",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedMajorants_lt_one"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedProductMoments_incompatible",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedProductMoments_incompatible"
+    },
+    {
+      "action": "keep_item_local",
+      "final_name": "Polynomial.weightedCounterexample_impossible",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.weightedCounterexample_impossible"
+    },
+    {
+      "action": "promote",
+      "final_name": "Polynomial.existsRootNearDerivativeCombination",
+      "owner_file": "ReasLib/Analysis/Polynomial/WeightedDerivative.lean",
+      "source_name": "Polynomial.existsRootNearDerivativeCombination"
+    }
+  ],
+  "item_key": "reasbook:sendov:HigherDerivativeSendov_2026.ReasLib.Analysis.Complex.Polynomial.WeightedDerivative",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "7282aad802c1b1bc067195063684166489b9339a7cbb75205259f2c99a596a18",
+  "source_digest_before": "00cb0fe0663b15e32274c655e966340a85ac68f35badf04c2f836ce072f52092",
+  "source_target": "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/WeightedDerivative.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/sendov/ReasLib/Analysis/Complex/Polynomial/WeightedDerivative.lean",
+      "ReasLib/Analysis/Polynomial/WeightedDerivative.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

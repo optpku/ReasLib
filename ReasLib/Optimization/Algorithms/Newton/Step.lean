@@ -43,4 +43,14 @@ theorem isStep_iff (J : H → ℝ) (f s : H) :
   -- `IsStep` is defined by the Newton normal equation.
   rfl
 
+/-- `IsIterateSequence J f` means that each increment `f (v + 1) - f v` is a Newton
+step for `J` at `f v`. -/
+@[expose] def IsIterateSequence (J : H → ℝ) (f : ℕ → H) : Prop :=
+  ∀ v : ℕ, IsStep J (f v) (f (v + 1) - f v)
+
+/-- A sequence `f` is a Newton iterate sequence for `J` if and only if each forward
+increment is a Newton step at the current point. -/
+theorem isIterateSequence_iff (J : H → ℝ) (f : ℕ → H) :
+    IsIterateSequence J f ↔ ∀ v : ℕ, IsStep J (f v) (f (v + 1) - f v) := Iff.rfl
+
 end Newton

@@ -1,0 +1,101 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "7ca219245bc3a3f27b423a399aee5e6ebbc85ffd014b35a4e33db4078caddd0b",
+      "before_sha256": "b01e3b7abf1c29ac2cc93c3ae61d36f2509aaa0022f8b6c3e5541276890e7be3",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap04/Exercise_4_1.lean"
+    },
+    {
+      "after_sha256": "70b24762b7c2b08099ce602ba3bd838a9169262640ec236eb8627ac156aa9e4d",
+      "before_sha256": "93ff9d0ee6d981b660f2892cab7ddee54c36758ee0d6f9e25454f8dbd0ae61da",
+      "operation": "edit",
+      "path": "ReasLib/Probability/Moments/CovarianceMatrix.lean"
+    },
+    {
+      "after_sha256": "da152c0b7276b83b4ed7c5afb48c166da86910667d1a7ed321783d84a96ceda1",
+      "before_sha256": null,
+      "operation": "create",
+      "path": "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.covarianceMatrix_isSymm",
+      "owner_file": "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrix_isSymm"
+    },
+    {
+      "action": "remove",
+      "final_name": null,
+      "owner_file": null,
+      "source_name": "ProbabilityTheory.coordinateLinearCombination_memLp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.covarianceMatrix_quadraticForm_eq_covariance",
+      "owner_file": "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrixQuadraticForm_eq_covariance"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.covariance_self_nonneg",
+      "owner_file": "ReasLib/Probability/Moments/Covariance.lean",
+      "source_name": "ProbabilityTheory.selfCovariance_nonneg_of_memLp"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.covarianceMatrix_posSemidef",
+      "owner_file": "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrix_posSemidef"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.covarianceMatrix_zero",
+      "owner_file": "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrix_zero"
+    },
+    {
+      "action": "reuse_existing",
+      "final_name": "ProbabilityTheory.covarianceMatrix_zero_not_posDef",
+      "owner_file": "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrix_zero_not_posDef"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "ProbabilityTheory.covarianceMatrix_zeroVector_eq_zero",
+      "owner_file": "Incoming/ReasBook/vogel/Chap04/Exercise_4_1.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrix_zeroVector_eq_zero"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "ProbabilityTheory.covarianceMatrix_zeroVector_not_posDef",
+      "owner_file": "Incoming/ReasBook/vogel/Chap04/Exercise_4_1.lean",
+      "source_name": "ProbabilityTheory.covarianceMatrix_zeroVector_not_posDef"
+    },
+    {
+      "action": "keep_source",
+      "final_name": "ProbabilityTheory.exercise_4_1",
+      "owner_file": "Incoming/ReasBook/vogel/Chap04/Exercise_4_1.lean",
+      "source_name": "ProbabilityTheory.exercise_4_1"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap04.Exercise_4_1",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "7ca219245bc3a3f27b423a399aee5e6ebbc85ffd014b35a4e33db4078caddd0b",
+  "source_digest_before": "b01e3b7abf1c29ac2cc93c3ae61d36f2509aaa0022f8b6c3e5541276890e7be3",
+  "source_target": "Incoming/ReasBook/vogel/Chap04/Exercise_4_1.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap04/Exercise_4_1.lean",
+      "ReasLib/Probability/Moments/Covariance.lean",
+      "ReasLib/Probability/Moments/CovarianceMatrix.lean",
+      "ReasLib/Probability/Moments/CovarianceMatrix/Basic.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

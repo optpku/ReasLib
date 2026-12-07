@@ -1,0 +1,45 @@
+{
+  "changed_files": [
+    {
+      "after_sha256": "c4115d20e016477d36b979a16d3dcd2d8a2f8a0e415437d201ef97c4b831923a",
+      "before_sha256": "eabb95b0a28f0778517ffafca357a1897e85673d208b2dc6fa6c0bf62a50e595",
+      "operation": "edit",
+      "path": "Incoming/ReasBook/vogel/Chap07/Theorem_7_25.lean"
+    },
+    {
+      "after_sha256": "69c406fbb0836c5197191a4822baef3b4e9ec09ae27216fc901325b23c577602",
+      "before_sha256": "cec2cbaa2e427c7070f0cc9324bfa2e0324e992c87f777f9ed13a2a99c8c58d6",
+      "operation": "edit",
+      "path": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean"
+    }
+  ],
+  "declarations": [
+    {
+      "action": "promote",
+      "final_name": "TsvdDiscrepancy.isEquivalent_indexBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean",
+      "source_name": "TsvdDiscrepancy.isEquivalent_indexBenchmark"
+    },
+    {
+      "action": "promote",
+      "final_name": "TsvdDiscrepancy.isTheta_indexBenchmark",
+      "owner_file": "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean",
+      "source_name": "TsvdDiscrepancy.isTheta_indexBenchmark"
+    }
+  ],
+  "item_key": "reasbook:vogel:ComputationalMethodsInverseProblems_Vogel_2002.Chap07.Theorem_7_25",
+  "plan_version": 1,
+  "proof_units": [],
+  "schema_version": 1,
+  "source_digest_after": "c4115d20e016477d36b979a16d3dcd2d8a2f8a0e415437d201ef97c4b831923a",
+  "source_digest_before": "eabb95b0a28f0778517ffafca357a1897e85673d208b2dc6fa6c0bf62a50e595",
+  "source_target": "Incoming/ReasBook/vogel/Chap07/Theorem_7_25.lean",
+  "verification": {
+    "agent_p_verdict": "APPROVED",
+    "compile_targets": [
+      "Incoming/ReasBook/vogel/Chap07/Theorem_7_25.lean",
+      "ReasLib/Analysis/InverseProblems/TSVD/Discrepancy.lean"
+    ],
+    "static_gates": "passed"
+  }
+}

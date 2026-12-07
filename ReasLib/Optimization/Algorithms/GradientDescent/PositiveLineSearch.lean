@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
 
 module
@@ -41,5 +41,11 @@ theorem isPositiveExactLineSearch_iff (J : H → ℝ) (τ : ℕ → ℝ) (f0 : H
       ∀ v, LineSearch.IsExactStep J (gradient_method J τ f0 v)
         (direction J (gradient_method J τ f0 v)) (τ v) :=
   Iff.rfl
+
+/-- Evaluating the line-search profile in the negative-gradient direction
+gives the objective at the gradient-descent update with the same step size. -/
+theorem profile_apply_eq_update (J : H → ℝ) (f : H) (τ : ℝ) :
+    LineSearch.profile J f (direction J f) τ = J (update J τ f) := by
+  rw [LineSearch.profile_apply, update_apply]
 
 end GradientDescent

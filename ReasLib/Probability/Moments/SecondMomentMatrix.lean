@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import ReasLib.Probability.LinearEstimation
+public import ReasLib.Probability.Moments.SecondMomentMatrix.Basic
+public import ReasLib.Probability.Moments.SecondMomentMatrix.Trace
 
 /-!
 # Second-moment and cross-correlation matrices
@@ -43,27 +45,6 @@ universe u v
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {n : Type v}
-
-/-- The autocorrelation matrix of a real random vector `X` with respect to `μ`. Its entries
-are the uncentered coordinate second moments `∫ ω, X ω i * X ω j ∂μ`. -/
-@[expose]
-def secondMomentMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n) :
-    Matrix n n ℝ :=
-  fun i j ↦ ∫ ω, X ω i * X ω j ∂μ
-
-/-- Entry `(i, j)` of the second moment matrix is the uncentered coordinate second moment
-`∫ ω, X ω i * X ω j ∂μ`. -/
-theorem secondMomentMatrix_apply
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} (i j : n) :
-    secondMomentMatrix μ X i j = ∫ ω, X ω i * X ω j ∂μ := by
-  simp [secondMomentMatrix]
-
-/-- Transposing the second moment matrix of a real random vector leaves it unchanged. -/
-theorem secondMomentMatrix_transpose
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
-    Matrix.transpose (secondMomentMatrix μ X) = secondMomentMatrix μ X := by
-  ext i j
-  simp [secondMomentMatrix, mul_comm]
 
 /-- For a real random vector with square-integrable coordinates, the quadratic form of its
 uncentered second moment matrix along a finitely supported coefficient vector is the integral
@@ -139,78 +120,9 @@ theorem secondMomentMatrix_posSemidef
     rw [secondMomentMatrix_quadraticForm_eq_integral_sq hXcoord x]
     exact MeasureTheory.integral_nonneg fun ω ↦ by positivity
 
-/-- For a square-integrable real Euclidean random vector `X` under a finite measure `μ`,
-the integral of its squared norm equals the trace of its uncentered second-moment matrix. -/
-theorem integral_norm_sq_eq_trace_secondMomentMatrix
-    {Ω : Type u} {ι : Type v} [MeasurableSpace Ω] [Fintype ι]
-    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ]
-    {X : Ω → EuclideanSpace ℝ ι} (hX : MeasureTheory.MemLp X 2 μ) :
-    ∫ ω, ‖X ω‖ ^ 2 ∂μ = Matrix.trace (secondMomentMatrix μ X) := by
-  classical
-  -- Extract the scalar `L²` control for each coordinate of the random vector.
-  have hXcoord : ∀ i, MeasureTheory.MemLp (fun ω ↦ X ω i) 2 μ :=
-    MeasureTheory.memLp_piLp_iff.mp hX
-  -- Each coordinate square is integrable, so the finite sum may pass through the integral.
-  have hCoordSq : ∀ i, MeasureTheory.Integrable (fun ω ↦ (X ω i) ^ 2) μ := by
-    intro i
-    simpa [Real.norm_eq_abs, sq_abs] using (hXcoord i).integrable_norm_pow' (p := 2)
-  -- Normalize both sides to the same sum of coordinatewise second moments.
-  calc
-    ∫ ω, ‖X ω‖ ^ 2 ∂μ = ∫ ω, ∑ i, (X ω i) ^ 2 ∂μ := by
-      refine MeasureTheory.integral_congr_ae ?_
-      filter_upwards with ω
-      simp [EuclideanSpace.real_norm_sq_eq]
-    _ = ∑ i, ∫ ω, (X ω i) ^ 2 ∂μ := by
-      simpa using
-        (MeasureTheory.integral_finsetSum (s := Finset.univ)
-          (f := fun i ω ↦ (X ω i) ^ 2) fun i _ ↦ hCoordSq i)
-    _ = Matrix.trace (secondMomentMatrix μ X) := by
-      symm
-      simp [Matrix.trace, Matrix.diag_apply, secondMomentMatrix_apply, pow_two]
-
-/-- For a square-integrable real Euclidean random vector `X` under a probability measure `μ`,
-the expected squared norm equals the trace of its uncentered second-moment matrix. -/
-theorem expected_sqNorm_eq_trace_secondMomentMatrix
-    {Ω : Type u} {ι : Type v} [MeasurableSpace Ω] [Fintype ι]
-    {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ]
-    {X : Ω → EuclideanSpace ℝ ι} (hX : MeasureTheory.MemLp X 2 μ) :
-    ∫ ω, ‖X ω‖ ^ 2 ∂μ = Matrix.trace (secondMomentMatrix μ X) :=
-  integral_norm_sq_eq_trace_secondMomentMatrix hX
-
-
 universe w
 
 variable {m : Type w}
-
-/-- The cross-correlation matrix of real random vectors `X` and `Z` with respect to `μ`.
-Its rectangular array of entries consists of the uncentered coordinate product integrals
-`∫ ω, X ω i * Z ω j ∂μ`. -/
-@[expose]
-def crossCorrelationMatrix (μ : MeasureTheory.Measure Ω) (X : Ω → EuclideanSpace ℝ n)
-    (Z : Ω → EuclideanSpace ℝ m) : Matrix n m ℝ :=
-  fun i j ↦ ∫ ω, X ω i * Z ω j ∂μ
-
-/-- Entry `(i, j)` of the cross-correlation matrix is `∫ ω, X ω i * Z ω j ∂μ`. -/
-theorem crossCorrelationMatrix_apply
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n}
-    {Z : Ω → EuclideanSpace ℝ m} (i : n) (j : m) :
-    crossCorrelationMatrix μ X Z i j = ∫ ω, X ω i * Z ω j ∂μ := by
-  simp [crossCorrelationMatrix]
-
-/-- Swapping the two random vectors transposes their cross-correlation matrix. -/
-theorem crossCorrelationMatrix_transpose
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n}
-    {Z : Ω → EuclideanSpace ℝ m} :
-    crossCorrelationMatrix μ Z X = Matrix.transpose (crossCorrelationMatrix μ X Z) := by
-  ext i j
-  simp [crossCorrelationMatrix, mul_comm]
-
-/-- The cross-correlation matrix of a real random vector with itself is its second moment matrix. -/
-theorem crossCorrelationMatrix_self
-    {μ : MeasureTheory.Measure Ω} {X : Ω → EuclideanSpace ℝ n} :
-    crossCorrelationMatrix μ X X = secondMomentMatrix μ X := by
-  ext i j
-  rw [crossCorrelationMatrix_apply, secondMomentMatrix_apply]
 
 section
 
