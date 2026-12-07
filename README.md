@@ -67,7 +67,7 @@ The source tree follows these subject areas. [Browse the Lean modules](ReasLib/)
 
 Use a mathematical statement to find its Lean formalization, or search for
 a known declaration by name.
-[Open ReasLib Search in your browser](https://atlas.reaslab.io/search.html?source=reaslib)
+You can also [open ReasLib Search in your browser](https://atlas.reaslab.io/search.html?source=reaslib)
 
 This semantic search takes a gradient descent theorem statement as input.
 
@@ -209,7 +209,7 @@ formalizations that ReasLib builds on.
 - Zichen Wang, School of Mathematical Sciences, Peking University, CHINA (princhernwang@gmail.com)
 - Zaiwen Wen, Beijing International Center for Mathematical Research, Peking University, CHINA (wenzw@pku.edu.cn)
 
-### Formalization
+### Contributors
 
 - Wanli Ma, Ziyu Wang, Shu Miao, Min Cui
 
