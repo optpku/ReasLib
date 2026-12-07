@@ -200,6 +200,7 @@ formalizations that ReasLib builds on.
 - Statistical learning theory from [**lean-stat-learning-theory**](https://github.com/YuanheZ/lean-stat-learning-theory)
 - Fixed-point iteration results from [**fixed-point-iterations-in-lean**](https://github.com/TTony2019/fixed-point-iterations-in-lean)
 - Reinforcement learning theory from [**rl-theory-in-lean**](https://github.com/ShangtongZhang/rl-theory-in-lean)
+- Navier–Stokes (NS) formalizations adapted from [**OpenAI mathematical formalizations**](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a)
 
 ## Contributors
 
