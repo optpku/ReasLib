@@ -1,3 +1,0 @@
-cb76aebd72413232c2f946d6dd0d07a8ec0c75822ef449f267ed7fe1c2cd5195 ReasLib.Analysis.Calculus.ContDiff.JetEvaluation
-28:57-33	hasDerivAt_value_curve	(evaluate X).hasFDerivAt.comp_hasDerivAt t hJ
-36:86-80	contDiff_uncurry_value	ReasLib.contDiff_jetEvaluation (E := fun k => ↥(compatibleJets 2 k)) (fun _ => evaluate) (fun a => restrictL (Nat.le_succ a)) (fun _ => differentiateL) (fun h => continuous_uncurry_value h) (fun _ _ _ => rfl) (fun _ => hasFDerivAt_value) a hJ

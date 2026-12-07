@@ -34,12 +34,6 @@ Zaiwen Wen as main contributors; Chenyi Li, Wanli Ma and Ziyu Wang for
 formalization; and Jiedong Jiang and Haodao Li for mathematics. Original source
 file notices continue to identify individual contributions.
 
-The Navier–Stokes modules and the associated inverse square root integral
-lemmas adapt the OpenAI Lean formalization at revision
-`adc7f1241b42e322a6451854ab7e4b4c146bf78a`. The source files identify their
-upstream module paths. The upstream project uses the Apache License 2.0.
-[OpenAI mathematical formalizations](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a)
-
 ## Mathematical source
 
 The mathematical source is the [Stacks Project](https://stacks.math.columbia.edu/),

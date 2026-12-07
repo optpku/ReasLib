@@ -1,4 +1,0 @@
-6c226f5bae9783d4686e6688b27be4f7f23375d22e1fbc1ba84b66dbc6f3e437 ReasLib.Computability.PrimrecNat ReasLib.Computability.Primrec.IntArithmetic
-89:54-98	primrec_nat_factorial	Primrec.nat_factorial
-15:62-21	primrec_int_nonneg	Primrec.int_nonneg
-23:61-26	primrec_int_le	Primrec.int_le

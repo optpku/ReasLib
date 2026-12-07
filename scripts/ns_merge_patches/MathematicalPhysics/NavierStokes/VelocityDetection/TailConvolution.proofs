@@ -1,5 +1,0 @@
-96a7ac1aa97adc79c207e7f168e8acd198c17935314c360cc6a49ee20b2192fe ReasLib.MeasureTheory.Integral.Parametric
-49:73-61	continuous_average	continuous_integral_smul_of_norm_le (f := fun s Y => translate (s • Y) J) hk
-    (fun s => (integrable_average hk s J).aestronglyMeasurable)
-    (fun s Y => (norm_translate (s • Y) J).le)
-    (fun _ => (continuous_translate J).comp (continuous_id.smul continuous_const))

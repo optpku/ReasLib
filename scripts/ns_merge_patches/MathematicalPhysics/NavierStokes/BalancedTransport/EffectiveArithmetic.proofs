@@ -1,8 +1,0 @@
-e40a58c6f79e33ed4915d5980b90c41a843452402d1d2d0a701bec25961b83f4 ReasLib.Computability.PrimrecNat ReasLib.Computability.Primrec.IntArithmetic
-76:62-78	primrec_nat_dvd	Primrec.nat_dvd
-80:43-99	primrec_nat_gcd	Primrec.nat_gcd
-101:53-103	primrec_nat_coprime	Primrec.nat_coprime
-10:56-12	primrec_int_ofNat	Primrec.int_natCast
-14:60-16	primrec_int_negSucc	Primrec.int_negSucc
-20:76-32	primrec_int_cases	Primrec.int_casesOn hf hg hh
-46:57-59	primrec_int_add	Primrec.int_add
