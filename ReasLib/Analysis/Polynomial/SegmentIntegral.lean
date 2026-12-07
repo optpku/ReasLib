@@ -11,6 +11,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Linear
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.FunProp
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Tactic.Ring

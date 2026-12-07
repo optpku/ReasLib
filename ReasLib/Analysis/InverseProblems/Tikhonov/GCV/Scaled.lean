@@ -279,9 +279,10 @@ lemma scaledMesh_rpow_p_eq
   have hscale_pos : 0 < scale := by
     -- The scaled finite-dimensional Tikhonov parameter is positive.
     dsimp [scale]
-    positivity [TikhonovPredictiveRisk.betaPred_pos
+    have hb := TikhonovPredictiveRisk.betaPred_pos
       (b := b) (c := c) (p := p) (q := q) (σ := σ)
-      h_b h_c h_p h_q h_σ h_nonsaturated ⟨n.succ, Nat.succ_pos n⟩]
+      h_b h_c h_p h_q h_σ h_nonsaturated ⟨n.succ, Nat.succ_pos n⟩
+    exact div_pos (mul_pos (by positivity) (mul_pos h_t hb)) h_c
   have hp_ne : p ≠ 0 := by
     linarith
   -- Expand the mesh definition and cancel the reciprocal exponent `1 / p`.

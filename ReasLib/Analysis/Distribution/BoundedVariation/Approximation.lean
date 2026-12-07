@@ -129,7 +129,7 @@ private lemma cutoffTail_eLpNorm_le
   calc
     MeasureTheory.eLpNorm (fun x ↦ φ x - η x * φ x) 1 (domainMeasure Ω)
         = ENNReal.ofReal (∫ x, ‖φ x - η x * φ x‖ ∂domainMeasure Ω) := by
-            rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+            rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hcutoffErrorInt.aestronglyMeasurable]
             symm
             exact MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm hcutoffErrorInt
     _ ≤ ENNReal.ofReal δ := by
@@ -155,14 +155,6 @@ private lemma smoothApprox_triangle_eLpNorm_le
     MeasureTheory.eLpNorm (fun x ↦ u.toL1 x - ψ x) 1 (domainMeasure Ω) ≤ ENNReal.ofReal ε := by
   have hε_half_nonneg : 0 ≤ ε / 2 := by
     linarith
-  have huMem : MeasureTheory.MemLp u.toL1 1 (domainMeasure Ω) := by
-    exact MeasureTheory.Lp.memLp u.toL1
-  have hleft :
-      MeasureTheory.AEStronglyMeasurable (fun x ↦ u.toL1 x - φ x) (domainMeasure Ω) :=
-    (huMem.sub hφMem).aestronglyMeasurable
-  have hright :
-      MeasureTheory.AEStronglyMeasurable (fun x ↦ φ x - ψ x) (domainMeasure Ω) :=
-    (hφMem.sub hψMem).aestronglyMeasurable
   have hsum :
       MeasureTheory.eLpNorm
           ((fun x ↦ u.toL1 x - φ x) + (fun x ↦ φ x - ψ x))
@@ -170,7 +162,7 @@ private lemma smoothApprox_triangle_eLpNorm_le
         MeasureTheory.eLpNorm (fun x ↦ u.toL1 x - φ x) 1 (domainMeasure Ω) +
           MeasureTheory.eLpNorm (fun x ↦ φ x - ψ x) 1 (domainMeasure Ω) := by
     -- Keep the triangle inequality on the two explicit `L¹` defects, avoiding extra transport.
-    exact MeasureTheory.eLpNorm_add_le hleft hright (by simp : (1 : ENNReal) ≤ 1)
+    exact MeasureTheory.eLpNorm_add_le (le_refl (1 : ENNReal))
   have hrewrite :
       (fun x ↦ u.toL1 x - ψ x) =
         (fun x ↦ u.toL1 x - φ x) + (fun x ↦ φ x - ψ x) := by
@@ -355,7 +347,7 @@ theorem exists_smooth_compactSupport_approx
         _ ≤ r * ‖E u‖ := herr
         _ ≤ r * B := mul_le_mul_of_nonneg_left (hE u) hr.le
         _ ≤ ε := hrB
-    rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm,
+    rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hdiff.aestronglyMeasurable,
       ← MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm hdiff]
     exact ENNReal.ofReal_le_ofReal hint
   · exact (integral_norm_fderiv_convolution_le (E u) κ.hasCompactSupport_normed
@@ -462,8 +454,7 @@ theorem tendstoInMeasure_of_reciprocal_l1Error
       atTop (nhds 0) := by
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hupper
       (fun _ ↦ bot_le) hbound
-  exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero
-    (fun n ↦ (hs n).continuous.aestronglyMeasurable) (Lp.aestronglyMeasurable u.toL1) hlim
+  exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero hlim
 
 end BV
 end VariationalRegularization

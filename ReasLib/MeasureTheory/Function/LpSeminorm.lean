@@ -83,7 +83,7 @@ lemma integral_norm_le_of_eLpNorm_one_le
   have hnonneg : 0 ≤ᵐ[μ] fun x ↦ ‖h x‖ := Filter.Eventually.of_forall fun x ↦ norm_nonneg _
   have hrewrite :
       ENNReal.ofReal (∫ x, ‖h x‖ ∂μ) = MeasureTheory.eLpNorm h 1 μ := by
-    rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+    rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hhInt.aestronglyMeasurable]
     simpa using MeasureTheory.ofReal_integral_eq_lintegral_ofReal hhInt.norm hnonneg
   have hbound :
       ENNReal.ofReal (∫ x, ‖h x‖ ∂μ) ≤ ENNReal.ofReal ε := by
@@ -609,9 +609,18 @@ lemma eLpNorm_norm_rpow_one_le_of_ae_bound
         rw [Real.rpow_add_of_nonneg hfx_nonneg hp_pow_nonneg zero_le_one, Real.rpow_one]
       _ ≤ C ^ (p.toReal - 1) * ‖f x‖ := by
         exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hfx_nonneg hx hp_pow_nonneg) hfx_nonneg
-  -- Apply the monotonicity lemma at exponent `1`.
-  exact
-    MeasureTheory.eLpNorm_le_mul_eLpNorm_of_ae_le_mul hpointwise 1
+  by_cases hf : AEStronglyMeasurable f μ
+  · have hpow : AEStronglyMeasurable (fun x ↦ ‖f x‖ ^ p.toReal) μ :=
+      (Real.continuous_rpow_const ENNReal.toReal_nonneg).comp_aestronglyMeasurable hf.norm
+    exact MeasureTheory.eLpNorm_le_mul_eLpNorm_of_ae_le_mul hpow hpointwise 1
+  · by_cases hC : 0 < C
+    · have hfactor : ENNReal.ofReal (C ^ (p.toReal - 1)) ≠ 0 :=
+        (ENNReal.ofReal_pos.mpr (Real.rpow_pos_of_pos hC _)).ne'
+      rw [MeasureTheory.eLpNorm_of_not_aestronglyMeasurable hf, ENNReal.mul_top hfactor]
+      exact le_top
+    · have hzero : f =ᵐ[μ] 0 := hbound.mono fun x hx ↦
+        norm_eq_zero.mp (le_antisymm (hx.trans (le_of_not_gt hC)) (norm_nonneg _))
+      exact (hf (aestronglyMeasurable_zero.congr hzero.symm)).elim
 
 private lemma intermediatePower_le_thresholdLinear_add_highPower
     {x T a b : ℝ}
@@ -755,7 +764,7 @@ lemma eLpNorm_rpow_le_one_add_high
       ∫⁻ x, ‖w x‖ₑ ^ q.toReal ∂μ =
         MeasureTheory.eLpNorm w q μ ^ q.toReal := by
     -- Rewrite the `q`-power lintegral back to the canonical `eLpNorm` quantity.
-    rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hq_ne_zero hq_top]
+    rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hq_ne_zero hq_top hwq.aestronglyMeasurable]
     rw [← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hq_toReal_pos.ne', ENNReal.rpow_one]
   have hpow :
       MeasureTheory.eLpNorm w p μ ^ p.toReal ≤
@@ -764,19 +773,19 @@ lemma eLpNorm_rpow_le_one_add_high
     -- Express both sides on the same `lintegral` surface before returning to `eLpNorm`.
     calc
       MeasureTheory.eLpNorm w p μ ^ p.toReal = ∫⁻ x, ‖w x‖ₑ ^ p.toReal ∂μ := by
-        rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top]
+        rw [MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal hp_ne_zero hp_top hw1.aestronglyMeasurable]
         rw [← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hp_toReal_pos.ne', ENNReal.rpow_one]
       _ ≤ ENNReal.ofReal A * ∫⁻ x, ‖w x‖ₑ ∂μ +
             ENNReal.ofReal B * ∫⁻ x, ‖w x‖ₑ ^ q.toReal ∂μ := hlintegral
       _ = ENNReal.ofReal A * MeasureTheory.eLpNorm w 1 μ +
             ENNReal.ofReal B * (MeasureTheory.eLpNorm w q μ ^ q.toReal) := by
-          rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm, hqpow]
+          rw [MeasureTheory.eLpNorm_one_eq_lintegral_enorm hw1.aestronglyMeasurable, hqpow]
   have hqpow_ne_top : MeasureTheory.eLpNorm w q μ ^ q.toReal ≠ ⊤ := by
     -- The `L^q` hypothesis guarantees finiteness of the high-power tail term.
-    exact ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg (ne_of_lt hwq.2)
+    exact ENNReal.rpow_ne_top_of_nonneg ENNReal.toReal_nonneg hwq.ne
   have hleft_ne_top :
       ENNReal.ofReal A * MeasureTheory.eLpNorm w 1 μ ≠ ⊤ := by
-    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ne_of_lt hw1.2)
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hw1.ne
   have hright_ne_top :
       ENNReal.ofReal B * (MeasureTheory.eLpNorm w q μ ^ q.toReal) ≠ ⊤ := by
     exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hqpow_ne_top

@@ -160,7 +160,8 @@ theorem continuousNormalExtension
       congrArg
         (fun f : C(frontier E, EuclideanSpace ℝ (Fin d)) => f ⟨x, hx⟩)
         hg_restrict
-    simpa [nFront] using hrestrict
+    change g x = f₀.sign • h_boundary.outwardNormal x at hrestrict
+    exact hrestrict
 
 /-- A compact piece of `frontier E` has an ambient open
 neighborhood whose closure stays in `Ω` and on which the defining-function

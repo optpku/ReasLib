@@ -29,6 +29,9 @@ namespace Polynomial
 derivative is the original natural degree minus `k`, with subtraction truncated at zero. -/
 theorem natDegree_iterate_derivative_eq {R : Type*} [Semiring R] [IsAddTorsionFree R]
     (p : R[X]) (k : ℕ) : (derivative^[k] p).natDegree = p.natDegree - k := by
+  letI : HasUniqueDiv R := ⟨by
+    intro n hn a b hab
+    exact eq_of_nsmul_eq_nsmul_of_addCommute hn (add_comm a b) hab⟩
   induction k with
   | zero => simp
   | succ k ih =>

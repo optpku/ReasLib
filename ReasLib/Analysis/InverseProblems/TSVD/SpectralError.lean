@@ -135,7 +135,11 @@ theorem expectedSqErrorObjective_eq_finite_power_sums
   have hnoise (i : ℕ) (him : i < m) : ∫ ω, (ξ i ω) ^ 2 ∂μ =
       (σ ^ 2 / ((n : ℝ) * c)) * ((i : ℝ) + 1) ^ p := by
     have hsval : s i ^ 2 = c * ((i : ℝ) + 1) ^ (-p) := by
-      simpa [s, Nat.cast_add, Nat.cast_one] using hs n ⟨i + 1, Nat.succ_pos i⟩
+      have h := hs n ⟨i + 1, Nat.succ_pos i⟩
+      have hseq := (S n).singularValueSequence_apply (hlen n) ⟨i + 1, Nat.succ_pos i⟩
+      rw [hseq] at h
+      simpa only [s, PNat.natPred_eq_pred, Nat.pred_succ, PNat.mk_coe, Nat.cast_add,
+        Nat.cast_one] using h
     dsimp [ξ]
     simp_rw [mul_pow]
     rw [integral_const_mul, hvar i him, div_pow, one_pow, hsval,
@@ -143,7 +147,12 @@ theorem expectedSqErrorObjective_eq_finite_power_sums
     simp only [div_eq_mul_inv, mul_inv_rev, inv_inv, one_mul]
     ring
   have hsignal (i : ℕ) : (inner ℝ (u i) f) ^ 2 = b * ((i : ℝ) + 1) ^ (-q) := by
-    simpa [u, Nat.cast_add, Nat.cast_one] using hf n ⟨i + 1, Nat.succ_pos i⟩
+    have h := hf n ⟨i + 1, Nat.succ_pos i⟩
+    have hseq := (S n).generalizedFourierCoefficientSequence_apply (hlen n) f
+      ⟨i + 1, Nat.succ_pos i⟩
+    rw [hseq] at h
+    simpa only [u, PNat.natPred_eq_pred, Nat.pred_succ, PNat.mk_coe, Nat.cast_add,
+      Nat.cast_one] using h
   rw [expectedSqErrorObjective_apply, FilterRegularization.expectedSqEstimationError_def]
   simp_rw [hpoint]
   rw [integral_add (integrable_const _) (integrable_finsetSum _ (fun i _ ↦ hi i)),
@@ -182,7 +191,12 @@ theorem expectedSqErrorObjective_eq_nullspace_add_tail_add_sum
   have hcoeff (i : ℕ) :
       (inner ℝ ((S n).rightBasis ((S n).natIndex (hlen n) i) : H) f) ^ 2 =
         b * ((i : ℝ) + 1) ^ (-q) := by
-    simpa [Nat.cast_add, Nat.cast_one] using hf n ⟨i + 1, Nat.succ_pos i⟩
+    have h := hf n ⟨i + 1, Nat.succ_pos i⟩
+    have hseq := (S n).generalizedFourierCoefficientSequence_apply (hlen n) f
+      ⟨i + 1, Nat.succ_pos i⟩
+    rw [hseq] at h
+    simpa only [PNat.natPred_eq_pred, Nat.pred_succ, PNat.mk_coe, Nat.cast_add,
+      Nat.cast_one] using h
   have hnorm := norm_sq_eq_nullspace_add_coefficients (S n) (hlen n) f
   simp_rw [hcoeff] at hnorm
   rw [tsum_mul_left] at hnorm

@@ -378,9 +378,10 @@ theorem rotation_eq_scaleMatrix_mul (a : ℝ) (t : ℝ) (ht : 0 < t) :
   ext r c
   fin_cases r
   all_goals fin_cases c
-  all_goals simp [scaleMatrix, invScaleMatrix, Matrix.mul_apply, Matrix.of_apply,
-      Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.sum_univ_two]
+  all_goals simp [scaleMatrix, invScaleMatrix, Matrix.mul_apply, Matrix.vecMul, dotProduct,
+      Matrix.of_apply, Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.sum_univ_two]
   all_goals field_simp [ht.ne']
+  all_goals ring
 
 /-- Inverse scaling of the displacement and scaling of the
 gradient change preserve the secant scalar. -/

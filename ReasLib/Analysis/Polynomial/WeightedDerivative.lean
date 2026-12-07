@@ -20,6 +20,7 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Data.Multiset.Fintype
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Tactic.ByContra
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
@@ -833,7 +834,7 @@ private lemma normAffineProduct_le_power {ι : Type*} [Fintype ι]
     ‖∏ i, ((a : ℂ) + b * q i)‖ ≤ (a + b * k) ^ Fintype.card ι := by
   -- Bound each factor by a+b*k and multiply the nonnegative bounds.
   rw [norm_prod, ← Finset.card_univ, ← Finset.prod_const]
-  refine Finset.prod_le_prod (fun _ _ ↦ norm_nonneg _) ?_
+  refine Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) ?_
   intro i _
   calc
     ‖(a : ℂ) + b * q i‖ ≤ ‖(a : ℂ)‖ + ‖(b : ℂ) * q i‖ := norm_add_le _ _

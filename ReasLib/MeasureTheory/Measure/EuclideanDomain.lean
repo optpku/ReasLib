@@ -149,7 +149,7 @@ lemma eLpNorm_eq_domainMeasure_of_tsupport_subset
       simpa only [domainMeasure_def, EuclideanSpace.euclideanHausdorffMeasure_eq_volume] using
         (MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
           (μ := MeasureTheory.volume) (f := f) (p := p) (s := (Ω : Set (EuclideanSpace ℝ (Fin d))))
-          Ω.2.measurableSet).symm
+          Ω.2.measurableSet.nullMeasurableSet).symm
     _ = _ := by rw [heq]
 
 /-- An ambient volume-integrable real function determines an `L¹` class on the open

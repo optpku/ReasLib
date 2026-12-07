@@ -637,6 +637,7 @@ theorem exists_admissible_integral_norm_le
     simpa [μ, MeasureTheory.memLp_one_iff_integrable] using
       (hψ_smooth.continuous.memLp_of_hasCompactSupport (μ := μ) hψ_compact :
         MeasureTheory.MemLp ψ 1 μ)
+  have huψInt : MeasureTheory.Integrable (fun x ↦ u x - ψ x) μ := huInt.sub hψInt
   have huψ_eLp :
       MeasureTheory.eLpNorm (fun x ↦ u x - ψ x) 1 μ ≤ ENNReal.ofReal (ε / 8) := by
     -- Restoring the support by a cutoff equal to `1` on `tsupport u` does not increase the error.
@@ -646,9 +647,9 @@ theorem exists_admissible_integral_norm_le
       _ ≤ MeasureTheory.eLpNorm (fun x ↦ u x - ψ₀ x) 1 μ := by
             simpa [ψ] using
               (MeasureTheory.eLpNorm_sub_smul_le_of_eqOn_tsupport
-                (μ := μ) (u := u) (ψ₀ := ψ₀) (η := η) hη_one hη_abs)
+                (μ := μ) (u := u) (ψ₀ := ψ₀) (η := η) hη_one hη_abs
+                (by simpa only [ψ] using huψInt.aestronglyMeasurable))
       _ ≤ ENNReal.ofReal (ε / 8) := hψ₀_eLp
-  have huψInt : MeasureTheory.Integrable (fun x ↦ u x - ψ x) μ := huInt.sub hψInt
   have huψError :
       ∫ x, ‖u x - ψ x‖ ∂μ ≤ ε / 8 := by
     -- Keep the approximation error in the same integral normal form used by the rest of the proof.

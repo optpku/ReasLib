@@ -150,7 +150,8 @@ lemma integral_norm_translate_sub_le (u : BV (⊤ : TopologicalSpace.Opens (Eucl
     have hgrad := integral_norm_fderiv_convolution_le u (φ n).hasCompactSupport_normed
       (φ n).contDiff_normed (φ n).nonneg_normed (φ n).integral_normed (hgc n)
     have hi : Integrable (fun x ↦ g n (x + a) - g n x) := (hgi n |>.comp_add_right a).sub (hgi n)
-    rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm hi]
+    rw [eLpNorm_one_eq_lintegral_enorm hi.aestronglyMeasurable,
+      ← ofReal_integral_norm_eq_lintegral_enorm hi]
     exact ENNReal.ofReal_le_ofReal (hFTC.trans (mul_le_mul_of_nonneg_right hgrad (norm_nonneg a)))
   have hlim : ∀ᵐ x ∂volume, Tendsto (fun n ↦ g n x) atTop (nhds (u.toL1 x)) := by
     apply ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
@@ -163,12 +164,13 @@ lemma integral_norm_translate_sub_le (u : BV (⊤ : TopologicalSpace.Opens (Eucl
       Tendsto (fun n ↦ g n (x + a) - g n x) atTop (nhds (u.toL1 (x + a) - u.toL1 x)) := by
     filter_upwards [hlim, hlimShift] with x hx hxa
     exact hxa.sub hx
+  have hi : Integrable (fun x ↦ u.toL1 (x + a) - u.toL1 x) := (hf.comp_add_right a).sub hf
   have hb := Lp.eLpNorm_le_of_ae_tendsto (p := (1 : ENNReal))
     (.of_forall hbound)
     (fun n ↦ ((hgs n).continuous.comp (continuous_id.add continuous_const)).aestronglyMeasurable.sub
-      (hgs n).continuous.aestronglyMeasurable) hlimSub
-  have hi : Integrable (fun x ↦ u.toL1 (x + a) - u.toL1 x) := (hf.comp_add_right a).sub hf
-  rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm hi] at hb
+      (hgs n).continuous.aestronglyMeasurable) hi.aestronglyMeasurable hlimSub
+  rw [eLpNorm_one_eq_lintegral_enorm hi.aestronglyMeasurable,
+      ← ofReal_integral_norm_eq_lintegral_enorm hi] at hb
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (norm_nonneg u) (norm_nonneg a))).1 hb
 
 /-- A nonnegative normalized `C¹` kernel supported in the closed ball of radius `r`

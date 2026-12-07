@@ -224,9 +224,15 @@ private lemma predictiveRisk_backwardStep_eq_of_decay
   let v : F := ((S n).leftBasis j : F)
   have hsignal : (inner ℝ v (K n fTrue)) ^ 2 = b * c * (m : ℝ) ^ (-(p + q)) := by
     have hs : (S n).singularValue j ^ 2 = c * (m : ℝ) ^ (-p) := by
-      simpa [j] using h_singularDecay ⟨m, hm⟩
+      have h := h_singularDecay ⟨m, hm⟩
+      have hseq := (S n).singularValueSequence_apply (h_length n) ⟨m, hm⟩
+      rw [hseq] at h
+      simpa only [j, PNat.natPred_eq_pred, Nat.pred_eq_sub_one, PNat.mk_coe] using h
     have hf : (inner ℝ ((S n).rightBasis j : H) fTrue) ^ 2 = b * (m : ℝ) ^ (-q) := by
-      simpa [j] using h_fourierDecay ⟨m, hm⟩
+      have h := h_fourierDecay ⟨m, hm⟩
+      have hseq := (S n).generalizedFourierCoefficientSequence_apply (h_length n) fTrue ⟨m, hm⟩
+      rw [hseq] at h
+      simpa only [j, PNat.natPred_eq_pred, Nat.pred_eq_sub_one, PNat.mk_coe] using h
     change (inner ℝ ((S n).leftBasis j : F) (K n fTrue)) ^ 2 = _
     rw [predictiveRisk_signalCoefficient_sq K S fTrue n j]
     rw [hs, hf, show -(p + q) = -p + -q by ring,

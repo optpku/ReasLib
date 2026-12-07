@@ -23,12 +23,6 @@ public section
 
 namespace Multiset
 
-/-- The norm of a multiset product is the product of the norms when the norm is
-multiplicative and sends one to one. -/
-theorem norm_prod {R : Type*} [SeminormedCommRing R] [NormOneClass R] [NormMulClass R]
-    (s : Multiset R) : ‖s.prod‖ = (s.map (fun v => ‖v‖)).prod :=
-  map_multiset_prod (normHom : R →*₀ ℝ) s
-
 /-- A multiset product of elements of the closed unit ball has norm at most one
 in a seminormed commutative ring with unit norm one. -/
 theorem norm_prod_le_one {R : Type*} [SeminormedCommRing R] [NormOneClass R] (s : Multiset R)
