@@ -33,8 +33,9 @@ The library contains 32,418 Lean modules, with source and declaration counts as 
 | --- | ---: |
 | Modules | 32,418 |
 | Lean source lines | 4,073,773 |
-| Definitions and abbreviations | 52,252 |
-| Theorems and lemmas | 115,157 |
+| Definitions, abbreviations, structures, classes, and inductive types | 54,811 |
+| Theorems, lemmas, and instances | 118,301 |
+| Total source declarations | 173,112 |
 
 ## Mathematical coverage
 
