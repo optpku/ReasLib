@@ -1,8 +1,9 @@
 # ReasLib
 
-ReasLib is a reusable Lean 4 mathematics library built on mathlib. It brings
-definitions, lemmas, and theorems from formalized textbooks and research papers
-into subject-based modules that other Lean projects can import.
+ReasLib brings together formal mathematics from independent Lean libraries,
+textbook formalizations, and research projects. Built on mathlib, it organizes
+reusable definitions and theorems into a single Lean 4 library that other
+projects can import by subject.
 
 ## Lean versions
 
@@ -16,14 +17,10 @@ project's Lean toolchain.
 
 ## Motivation
 
-ReasBook organizes formalizations around the books and papers they follow, so
-readers can see each statement and proof in its original mathematical context.
-ReasLib takes selected material from those formalizations and organizes it by
-mathematical subject. A proof about gradient descent, for example, can import
-the relevant descent estimates from ReasLib without depending on a particular
-chapter's development. This gives formalizations from different sources a
-shared place for definitions and results that can be used across projects.
-[Explore ReasBook](https://github.com/optpku/ReasBook)
+A useful result often lives inside a development organized around a particular
+book or paper. Grouping related results by subject makes them easier to find
+and reuse across projects. For example, a proof about gradient descent can
+import the descent estimates it needs directly from the optimization modules.
 
 ## Library at a glance
 
@@ -37,7 +34,26 @@ The library contains 33,455 Lean modules, with source and declaration counts as 
 | Theorems, lemmas, and instances | 128,400 |
 | Total source declarations | 186,473 |
 
+## Selected formalizations
+
+**Navier–Stokes equations (Lean 4.35).** The `lean-4.35` branch includes
+formalizations of universal computation and velocity-field detection in
+forced three-dimensional incompressible flows. [Lean source](https://github.com/optpku/ReasLib/tree/lean-4.35/ReasLib/Analysis/FluidMechanics/NavierStokes)
+
+### Optimization and machine learning
+
+- **Integer programming.** Finite convergence of the linear Lovász–Schrijver
+  hierarchy to the 0–1 hull, and the existence of a cutting-stock optimum that
+  meets demand exactly. [Lovász–Schrijver convergence](ReasLib/Optimization/IntegerProgramming/LovaszSchrijver/Convergence.lean) · [Cutting stock](ReasLib/Optimization/IntegerProgramming/CuttingStockOptimality.lean)
+- **Statistical learning.** High-probability prediction error bounds for
+  least-squares regression with Gaussian noise, in terms of the design matrix
+  rank. [Lean source](ReasLib/StatisticalLearning/LeastSquares/LinearRegression/MinimaxRate.lean)
+- **Reinforcement learning.** Almost-sure convergence of linear temporal-difference
+  learning with independent or Markov samples. [Lean source](ReasLib/Probability/ReinforcementLearning/Algorithm/LinearTD.lean)
+
 ## Mathematical coverage
+
+![Map of ReasLib by mathematical subject, with a closer look at probability and machine learning](assets/reaslib-library-map.png)
 
 | Area | Representative topics |
 | --- | --- |
@@ -48,7 +64,8 @@ The library contains 33,455 Lean modules, with source and declaration counts as 
 | Group theory | Free groups, Nielsen transformations, and Schreier's rank formula |
 | Analysis | Real analysis, convexity, and differentiability |
 | Functional analysis | Sequence spaces and duality |
-| Optimization | Gradient descent, proximal methods, and quasi-Newton methods |
+| Optimization | Integer programming, gradient descent, proximal methods, and quasi-Newton methods |
+| Machine learning | Least-squares regression, Q-learning, and temporal-difference learning |
 | Topology | Compactness and compactification |
 | Algebraic topology | Simplicial sets and homotopy |
 | Linear algebra | Matrix rank and spectral estimates |
@@ -193,25 +210,28 @@ notices are preserved, including the [MIT license for Lean RL Theory](LICENSES/L
 
 ## Acknowledgement
 
-We thank the contributors to the following projects for the Lean
-formalizations that ReasLib builds on.
+We thank the authors of the works formalized in ReasLib and the contributors
+to the projects below.
 
-- [**ReasBook**](https://github.com/optpku/ReasBook)
+[Book list](SOURCES.md#books) · [Paper list](SOURCES.md#papers-and-notes)
+
+### Projects we build on
+
+- Algebraic geometry from Johan de Jong and the contributors to [**The Stacks Project**](https://stacks.math.columbia.edu/)
+- Mathematical optimization from [**Optlib**](https://github.com/optsuite/optlib)
 - Matrix decomposition formalizations from [**MatDecompFormal**](https://github.com/wl-ma/MatDecompFormal)
 - Statistical learning theory from [**lean-stat-learning-theory**](https://github.com/YuanheZ/lean-stat-learning-theory)
 - Fixed-point iteration results from [**fixed-point-iterations-in-lean**](https://github.com/TTony2019/fixed-point-iterations-in-lean)
 - Reinforcement learning theory from [**rl-theory-in-lean**](https://github.com/ShangtongZhang/rl-theory-in-lean)
-- Navier–Stokes (NS) formalizations adapted from [**OpenAI mathematical formalizations**](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a)
+- Navier–Stokes formalizations on `lean-4.35` adapted from [**OpenAI mathematical formalizations**](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a)
 
-## Contributors
-
-### Main Contributors
+## Main Contributors
 
 - Chenyi Li, School of Mathematical Sciences, Peking University, CHINA (lichenyi@stu.pku.edu.cn)
 - Zichen Wang, School of Mathematical Sciences, Peking University, CHINA (princhernwang@gmail.com)
 - Zaiwen Wen, Beijing International Center for Mathematical Research, Peking University, CHINA (wenzw@pku.edu.cn)
 
-### Contributors
+## Contributors
 
 - Wanli Ma, Ziyu Wang, Shu Miao, Min Cui
 
