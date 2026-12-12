@@ -6,7 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
-public import Mathlib
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Rectangle covers of matrix supports

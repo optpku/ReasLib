@@ -6,10 +6,14 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
 public import ReasLib.Optimization.Proximal.Optimality
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Proximal mapping of the squared ℓ¹ norm

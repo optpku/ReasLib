@@ -9,7 +9,8 @@ module
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
 public import ReasLib.Analysis.Calculus.IteratedDeriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 /-!
 # Hessian quadratic form of a quartic at zero

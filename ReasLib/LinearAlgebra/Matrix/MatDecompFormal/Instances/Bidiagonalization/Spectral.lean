@@ -3,6 +3,7 @@ Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 -/
+import Mathlib.Algebra.Order.Star.Real
 import ReasLib.Analysis.Matrix.OrthonormalBasis
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Bidiagonalization.Existence
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.SVD.Spectral

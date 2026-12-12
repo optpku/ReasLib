@@ -6,7 +6,7 @@ Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jia
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Matrix.Spectrum
 
 /-!
 # Extremal values of the real matrix spectrum

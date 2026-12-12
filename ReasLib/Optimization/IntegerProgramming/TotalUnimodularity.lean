@@ -6,7 +6,10 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
-import Mathlib
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 public import ReasLib.Optimization.IntegerProgramming.NonnegativePolyhedron
 public import ReasLib.Optimization.IntegerProgramming.IntegralPolyhedron

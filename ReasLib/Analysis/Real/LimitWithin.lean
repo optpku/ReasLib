@@ -6,7 +6,6 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib
 public import ReasLib.Analysis.MetricSpace.LimitAlongSet
 
 /-!

@@ -5,7 +5,12 @@ Authors: ReasBook Team
 -/
 
 module
-public import Mathlib
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.LinearAlgebra.Matrix.Basis
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import Mathlib.LinearAlgebra.Span.TensorProduct
+import Mathlib.RingTheory.Flat.TorsionFree
 
 /-!
 # Column lattices of integral matrices

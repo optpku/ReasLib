@@ -7,7 +7,9 @@ Authors: Ziyu Wang, Zaiwen Wen
 module
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
-import Mathlib
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ExposedFace

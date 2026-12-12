@@ -6,6 +6,7 @@ Authors: Ziyu Wang
 
 module
 
+public import Mathlib.Analysis.Convex.Intrinsic
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.QuotientPolyhedrality
 
 /-!

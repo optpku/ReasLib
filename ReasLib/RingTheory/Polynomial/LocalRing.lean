@@ -6,7 +6,9 @@ Authors: Liang Xiao, Haochen Ju, Zichen Wang
 
 module
 
-public import Mathlib
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.Tactic.Ring
 
 /-!
 # Isomorphisms of polynomial quotients over a field

@@ -6,7 +6,11 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Real simple functions and their Lebesgue integrals

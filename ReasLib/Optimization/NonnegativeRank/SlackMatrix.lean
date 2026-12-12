@@ -6,6 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Analysis.Convex.Hull
 public import ReasLib.Optimization.NonnegativeRank
 public import ReasLib.Optimization.LinearProgramming
 

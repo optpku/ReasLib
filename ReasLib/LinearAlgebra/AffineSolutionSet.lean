@@ -6,7 +6,12 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Module
 
 /-!
 # Affine subspaces and linear systems

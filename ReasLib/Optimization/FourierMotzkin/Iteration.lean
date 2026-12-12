@@ -7,6 +7,7 @@ Authors: ReasBook Team
 module
 
 public import ReasLib.Optimization.FourierMotzkin
+import Mathlib.Data.Rat.Cast.CharZero
 
 /-!
 # Iterated Fourier–Motzkin elimination

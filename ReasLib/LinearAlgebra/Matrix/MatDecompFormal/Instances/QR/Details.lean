@@ -3,6 +3,7 @@ Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 -/
+import Mathlib.Data.Complex.Basic
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.Universe
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Abstractions.Schema
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Properties.Triangular

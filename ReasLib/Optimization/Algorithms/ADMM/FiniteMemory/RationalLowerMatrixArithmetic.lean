@@ -15,12 +15,8 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMat
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMemoryTwoLowerEntries
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMoments
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerEndpointMatrixData
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerEndpointMatrixLookups
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEndpointMatrixLookups
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalInterpolationMoments
-import ReasLib.Data.Fin.Numerals
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 /-!
 # Entrywise verification of the lower certificate matrices
@@ -51,11 +47,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 3 × Fin 2) :
           interpolationNormal (endpointGamma caseOne .upper) b d (unitVector j) *
             literalMoment b d i) / 2) -
       caseOne.zeta * currentPairMatrix 2 i j = Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
-      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.MatrixBridge
 
@@ -79,11 +72,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 3 × Fin 2) :
               b d i) / 2) -
       caseOne.zeta * currentPairMatrix 2 i j =
         _root_.ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Lower.Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
-      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Lower.MatrixBridge
 
@@ -105,11 +95,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 7 × Fin 2) :
             literalMoment b d i) / 2) -
       caseTwo.zeta * currentPairMatrix 6 i j =
         ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
-      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
 
@@ -132,11 +119,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 7 × Fin 2) :
           _root_.ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge.literalMoment b d i) / 2) -
       caseTwo.zeta * currentPairMatrix 6 i j =
         ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
-      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.MatrixBridge
 
@@ -158,11 +142,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 9 × Fin 2) :
           interpolationNormal (endpointGamma caseThree .upper) b d (unitVector j) *
             literalMoment b d i) / 2) -
       caseThree.zeta * currentPairMatrix 8 i j = Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
-      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.MatrixBridge
 
@@ -185,11 +166,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 9 × Fin 2) :
             literalMoment b d i) / 2) -
       caseThree.zeta * currentPairMatrix 8 i j =
         CaseThree.Lower.Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    simp [sum_block, Fintype.sum_option, Fin.sum_univ_succ, interpolationNormal,
-      interpolationPosition, currentPairMatrix_apply] <;> norm_num
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
 
@@ -211,10 +189,8 @@ public theorem lowerEntry_eq_candidate (i j : Fin 9 × Fin 2) :
           interpolationNormal (endpointGamma caseFour .upper) b d (unitVector j) *
             literalMoment b d i) / 2) -
       caseFour.zeta * currentPairMatrix 8 i j = Pilot.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    decide +kernel
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Upper.MatrixBridge
 
@@ -236,9 +212,7 @@ public theorem lowerEntry_eq_candidate (i j : Fin 9 × Fin 2) :
           interpolationNormal (endpointGamma caseFour .lower) b d (unitVector j) *
             CaseFour.Upper.MatrixBridge.literalMoment b d i) / 2) -
       caseFour.zeta * currentPairMatrix 8 i j = CaseFour.Lower.Lower.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, d⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases d <;>
-    decide +kernel
+  revert i j
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Lower.MatrixBridge

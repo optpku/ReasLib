@@ -6,7 +6,12 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
 # One step of Fourier–Motzkin elimination

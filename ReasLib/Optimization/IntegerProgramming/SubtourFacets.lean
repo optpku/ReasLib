@@ -13,6 +13,7 @@ public import ReasLib.Optimization.IntegerProgramming.TravelingSalesmanPolytope
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import ReasLib.LinearAlgebra.Dual.Kernel
+import ReasLib.LinearAlgebra.Submodule.Product
 import ReasLib.Optimization.Constraints.ExposedFace
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Nat.Choose.Vandermonde
@@ -329,68 +330,8 @@ private lemma pairFilterCard_of_ne
     {n : ℕ} (a b : Fin n) (hab : a ≠ b) (S : Finset (Fin n)) :
     (((({a, b} : Finset (Fin n)).filter fun v ↦ v ∈ S).card : ℕ) : ℝ) =
       if a ∈ S ∧ b ∈ S then 2 else if a ∈ S ∨ b ∈ S then 1 else 0 := by
-  -- Compute the filtered pair in each endpoint-membership case.
-  by_cases ha : a ∈ S
-  · by_cases hb : b ∈ S
-    · have hfilter : ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ S) = {a, b} := by
-        ext v
-        constructor
-        · intro hv
-          exact (Finset.mem_filter.mp hv).1
-        · intro hv
-          refine Finset.mem_filter.mpr ⟨hv, ?_⟩
-          rcases Finset.mem_insert.mp hv with rfl | hv'
-          · simp [ha]
-          · rw [Finset.mem_singleton.mp hv']
-            simp [hb]
-      rw [hfilter]
-      simp [ha, hb, hab]
-    · have hfilter : ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ S) = {a} := by
-        ext v
-        constructor
-        · intro hv
-          rcases Finset.mem_filter.mp hv with ⟨hv, hvS⟩
-          rcases Finset.mem_insert.mp hv with rfl | hv'
-          · simp
-          · exfalso
-            rw [Finset.mem_singleton.mp hv'] at hvS
-            exact hb hvS
-        · intro hv
-          rcases Finset.mem_singleton.mp hv with rfl
-          refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-          · simp
-          · simpa using ha
-      rw [hfilter]
-      simp [ha, hb]
-  · by_cases hb : b ∈ S
-    · have hfilter : ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ S) = {b} := by
-        ext v
-        constructor
-        · intro hv
-          rcases Finset.mem_filter.mp hv with ⟨hv, hvS⟩
-          rcases Finset.mem_insert.mp hv with hv' | hvb
-          · exfalso
-            exact ha (hv' ▸ hvS)
-          · simpa using hvb
-        · intro hv
-          rcases Finset.mem_singleton.mp hv with rfl
-          refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-          · simp
-          · simpa using hb
-      rw [hfilter]
-      simp [ha, hb]
-    · have hfilter : ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ S) = ∅ := by
-        ext v
-        constructor
-        · intro hv
-          rcases Finset.mem_filter.mp hv with ⟨hv, hvS⟩
-          rcases Finset.mem_insert.mp hv with rfl | hv'
-          · exact (ha hvS).elim
-          · exact (hb (by rw [Finset.mem_singleton.mp hv'] at hvS; exact hvS)).elim
-        · intro hv
-          simp at hv
-      rw [hfilter]
-      simp [ha, hb]
+  by_cases ha : a ∈ S <;> by_cases hb : b ∈ S <;>
+    simp [Finset.filter_insert, Finset.filter_singleton, ha, hb, hab]
 
 /-- Summing over shore endpoints counts an internal edge twice and a
 cut edge once. -/
@@ -923,12 +864,7 @@ private def submoduleProdToProd
     {𝕜 M N : Type*} [Field 𝕜] [AddCommGroup M] [AddCommGroup N]
     [Module 𝕜 M] [Module 𝕜 N]
     (P : Submodule 𝕜 M) (Q : Submodule 𝕜 N) : ↥(P.prod Q) →ₗ[𝕜] P × Q :=
-  (LinearMap.codRestrict P
-      ((LinearMap.fst 𝕜 M N).comp (P.prod Q).subtype)
-      (submoduleProd_fst_mem P Q)).prod
-    (LinearMap.codRestrict Q
-      ((LinearMap.snd 𝕜 M N).comp (P.prod Q).subtype)
-      (submoduleProd_snd_mem P Q))
+  Submodule.prodSubtypeToProd P Q
 
 /-- The canonical linear map from
 a product submodule to the product of its factors is bijective. -/
@@ -936,21 +872,8 @@ private lemma submoduleProdToProd_bijective
     {𝕜 M N : Type*} [Field 𝕜] [AddCommGroup M] [AddCommGroup N]
     [Module 𝕜 M] [Module 𝕜 N]
     (P : Submodule 𝕜 M) (Q : Submodule 𝕜 N) :
-    Function.Bijective (submoduleProdToProd P Q) := by
-  constructor
-  · intro x y hxy
-    apply Subtype.ext
-    exact congrArg (fun z : P × Q ↦ ((z.1 : M), (z.2 : N))) hxy
-  · intro y
-    let x : ↥(P.prod Q) :=
-      ⟨((y.1 : M), (y.2 : N)), submoduleProd_pair_mem P Q y⟩
-    refine ⟨x, ?_⟩
-    -- The two coordinate projections recover the original subtype elements.
-    apply Prod.ext
-    · apply Subtype.ext
-      rfl
-    · apply Subtype.ext
-      rfl
+    Function.Bijective (submoduleProdToProd P Q) :=
+  Submodule.prodSubtypeToProd_bijective P Q
 
 /-- The finrank of a product
 submodule is the sum of the finranks of its factors. -/
@@ -958,13 +881,8 @@ private lemma finrank_submoduleProd
     {𝕜 M N : Type*} [Field 𝕜] [AddCommGroup M] [AddCommGroup N]
     [Module 𝕜 M] [Module 𝕜 N] [Module.Finite 𝕜 M] [Module.Finite 𝕜 N]
     (P : Submodule 𝕜 M) (Q : Submodule 𝕜 N) :
-    Module.finrank 𝕜 ↥(P.prod Q) = Module.finrank 𝕜 P + Module.finrank 𝕜 Q := by
-  let e := LinearEquiv.ofBijective (submoduleProdToProd P Q)
-    (submoduleProdToProd_bijective P Q)
-  -- Transport finrank across the canonical equivalence, then use the ambient product formula.
-  calc
-    Module.finrank 𝕜 ↥(P.prod Q) = Module.finrank 𝕜 (P × Q) := e.finrank_eq
-    _ = Module.finrank 𝕜 P + Module.finrank 𝕜 Q := Module.finrank_prod
+    Module.finrank 𝕜 ↥(P.prod Q) = Module.finrank 𝕜 P + Module.finrank 𝕜 Q :=
+  Submodule.finrank_prod_subtype P Q
 
 /-- Positions from opposite blocks determine a non-diagonal ambient
 edge. -/

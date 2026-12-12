@@ -5,7 +5,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 -/
 
 module
-public import Mathlib
+public import Mathlib.Combinatorics.SimpleGraph.Matching
 
 /-!
 # Integral flows and bipartite matchings

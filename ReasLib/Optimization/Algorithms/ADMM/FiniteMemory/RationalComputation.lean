@@ -110,7 +110,7 @@ def readTwoColumns {k : ℕ} (values : TwoColumnTable k) :
 A missing row or entry contributes zero. -/
 def twoColumnMatrixOfRows {r : ℕ} (values : List (List ℚ)) :
     Matrix (Fin r × Fin 2) (Fin 2) ℚ :=
-  Matrix.of fun i j ↦ (values.getD (coordinateRank i) []).getD j.val 0
+  pairedTwoColumnMatrixOfRows values
 
 /-- A two-column entry is the nested lookup at the paired row rank and scalar column index,
 with an empty row and zero as the defaults. -/
@@ -118,6 +118,18 @@ theorem twoColumnMatrixOfRows_apply {r : ℕ} (values : List (List ℚ))
     (i : Fin r × Fin 2) (j : Fin 2) :
     twoColumnMatrixOfRows values i j =
       (values.getD (coordinateRank i) []).getD j.val 0 := rfl
+
+/-- Decode a rational matrix with scalar row and column indices.
+A missing row or entry contributes zero. -/
+def scalarMatrixOfRows {r s : ℕ} (rows : List (List ℚ)) :
+    Matrix (Fin r) (Fin s) ℚ :=
+  Matrix.of fun i j ↦ (rows.getD i.val []).getD j.val 0
+
+/-- Read a rational table entry in the selected block.
+A missing row or entry contributes zero. -/
+def blockEntryOfRows (blockF blockJ : List (List ℚ)) (b : Block) (row column : ℕ) : ℚ :=
+  let rows := match b with | .F => blockF | .J => blockJ
+  (rows.getD row []).getD column 0
 
 /-- Reading a tabulated two-column matrix recovers each original entry. -/
 theorem read_tabulateTwoColumns {k : ℕ}

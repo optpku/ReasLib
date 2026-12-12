@@ -6,9 +6,11 @@ Authors: ReasBook Team
 
 module
 
-public import ReasLib.Optimization.Farkas
 public import ReasLib.Data.EReal.FiniteSum
-import Mathlib
+public import ReasLib.Optimization.Farkas
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Farkas certificates in row form

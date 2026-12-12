@@ -6,7 +6,8 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
-public import Mathlib
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.SetTheory.Cardinal.NatCard
 
 /-!
 # Nonnegative matrix rank

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib
+public import Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
 # Composition of limits within sets

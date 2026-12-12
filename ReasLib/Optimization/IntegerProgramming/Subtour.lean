@@ -1024,72 +1024,8 @@ private lemma pairFilterCard_of_ne
     (((({a, b} : Finset (Fin n)).filter fun v ↦ v ∈ (S : Set (Fin n))).card : ℕ) : ℝ) =
       if a ∈ (S : Set (Fin n)) ∧ b ∈ (S : Set (Fin n)) then 2
       else if a ∈ (S : Set (Fin n)) ∨ b ∈ (S : Set (Fin n)) then 1 else 0 := by
-  -- Split into the four endpoint-membership cases.
-  by_cases ha : a ∈ (S : Set (Fin n))
-  · by_cases hb : b ∈ (S : Set (Fin n))
-    · have hfilter :
-          ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ (S : Set (Fin n))) = {a, b} := by
-        ext v
-        constructor
-        · intro hv
-          exact (Finset.mem_filter.mp hv).1
-        · intro hv
-          refine Finset.mem_filter.mpr ⟨hv, ?_⟩
-          rcases Finset.mem_insert.mp hv with rfl | hv'
-          · simp [ha]
-          · rw [Finset.mem_singleton.mp hv']
-            simp [hb]
-      rw [hfilter]
-      simp [ha, hb, hab]
-    · have hfilter :
-          ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ (S : Set (Fin n))) = {a} := by
-        ext v
-        constructor
-        · intro hv
-          rcases Finset.mem_filter.mp hv with ⟨hv, hvS⟩
-          rcases Finset.mem_insert.mp hv with rfl | hv'
-          · simp
-          · exfalso
-            rw [Finset.mem_singleton.mp hv'] at hvS
-            exact hb hvS
-        · intro hv
-          rcases Finset.mem_singleton.mp hv with rfl
-          refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-          · simp
-          · simpa using ha
-      rw [hfilter]
-      simp [ha, hb]
-  · by_cases hb : b ∈ (S : Set (Fin n))
-    · have hfilter :
-          ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ (S : Set (Fin n))) = {b} := by
-        ext v
-        constructor
-        · intro hv
-          rcases Finset.mem_filter.mp hv with ⟨hv, hvS⟩
-          rcases Finset.mem_insert.mp hv with hv' | hvb
-          · exfalso
-            exact ha (hv' ▸ hvS)
-          · simpa using hvb
-        · intro hv
-          rcases Finset.mem_singleton.mp hv with rfl
-          refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-          · simp
-          · simpa using hb
-      rw [hfilter]
-      simp [ha, hb]
-    · have hfilter :
-          ({a, b} : Finset (Fin n)).filter (fun v ↦ v ∈ (S : Set (Fin n))) = ∅ := by
-        ext v
-        constructor
-        · intro hv
-          rcases Finset.mem_filter.mp hv with ⟨hv, hvS⟩
-          rcases Finset.mem_insert.mp hv with rfl | hv'
-          · exact (ha hvS).elim
-          · exact (hb (by rw [Finset.mem_singleton.mp hv'] at hvS; exact hvS)).elim
-        · intro hv
-          simp at hv
-      rw [hfilter]
-      simp [ha, hb]
+  by_cases ha : a ∈ S <;> by_cases hb : b ∈ S <;>
+    simp [Finset.filter_insert, Finset.filter_singleton, ha, hb, hab]
 
 /-- The endpoint finset of a complete-graph edge is the unordered pair
 of its canonical `Sym2.out` endpoints. -/

@@ -6,6 +6,12 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover
 import all ReasLib.Optimization.IntegerProgramming.RectangleCover
 

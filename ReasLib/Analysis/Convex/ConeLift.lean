@@ -8,6 +8,7 @@ module
 
 import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Matrix.Block
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 import ReasLib.LinearAlgebra.Matrix.MulVecOrder

@@ -6,8 +6,14 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import ReasLib.Optimization.FourierMotzkin
+import Mathlib.Algebra.Order.Module.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Farkas certificates for finite linear systems

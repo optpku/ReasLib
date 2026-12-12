@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Topology.GDelta.MetrizableSpace
 public import ReasLib.Analysis.SpecialFunctions.Dirichlet
 
 /-!

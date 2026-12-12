@@ -7,6 +7,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.Finset.Functor
 public import ReasLib.Combinatorics.SimpleGraph.Cuts
 public import ReasLib.Combinatorics.SimpleGraph.SubgraphIncidence
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover

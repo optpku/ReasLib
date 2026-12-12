@@ -6,6 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Data.Nat.Dist
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope
 public import ReasLib.Combinatorics.SimpleGraph.CycleOrPath
 public import ReasLib.Analysis.Convex.PolytopeSkeleton
@@ -1886,7 +1887,8 @@ private lemma midpointCenterMass_generator_eq_endpoint_off_symmDiff
       have hNe1 : (N.edgeIncidenceVector ℝ) e = 1 := by
         rw [← hMN]
         exact hMe1
-      simpa [-Subgraph.edgeIncidenceVector_apply, midpoint_eq_smul_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul, hMe1, hNe1]
+      norm_num [-Subgraph.edgeIncidenceVector_apply, midpoint_eq_smul_add, Pi.smul_apply,
+        Pi.add_apply, smul_eq_mul, hMe1, hNe1]
     have hcoord_one :
         ∑ j ∈ t, w j * ((K j).edgeIncidenceVector ℝ) e = 1 := by
       calc

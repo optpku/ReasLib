@@ -27,6 +27,15 @@ The argument passes to a proximal iteration in the constraint images.
 If both constraint maps are injective, the image limits also give convergence
 of the full primal-dual trajectory to a KKT triple.
 
+This module uses the exact rational certificates for the bound `377/200`.
+For the uniform convergence predicates and abstract endpoint, import
+`ReasLib.Optimization.Algorithms.ADMM.UniformConvergence`. For convergence
+of the finite-dimensional convex algorithm, import
+`ReasLib.Optimization.Algorithms.ADMM.ConvexConvergence`.
+If a finite-memory certificate is already available, use
+`ReasLib.Optimization.Algorithms.ADMM.ImageConvergence` for the general
+convergence result with that certificate as a hypothesis.
+
 ## References
 
 * Benqi Liu, Qiming Dai, and Zaiwen Wen,

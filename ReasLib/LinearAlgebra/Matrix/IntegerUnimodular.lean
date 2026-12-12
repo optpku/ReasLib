@@ -6,7 +6,10 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
-import Mathlib
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Push
 
 public import Mathlib.Data.Sign.Basic
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse

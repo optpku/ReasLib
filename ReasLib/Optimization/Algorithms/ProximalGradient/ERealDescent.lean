@@ -5,17 +5,21 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 -/
 
 module
-public import Mathlib
-public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
-public import ReasLib.Optimization.Algorithms.ProximalGradient.Backtracking
-public import ReasLib.Optimization.Algorithms.ProximalGradient.Stepsize
-public import ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient
+public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
 public import ReasLib.Analysis.Calculus.LinearizationDefect
 public import ReasLib.Analysis.Convex.FunctionScaling
-public import ReasLib.Optimization.Proximal.Optimality
-public import ReasLib.Optimization.Proximal.MoreauEnvelope
-public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
+public import ReasLib.Optimization.Algorithms.ProximalGradient.Backtracking
+public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
+public import ReasLib.Optimization.Algorithms.ProximalGradient.Stepsize
+public import ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient
 public import ReasLib.Optimization.Optimality.CompositeObjective
+public import ReasLib.Optimization.Proximal.MoreauEnvelope
+public import ReasLib.Optimization.Proximal.Optimality
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Descent for extended-real proximal gradient

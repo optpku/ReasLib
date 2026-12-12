@@ -6,6 +6,7 @@ Authors: Ziyu Wang
 
 module
 
+public import Mathlib.Data.Real.Basic
 public import ReasLib.Optimization.IntegerProgramming.RectangleCover
 public import ReasLib.Optimization.NonnegativeRank
 

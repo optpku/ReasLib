@@ -41,19 +41,17 @@ theorem padded_sub_supply_eq_literalDescent (i j : Fin 8 × Fin 2) :
     (previousPadding literalP i j + previousPadding literalP j i) / 2 -
       (currentPadding literalP i j + currentPadding literalP j i) / 2 -
       literalQ i j = literalDescent i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
 /-- The literal rational descent matrix at the memory-six ADMM lower endpoint
 annihilates both stacked constant modes. -/
 theorem literalDescent_mul_constantModes : literalDescent * constantModes 8 = 0 := by
-  ext ⟨i, a⟩ b
-  rw [mul_constantModes]
-  fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [Fin.sum_univ_succ]
+  apply Matrix.ext
+  simp_rw [mul_constantModes]
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
@@ -63,9 +61,8 @@ coordinates are embedded by `Fin.castSucc`. -/
 theorem literalDescent_castSucc_apply (i j : Fin 7 × Fin 2) :
     literalDescent (i.1.castSucc, i.2) (j.1.castSucc, j.2) =
       ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.Descent.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  decide +kernel
 
 /-- If the reconstructed storage matrix at the memory-six ADMM lower endpoint
 equals the literal storage matrix, the reconstructed descent matrix equals the

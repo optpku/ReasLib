@@ -3,7 +3,6 @@ Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
-import Mathlib
 import ReasLib.StatisticalLearning.LeastSquares.Defs
 import ReasLib.StatisticalLearning.GaussianMeasure
 import ReasLib.StatisticalLearning.SubGaussian
@@ -368,7 +367,7 @@ lemma integral_abs_sup_le_two_mul_integral_sup_of_starShaped (n : ℕ) (H : Set 
         exact add_nonneg h_nonneg_pos h_nonneg_neg
       case pos =>
         simp only [ciSup_pos hg]
-        cases' abs_cases (Z g w) with h h
+        rcases abs_cases (Z g w) with h | h
         · rw [h.1]
           have h1 : Z g w ≤ ⨆ h ∈ H, Z h w := by
             have : Z g w ≤ ⨆ (_ : g ∈ H), Z g w := by rw [ciSup_pos hg]

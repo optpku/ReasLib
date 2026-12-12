@@ -6,7 +6,9 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Analysis.Normed.Order.Lattice
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # One-based infinite series

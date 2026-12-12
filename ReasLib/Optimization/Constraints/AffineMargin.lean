@@ -6,6 +6,7 @@ Authors: ReasBook Team
 
 module
 
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import ReasLib.Optimization.Farkas
 import ReasLib.LinearAlgebra.Matrix.Dual
 

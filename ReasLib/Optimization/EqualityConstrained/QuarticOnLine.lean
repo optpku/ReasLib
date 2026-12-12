@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Topology.Order.LocalExtr
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # A quartic objective on an affine line

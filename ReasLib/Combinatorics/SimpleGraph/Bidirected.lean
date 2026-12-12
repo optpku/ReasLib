@@ -6,8 +6,14 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Combinatorics.Digraph.Orientation
+public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import ReasLib.Combinatorics.Quiver.Path
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
 
 /-!
 # Bidirected graphs and weighted walks

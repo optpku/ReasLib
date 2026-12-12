@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.Real.Basic
 
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib
 
 /-!
 # Cramer determinants under integer-to-real coercion

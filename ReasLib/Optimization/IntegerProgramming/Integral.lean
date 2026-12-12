@@ -7,7 +7,6 @@ Authors: Ziyu Wang, Zaiwen Wen
 module
 public import Mathlib.Analysis.Convex.Extreme
 
-import Mathlib
 public import ReasLib.Optimization.MixedInteger
 
 public import Mathlib.Algebra.Module.Equiv.Basic

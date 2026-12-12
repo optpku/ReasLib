@@ -3,7 +3,6 @@ Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 -/
-import Mathlib
 import ReasLib.StatisticalLearning.GaussianMeasure
 
 /-!

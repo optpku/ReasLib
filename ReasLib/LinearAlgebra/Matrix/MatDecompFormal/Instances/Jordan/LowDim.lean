@@ -348,7 +348,7 @@ theorem companionMatrixFin_linear_power_four_hasJordan
     change -(((Polynomial.X - Polynomial.C lam) ^ (4 : Nat) : K[X]).coeff 0) =
       -lam ^ 4
     rw [sub_eq_add_neg, ← Polynomial.C_neg, Polynomial.coeff_X_add_C_pow]
-    norm_num
+    norm_num [pow_succ]
   have hcoeff1 : -p.coeff 1 = 4 * lam ^ 3 := by
     change -(((Polynomial.X - Polynomial.C lam) ^ (4 : Nat) : K[X]).coeff 1) =
       4 * lam ^ 3

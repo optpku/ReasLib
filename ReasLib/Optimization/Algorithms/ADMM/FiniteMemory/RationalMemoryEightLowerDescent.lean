@@ -40,19 +40,17 @@ theorem padded_sub_supply_eq_literalDescent (i j : Fin 10 × Fin 2) :
     (previousPadding literalP i j + previousPadding literalP j i) / 2 -
       (currentPadding literalP i j + currentPadding literalP j i) / 2 -
       literalQ i j = literalDescent i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
 /-- The 20-by-20 rational descent matrix at the memory-eight ADMM endpoint
 `187/100` annihilates both stacked constant modes. -/
 theorem literalDescent_mul_constantModes : literalDescent * constantModes 10 = 0 := by
-  ext ⟨i, a⟩ b
-  rw [mul_constantModes]
-  fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [Fin.sum_univ_succ]
+  apply Matrix.ext
+  simp_rw [mul_constantModes]
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
@@ -61,9 +59,8 @@ matrix at `187/100` agrees entrywise with the rational descent candidate
 when both lag coordinates are embedded by `Fin.castSucc`. -/
 theorem literalDescent_castSucc_apply (i j : Fin 9 × Fin 2) :
     literalDescent (i.1.castSucc, i.2) (j.1.castSucc, j.2) = Lower.Descent.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  decide +kernel
 
 /-- If the reconstructed storage matrix for the memory-eight ADMM certificate at
 the lower endpoint `187/100` equals the literal storage matrix, the reconstructed
@@ -108,19 +105,17 @@ theorem padded_sub_supply_eq_literalDescent (i j : Fin 10 × Fin 2) :
     (previousPadding literalP i j + previousPadding literalP j i) / 2 -
       (currentPadding literalP i j + currentPadding literalP j i) / 2 -
       literalQ i j = literalDescent i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
 /-- The 20-by-20 rational descent matrix at the memory-eight ADMM endpoint
 `47/25` annihilates both stacked constant modes. -/
 theorem literalDescent_mul_constantModes : literalDescent * constantModes 10 = 0 := by
-  ext ⟨i, a⟩ b
-  rw [mul_constantModes]
-  fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [Fin.sum_univ_succ]
+  apply Matrix.ext
+  simp_rw [mul_constantModes]
+  decide +kernel
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
@@ -129,9 +124,8 @@ matrix at `47/25` agrees entrywise with the rational descent candidate
 when both lag coordinates are embedded by `Fin.castSucc`. -/
 theorem literalDescent_castSucc_apply (i j : Fin 9 × Fin 2) :
     literalDescent (i.1.castSucc, i.2) (j.1.castSucc, j.2) = Lower.Descent.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  decide +kernel
 
 /-- If the reconstructed storage matrix for the memory-eight ADMM certificate at
 the lower endpoint `47/25` equals the literal storage matrix, the reconstructed

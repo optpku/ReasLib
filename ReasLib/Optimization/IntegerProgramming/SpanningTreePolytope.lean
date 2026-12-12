@@ -6,6 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import ReasLib.Combinatorics.SimpleGraph.SubgraphIncidence
 public import ReasLib.Combinatorics.SimpleGraph.SpanningTree
 public import Mathlib.Analysis.Convex.Hull

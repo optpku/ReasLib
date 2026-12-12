@@ -6,7 +6,6 @@ Authors: Xuanzhi Ren
 
 module
 
-public import Mathlib
 public import ReasLib.Probability.Process.EntranceTime
 public import ReasLib.Probability.Process.GreenFunction
 public import ReasLib.Probability.Process.Markov.Communication

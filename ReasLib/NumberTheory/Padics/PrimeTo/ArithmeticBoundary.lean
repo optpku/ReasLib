@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
 import Lean
 
 /-!

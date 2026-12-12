@@ -6,7 +6,10 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Bounds and limits for conditional-gradient convergence

@@ -7,6 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalComputation
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseFourInterpolationWeights
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
 
 /-!
@@ -164,30 +165,12 @@ def literalPData : List (List ℚ) := [
 ]
 
 /-- Exact candidate interpolation weights for block F, including the origin row and column. -/
-def literalMuFData : List (List ℚ) := [
-  [0, (5887181 / 2000000000), (41790871 / 10000000000), (19345827 / 10000000000), (6158333 / 5000000000), (1432661 / 2000000000), (1632471 / 5000000000), (54661 / 200000000), (289553 / 1250000000)],
-  [(9518041 / 2000000000), 0, (129253159 / 5000000000), (2828467 / 1000000000), (4141407 / 5000000000), (7346803 / 10000000000), (1115573 / 5000000000), (2316783 / 10000000000), (131929 / 1000000000)],
-  [(39249907 / 10000000000), (91679689 / 5000000000), 0, (18585797 / 1000000000), (20740597 / 5000000000), (8741093 / 5000000000), (3474509 / 5000000000), (3054029 / 10000000000), (2567171 / 5000000000)],
-  [(5764587 / 5000000000), (12434501 / 1250000000), (10856753 / 5000000000), 0, (5433509 / 2500000000), (13425579 / 5000000000), (2204451 / 5000000000), (1296571 / 5000000000), (854577 / 5000000000)],
-  [(560599 / 625000000), (19957831 / 10000000000), (135010903 / 10000000000), (13477 / 39062500), 0, (3702403 / 10000000000), (13508803 / 10000000000), (3649259 / 5000000000), (144847 / 625000000)],
-  [(1656601 / 5000000000), (11886793 / 10000000000), (610291 / 1000000000), (1307481 / 1000000000), (1600753 / 10000000000), 0, (1555613 / 10000000000), (10993327 / 10000000000), (264467 / 1250000000)],
-  [(2806457 / 10000000000), (2241679 / 2500000000), (3324497 / 2000000000), (737859 / 5000000000), (315297 / 312500000), (709911 / 10000000000), 0, (182893 / 2000000000), (3012491 / 10000000000)],
-  [(462421 / 2000000000), (1347541 / 5000000000), (59487 / 200000000), (2636849 / 10000000000), (73127 / 1000000000), (814919 / 2000000000), (393903 / 10000000000), 0, (426857 / 10000000000)],
-  [(1654639 / 10000000000), (1287883 / 5000000000), (580519 / 2500000000), (1279041 / 10000000000), (267851 / 1250000000), (42417 / 1000000000), (3569687 / 10000000000), (295731 / 10000000000), 0]
-]
+def literalMuFData : List (List ℚ) :=
+  RationalCertificates.CaseFour.InterpolationWeights.literalMuFData
 
 /-- Exact candidate interpolation weights for block J, including the origin row and column. -/
-def literalMuJData : List (List ℚ) := [
-  [0, (72755567 / 10000000000), (17197383 / 10000000000), (2398513 / 2500000000), (3447331 / 5000000000), (330361 / 625000000), (1064477 / 2500000000), (4753 / 16000000), (12227 / 156250000)],
-  [(4326947 / 625000000), 0, (11719417 / 1250000000), (1097327 / 250000000), (18645401 / 10000000000), (9381941 / 10000000000), (6851531 / 10000000000), (2135293 / 5000000000), (889883 / 10000000000)],
-  [(37033231 / 10000000000), (240986331 / 1000000000), 0, (123753901 / 10000000000), (35015491 / 10000000000), (13526587 / 10000000000), (7809059 / 10000000000), (1450597 / 2500000000), (60037 / 625000000)],
-  [(5839469 / 10000000000), (14117083 / 10000000000), (268571 / 156250000), 0, (61237089 / 10000000000), (16323723 / 5000000000), (13344619 / 10000000000), (6040881 / 10000000000), (68801 / 625000000)],
-  [(3399561 / 10000000000), (6259387 / 10000000000), (1422527 / 2000000000), (636761 / 500000000), 0, (27963709 / 10000000000), (9205431 / 5000000000), (9999797 / 10000000000), (1151709 / 10000000000)],
-  [(759519 / 5000000000), (1157311 / 5000000000), (1275887 / 5000000000), (492869 / 1000000000), (3331729 / 5000000000), 0, (2320319 / 1250000000), (6096983 / 5000000000), (1612829 / 10000000000)],
-  [(872253 / 10000000000), (317133 / 2500000000), (326769 / 2500000000), (69169 / 400000000), (652497 / 2000000000), (2111977 / 5000000000), 0, (14604877 / 10000000000), (875977 / 5000000000)],
-  [(587473 / 10000000000), (161689 / 2000000000), (835887 / 10000000000), (104469 / 1000000000), (668081 / 5000000000), (1556717 / 5000000000), (1902119 / 5000000000), 0, (1127949 / 5000000000)],
-  [(314607 / 10000000000), (222713 / 5000000000), (448951 / 10000000000), (522271 / 10000000000), (330813 / 5000000000), (443667 / 5000000000), (2651329 / 10000000000), (4573049 / 10000000000), 0]
-]
+def literalMuJData : List (List ℚ) :=
+  RationalCertificates.CaseFour.InterpolationWeights.literalMuJData
 
 /-- The exact candidate supply matrix on ten paired coordinates. -/
 def literalQ : Matrix (Fin 10 × Fin 2) (Fin 10 × Fin 2) ℚ :=
@@ -210,8 +193,8 @@ def literalT : Matrix (Fin 8 × Fin 2) (Fin 2) ℚ :=
   pairedTwoColumnMatrixOfRows literalTData
 
 /-- The exact candidate terminal storage block on two scalar coordinates. -/
-def literalW : Matrix (Fin 2) (Fin 2) ℚ := fun i j ↦
-  (literalWData.getD i.val []).getD j.val 0
+def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
+  Computation.scalarMatrixOfRows literalWData
 
 /-- The exact candidate full storage matrix on nine paired coordinates. -/
 def literalP : Matrix (Fin 9 × Fin 2) (Fin 9 × Fin 2) ℚ :=
@@ -219,8 +202,8 @@ def literalP : Matrix (Fin 9 × Fin 2) (Fin 9 × Fin 2) ℚ :=
 
 /-- The exact candidate interpolation weight for block `b` and optional coordinates `i` and `j`. -/
 def literalMu (b : Block) (i j : Option (Fin 8)) : ℚ :=
-  let data := match b with | .F => literalMuFData | .J => literalMuJData
-  (data.getD (Computation.optionIndex i).val []).getD (Computation.optionIndex j).val 0
+  Computation.blockEntryOfRows literalMuFData literalMuJData b
+    (Computation.optionIndex i).val (Computation.optionIndex j).val
 
 end ADMM.FiniteMemory.Reconstruction.Pilot
 
@@ -387,13 +370,13 @@ def literalT : Matrix (Fin 6 × Fin 2) (Fin 2) ℚ :=
   pairedTwoColumnMatrixOfRows literalTData
 
 /-- The exact candidate terminal storage block on two scalar coordinates. -/
-def literalW : Matrix (Fin 2) (Fin 2) ℚ := fun i j ↦
-  (literalWData.getD i.val []).getD j.val 0
+def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
+  Computation.scalarMatrixOfRows literalWData
 
 /-- The exact candidate interpolation weight for block `b` at the ordered optional coordinates `i` and `j`. -/
 def literalMu (b : Block) (i j : Option (Fin 6)) : ℚ :=
-  let data := match b with | .F => literalMuFData | .J => literalMuJData
-  (data.getD (Computation.optionIndex i).val []).getD (Computation.optionIndex j).val 0
+  Computation.blockEntryOfRows literalMuFData literalMuJData b
+    (Computation.optionIndex i).val (Computation.optionIndex j).val
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
 
@@ -507,14 +490,14 @@ def literalT : Matrix (Fin 2 × Fin 2) (Fin 2) ℚ :=
   pairedTwoColumnMatrixOfRows literalTData
 
 /-- The exact candidate terminal storage block indexed by two scalar coordinates on each axis. -/
-def literalW : Matrix (Fin 2) (Fin 2) ℚ := fun i j ↦
-  (literalWData.getD i.val []).getD j.val 0
+def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
+  Computation.scalarMatrixOfRows literalWData
 
 /-- The exact candidate interpolation weight for block `b` at ordered coordinates `i` and `j`,
 where `none` denotes the origin. -/
 def literalMu (b : Block) (i j : Option (Fin 2)) : ℚ :=
-  let data := match b with | .F => literalMuFData | .J => literalMuJData
-  (data.getD (Computation.optionIndex i).val []).getD (Computation.optionIndex j).val 0
+  Computation.blockEntryOfRows literalMuFData literalMuJData b
+    (Computation.optionIndex i).val (Computation.optionIndex j).val
 
 /-- Exact rational candidate interpolation moments for the F block at the memory-two upper endpoint.
 Rows are optional interpolation coordinates and columns are paired history coordinates. -/
@@ -535,8 +518,8 @@ def literalMomentJData : List (List ℚ) := [
 /-- The exact rational candidate interpolation moment for block `b`, optional interpolation
 coordinate `d` and paired history coordinate `i`, with an empty row and zero as defaults. -/
 def literalMoment (b : Block) (d : Option (Fin 2)) (i : Fin 3 × Fin 2) : ℚ :=
-  let data := match b with | .F => literalMomentFData | .J => literalMomentJData
-  (data.getD (Computation.optionIndex d).val []).getD (coordinateRank i) 0
+  Computation.blockEntryOfRows literalMomentFData literalMomentJData b
+    (Computation.optionIndex d).val (coordinateRank i)
 
 /-- The candidate moment in block F at interpolation coordinate `none`
 and paired history coordinate `(0, 0)` equals `1717 / 100000000`. -/
@@ -825,7 +808,7 @@ def literalT : Matrix (Fin 6 × Fin 2) (Fin 2) ℚ :=
   pairedTwoColumnMatrixOfRows literalTData
 
 /-- The candidate terminal storage block on two scalar coordinates per axis. -/
-def literalW : Matrix (Fin 2) (Fin 2) ℚ := fun i j ↦
-  (literalWData.getD i.val []).getD j.val 0
+def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
+  Computation.scalarMatrixOfRows literalWData
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.MatrixBridge

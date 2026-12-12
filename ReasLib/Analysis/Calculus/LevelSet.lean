@@ -6,7 +6,7 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Data.Real.Basic
 
 /-!
 # Zero level sets

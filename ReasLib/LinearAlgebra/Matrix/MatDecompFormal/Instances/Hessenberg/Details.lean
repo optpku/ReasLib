@@ -3,6 +3,8 @@ Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 -/
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Data.Matrix.Mul
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.HeadTail
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.UniverseDecomposition
 

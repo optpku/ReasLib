@@ -6,8 +6,12 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import ReasLib.Analysis.Series.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Convergence tests and examples for real series
@@ -272,7 +276,8 @@ public lemma summable_shift_pow_div_factorial :
 /-- The series of norms of the shifted terms is summable. -/
 public lemma summable_norm_shift_pow_div_factorial :
     Summable (fun n : ℕ => ‖(2 : ℝ) ^ (n + 1) / Nat.factorial (n + 1)‖) := by
-  exact summable_shift_pow_div_factorial.norm
+  simpa only [Real.norm_eq_abs, abs_div, abs_pow, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
+    Nat.abs_cast] using summable_shift_pow_div_factorial
 
 /-- The series `∑_{n=1}^{∞} 2^n / n!` converges absolutely.
 The ratio of successive terms tends to `0`, so the ratio test applies. -/

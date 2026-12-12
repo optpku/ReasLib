@@ -6,6 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+import Mathlib.Algebra.BigOperators.Field
 public import ReasLib.Optimization.LinearProgramming.CappedSimplex
 public import ReasLib.Analysis.Convex.Subgradient
 public import Mathlib.Analysis.Convex.Basic

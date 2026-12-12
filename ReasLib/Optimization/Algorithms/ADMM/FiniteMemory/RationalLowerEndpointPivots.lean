@@ -91,15 +91,9 @@ theorem lowerMatrix_eq_candidate :
     lowerMatrix caseThree .lower = CaseThree.Lower.Lower.candidateK := by
   ext i j
   rw [lowerMatrix_factored, storage_eq]
-  have hWeight (b : Block) (a d : Option (Fin 8)) :
-      reconstructMu caseThree b a d = literalMu b a d :=
-    caseThree_reconstructMu_eq_upper_literal b a d
-  simp_rw [hWeight]
+  simp_rw [caseThree_reconstructMu_eq_literal]
   rw [interpolation_gap_factored]
-  have hMoment (b : Block) (d : Option (Fin 8)) (k : Fin 9 × Fin 2) :
-      interpolationMoment literalMu b d k = literalMoment b d k :=
-    caseThreeUpper_interpolationMoment_eq_literal b d k
-  simp_rw [hMoment]
+  simp_rw [caseThreeUpper_interpolationMoment_eq_literal]
   exact lowerEntry_eq_candidate i j
 
 /-- Every pivot in the exact unpivoted LDL recurrence of the reconstructed lower matrix at

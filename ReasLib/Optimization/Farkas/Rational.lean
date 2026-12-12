@@ -7,6 +7,7 @@ Authors: ReasBook Team
 module
 
 public import ReasLib.Optimization.Farkas
+import Mathlib.Data.Rat.Cast.Order
 
 /-!
 # Rational nonnegative solutions

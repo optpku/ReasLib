@@ -230,7 +230,7 @@ theorem linearEntropyIntegral_le (hn : 0 < n) (hd : 0 < d)
     rw [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1)]
     apply MeasureTheory.setIntegral_congr_fun measurableSet_Ioc
     intro u hu
-    cases' (lt_or_eq_of_le hu.2) with h h
+    rcases lt_or_eq_of_le hu.2 with h | h
     · -- Case u < 1: use h4
       exact h4 u ⟨hu.1, h⟩
     · -- Case u = 1: prove directly that both sides equal √(d * log 2)
@@ -295,7 +295,7 @@ theorem linearEntropyIntegral_le (hn : 0 < n) (hd : 0 < d)
               (Real.sqrt_nonneg d)
         · exact measurableSet_Ioc
         · intro u hu
-          cases' (lt_or_eq_of_le hu.2) with h h
+          rcases lt_or_eq_of_le hu.2 with h | h
           · -- Case u < 1: use h5
             exact h5 u ⟨hu.1, h⟩
           · -- Case u = 1: prove directly √(d * log 2) ≤ √(d * log 3)
@@ -508,7 +508,7 @@ theorem linearEntropyIntegral_rank_le (hn : 0 < n)
     rw [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1)]
     apply MeasureTheory.setIntegral_congr_fun measurableSet_Ioc
     intro u hu
-    cases' (lt_or_eq_of_le hu.2) with h h
+    rcases lt_or_eq_of_le hu.2 with h | h
     · -- Case u < 1: use h4
       exact h4 u ⟨hu.1, h⟩
     · -- Case u = 1: prove directly that both sides equal √(r * log 2)
@@ -570,7 +570,7 @@ theorem linearEntropyIntegral_rank_le (hn : 0 < n)
             (Real.sqrt_nonneg (designMatrixRank x))
     · exact measurableSet_Ioc
     · intro u hu
-      cases' (lt_or_eq_of_le hu.2) with h h
+      rcases lt_or_eq_of_le hu.2 with h | h
       · -- Case u < 1: use h5
         exact h5 u ⟨hu.1, h⟩
       · -- Case u = 1: prove directly √(r * log 2) ≤ √(r * log 3)

@@ -6,6 +6,7 @@ Authors: Ziyu Wang, Zaiwen Wen
 
 module
 
+public import Mathlib.Analysis.Matrix.Normed
 public import ReasLib.Optimization.IntegerProgramming.RectangleTrace
 public import ReasLib.Optimization.NonnegativeRank
 

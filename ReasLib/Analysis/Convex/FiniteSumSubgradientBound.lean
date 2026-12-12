@@ -6,11 +6,10 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.IntrinsicInterior
-public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.SubdifferentialBounded
+public import ReasLib.Analysis.Convex.SubdifferentialSum
 public import ReasLib.Analysis.Convex.SubgradientNormBound
 
 /-!

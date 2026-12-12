@@ -6,7 +6,11 @@ Authors: Qiming Dai, Chenyi Li
 
 module
 
-public import Mathlib
+public import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Real affine perturbation bounds
