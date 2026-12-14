@@ -20,6 +20,21 @@ lemma prod_euler_factor_ne_zero {M : ℕ} {s : ℂ} (h0 : s.re ≠ 0) :
   obtain := congr(Real.logb p ‖$(χ.star_apply' p)‖), show χ p = p ^ s by grind [cpow_neg]
   simp_all [norm_natCast_cpow_of_pos, χ.inv_apply_eq_inv', pos, ne_one]
 
+/-- Away from the imaginary axis and the principal pole, changing the modulus
+preserves the zeros of a Dirichlet L-function. -/
+lemma DirichletCharacter.LFunction_changeLevel_eq_zero_iff {M : ℕ} [NeZero M]
+    (f : N ∣ M) {s : ℂ} (h0 : s.re ≠ 0) (hp : χ ≠ 1 ∨ s ≠ 1) :
+    LFunction (changeLevel f χ) s = 0 ↔ LFunction χ s = 0 := by
+  rw [LFunction_changeLevel f χ hp, mul_eq_zero, or_iff_left (prod_euler_factor_ne_zero χ h0)]
+
+omit [NeZero N] in
+/-- Changing the modulus preserves parity and hence the archimedean factor. -/
+lemma DirichletCharacter.gammaFactor_changeLevel {M : ℕ}
+    (f : N ∣ M) (s : ℂ) : (changeLevel f χ).gammaFactor s = χ.gammaFactor s := by
+  have ht := χ.changeLevel_eq_cast_of_dvd' f (a := -1) ⟨-1, 0, by ring⟩
+  simp at ht
+  by_cases hsign : χ (-1) = 1 <;> simp [gammaFactor, DirichletCharacter.Even, ht, hsign]
+
 /-- Every complex Dirichlet character χ mod N, with N ≥ 1, is induced by a primitive character ψ
 mod M for some divisor M ≥ 1 of N. -/
 lemma exists_isPrimitive_changeLevel_eq : ∃ M f ψ, NeZero M ∧ IsPrimitive ψ ∧
@@ -32,14 +47,8 @@ lemma LFunction_one_sub_eq_zero s (h0 : s.re ≠ 0) (h1 : s ≠ 1)
     (hs : LFunction χ s = 0) : χ.gammaFactor s = 0 ∨ LFunction χ⁻¹ (1 - s) = 0 := by
   obtain ⟨M, f, ψ, _, h, rfl⟩ := exists_isPrimitive_changeLevel_eq χ
   have es : s ≠ 0 := fun e ↦ h0 (by rw [e]; rfl)
-  have hz : LFunction ψ s = 0 := by
-    rw [LFunction_changeLevel f ψ (.inr h1)] at hs
-    exact (mul_eq_zero.mp hs).resolve_right (prod_euler_factor_ne_zero ψ h0)
-  have hg : (changeLevel f ψ).gammaFactor s = ψ.gammaFactor s := by
-    have ht := ψ.changeLevel_eq_cast_of_dvd' f (a := -1) ⟨-1, 0, by ring⟩
-    simp at ht
-    by_cases hsign : ψ (-1) = 1 <;> simp [gammaFactor, DirichletCharacter.Even, ht, hsign]
-  rw [hg]
+  have hz := (ψ.LFunction_changeLevel_eq_zero_iff f h0 (.inr h1)).mp hs
+  rw [ψ.gammaFactor_changeLevel f]
   rw [LFunction_eq_completed_div_gammaFactor ψ s (.inl es)] at hz
   rcases div_eq_zero_iff.mp hz with e | e
   · right

@@ -9,38 +9,116 @@ open scoped BigOperators
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
 
 
+/-! Reorder finite sums before contracting the inverse metric. The suffixes
+describe the new index order relative to the arguments of the summand. -/
+
+section
+variable {α β : Type*} [Fintype α] [AddCommMonoid β]
+
+lemma sum_six_contract_first_pair (F : α → α → α → α → α → α → β) :
+    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ f, F a b c d e f) =
+      ∑ c, ∑ d, ∑ e, ∑ f, ∑ b, ∑ a, F a b c d e f := by
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl
+    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl
+    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+
+lemma sum_four_reverse (F : α → α → α → α → β) :
+    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
+      ∑ d, ∑ c, ∑ b, ∑ a, F a b c d := by
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+
+lemma sum_four_dacb (F : α → α → α → α → β) :
+    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
+      ∑ d, ∑ a, ∑ c, ∑ b, F a b c d := by
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+
+lemma sum_four_swap_outer (F : α → α → α → α → β) :
+    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
+      ∑ d, ∑ b, ∑ c, ∑ a, F a b c d := by
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+
+lemma sum_four_swap_pairs (F : α → α → α → α → β) :
+    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
+      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+
+lemma sum_six_abefdc (F : α → α → α → α → α → α → β) :
+    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ f, F a b c d e f) =
+      ∑ a, ∑ b, ∑ e, ∑ f, ∑ d, ∑ c, F a b c d e f := by
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl
+    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl
+    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun x1 _ => Finset.sum_congr rfl
+    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+
+end
+
 lemma inverse_metric_contraction {n : ℕ} (ig cg : Fin n → Fin n → ℝ)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
     (X : Fin n → ℝ) (e : Fin n) :
     (∑ u, ∑ d, cg d e * ig d u * X u) = X e := by
-  have h1 : ∀ u : Fin n, (∑ d, cg d e * ig d u * X u) =
-      (if u = e then (1 : ℝ) else 0) * X u := by
-    intro u
-    rw [← Finset.sum_mul, hcol u e]
-  rw [Finset.sum_congr rfl (fun u _ => h1 u)]
-  rw [Finset.sum_eq_single e]
-  · rw [ite_eq_left rfl, one_mul]
-  · intro b _ hb
-    rw [ite_eq_right hb, zero_mul]
-  · intro h
-    exact absurd (Finset.mem_univ e) h
+  simp_rw [← Finset.sum_mul, hcol]
+  simp
 
 
 lemma inverse_metric_contraction_rev {n : ℕ} (ig cg : Fin n → Fin n → ℝ)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
     (X : Fin n → ℝ) (e : Fin n) :
     (∑ w, ∑ d, cg d w * ig d e * X w) = X e := by
-  have h1 : ∀ w : Fin n, (∑ d, cg d w * ig d e * X w) =
-      (if e = w then (1 : ℝ) else 0) * X w := by
-    intro w
-    rw [← Finset.sum_mul, hcol e w]
-  rw [Finset.sum_congr rfl (fun w _ => h1 w)]
-  rw [Finset.sum_eq_single e]
-  · rw [ite_eq_left rfl, one_mul]
-  · intro b _ hb
-    rw [ite_eq_right (fun h => hb h.symm), zero_mul]
-  · intro h
-    exact absurd (Finset.mem_univ e) h
+  simp_rw [← Finset.sum_mul, hcol]
+  simp
 
 
 def r3B {n : ℕ} (f : Fin n → Fin n → ℝ)

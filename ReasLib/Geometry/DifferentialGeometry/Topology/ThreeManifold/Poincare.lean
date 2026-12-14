@@ -1,8 +1,6 @@
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.SmoothStructure
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Reconstruction
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Construction.Existence
-import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.Orientation
 
 set_option autoImplicit false
 

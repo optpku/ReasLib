@@ -30,10 +30,10 @@ Declaration counts use keywords in the source after removing comments.
 | Lean source inventory | Count |
 | --- | ---: |
 | Modules | 51,877 |
-| Lean source lines | 9,177,660 |
+| Lean source lines | 9,177,039 |
 | Definitions, abbreviations, structures, classes, and inductive types | 87,009 |
-| Theorems, lemmas, and instances | 257,243 |
-| Total source declarations | 344,252 |
+| Theorems, lemmas, and instances | 257,251 |
+| Total source declarations | 344,260 |
 
 ## Selected formalizations
 

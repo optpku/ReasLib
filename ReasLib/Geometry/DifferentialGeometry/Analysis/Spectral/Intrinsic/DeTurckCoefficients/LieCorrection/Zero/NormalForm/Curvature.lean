@@ -1,3 +1,4 @@
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
@@ -294,13 +295,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_swap_outer]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun k1 _ => ?_))))
@@ -313,12 +308,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_dacb]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun k1 _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -331,11 +321,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+    rw [sum_four_swap_pairs]
     refine Finset.sum_congr rfl
       (fun r _ => Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl (fun k1 _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -348,11 +334,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+    rw [sum_four_swap_pairs]
     refine Finset.sum_congr rfl
       (fun r _ => Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl (fun k1 _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -365,12 +347,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_dacb]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun k1 _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -400,12 +377,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_dacb]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun k1 _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -418,13 +390,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_swap_outer]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun k1 _ => ?_))))
@@ -437,12 +403,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_dacb]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun k1 _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -455,11 +416,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+    rw [sum_four_swap_pairs]
     refine Finset.sum_congr rfl
       (fun r _ => Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl (fun k1 _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -472,15 +429,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_reverse]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun r _ => Finset.sum_congr rfl (fun l _ => Finset.sum_congr rfl (fun k1 _ => ?_))))
@@ -493,12 +442,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_dacb]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun k1 _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -530,12 +474,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_dacb]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun k1 _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -547,13 +486,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+    rw [sum_four_swap_outer]
     refine Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.sum_congr rfl (fun k1 _ => ?_))))
@@ -600,11 +533,7 @@ theorem nf_t2h (ig : Fin n → Fin n → ℝ) (ga0 : Fin n → Fin n → Fin n �
     rw [Finset.sum_congr rfl
       (fun k1 (_ : k1 ∈ Finset.univ) => Finset.sum_congr rfl
       (fun l _ => Finset.sum_congr rfl (fun r _ => Finset.mul_sum _ _ _)))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-    rw [Finset.sum_comm]
-    rw [Finset.sum_congr rfl
-      (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-    rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+    rw [sum_four_swap_pairs]
     refine Finset.sum_congr rfl
       (fun r _ => Finset.sum_congr rfl
       (fun t _ => Finset.sum_congr rfl (fun k1 _ => Finset.sum_congr rfl (fun l _ => ?_))))
