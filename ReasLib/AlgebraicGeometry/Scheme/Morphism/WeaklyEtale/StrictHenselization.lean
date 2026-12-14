@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.WeaklyEtale.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.WeaklyEtale.Locality
 public import ReasLib.RingTheory.Henselian.StrictHenselization.WeaklyEtale
 
 @[expose] public section

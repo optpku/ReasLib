@@ -11,7 +11,11 @@ public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Trunca
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Skeleton
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.NormalizedMoore
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.LowerFace
-public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension
+public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.Index
+public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.SourceIndex
+public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.Sum
+public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.SourceSum
+public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.ShortComplex
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Extension.Acyclic
 public import ReasLib.AlgebraicTopology.SimplicialObject.EilenbergMacLane.Homology
 

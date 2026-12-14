@@ -27,7 +27,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -35,4 +35,4 @@ namespace FilteredInjective
 
 end FilteredInjective
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.KernelPair.Fppf
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.KernelPair.Quotient
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Flat
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.LocalEquivalence.Extension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quasicoherent.Quotient
 

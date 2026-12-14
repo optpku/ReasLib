@@ -9,7 +9,11 @@ module
 public import Mathlib.AlgebraicGeometry.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Complement
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Abhyankar
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.UniformizerRoot
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.RegularCartierExtension
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
 /-!

@@ -174,10 +174,7 @@ theorem evenResidual_def (p : Parameters) (κ : ℝ) (j : ℕ) :
 
 /-- the original even interpolation
 correction vanishes exactly, because the original even multiplier equals one. -/
-theorem polarCoefficient_even (p : Parameters) (j : ℕ) :
-    InterpolationSum.polarCoefficient p (2 * j) = 0 := by
-  rw [InterpolationSum.polarCoefficient_apply, Parameters.gradient_def, Parameters.zeta_even,
-    one_smul, sub_self]
+alias polarCoefficient_even := _root_.DFP.Polar.ActualObjective.polarCoefficient_even
 
 /-- actual endpoint gradients and the
 source identity Hessian identify the even residual with the original odd correction. -/

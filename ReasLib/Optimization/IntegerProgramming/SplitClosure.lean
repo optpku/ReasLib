@@ -1486,8 +1486,8 @@ lemma split_dot_apply_add_smul
     (π : Fin n → ℤ)
     (x r : Fin n → ℝ)
     (a : ℝ) :
-    split_dot π (x + a • r) = split_dot π x + a * split_dot π r := by
-  simp [split_dot, dotProduct_add, dotProduct_smul, smul_eq_mul]
+    split_dot π (x + a • r) = split_dot π x + a * split_dot π r :=
+  _root_.integerDot_add_smul π x r a
 
 /-- The lower split branch of a convex set is convex. -/
 lemma convex_split_branch_lower

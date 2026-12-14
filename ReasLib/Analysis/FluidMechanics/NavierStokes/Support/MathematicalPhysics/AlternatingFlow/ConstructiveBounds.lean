@@ -32,7 +32,7 @@ lemma Scaled.affine {s : A → ℕ → ℝ} (hs : ∀ a n, 0 ≤ s a n)
   obtain ⟨sf,C,hC,hfC⟩ := hf
   refine ⟨fun a n => (sf a 0).comp (contDiff_const.mul contDiff_id |>.add contDiff_const),
     fun z => C z * B z.1 ^ z.2,
-    Primrec.nat_mul.to_comp.comp hC (nat_pow.to_comp.comp (hB.comp Computable.fst) Computable.snd),
+    Primrec.nat_mul.to_comp.comp hC (Primrec.nat_pow.to_comp.comp (hB.comp Computable.fst) Computable.snd),
     fun a r n x => ?_⟩
   change ‖iteratedFDeriv ℝ r ((fun y => f a (y + d a n)) ∘
     (c a n • ContinuousLinearMap.id ℝ ℝ)) x‖ ≤ _

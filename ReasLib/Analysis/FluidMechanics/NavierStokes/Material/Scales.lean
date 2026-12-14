@@ -1,6 +1,7 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/Material/Scales.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Model
 import ReasLib.Analysis.SpecificLimits.GeometricSeries
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Scales
 
 namespace OAI
 
@@ -22,11 +23,8 @@ theorem scale_succ (N n : ℕ) :
   ring
 
 theorem exponent_linear_lower (n : ℕ) :
-    8 * (n + 1) ≤ 2 ^ ((n + 3) ^ 2) := by
-  calc
-    8 * (n + 1) ≤ 8 * 2 ^ n := Nat.mul_le_mul_left _ (Nat.succ_le_of_lt n.lt_two_pow_self)
-    _ = 2 ^ (n + 3) := by rw [pow_add]; norm_num; omega
-    _ ≤ 2 ^ ((n + 3) ^ 2) := Nat.pow_le_pow_right (by decide) (by nlinarith)
+    8 * (n + 1) ≤ 2 ^ ((n + 3) ^ 2) :=
+  OAI.AlternatingNS.Scales.pow_lower n
 
 theorem scale_above_block (N n : ℕ) : 1 + 2 * width N n < scale N n := by
   have h := Nat.mul_le_mul_left (N + 1) (exponent_linear_lower n)

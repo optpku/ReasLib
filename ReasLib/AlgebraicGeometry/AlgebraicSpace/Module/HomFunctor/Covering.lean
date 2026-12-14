@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.HomFunctor.Restriction
+public import Mathlib.CategoryTheory.HomCongr
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.HomFunctor
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Cover.Fppf
 
 /-!
@@ -29,6 +31,31 @@ universe u v w
 namespace AlgebraicGeometry.AlgebraicSpace.Modules
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
+
+/-- The canonical map `X'_T ⟶ X_T` induced by `φ : X' ⟶ X`. -/
+def restrictSpaceMap (f : X ⟶ B) {X' : AlgebraicSpace S} (φ : X' ⟶ X)
+    (σ : SchemeOver B) :
+    baseChangeSpace (φ ≫ f) σ.hom ⟶ baseChangeSpace f σ.hom :=
+  Limits.pullback.lift
+    (baseChangeProj (φ ≫ f) σ.hom ≫ φ)
+    (Limits.pullback.snd (φ ≫ f) σ.hom)
+    ((Category.assoc (baseChangeProj (φ ≫ f) σ.hom) φ f).trans
+      (Limits.pullback.condition :
+        Limits.pullback.fst (φ ≫ f) σ.hom ≫ (φ ≫ f) =
+          Limits.pullback.snd (φ ≫ f) σ.hom ≫ σ.hom))
+
+/-- `restrictSpaceMap` commutes with the projections to `X`. -/
+theorem restrictSpaceMap_comp_proj (f : X ⟶ B) {X' : AlgebraicSpace S} (φ : X' ⟶ X)
+    (σ : SchemeOver B) :
+    restrictSpaceMap f φ σ ≫ baseChangeProj f σ.hom =
+      baseChangeProj (φ ≫ f) σ.hom ≫ φ :=
+  Limits.pullback.lift_fst
+    (baseChangeProj (φ ≫ f) σ.hom ≫ φ)
+    (Limits.pullback.snd (φ ≫ f) σ.hom)
+    ((Category.assoc (baseChangeProj (φ ≫ f) σ.hom) φ f).trans
+      (Limits.pullback.condition :
+        Limits.pullback.fst (φ ≫ f) σ.hom ≫ (φ ≫ f) =
+          Limits.pullback.snd (φ ≫ f) σ.hom ≫ σ.hom))
 
 /-- The canonical structure morphism `X_ijk ⟶ X` along `pr₀`. -/
 def tripleToX {ι : Type v} {Xi : ι → AlgebraicSpace S} (fi : (i : ι) → Xi i ⟶ X)

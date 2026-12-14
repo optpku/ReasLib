@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 -/
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.OrthogonalHessenberg.Real
-import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.QR.Householder
 
 /-!
 # Real Householder Orthogonal Hessenberg Step
@@ -120,11 +119,6 @@ noncomputable def householderOrthogonalBoundaryStepOracle :
   ready := householder_real_boundary_step_ready
 
 /-- Real orthogonal Hessenberg reduction via Householder reflections. -/
-theorem exists_orthogonal_hessenberg_reduction_householder
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℝ) :
-    HasOrthogonalHessenberg A :=
-  exists_orthogonal_hessenberg_reduction_of_oracle
-    householderOrthogonalBoundaryStepOracle A
+alias exists_orthogonal_hessenberg_reduction_householder := _root_.MatDecompFormal.Instances.exists_orthogonal_hessenberg_reduction
 
 end MatDecompFormal.Instances

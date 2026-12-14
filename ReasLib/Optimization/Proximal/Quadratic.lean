@@ -17,7 +17,7 @@ public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Linarith
-public import ReasLib.MergeRecovery.PrivateAccess
+public import ReasLib.Lean.PrivateAccess
 import Mathlib.Algebra.Order.Star.Real
 
 /-!

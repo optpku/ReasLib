@@ -16,8 +16,8 @@ attribute [fun_prop] Primrec.id Primrec.const Primrec.comp Primrec.fst Primrec.s
   Primrec.succ Primrec.pred Primrec.ite PrimrecPred.comp PrimrecPred.not PrimrecPred.and
   PrimrecPred.or Computable.id Computable.const Computable.comp Computable.fst Computable.snd
   Computable.pair Computable.encode Computable.decode Computable.option_some
-attribute [fun_prop] primrec_int_ofNat primrec_int_negSucc primrec_int_natAbs
-  primrec_int_toNat primrec_int_neg
+attribute [fun_prop] primrec_int_ofNat Primrec.int_negSucc Primrec.int_natAbs
+  Primrec.int_toNat Primrec.int_neg
 
 @[fun_prop] lemma primrec_int_cast : Primrec (fun n : ℕ => (n : ℤ)) := primrec_int_ofNat
 
@@ -36,9 +36,7 @@ attribute [fun_prop] primrec_int_ofNat primrec_int_negSucc primrec_int_natAbs
 @[fun_prop] lemma primrec_nat_pow : Primrec (fun p : ℕ × ℕ => p.1 ^ p.2) :=
   Primrec.nat_pow
 
-@[fun_prop] lemma primrec_factorial : Primrec Nat.factorial :=
-  Primrec.nat_factorial
-
+attribute [fun_prop] Primrec.nat_factorial
 @[fun_prop] lemma primrec_int_subNat : Primrec (fun p : ℕ × ℕ => (p.1 : ℤ) - p.2) :=
   Primrec.int_subNat
 

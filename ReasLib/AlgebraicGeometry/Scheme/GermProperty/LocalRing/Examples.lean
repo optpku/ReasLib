@@ -35,7 +35,7 @@ private theorem moduleDepth_self_eq_of_ringEquiv {R S : Type u} [CommRing R] [Co
   classical
   have hdepth (T : Type u) [CommRing T] [IsLocalRing T] :
       moduleDepth T T = sSup ((IsLocalRing.maximalIdeal T).regularSequenceLengths T) := by
-    unfold moduleDepth Ideal.depth
+    unfold moduleDepth Ideal.regularSequenceDepth
     rw [ite_eq_right]
     simpa only [Ideal.smul_eq_mul, Ideal.mul_top] using
       (IsLocalRing.maximalIdeal.isMaximal T).ne_top

@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.Filtration
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteLocallyFree
+public import ReasLib.AlgebraicGeometry.Scheme.LocallyClosedReduction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.LocallyQuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.Stratification
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
 /-!
 # Degree-at-least loci of scheme morphisms
@@ -14,6 +18,41 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.Filtration
 This file defines fibre-degree lower bounds and the corresponding open loci for flat, locally
 finitely presented, separated, locally quasi-finite morphisms of schemes.
 -/
+
+/-!
+## Fibre-degree filtrations of quasi-finite scheme morphisms
+
+This file defines exhaustive closed filtrations whose strata universally classify the ranks of
+finite locally free base changes and records their existence for quasi-finite morphisms.
+-/
+
+@[expose] public section
+
+open CategoryTheory Limits TopologicalSpace
+
+noncomputable section
+
+universe u
+
+namespace AlgebraicGeometry
+namespace Scheme.Hom
+
+variable {X S : Scheme.{u}}
+
+/-- The rank-`r` stratum determined by closed stages indexed so that stage zero is `Z₋₁`. -/
+def rankStratum (closedStage : ℕ → Set S) (r : ℕ) : Set S :=
+  closedStage (r + 1) \ closedStage r
+
+namespace DegreeFiltration
+
+end DegreeFiltration
+
+end Scheme.Hom
+end AlgebraicGeometry
+
+end
+
+end
 
 @[expose] public section
 

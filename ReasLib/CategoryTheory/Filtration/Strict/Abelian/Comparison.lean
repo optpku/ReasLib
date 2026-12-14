@@ -29,12 +29,12 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable [Abelian C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 namespace CoimageImageComparison
 
@@ -57,8 +57,8 @@ theorem fiveTermExact_iff (f : A ⟶ B) (p : ℤ) :
       (gradedPieceMap f p)
       (gradedPieceMap (toCokernel f) p)
       (0 : (cokernel f).gradedPiece p ⟶ 0)).Exact ↔
-        ((FilteredObject.Hom.Graded.Kernel.shortComplex f p).Exact ∧
-          (FilteredObject.Hom.Graded.Cokernel.shortComplex f p).Exact) := by
+        ((DecreasingFilteredObject.Hom.Graded.Kernel.shortComplex f p).Exact ∧
+          (DecreasingFilteredObject.Hom.Graded.Cokernel.shortComplex f p).Exact) := by
   constructor
   · intro h
     exact ⟨h.exact 1, h.exact 2⟩
@@ -68,23 +68,23 @@ theorem fiveTermExact_iff (f : A ⟶ B) (p : ℤ) :
       have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
       rcases hi' with rfl | rfl | rfl | rfl
       · exact zero_comp
-      · exact (FilteredObject.Hom.Graded.Kernel.shortComplex f p).zero
-      · exact (FilteredObject.Hom.Graded.Cokernel.shortComplex f p).zero
+      · exact (DecreasingFilteredObject.Hom.Graded.Kernel.shortComplex f p).zero
+      · exact (DecreasingFilteredObject.Hom.Graded.Cokernel.shortComplex f p).zero
       · exact comp_zero
     · intro i hi
       have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
       rcases hi' with rfl | rfl | rfl | rfl
       · exact (ShortComplex.exact_iff_mono _ rfl).2
-          (FilteredObject.Hom.Graded.Kernel.mono f p)
+          (DecreasingFilteredObject.Hom.Graded.Kernel.mono f p)
       · exact hKernel
       · exact hCokernel
       · exact (ShortComplex.exact_iff_epi _ rfl).2
-          (FilteredObject.Hom.Graded.Cokernel.epi f p)
+          (DecreasingFilteredObject.Hom.Graded.Cokernel.epi f p)
 
 end Graded
 
 end CoimageImageComparison
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 
 end CategoryTheory

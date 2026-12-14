@@ -27,13 +27,13 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
-namespace FilteredObject.Finite
+namespace DecreasingFilteredObject.Finite
 
 /-- The category of cochain complexes whose terms carry finite filtrations. -/
 @[stacks 05TW "finite filtered complex category"]
 abbrev CochainComplex (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     [HasZeroObject C] :=
-  _root_.CochainComplex (FilteredObject.Finite.category C) ℤ
+  _root_.CochainComplex (DecreasingFilteredObject.Finite.category C) ℤ
 
 namespace CochainComplex
 
@@ -41,11 +41,11 @@ namespace CochainComplex
 @[stacks 05TW "finite filtered complex inclusion"]
 abbrev inclusion (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     [HasZeroObject C] :
-    FilteredObject.Finite.CochainComplex C ⥤ FilteredComplex C :=
-  (FilteredObject.Finite.inclusion C).mapHomologicalComplex (ComplexShape.up ℤ)
+    DecreasingFilteredObject.Finite.CochainComplex C ⥤ FilteredComplex C :=
+  (DecreasingFilteredObject.Finite.inclusion C).mapHomologicalComplex (ComplexShape.up ℤ)
 
 end CochainComplex
-end FilteredObject.Finite
+end DecreasingFilteredObject.Finite
 
 namespace FilteredComplex.Finite
 
@@ -53,7 +53,7 @@ namespace FilteredComplex.Finite
 objects. -/
 @[stacks 05TW "termwise finite filtered complex"]
 def lift (K : FilteredComplex C) (hK : K.HasFiniteFiltrations) :
-    FilteredObject.Finite.CochainComplex C :=
+    DecreasingFilteredObject.Finite.CochainComplex C :=
   { X n := ⟨K.X n, hK n⟩
     d i j := ObjectProperty.homMk (K.d i j)
     shape i j hij := by
@@ -77,8 +77,8 @@ def liftMap {K L : FilteredComplex C} (hK : K.HasFiniteFiltrations)
 finite filtered complex category. -/
 @[stacks 05TW "termwise finite filtered complex lift"]
 def liftMapTo {K : FilteredComplex C} (hK : K.HasFiniteFiltrations)
-    {L : FilteredObject.Finite.CochainComplex C}
-    (f : K ⟶ (FilteredObject.Finite.CochainComplex.inclusion C).obj L) :
+    {L : DecreasingFilteredObject.Finite.CochainComplex C}
+    (f : K ⟶ (DecreasingFilteredObject.Finite.CochainComplex.inclusion C).obj L) :
     lift K hK ⟶ L :=
   { f n := ObjectProperty.homMk (f.f n)
     comm' i j hij := by

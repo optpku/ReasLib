@@ -30,7 +30,7 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 namespace FiniteDerived
 
@@ -43,13 +43,13 @@ namespace Plus
 
 /-- Finite filtered quasi-isomorphisms on the bounded-below homotopy category. -/
 @[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-abbrev QuasiIso : MorphismProperty (HomotopyCategory.Plus (FilteredObject.Finite.category C)) :=
-  (FilteredObject.Finite.Homotopy.quasiIso C).inverseImage (HomotopyCategory.plus (FilteredObject.Finite.category C)).ι
+abbrev QuasiIso : MorphismProperty (HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category C)) :=
+  (DecreasingFilteredObject.Finite.Homotopy.quasiIso C).inverseImage (HomotopyCategory.plus (DecreasingFilteredObject.Finite.category C)).ι
 
 /-- Finite filtered acyclic complexes on the bounded-below homotopy category. -/
 @[stacks 05S6 "finite filtered bounded acyclic complex"]
-abbrev Acyclic : ObjectProperty (HomotopyCategory.Plus (FilteredObject.Finite.category C)) :=
-  (FilteredObject.Finite.Homotopy.acyclic C).inverseImage (HomotopyCategory.plus (FilteredObject.Finite.category C)).ι
+abbrev Acyclic : ObjectProperty (HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category C)) :=
+  (DecreasingFilteredObject.Finite.Homotopy.acyclic C).inverseImage (HomotopyCategory.plus (DecreasingFilteredObject.Finite.category C)).ι
 
 namespace QuasiIso
 
@@ -65,13 +65,13 @@ namespace Minus
 
 /-- Finite filtered quasi-isomorphisms on the bounded-above homotopy category. -/
 @[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-abbrev QuasiIso : MorphismProperty (HomotopyCategory.Minus (FilteredObject.Finite.category C)) :=
-  (FilteredObject.Finite.Homotopy.quasiIso C).inverseImage (HomotopyCategory.minus (FilteredObject.Finite.category C)).ι
+abbrev QuasiIso : MorphismProperty (HomotopyCategory.Minus (DecreasingFilteredObject.Finite.category C)) :=
+  (DecreasingFilteredObject.Finite.Homotopy.quasiIso C).inverseImage (HomotopyCategory.minus (DecreasingFilteredObject.Finite.category C)).ι
 
 /-- Finite filtered acyclic complexes on the bounded-above homotopy category. -/
 @[stacks 05S6 "finite filtered bounded acyclic complex"]
-abbrev Acyclic : ObjectProperty (HomotopyCategory.Minus (FilteredObject.Finite.category C)) :=
-  (FilteredObject.Finite.Homotopy.acyclic C).inverseImage (HomotopyCategory.minus (FilteredObject.Finite.category C)).ι
+abbrev Acyclic : ObjectProperty (HomotopyCategory.Minus (DecreasingFilteredObject.Finite.category C)) :=
+  (DecreasingFilteredObject.Finite.Homotopy.acyclic C).inverseImage (HomotopyCategory.minus (DecreasingFilteredObject.Finite.category C)).ι
 
 namespace QuasiIso
 
@@ -87,13 +87,13 @@ namespace Bounded
 
 /-- Finite filtered quasi-isomorphisms on the bounded homotopy category. -/
 @[stacks 05S6 "finite filtered bounded quasi-isomorphism"]
-abbrev QuasiIso : MorphismProperty (HomotopyCategory.Bounded (FilteredObject.Finite.category C)) :=
-  (FilteredObject.Finite.Homotopy.quasiIso C).inverseImage (HomotopyCategory.bounded (FilteredObject.Finite.category C)).ι
+abbrev QuasiIso : MorphismProperty (HomotopyCategory.Bounded (DecreasingFilteredObject.Finite.category C)) :=
+  (DecreasingFilteredObject.Finite.Homotopy.quasiIso C).inverseImage (HomotopyCategory.bounded (DecreasingFilteredObject.Finite.category C)).ι
 
 /-- Finite filtered acyclic complexes on the bounded homotopy category. -/
 @[stacks 05S6 "finite filtered bounded acyclic complex"]
-abbrev Acyclic : ObjectProperty (HomotopyCategory.Bounded (FilteredObject.Finite.category C)) :=
-  (FilteredObject.Finite.Homotopy.acyclic C).inverseImage (HomotopyCategory.bounded (FilteredObject.Finite.category C)).ι
+abbrev Acyclic : ObjectProperty (HomotopyCategory.Bounded (DecreasingFilteredObject.Finite.category C)) :=
+  (DecreasingFilteredObject.Finite.Homotopy.acyclic C).inverseImage (HomotopyCategory.bounded (DecreasingFilteredObject.Finite.category C)).ι
 
 namespace QuasiIso
 
@@ -127,6 +127,6 @@ end Triangulated
 
 end FiniteDerived
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

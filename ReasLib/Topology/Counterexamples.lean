@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Counterexamples.TwoClosedPoints
+public import ReasLib.Topology.Counterexamples.TwoClosedPoints.Sheaf
 
 /-!
 # Topological counterexamples

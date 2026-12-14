@@ -13,9 +13,6 @@ open scoped BigOperators ContDiff
 namespace AlternatingNS
 namespace Effective
 
-lemma factorial : Primrec Nat.factorial :=
-  Primrec.nat_factorial
-
 lemma sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℕ} (hf : Primrec₂ f) :
     Primrec₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by
   have hs : Primrec₂ (fun a : A => fun z : ℕ × ℕ => z.2 + f a z.1) :=
@@ -30,9 +27,9 @@ lemma sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℕ} (hf : Primre
 
 lemma choose : Primrec₂ Nat.choose := by
   apply Primrec.ite (Primrec.nat_le.comp Primrec.snd Primrec.fst)
-    (Primrec.nat_div.comp (factorial.comp Primrec.fst)
-      (Primrec.nat_mul.comp (factorial.comp Primrec.snd)
-        (factorial.comp (Primrec.nat_sub.comp Primrec.fst Primrec.snd)))) (Primrec.const 0) |>.of_eq
+    (Primrec.nat_div.comp (Primrec.nat_factorial.comp Primrec.fst)
+      (Primrec.nat_mul.comp (Primrec.nat_factorial.comp Primrec.snd)
+        (Primrec.nat_factorial.comp (Primrec.nat_sub.comp Primrec.fst Primrec.snd)))) (Primrec.const 0) |>.of_eq
   rintro ⟨n,k⟩
   dsimp only
   split_ifs with h
@@ -40,19 +37,19 @@ lemma choose : Primrec₂ Nat.choose := by
   · exact (Nat.choose_eq_zero_of_lt (by omega)).symm
 
 lemma rhoBound : Primrec Quantitative.rhoBound := by
-  exact Primrec.nat_mul.comp (factorial.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id))
-    (nat_pow.comp (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id)
+  exact Primrec.nat_mul.comp (Primrec.nat_factorial.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id))
+    (Primrec.nat_pow.comp (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id)
       (Primrec.const 1)) Primrec.id)
 
 lemma reciprocalBound {A : Type*} [Primcodable A] {q : A → ℕ} {B : A → ℕ → ℕ}
     (hq : Primrec q) (hB : Primrec₂ B) :
     Primrec₂ (fun a r => Quantitative.reciprocalBound (q a) (B a) r) := by
   let hr : Primrec (fun z : A × ℕ => z.2) := Primrec.snd
-  let hfac := factorial.comp hr
+  let hfac := Primrec.nat_factorial.comp hr
   exact Primrec.nat_mul.comp
     (Primrec.nat_mul.comp hfac
-      (Primrec.nat_mul.comp hfac (nat_pow.comp (hq.comp Primrec.fst) (Primrec.succ.comp hr))))
-    (nat_pow.comp (Primrec.nat_add.comp (Primrec.const 1)
+      (Primrec.nat_mul.comp hfac (Primrec.nat_pow.comp (hq.comp Primrec.fst) (Primrec.succ.comp hr))))
+    (Primrec.nat_pow.comp (Primrec.nat_add.comp (Primrec.const 1)
       ((sum_range hB).comp Primrec.fst (Primrec.succ.comp hr))) hr)
 
 lemma transitionInvBound : Primrec Quantitative.transitionInvBound := by

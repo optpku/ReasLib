@@ -484,7 +484,6 @@ theorem hasNoZeroLUPivots_of_nonzeroLUSchurPivots
     {A : Matrix ι ι R}
     (hA : HasNonzeroLUSchurPivots A) :
     HasNoZeroLUPivots A :=
-  (hasNoZeroLUPivots_iff_recursivePivotReady (A := A)).2
-    (luRecursivePivotReady_of_nonzeroLUSchurPivots hA)
+  (hasNoZeroLUPivots_iff_nonzeroLUSchurPivots).mpr hA
 
 end MatDecompFormal.Instances

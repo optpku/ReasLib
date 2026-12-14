@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Flatness.LocalCriterion.ClosedFiber.EssFiniteType
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.RingTheory.EssentialFiniteness
+public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Flat
+public import ReasLib.RingTheory.Flatness.LocalCriterion.ClosedFiber.Cokernel
 
 /-!
 # Closed-Fiber Criteria for Linear Maps after Restriction of Scalars

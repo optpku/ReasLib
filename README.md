@@ -24,17 +24,31 @@ import the descent estimates it needs directly from the optimization modules.
 
 ## Library at a glance
 
-The library contains 33,455 Lean modules, with source and declaration counts as follows.
+The counts include the top-level entry point and the modules under `ReasLib/`.
+Declaration counts use keywords in the source after removing comments.
 
 | Lean source inventory | Count |
 | --- | ---: |
-| Modules | 33,455 |
-| Lean source lines | 4,218,133 |
-| Definitions, abbreviations, structures, classes, and inductive types | 58,073 |
-| Theorems, lemmas, and instances | 128,400 |
-| Total source declarations | 186,473 |
+| Modules | 51,877 |
+| Lean source lines | 9,177,660 |
+| Definitions, abbreviations, structures, classes, and inductive types | 87,009 |
+| Theorems, lemmas, and instances | 257,243 |
+| Total source declarations | 344,252 |
 
 ## Selected formalizations
+
+**Riemann hypothesis and Dirichlet L-functions.** The formalization covers
+the real parts of nontrivial zeros of the Riemann zeta function and
+Dirichlet L-functions, including the case of primitive characters.
+[Lean source](ReasLib/NumberTheory/LSeries/RiemannHypothesis.lean)
+
+**Poincaré conjecture.** The library includes both the topological and smooth
+versions in dimension three, with proofs drawing on Ricci flow and surgery.
+[Lean source](ReasLib/Geometry/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean)
+
+**Sendov’s conjecture.** For a polynomial of degree at least two whose roots
+all lie in the closed unit disk, each root lies within distance one of a
+zero of the derivative. [Lean source](ReasLib/Analysis/Polynomial/Sendov.lean)
 
 **Navier–Stokes equations (Lean 4.35).** The `lean-4.35` branch includes
 formalizations of universal computation and velocity-field detection in
@@ -66,14 +80,15 @@ forced three-dimensional incompressible flows. [Lean source](https://github.com/
 | Functional analysis | Sequence spaces and duality |
 | Optimization | Integer programming, gradient descent, proximal methods, and quasi-Newton methods |
 | Machine learning | Least-squares regression, Q-learning, and temporal-difference learning |
-| Topology | Compactness and compactification |
+| Topology | Compactness, compactification and the Poincaré conjecture |
+| Differential geometry | Riemannian curvature, Ricci flow and surgery |
 | Algebraic topology | Simplicial sets and homotopy |
 | Linear algebra | Matrix rank and spectral estimates |
 | Measure theory | Measurable functions and integration |
 | Probability | Joint distributions, sampling, and probability bounds |
-| Number theory | Heights and Hecke operators |
+| Number theory | Heights, Hecke operators, the Riemann zeta function and Dirichlet L-functions |
 | Field theory | Galois theory and integral closures |
-| Representation theory | Group homology and cohomology |
+| Representation theory | Group homology and cohomology, discrete series and Weil representations |
 | Combinatorics | Quiver paths, clutters, and Steiner triple systems |
 | Logic | Relations and function iteration |
 | Computability | Register machines and primitive recursion |
@@ -177,7 +192,7 @@ to search and verify declarations against a local checkout.
 
 Each branch pins Lean and its dependencies in [lean-toolchain](lean-toolchain),
 [lakefile.lean](lakefile.lean), and [lake-manifest.json](lake-manifest.json).
-From the repository root on your chosen branch, run:
+From the repository root on your chosen branch, run these commands.
 
 ```sh
 lake exe cache get
@@ -185,13 +200,27 @@ lake build
 ```
 
 Once ReasLib is a Lake dependency of your project, import an individual module
-for the results you need:
+for the results you need.
 
 ```lean
 import ReasLib.Optimization.Algorithms.GradientDescent.Descent
 ```
 
 The library also provides the [top-level entry point](ReasLib.lean).
+For the full library on Lean 4.35, use an ordinary import in a file without
+a `module` header. The following checks locate the public statements.
+
+```lean
+import ReasLib
+
+#check DifferentialGeometry.Topology.poincare_conjecture
+#check DifferentialGeometry.Topology.smooth_poincare_conjecture
+#check riemannHypothesis
+#check riemannZeta_eq_zero_re
+#check LFunction_ne_zero_of_half_lt_re
+#check LFunction_eq_zero_re
+#check LFunction_eq_zero_re_of_isPrimitive
+```
 
 ## Contributing
 
@@ -223,6 +252,7 @@ to the projects below.
 - Statistical learning theory from [**lean-stat-learning-theory**](https://github.com/YuanheZ/lean-stat-learning-theory)
 - Fixed-point iteration results from [**fixed-point-iterations-in-lean**](https://github.com/TTony2019/fixed-point-iterations-in-lean)
 - Reinforcement learning theory from [**rl-theory-in-lean**](https://github.com/ShangtongZhang/rl-theory-in-lean)
+- Riemann hypothesis and Dirichlet L-functions from [**GRH compact**](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) · [Upstream notices](LICENSES/GRH/NOTICE)
 - Navier–Stokes formalizations on `lean-4.35` adapted from [**OpenAI mathematical formalizations**](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a)
 
 ## Main Contributors

@@ -13,7 +13,6 @@ import ReasLib.Analysis.Convex.SupportFunction.Affine
 import ReasLib.Analysis.Convex.Translation
 import ReasLib.Analysis.Convex.AffineFunction
 import ReasLib.Analysis.Convex.FunctionOnOperations
-import ReasLib.Topology.Semicontinuity.EReal
 
 /-!
 # Geometry of the effective domain of a conjugate

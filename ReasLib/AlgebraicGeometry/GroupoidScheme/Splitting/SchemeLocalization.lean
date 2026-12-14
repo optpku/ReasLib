@@ -8,7 +8,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.ResidueField
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Splitting.EtaleLocalization
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.ResiduePoint
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Splitting
 
 /-!
 # Separated étale scheme localization with a splitting

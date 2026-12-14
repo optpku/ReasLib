@@ -595,29 +595,6 @@ theorem hessian_zero (x : E) : hessian (fun _ : E ↦ (0 : ℝ)) x = 0 := by
     fderiv_const_apply (0 : E →L[ℝ] ℝ)
   rw [hessian_rieszComp, hderivative, hsecond, ContinuousLinearMap.comp_zero]
 
-/-- a finite family of C² corrections
-has exactly the finite sum of its Hessian operators. -/
-theorem hessian_finiteSum {ι : Type*}
-    (s : Finset ι) (f : ι → E → ℝ) :
-    (∀ i ∈ s, ContDiff ℝ 2 (f i)) → ∀ x,
-      hessian (fun y ↦ ∑ i ∈ s, f i y) x = ∑ i ∈ s, hessian (f i) x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      intro _ x
-      simpa only [Finset.sum_empty] using hessian_zero (E := E) x
-  | @insert i s hi ih =>
-      intro hf x
-      have hfi := hf i (Finset.mem_insert_self i s)
-      have hfs : ∀ j ∈ s, ContDiff ℝ 2 (f j) := by
-        intro j hj
-        exact hf j (Finset.mem_insert_of_mem hj)
-      have hfun : (fun y ↦ ∑ j ∈ insert i s, f j y) =
-          f i + (fun y ↦ ∑ j ∈ s, f j y) := by
-        funext y
-        simp only [Finset.sum_insert hi, Pi.add_apply]
-      rw [hfun, hessian_add hfi (ContDiff.sum hfs), ih hfs, Finset.sum_insert hi]
-
 /-- a finite sum of global half-Hölder Hessian
 bounds gives the sum of the constants, with no small-cap assumption. -/
 theorem hessian_finiteSum_holder {ι : Type*}
@@ -627,7 +604,7 @@ theorem hessian_finiteSum_holder {ι : Type*}
       H i * ‖x - y‖ ^ (1 / 2 : ℝ)) (x y : E) :
     ‖hessian (fun z ↦ ∑ i ∈ s, f i z) x - hessian (fun z ↦ ∑ i ∈ s, f i z) y‖ ≤
       (∑ i ∈ s, H i) * ‖x - y‖ ^ (1 / 2 : ℝ) := by
-  rw [hessian_finiteSum s f hf, hessian_finiteSum s f hf, ← Finset.sum_sub_distrib]
+  rw [hessian_finset_sum s f hf, hessian_finset_sum s f hf, ← Finset.sum_sub_distrib]
   calc
     _ ≤ ∑ i ∈ s, ‖hessian (f i) x - hessian (f i) y‖ := norm_sum_le _ _
     _ ≤ ∑ i ∈ s, H i * ‖x - y‖ ^ (1 / 2 : ℝ) := Finset.sum_le_sum (fun i hi ↦ hholder i hi x y)

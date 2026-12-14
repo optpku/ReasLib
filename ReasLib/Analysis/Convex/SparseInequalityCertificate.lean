@@ -26,7 +26,6 @@ import ReasLib.Analysis.Convex.FiniteCombination
 import ReasLib.Analysis.Convex.RightScalarMultiple
 import ReasLib.Analysis.Convex.HomogeneousHull
 import ReasLib.Analysis.Convex.ImproperFunction
-import ReasLib.Analysis.Convex.RecessionCone.Set
 import ReasLib.Analysis.Convex.RayOrder
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Analysis.Convex.StdSimplex

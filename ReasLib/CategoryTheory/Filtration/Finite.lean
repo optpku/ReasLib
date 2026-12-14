@@ -31,32 +31,32 @@ variable {I : Type*} [Preorder I] {A : C}
 
 end IndexedFiltration
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C]
 
 /-- A filtered object has a finite filtration when some stage is the whole object and some stage
 is zero. -/
-def IsFinite (I : FilteredObject C) : Prop :=
+def IsFinite (I : DecreasingFilteredObject C) : Prop :=
   IndexedFiltration.IsFinite I.filtration
 
-end FilteredObject
+end DecreasingFilteredObject
 
-namespace FilteredObject.Finite
+namespace DecreasingFilteredObject.Finite
 
 /-- The category of finite filtered objects in `C`. -/
 @[stacks 05RY]
 abbrev category (C : Type u) [Category.{v} C] [HasZeroObject C] :=
   ObjectProperty.FullSubcategory
-    (FilteredObject.IsFinite : ObjectProperty (FilteredObject C))
+    (DecreasingFilteredObject.IsFinite : ObjectProperty (DecreasingFilteredObject C))
 
 /-- The canonical notation for the full subcategory of finite filtered objects. -/
-scoped notation "Filᶠ(" C ")" => FilteredObject.Finite.category C
+scoped notation "Filᶠ(" C ")" => DecreasingFilteredObject.Finite.category C
 
 /-- The inclusion of finite filtered objects into all filtered objects. -/
 abbrev inclusion (C : Type u) [Category.{v} C] [HasZeroObject C] :
-    category C ⥤ FilteredObject C :=
-  ObjectProperty.ι (FilteredObject.IsFinite : ObjectProperty (FilteredObject C))
+    category C ⥤ DecreasingFilteredObject C :=
+  ObjectProperty.ι (DecreasingFilteredObject.IsFinite : ObjectProperty (DecreasingFilteredObject C))
 
 namespace Forget
 
@@ -66,13 +66,13 @@ finite filtered objects, obtained by composing with the inclusion. -/
 @[stacks 05RZ "finite filtered forgetful functor"]
 abbrev functor (C : Type u) [Category.{v} C] [HasZeroObject C] :
     category C ⥤ C :=
-  inclusion C ⋙ FilteredObject.forget
+  inclusion C ⋙ DecreasingFilteredObject.forget
 
 /-! The restricted forgetful functor sends each finite filtered object to its underlying ambient
 object and each filtration-preserving morphism to its underlying ambient morphism. -/
 
 end Forget
 
-end FilteredObject.Finite
+end DecreasingFilteredObject.Finite
 
 end CategoryTheory

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative.Homothety
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative.AffineRestriction
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Relative.Homothety
 
 /-!
 # Uniqueness of relative dualizing complexes

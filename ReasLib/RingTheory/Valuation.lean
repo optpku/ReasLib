@@ -9,7 +9,8 @@ module
 public import ReasLib.RingTheory.Valuation.Characterization
 public import ReasLib.RingTheory.Valuation.DirectLimit
 public import ReasLib.RingTheory.Valuation.Domination
-public import ReasLib.RingTheory.Valuation.Existence
+public import ReasLib.RingTheory.Valuation.Domination.FiniteExtension
+public import ReasLib.RingTheory.Valuation.Domination.EssentialFiniteType
 public import ReasLib.RingTheory.Valuation.Extension
 public import ReasLib.RingTheory.Valuation.Extension.Finite
 public import ReasLib.RingTheory.Valuation.Extension.PurelyInseparable

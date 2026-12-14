@@ -245,7 +245,7 @@ theorem ySequence_succ {N : ℕ} {E : Type u} (η : ZMod N → E) (k : ℕ) :
 
 /-- The prescribed multiplier sequence, initialized at the predecessor phase. -/
 def dualSequence {N : ℕ} {E : Type u} (ν : ZMod N → E) (k : ℕ) : E :=
-  ν ((k : ZMod N) - 1)
+  _root_.ConsensusADMM.ProjectionCycle.ySequence ν k
 
 /-- Evaluation of the prescribed multiplier sequence. -/
 theorem dualSequence_apply {N : ℕ} {E : Type u} (ν : ZMod N → E) (k : ℕ) :

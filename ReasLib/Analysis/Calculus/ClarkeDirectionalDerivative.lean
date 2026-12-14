@@ -1679,91 +1679,8 @@ lemma clarkeDirectionalDerivReal_add_le_add
     (u v : E → ℝ) (x d : E)
     (hu : LocallyLipschitzAt u x) (hv : LocallyLipschitzAt v x) :
     clarkeDirectionalDerivReal (fun y ↦ u y + v y) x d ≤
-      clarkeDirectionalDerivReal u x d + clarkeDirectionalDerivReal v x d := by
-  let l : Filter (E × ℝ) := nhdsWithin ((x : E), (0 : ℝ)) {p : E × ℝ | 0 < p.2}
-  let quv : E × ℝ → EReal :=
-    fun p ↦ ((((u (p.1 + p.2 • d) + v (p.1 + p.2 • d)) - (u p.1 + v p.1)) / p.2 : ℝ) : EReal)
-  let qu : E × ℝ → EReal :=
-    fun p ↦ (((u (p.1 + p.2 • d) - u p.1) / p.2 : ℝ) : EReal)
-  let qv : E × ℝ → EReal :=
-    fun p ↦ (((v (p.1 + p.2 • d) - v p.1) / p.2 : ℝ) : EReal)
-  have hquv_eq : quv =ᶠ[l] fun p ↦ qu p + qv p := by
-    -- Split the common difference quotient pointwise before taking the limsup.
-    filter_upwards [self_mem_nhdsWithin] with p hp
-    have hp_ne : p.2 ≠ 0 := ne_of_gt hp
-    have hreal :
-        (((u (p.1 + p.2 • d) + v (p.1 + p.2 • d)) - (u p.1 + v p.1)) / p.2 : ℝ) =
-          ((u (p.1 + p.2 • d) - u p.1) / p.2 : ℝ) +
-            ((v (p.1 + p.2 • d) - v p.1) / p.2 : ℝ) := by
-      field_simp [hp_ne]
-      ring
-    dsimp [quv, qu, qv]
-    exact_mod_cast hreal
-  have hquv_limsup :
-      Filter.limsup quv l = (fun y ↦ u y + v y)ᵒ(x; d) := by
-    -- Rewrite the composite quotient back to the canonical Clarke limsup formula.
-    rw [clarkeDirectionalDeriv_eq_limsup]
-    simpa [l, quv, wholeSpaceClarkePairDomain_eq_positiveTimes]
-  have hqu_limsup : Filter.limsup qu l = uᵒ(x; d) := by
-    rw [clarkeDirectionalDeriv_eq_limsup]
-    simpa [l, qu, wholeSpaceClarkePairDomain_eq_positiveTimes]
-  have hqv_limsup : Filter.limsup qv l = vᵒ(x; d) := by
-    rw [clarkeDirectionalDeriv_eq_limsup]
-    simpa [l, qv, wholeSpaceClarkePairDomain_eq_positiveTimes]
-  obtain ⟨Ku, hqu_upper, hqu_lower⟩ := by
-    simpa [l, qu] using eventually_bounded_clarkeQuotient_of_locallyLipschitzAt u x d hu
-  obtain ⟨Kv, hqv_upper, hqv_lower⟩ := by
-    simpa [l, qv] using eventually_bounded_clarkeQuotient_of_locallyLipschitzAt v x d hv
-  have hl_ne : l.NeBot := by
-    rw [show l =
-        nhdsWithin ((x : E), (0 : ℝ)) (clarkeDirectionalDerivWithinDomain Set.univ d) by
-          simp [l, wholeSpaceClarkePairDomain_eq_positiveTimes]]
-    exact wholeSpaceClarkePairFilter_neBot x d
-  have hqu_bdd : l.IsBoundedUnder (· ≤ ·) qu := ⟨(((Ku : ℝ) * ‖d‖ : ℝ) : EReal), hqu_upper⟩
-  have hqu_limsup_ge :
-      (((-((Ku : ℝ) * ‖d‖) : ℝ) : EReal) ≤ Filter.limsup qu l) := by
-    refine Filter.le_limsup_of_le (f := l) (u := qu)
-      (a := (((-((Ku : ℝ) * ‖d‖) : ℝ) : EReal))) (hf := hqu_bdd) ?_
-    intro b hb
-    rcases hl_ne.nonempty_of_mem (Filter.inter_mem hqu_lower hb) with ⟨p, hp⟩
-    exact le_trans hp.1 hp.2
-  have hqu_ne_bot : Filter.limsup qu l ≠ ⊥ := by
-    exact (lt_of_lt_of_le (EReal.bot_lt_coe (-((Ku : ℝ) * ‖d‖))) hqu_limsup_ge).ne'
-  have hqv_bdd : l.IsBoundedUnder (· ≤ ·) qv := ⟨(((Kv : ℝ) * ‖d‖ : ℝ) : EReal), hqv_upper⟩
-  have hqv_limsup_ge :
-      (((-((Kv : ℝ) * ‖d‖) : ℝ) : EReal) ≤ Filter.limsup qv l) := by
-    refine Filter.le_limsup_of_le (f := l) (u := qv)
-      (a := (((-((Kv : ℝ) * ‖d‖) : ℝ) : EReal))) (hf := hqv_bdd) ?_
-    intro b hb
-    rcases hl_ne.nonempty_of_mem (Filter.inter_mem hqv_lower hb) with ⟨p, hp⟩
-    exact le_trans hp.1 hp.2
-  have hqv_ne_bot : Filter.limsup qv l ≠ ⊥ := by
-    exact (lt_of_lt_of_le (EReal.bot_lt_coe (-((Kv : ℝ) * ‖d‖))) hqv_limsup_ge).ne'
-  have hsum :
-      (fun y ↦ u y + v y)ᵒ(x; d) ≤ uᵒ(x; d) + vᵒ(x; d) := by
-    calc
-      (fun y ↦ u y + v y)ᵒ(x; d) = Filter.limsup quv l := hquv_limsup.symm
-      _ = Filter.limsup (fun p ↦ qu p + qv p) l := by
-        exact Filter.limsup_congr hquv_eq
-      _ ≤ Filter.limsup qu l + Filter.limsup qv l := by
-        exact EReal.limsup_add_le (Or.inl hqu_ne_bot) (Or.inr hqv_ne_bot)
-      _ = uᵒ(x; d) + vᵒ(x; d) := by rw [hqu_limsup, hqv_limsup]
-  have huv : LocallyLipschitzAt (fun y ↦ u y + v y) x := hu.add hv
-  have hsum_real :
-      (((clarkeDirectionalDerivReal (fun y ↦ u y + v y) x d : ℝ)) : EReal) ≤
-        (((clarkeDirectionalDerivReal u x d + clarkeDirectionalDerivReal v x d : ℝ)) : EReal) := by
-    calc
-      (((clarkeDirectionalDerivReal (fun y ↦ u y + v y) x d : ℝ)) : EReal)
-          = (fun y ↦ u y + v y)ᵒ(x; d) := by
-            rw [coe_clarkeDirectionalDerivReal_of_locallyLipschitzAt (fun y ↦ u y + v y) x d huv]
-      _ ≤ uᵒ(x; d) + vᵒ(x; d) := hsum
-      _ = (((clarkeDirectionalDerivReal u x d : ℝ)) : EReal) +
-            (((clarkeDirectionalDerivReal v x d : ℝ)) : EReal) := by
-            rw [← coe_clarkeDirectionalDerivReal_of_locallyLipschitzAt u x d hu,
-              ← coe_clarkeDirectionalDerivReal_of_locallyLipschitzAt v x d hv]
-      _ = (((clarkeDirectionalDerivReal u x d + clarkeDirectionalDerivReal v x d : ℝ)) : EReal) := by
-            norm_num
-  exact_mod_cast hsum_real
+      clarkeDirectionalDerivReal u x d + clarkeDirectionalDerivReal v x d :=
+  clarkeDirectionalDerivReal_add_le_of_locallyLipschitzAt u v x d hu hv
 
 /-- The real-valued Clarke directional derivative of a finite
 sum is bounded by the sum of their support values when each summand is locally Lipschitz
@@ -1772,48 +1689,7 @@ lemma clarkeDirectionalDerivReal_finsetSum_le_sum
     {ι : Type*} (s : Finset ι) (f : ι → E → ℝ) (x d : E)
     (h_local : ∀ i ∈ s, LocallyLipschitzAt (f i) x) :
     clarkeDirectionalDerivReal (fun y ↦ s.sum fun i ↦ f i y) x d ≤
-      s.sum (fun i ↦ clarkeDirectionalDerivReal (f i) x d) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      have hz : LocallyLipschitzAt (fun _ : E ↦ (0 : ℝ)) x := LocallyLipschitzAt.const 0 x
-      have hzero :
-          clarkeDirectionalDerivReal (fun _ : E ↦ (0 : ℝ)) x d = 0 := by
-        have hzeroE :
-            (((clarkeDirectionalDerivReal (fun _ : E ↦ (0 : ℝ)) x d : ℝ)) : EReal) = 0 := by
-          rw [coe_clarkeDirectionalDerivReal_of_locallyLipschitzAt _ _ _ hz,
-            clarkeDirectionalDeriv_eq_limsup]
-          let l := nhdsWithin (x, (0 : ℝ)) (clarkeDirectionalDerivWithinDomain Set.univ d)
-          simpa only [sub_self, zero_div, EReal.coe_zero] using
-            (@Filter.limsup_const EReal (E × ℝ) _ l (wholeSpaceClarkePairFilter_neBot x d) 0)
-        exact_mod_cast hzeroE
-      simpa only [Finset.sum_empty, hzero] using (le_refl (0 : ℝ))
-  | @insert i s hi hs =>
-      have hi_local : LocallyLipschitzAt (f i) x := h_local i (by simp)
-      have hs_local : ∀ j ∈ s, LocallyLipschitzAt (f j) x := by
-        intro j hj
-        exact h_local j (by simp [hj])
-      have htail_local : LocallyLipschitzAt (fun y ↦ s.sum fun j ↦ f j y) x :=
-        locallyLipschitzAt_finsetSum s f x hs_local
-      have hhead :
-          clarkeDirectionalDerivReal
-              (fun y ↦ f i y + s.sum (fun j ↦ f j y)) x d ≤
-            clarkeDirectionalDerivReal (f i) x d +
-              clarkeDirectionalDerivReal (fun y ↦ s.sum fun j ↦ f j y) x d :=
-        clarkeDirectionalDerivReal_add_le_add (f i) (fun y ↦ s.sum fun j ↦ f j y) x d
-          hi_local htail_local
-      -- Split off the head term and use the induction hypothesis on the tail sum.
-      calc
-        clarkeDirectionalDerivReal (fun y ↦ (insert i s).sum fun j ↦ f j y) x d
-            = clarkeDirectionalDerivReal
-                (fun y ↦ f i y + s.sum (fun j ↦ f j y)) x d := by
-                  simp [Finset.sum_insert hi]
-        _ ≤ clarkeDirectionalDerivReal (f i) x d +
-              clarkeDirectionalDerivReal (fun y ↦ s.sum fun j ↦ f j y) x d := hhead
-        _ ≤ clarkeDirectionalDerivReal (f i) x d +
-              s.sum (fun j ↦ clarkeDirectionalDerivReal (f j) x d) := by
-              exact add_le_add le_rfl (hs hs_local)
-        _ = (insert i s).sum (fun j ↦ clarkeDirectionalDerivReal (f j) x d) := by
-              simp [Finset.sum_insert hi]
+      s.sum (fun i ↦ clarkeDirectionalDerivReal (f i) x d) :=
+  clarkeDirectionalDerivReal_finsetSum_le_of_locallyLipschitzAt s f x d h_local
 
 end

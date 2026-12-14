@@ -7,14 +7,15 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.RingHom.IndSmooth.Basic
-public import ReasLib.RingTheory.RingHom.IndSmooth.BaseChange
+public import Mathlib.RingTheory.RingHomProperties
 public import ReasLib.RingTheory.RingHom.IndSmooth.Composition
 public import ReasLib.RingTheory.RingHom.IndSmooth.Factorization
 public import ReasLib.RingTheory.RingHom.IndSmooth.FieldReduction
 public import ReasLib.RingTheory.RingHom.IndSmooth.Nilpotent
 public import ReasLib.RingTheory.RingHom.IndSmooth.Popescu
-public import ReasLib.RingTheory.RingHom.IndSmooth.Prod
-public import ReasLib.RingTheory.RingHom.IndSmooth.SquareZero
+public import Mathlib.Algebra.Ring.Prod
+public import ReasLib.RingTheory.RingHom.IndSmooth.SquareZero.Killing
+public import ReasLib.RingTheory.RingHom.IndSmooth.SquareZero.Quotient
 public import ReasLib.RingTheory.RingHom.IndSmooth.StandardSmooth
 
 /-!

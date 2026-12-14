@@ -52,7 +52,7 @@ lemma Scaled.jetBound {s : A → ℕ → ℝ} {f : A → ℕ → E → F} (hf : 
   refine ⟨fun a => sf a.1 a.2, fun z => B (z.1.1,z.2) * S z.1 ^ z.2,
     Primrec.nat_mul.to_comp.comp
       (hB.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
-      (nat_pow.to_comp.comp (hS.comp Computable.fst) Computable.snd), ?_⟩
+      (Primrec.nat_pow.to_comp.comp (hS.comp Computable.fst) Computable.snd), ?_⟩
   rintro ⟨a,n⟩ r x
   simpa only [Nat.cast_mul, Nat.cast_pow] using (h a r n x).trans
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hs a n) (sS a n) r) (Nat.cast_nonneg _))

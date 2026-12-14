@@ -31,14 +31,6 @@ universe u v
 
 variable {Ω : Type u} [MeasurableSpace Ω] {A : Type v} [PseudoMetricSpace A]
 
-/-- A real random variable with a sub-Gaussian MGF certificate at a real variance proxy
-has integrable exponential tilts. -/
-lemma sub_gaussian_integrable {Ω : Type*} [MeasurableSpace Ω]
-    {X : Ω → ℝ} {σ_sq : ℝ} {μ : Measure Ω} [IsFiniteMeasure μ]
-    (h_sg : IsSubGaussian X σ_sq μ) (t : ℝ) :
-    Integrable (fun x => Real.exp (t * X x)) μ :=
-  h_sg.integrable_exp_mul t
-
 /-- For a process `X` indexed by a pseudometric space, the integrated exponential of every
 increment `X s - X t` at tilt `l` is bounded by `exp (l² σ² dist s t ^ 2 / 2)`.
 This predicate only asserts the integral inequality. Exponential integrability

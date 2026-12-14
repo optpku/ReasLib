@@ -9,19 +9,12 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingArithmetic {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace RecursiveArithmetic
 open Encodable Primrec
-
-theorem natPow : Primrec₂ (fun a b : ℕ => a ^ b) :=
-  Primrec.nat_pow
-
-theorem factorial : Primrec Nat.factorial :=
-  Primrec.nat_factorial
 
 @[simp] theorem encode_int_ofNat (n : ℕ) : encode (n : ℤ) = 2 * n := rfl
 @[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2 * n + 1 := rfl
@@ -29,53 +22,29 @@ theorem factorial : Primrec Nat.factorial :=
 theorem intOfNat : Primrec (fun n : ℕ => (n : ℤ)) :=
   Primrec.int_natCast
 
-theorem intNegSucc : Primrec Int.negSucc :=
-  Primrec.int_negSucc
-
-theorem intNatAbs : Primrec Int.natAbs :=
-  Primrec.int_natAbs
-
 theorem intNegative : PrimrecPred (fun z : ℤ => z < 0) :=
   (Primrec.int_lt.comp Primrec.id (Primrec.const 0))
 
 theorem intAbsSign {α β : Type*} [Primcodable α] [Primcodable β]
     {f : α → ℤ} {g h : α → ℕ → β} (hf : Primrec f) (hg : Primrec₂ g) (hh : Primrec₂ h) :
     Primrec (fun a => if f a < 0 then h a (f a).natAbs else g a (f a).natAbs) :=
-  Primrec.ite (intNegative.comp hf) (hh.comp Primrec.id (intNatAbs.comp hf))
-    (hg.comp Primrec.id (intNatAbs.comp hf))
-
-theorem intNeg : Primrec (fun z : ℤ => -z) :=
-  Primrec.int_neg
-
-theorem intSubNat : Primrec₂ (fun a b : ℕ => (a : ℤ) - b) :=
-  Primrec.int_subNat
-
-theorem intAdd : Primrec₂ (fun a b : ℤ => a + b) :=
-  Primrec.int_add
-
-theorem intSub : Primrec₂ (fun a b : ℤ => a - b) :=
-  Primrec.int_sub
-
-theorem intMul : Primrec₂ (fun a b : ℤ => a * b) :=
-  Primrec.int_mul
-
-theorem intLE : PrimrecRel (fun a b : ℤ => a ≤ b) :=
-  Primrec.int_le
+  Primrec.ite (intNegative.comp hf) (hh.comp Primrec.id (Primrec.int_natAbs.comp hf))
+    (hg.comp Primrec.id (Primrec.int_natAbs.comp hf))
 
 end RecursiveArithmetic
 
 attribute [fun_prop] Primrec
 attribute [fun_prop] Primrec.id Primrec.const Primrec.comp Primrec.pair Primrec.fst Primrec.snd
-attribute [fun_prop] RecursiveArithmetic.intOfNat RecursiveArithmetic.intNatAbs
-attribute [fun_prop] RecursiveArithmetic.intNeg RecursiveArithmetic.factorial
+attribute [fun_prop] RecursiveArithmetic.intOfNat Primrec.int_natAbs
+attribute [fun_prop] Primrec.int_neg Primrec.nat_factorial
 namespace RecursiveArithmetic
-@[fun_prop] theorem int_add : Primrec (fun p : ℤ × ℤ => p.1 + p.2) := intAdd
-@[fun_prop] theorem int_sub : Primrec (fun p : ℤ × ℤ => p.1 - p.2) := intSub
-@[fun_prop] theorem int_mul : Primrec (fun p : ℤ × ℤ => p.1 * p.2) := intMul
+@[fun_prop] theorem int_add : Primrec (fun p : ℤ × ℤ => p.1 + p.2) := Primrec.int_add
+@[fun_prop] theorem int_sub : Primrec (fun p : ℤ × ℤ => p.1 - p.2) := Primrec.int_sub
+@[fun_prop] theorem int_mul : Primrec (fun p : ℤ × ℤ => p.1 * p.2) := Primrec.int_mul
 @[fun_prop] theorem nat_add : Primrec (fun p : ℕ × ℕ => p.1 + p.2) := Primrec.nat_add
 @[fun_prop] theorem nat_sub : Primrec (fun p : ℕ × ℕ => p.1 - p.2) := Primrec.nat_sub
 @[fun_prop] theorem nat_mul : Primrec (fun p : ℕ × ℕ => p.1 * p.2) := Primrec.nat_mul
-@[fun_prop] theorem nat_pow : Primrec (fun p : ℕ × ℕ => p.1 ^ p.2) := natPow
+@[fun_prop] theorem nat_pow : Primrec (fun p : ℕ × ℕ => p.1 ^ p.2) := Primrec.nat_pow
 @[fun_prop] theorem nat_div : Primrec (fun p : ℕ × ℕ => p.1 / p.2) := Primrec.nat_div
 @[fun_prop] theorem nat_mod : Primrec (fun p : ℕ × ℕ => p.1 % p.2) := Primrec.nat_mod
 @[fun_prop] theorem nat_max : Primrec (fun p : ℕ × ℕ => max p.1 p.2) := Primrec.nat_max

@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkFunctor
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.GaloisModule
 
 /-!
 # Stalk functor imports for Galois cohomology

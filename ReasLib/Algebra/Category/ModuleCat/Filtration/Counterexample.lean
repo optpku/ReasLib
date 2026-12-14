@@ -22,6 +22,6 @@ open CategoryTheory
 
 universe u
 
-namespace ModuleCat.FilteredObject
+namespace ModuleCat.DecreasingFilteredObject
 
-end ModuleCat.FilteredObject
+end ModuleCat.DecreasingFilteredObject

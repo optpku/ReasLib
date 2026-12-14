@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.Sites.Over
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PhPrecoverage.ChosenSite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PhPrecoverage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChosenSite
 
 /-!
 # Localized ph topologies of algebraic spaces
@@ -26,6 +27,11 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
+
+/-- A big ph site of algebraic spaces over `S` is a chosen big site for the ph
+covering class. -/
+abbrev ChosenBigPhSite (S : Scheme.{u}) :=
+  ChosenBigSite (phPrecoverage : Precoverage (AlgebraicSpace S))
 
 /-- The Grothendieck topology on `Over X` induced by the ph topology on
 algebraic spaces over `S`. -/

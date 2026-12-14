@@ -6,7 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.DivisorSequence
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Sum
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
+public import ReasLib.AlgebraicGeometry.Scheme.SpecialFiber.PrimitiveDivisor
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
 
 /-!

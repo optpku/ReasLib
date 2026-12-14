@@ -16,7 +16,10 @@ public import ReasLib.RingTheory.RingHom.Fiber.ResidueField
 public import ReasLib.RingTheory.RingHom.Fiber.ResidueFieldAtPrime
 public import ReasLib.RingTheory.RingHom.Fiber.ResidueLift
 public import ReasLib.RingTheory.RingHom.Fiber.PurelyInseparable
-public import ReasLib.RingTheory.RingHom.Fiber.PurelyInseparable.Integral
+public import Mathlib.RingTheory.RingHom.Integral
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import ReasLib.RingTheory.RingHom.Spectrum.BaseChange
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.RingHom.Fiber.Localization
 public import ReasLib.RingTheory.RingHom.Fiber.Localization.CompleteIntersection
 public import ReasLib.RingTheory.RingHom.Fiber.Map

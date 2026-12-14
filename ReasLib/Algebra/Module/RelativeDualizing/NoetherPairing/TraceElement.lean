@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Module.RelativeDualizing.NoetherPairing.Bijective
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.Algebra.Module.RelativeDualizing.NoetherPairing
 public import ReasLib.Algebra.Module.RelativeDualizing.TraceElement
 public import ReasLib.RingTheory.Kaehler.NoetherDifferent
 

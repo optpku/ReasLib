@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.Exact
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.Comparison
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Cube
 import Mathlib.Tactic.DSimpPercent

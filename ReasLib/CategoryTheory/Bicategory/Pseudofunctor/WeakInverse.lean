@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Basic
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice.Construction
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice.Computations.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice.Computations.Left
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice.Computations.Right
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.WeakInverse.Choice.Computations.WeakInverse
 
 /-!
 # Weak inverses of pseudofunctors

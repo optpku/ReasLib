@@ -54,17 +54,17 @@ theorem isRay_iff {C : Set X} :
   Iff.rfl
 
 /-- A line is the span of a nonzero vector. -/
-def IsLine (C : Set X) : Prop :=
+def IsLineThroughZero (C : Set X) : Prop :=
   ∃ u : X, u ≠ 0 ∧ C = (↑(ℝ ∙ u) : Set X)
 
 /-- A set is a line exactly when it is the span of a nonzero vector. -/
-theorem isLine_iff {C : Set X} :
-    IsLine C ↔ ∃ u : X, u ≠ 0 ∧ C = (↑(ℝ ∙ u) : Set X) :=
+theorem isLineThroughZero_iff {C : Set X} :
+    IsLineThroughZero C ↔ ∃ u : X, u ≠ 0 ∧ C = (↑(ℝ ∙ u) : Set X) :=
   Iff.rfl
 
 /-- A line is equivalently the set of all real multiples of a nonzero singleton. -/
-theorem isLine_iff_eq_univ_smul_singleton {C : Set X} :
-    IsLine C ↔ ∃ u : X, u ≠ 0 ∧ C = (univ : Set ℝ) • ({u} : Set X) := by
+theorem isLineThroughZero_iff_eq_univ_smul_singleton {C : Set X} :
+    IsLineThroughZero C ↔ ∃ u : X, u ≠ 0 ∧ C = (univ : Set ℝ) • ({u} : Set X) := by
   constructor
   · rintro ⟨u, hu, rfl⟩
     refine ⟨u, hu, ?_⟩

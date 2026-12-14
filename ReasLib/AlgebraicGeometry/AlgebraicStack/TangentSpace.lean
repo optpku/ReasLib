@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.RimSchlessinger
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Basic
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.RimSchlessinger
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Deformation
 public import ReasLib.AlgebraicGeometry.FormalDeformation.InfinitesimalAutomorphisms.Unpointed
 public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.Tensor

@@ -321,67 +321,7 @@ variable {E : Type u} [NormedAddCommGroup E]
 
 /-- For a nonempty set `C` in a normed additive commutative group, the proximal mapping of
 its extended indicator is the set-valued projection mapping. -/
-theorem prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempty) (x : E) :
-    prox[extendedIndicator C] x = P[C] x := by
-  ext y
-  rw [mem_proximal_mapping_iff, mem_projection_mapping_iff, isMinOn_univ_iff]
-  constructor
-  · intro hy
-    rcases hC with ⟨z, hz⟩
-    have hyC : y ∈ C := by
-      by_contra hyC
-      have hyz : proximal_objective (extendedIndicator C) x y ≤
-          proximal_objective (extendedIndicator C) x z := hy z
-      have hytop : proximal_objective (extendedIndicator C) x y = ⊤ := by
-        calc
-          proximal_objective (extendedIndicator C) x y =
-              (⊤ : EReal) + (((((1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) := by
-                simp [proximal_objective, extendedIndicator, hyC]
-          _ = ⊤ := EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)
-      have hzcoe : proximal_objective (extendedIndicator C) x z =
-          ((((1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
-        simp [proximal_objective, extendedIndicator, hz]
-      rw [hytop, hzcoe] at hyz
-      have hnot : ¬ ((⊤ : EReal) ≤ ((((1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ)) : ℝ) : EReal)) := by
-        simpa [top_le_iff] using
-          (EReal.coe_ne_top (((1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ))))
-      exact (hnot hyz).elim
-    refine ⟨hyC, ?_⟩
-    rw [isMinOn_iff]
-    intro v hv
-    have hyv :
-        proximal_objective (extendedIndicator C) x y ≤
-          proximal_objective (extendedIndicator C) x v :=
-      hy v
-    have hyv' : ((((1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ)) : ℝ) : EReal) ≤
-        ((((1 / 2 : ℝ) * ‖v - x‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
-      simpa [proximal_objective, extendedIndicator, hyC, hv] using hyv
-    have hyv'' : (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) ≤ (1 / 2 : ℝ) * ‖v - x‖ ^ (2 : ℕ) := by
-      exact_mod_cast hyv'
-    have hsq : ‖y - x‖ ^ (2 : ℕ) ≤ ‖v - x‖ ^ (2 : ℕ) := by
-      exact le_of_mul_le_mul_left hyv'' (by norm_num)
-    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
-  · rintro ⟨hyC, hy⟩
-    rw [isMinOn_iff] at hy
-    intro v
-    by_cases hv : v ∈ C
-    · have hyv : ‖y - x‖ ≤ ‖v - x‖ := hy v hv
-      have hsq : ‖y - x‖ ^ (2 : ℕ) ≤ ‖v - x‖ ^ (2 : ℕ) := by
-        exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr hyv
-      have hscale : (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) ≤ (1 / 2 : ℝ) * ‖v - x‖ ^ (2 : ℕ) := by
-        exact mul_le_mul_of_nonneg_left hsq (by norm_num)
-      have hscale' : ((((1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ)) : ℝ) : EReal) ≤
-          ((((1 / 2 : ℝ) * ‖v - x‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
-        exact_mod_cast hscale
-      simpa [proximal_objective, extendedIndicator, hyC, hv] using hscale'
-    · have hvtop : proximal_objective (extendedIndicator C) x v = ⊤ := by
-        calc
-          proximal_objective (extendedIndicator C) x v =
-              (⊤ : EReal) + (((((1 / 2 : ℝ) * ‖v - x‖ ^ (2 : ℕ)) : ℝ)) : EReal) := by
-                simp [proximal_objective, extendedIndicator, hv]
-          _ = ⊤ := EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)
-      rw [hvtop]
-      exact le_top
+alias prox_extendedIndicator_eq_projection_mapping := _root_.source0_prox_extendedIndicator_eq_projection_mapping
 
 end
 

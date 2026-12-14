@@ -105,16 +105,8 @@ theorem instIsProperExtendedRealFunctionConjugateFunction
 theorem conjugate_function_ne_bot
     {E : Type u} [AddCommGroup E] [Module ℝ E]
     (f : E → EReal) (hproper : IsProperExtendedRealFunction f) (y : Module.Dual ℝ E) :
-    conjugate_function f y ≠ ⊥ := by
-  rcases hproper.effective_domain_nonempty with ⟨z, hz⟩
-  lift f z to ℝ using ⟨hz.ne, hproper.ne_bot z⟩ with fz hfz
-  have hz' : ((y z : EReal) - f z) ≤ conjugate_function f y := by
-    rw [conjugate_function_apply]
-    exact le_sSup (Set.mem_range_self z)
-  have hterm_ne_bot : ((y z : EReal) - f z) ≠ ⊥ := by
-    rw [← hfz]
-    simpa [EReal.coe_sub] using EReal.coe_ne_bot (y z - fz)
-  exact bot_lt_iff_ne_bot.mp <| (bot_lt_iff_ne_bot.mpr hterm_ne_bot).trans_le hz'
+    conjugate_function f y ≠ ⊥ :=
+  _root_.conjugate_function_ne_bot_of_proper f hproper y
 
 /-- The effective domain of the conjugate of a proper convex function is nonempty in finite
 -dimensional real normed spaces. -/

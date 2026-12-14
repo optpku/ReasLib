@@ -174,10 +174,8 @@ theorem exists_bounded_pseudoInverse_iff_isClosed_range
 solutions is `ContinuousLinearMap.pseudoInverseOfClosedRange`. -/
 theorem exists_bounded_pseudoInverse_of_isClosed_range
     (K : H₁ →L[𝕜] H₂) (hclosed : IsClosed (Set.range K)) :
-    ∃ T : H₂ →L[𝕜] H₁, ∀ g : H₂, K.IsLeastSquaresMinimumNormSolution g (T g) := by
-  exact
-    ⟨K.pseudoInverseOfClosedRange hclosed,
-      K.isLeastSquaresMinimumNormSolution_pseudoInverseOfClosedRange hclosed⟩
+    ∃ T : H₂ →L[𝕜] H₁, ∀ g : H₂, K.IsLeastSquaresMinimumNormSolution g (T g) :=
+  (exists_bounded_pseudoInverse_iff_isClosed_range K).mpr hclosed
 
 /-- If `K.range` is closed, then every datum admits a least-squares minimum-norm solution,
 canonically given by `ContinuousLinearMap.pseudoInverseOfClosedRange`. -/

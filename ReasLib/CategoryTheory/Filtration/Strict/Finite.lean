@@ -27,12 +27,12 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 namespace CoimageImageComparison
 
@@ -50,4 +50,4 @@ end Finite
 
 end CoimageImageComparison
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

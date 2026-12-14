@@ -6,21 +6,18 @@ Authors: Qiming Dai
 
 module
 
+import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.DecideEntries
+
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCases
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateData
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.LowerDescentEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineDescentEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalAffineLowerEntries
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateLookups
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateStorage
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerEndpointPivots
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMemoryEightLowerDescent
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMemoryEightUpperDescent
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentEntries
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperLowerPivots
-import ReasLib.Data.Fin.Numerals
-import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -86,9 +83,8 @@ theorem descentPrincipal_eq_candidate :
   change (-1 / 500000 : ℚ) * descentPrincipal caseFour .lower i j +
     (500001 / 500000 : ℚ) * descentPrincipal caseFour .upper i j = _
   rw [originalPrincipalLower, originalPrincipalUpper]
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  admm_decide_entries
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in

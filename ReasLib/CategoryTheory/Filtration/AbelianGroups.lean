@@ -26,6 +26,6 @@ and cokernels.
 
 universe u v w
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

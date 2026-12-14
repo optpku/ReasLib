@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.Properties
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.Naturality
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ThreeByThree
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ExteriorPower
@@ -35,7 +36,7 @@ namespace Theory
 
 /-- The property that a bundled module has finite length. -/
 def moduleProperty (R : Type u) [CommRing R] : ObjectProperty (ModuleCat.{v} R) :=
-  fun M ↦ IsFiniteLength R M
+  _root_.Module.FiniteLengthDeterminant.Properties.moduleProperty R
 
 /-- Membership in `moduleProperty R` is finite length of the underlying module. -/
 theorem mem_moduleProperty_iff (R : Type u) [CommRing R] (M : ModuleCat.{v} R) :
@@ -43,7 +44,7 @@ theorem mem_moduleProperty_iff (R : Type u) [CommRing R] (M : ModuleCat.{v} R) :
 
 /-- The property that a bundled vector space is one-dimensional. -/
 def lineProperty (κ : Type u) [Field κ] : ObjectProperty (ModuleCat.{v} κ) :=
-  fun L ↦ Module.finrank κ L = 1
+  _root_.Module.FiniteLengthDeterminant.Properties.lineProperty κ
 
 /-- Membership in `lineProperty κ` is equality of the dimension with one. -/
 theorem mem_lineProperty_iff (κ : Type u) [Field κ] (L : ModuleCat.{v} κ) :

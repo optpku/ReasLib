@@ -9,8 +9,7 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingRationalArithmetic {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
@@ -63,9 +62,6 @@ end Quantitative
 namespace RecursiveArithmetic
 open Encodable Primrec
 
-theorem natDvd : PrimrecRel (fun a b : ℕ => a ∣ b) :=
-  Primrec.nat_dvd
-
 def gcdSearch (a b : ℕ) : ℕ :=
   Nat.findGreatest (fun k => k ∣ a ∧ k ∣ b) (a+b)
 
@@ -75,12 +71,9 @@ theorem gcdSearch_eq (a b : ℕ) : gcdSearch a b = Nat.gcd a b :=
 @[fun_prop] theorem nat_gcd : Primrec (fun p : ℕ × ℕ => Nat.gcd p.1 p.2) :=
   Primrec.nat_gcd
 
-theorem natCoprime : PrimrecRel Nat.Coprime :=
-  Primrec.nat_coprime
-
 theorem reducedPred : PrimrecPred (fun p : ℤ × ℕ => 0 < p.2 ∧ p.1.natAbs.Coprime p.2) :=
   (Primrec.nat_lt.comp (Primrec.const 0) Primrec.snd).and
-    (natCoprime.comp (intNatAbs.comp Primrec.fst) Primrec.snd)
+    (Primrec.nat_coprime.comp (Primrec.int_natAbs.comp Primrec.fst) Primrec.snd)
 
 abbrev ReducedPair := {p : ℤ × ℕ // 0 < p.2 ∧ p.1.natAbs.Coprime p.2}
 local instance rationalArithmeticLocal1 : Primcodable ReducedPair := Primcodable.subtype reducedPred

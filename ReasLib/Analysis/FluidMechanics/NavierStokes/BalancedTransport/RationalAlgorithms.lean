@@ -1,6 +1,5 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RationalAlgorithms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.EffectiveArithmetic
-import ReasLib.Computability.PrimrecNat
 import ReasLib.Computability.Primrec.IntArithmetic
 
 namespace OAI
@@ -15,20 +14,14 @@ lemma computable_ite {α β : Type*} [Primcodable α] [Primcodable β]
   exact (Computable.cond hp hf hg).of_eq (fun a => by
     by_cases h : p a <;> simp [h])
 
-lemma primrec_int_nonneg : PrimrecPred (fun z : ℤ => 0 ≤ z) :=
-  Primrec.int_nonneg
-
-lemma primrec_int_le : PrimrecRel ((· ≤ ·) : ℤ → ℤ → Prop) :=
-  Primrec.int_le
-
 lemma computable_rat_le : Computable₂ (fun a b : ℚ => decide (a ≤ b)) := by
   have ha : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ)) :=
-    primrec_int_mul.to_comp.comp (computable_rat_num.comp Computable.fst)
+    Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.fst)
       ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.snd)
   have hb : Computable (fun p : ℚ × ℚ => p.2.num * (p.1.den : ℤ)) :=
-    primrec_int_mul.to_comp.comp (computable_rat_num.comp Computable.snd)
+    Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.snd)
       ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.fst)
-  refine ((primrec_int_le.decide.to_comp).comp ha hb).of_eq ?_
+  refine ((Primrec.int_le.decide.to_comp).comp ha hb).of_eq ?_
   intro ⟨a,b⟩
   have he : a.num * (b.den : ℤ) ≤ b.num * (a.den : ℤ) ↔ a ≤ b := by
     simpa only [Rat.num_divInt_den] using
@@ -58,7 +51,7 @@ lemma computable_rat_intCast : Computable (fun n : ℤ => (n : ℚ)) := by
 lemma primrec_int_sign : Primrec Int.sign := by
   have h : Primrec (fun n : ℕ => if n = 0 then (0 : ℤ) else 1) :=
     Primrec.ite (Primrec.eq.comp Primrec.id (Primrec.const 0)) (Primrec.const 0) (Primrec.const 1)
-  refine (primrec_int_cases Primrec.id (h.comp Primrec.snd).to₂
+  refine (Primrec.int_casesOn Primrec.id (h.comp Primrec.snd).to₂
     (Primrec.const (-1 : ℤ)).to₂).of_eq ?_
   intro z
   cases z with
@@ -67,12 +60,12 @@ lemma primrec_int_sign : Primrec Int.sign := by
 
 lemma computable_rat_inv : Computable (fun q : ℚ => q⁻¹) := by
   have hn : Computable (fun q : ℚ => q.num.sign * (q.den : ℤ)) :=
-    primrec_int_mul.to_comp.comp (primrec_int_sign.to_comp.comp computable_rat_num)
+    Primrec.int_mul.to_comp.comp (primrec_int_sign.to_comp.comp computable_rat_num)
       (primrec_int_ofNat.to_comp.comp computable_rat_den)
   have hnum : Computable (fun q : ℚ => q⁻¹.num) := hn.of_eq (fun q => (Rat.num_inv q).symm)
   have hd : Computable (fun q : ℚ => q⁻¹.den) := by
     refine (computable_ite (Primrec.eq.decide.to_comp.comp computable_rat_num (Computable.const 0))
-      (Computable.const 1) (primrec_int_natAbs.to_comp.comp computable_rat_num)).of_eq ?_
+      (Computable.const 1) (Primrec.int_natAbs.to_comp.comp computable_rat_num)).of_eq ?_
     intro q
     exact (Rat.den_inv q).symm
   exact (computable_rat_of_parts hnum hd (fun q => q⁻¹.den_ne_zero)).of_eq
@@ -81,9 +74,6 @@ lemma computable_rat_inv : Computable (fun q : ℚ => q⁻¹) := by
 lemma computable_rat_div : Computable₂ ((· / ·) : ℚ → ℚ → ℚ) := by
   exact (computable_rat_mul.comp Computable.fst (computable_rat_inv.comp Computable.snd)).of_eq
     (fun _ => (div_eq_mul_inv _ _).symm)
-
-lemma primrec_nat_factorial : Primrec Nat.factorial :=
-  Primrec.nat_factorial
 
 lemma computable_rat_pow : Computable₂ ((· ^ ·) : ℚ → ℕ → ℚ) := by
   have h : Computable (fun p : ℚ × ℕ =>

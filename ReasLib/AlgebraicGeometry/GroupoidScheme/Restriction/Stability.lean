@@ -9,7 +9,10 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.MorphismProperty
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Comparison
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Presentation
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Descent.MorphismProperty
 
 /-!
 # Stability of restricted groupoid schemes

@@ -12,7 +12,9 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Square
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.PseudoCoherent.Relative.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.Representable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.SchemeComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Relative
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.Pullback.Preservation
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections

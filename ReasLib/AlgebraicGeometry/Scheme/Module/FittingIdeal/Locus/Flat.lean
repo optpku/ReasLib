@@ -8,7 +8,10 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.Representability
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.TFAE
 
 /-!

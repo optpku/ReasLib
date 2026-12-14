@@ -7,6 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Attribution scope: project formalization contributors, confirmed by the submitter on 2026-11-04.
 -/
 
+public import ReasLib.Optimization.IntegerProgramming.SubtourFace
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Combinatorics.SimpleGraph.CutCoordinates
 public import ReasLib.Optimization.IntegerProgramming.TravelingSalesmanPolytope
@@ -38,7 +39,7 @@ to reindexed edge coordinates.
   (2014), Section 7.4.
 -/
 
-open SimpleGraph
+open SimpleGraph CompleteGraphCut
 open scoped BigOperators Matrix
 
 @[expose] public section
@@ -46,32 +47,6 @@ open scoped BigOperators Matrix
 noncomputable section
 
 namespace TravelingSalesmanPolytope
-
-/-- The subtour cut value of an edge vector is its dot product with the cut incidence vector. -/
-def subtourValue
-    {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) : ℝ :=
-  completeGraphCutIncidenceVector S ⬝ᵥ x
-
-/-- `subtourValue` unfolds to the corresponding cut-incidence
-dot product. -/
-theorem subtourValue_eq_dotProduct
-    {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) :
-    subtourValue S x = completeGraphCutIncidenceVector S ⬝ᵥ x :=
-  rfl
-
-/-- The subtour face is the traveling-salesman equality face cut out by
-the canonical cut functional. -/
-def subtourFace (n : ℕ) (S : Finset (Fin n)) :
-    Set (complete_graph_edges n → ℝ) :=
-  {x | x ∈ travelingSalesmanPolytope n ∧ subtourValue S x = 2}
-
-/-- Membership in the subtour face means TSP membership together with
-equality in the cut-incidence equation. -/
-theorem mem_subtourFace_iff
-    {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) :
-    x ∈ subtourFace n S ↔
-      x ∈ travelingSalesmanPolytope n ∧ subtourValue S x = 2 :=
-  Iff.rfl
 
 /-- The subtour face can also be read as the equality set of the negated
 cut-incidence inequality. -/

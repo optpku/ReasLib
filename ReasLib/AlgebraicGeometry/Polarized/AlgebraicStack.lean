@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Polarized.Over
+public import ReasLib.AlgebraicGeometry.Polarized.Groupoids
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Base
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Separation

@@ -6,14 +6,21 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Comma.Basic
+public import ReasLib.CategoryTheory.Bicategory.Comma.Basic.Data
+public import ReasLib.CategoryTheory.Bicategory.Comma.Basic.Bicategory
+public import ReasLib.CategoryTheory.Bicategory.Comma.Basic.Computation
 public import ReasLib.CategoryTheory.Bicategory.Comma.Map
-public import ReasLib.CategoryTheory.Bicategory.Comma.Projection
+public import ReasLib.CategoryTheory.Bicategory.Comma.Projection.Endpoint
+public import ReasLib.CategoryTheory.Bicategory.Comma.Projection.Comparison
+public import ReasLib.CategoryTheory.Bicategory.Comma.Projection.Lift
 public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo
 public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.Iso
 public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.Map
-public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.MapArrow
-public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.ChangeLegs
+public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.MapArrow.Construction
+public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.MapArrow.Computations
+public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.ChangeLegs.Pseudofunctor.Basic
+public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.ChangeLegs.Computations
+public import ReasLib.CategoryTheory.Bicategory.Comma.Pseudo.ChangeLegs.Target
 public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
 
 /-!

@@ -32,7 +32,7 @@ noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.Finite.FilteredInjective.GradedPiece
+namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.GradedPiece
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B] [Abelian A] [Abelian B]
@@ -106,7 +106,7 @@ theorem gradedSection_π (I : FilteredInjective.category A) (p : ℤ) :
 /-- The `p`-th graded-piece functor on finite filtered-injective objects. -/
 @[stacks 05U0 "graded-piece functor on finite filtered-injectives"]
 noncomputable abbrev functor (p : ℤ) : FilteredInjective.category A ⥤ A :=
-  FilteredInjective.inclusion A ⋙ FilteredObject.Finite.AssociatedGraded.functor A ⋙
+  FilteredInjective.inclusion A ⋙ DecreasingFilteredObject.Finite.AssociatedGraded.functor A ⋙
     GradedObject.eval p
 
 /-- The functor obtained by first taking a graded piece of a finite filtered-injective object
@@ -115,4 +115,4 @@ and then applying `F`. -/
 noncomputable abbrev termwiseFunctor (p : ℤ) : FilteredInjective.category A ⥤ B :=
   functor (A := A) p ⋙ F
 
-end CategoryTheory.FilteredObject.Finite.FilteredInjective.GradedPiece
+end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.GradedPiece

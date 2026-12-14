@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalScheme.IdealSystem
+public import ReasLib.AlgebraicGeometry.FormalScheme.Ideal
+public import Mathlib.Order.Directed
+public import Mathlib.Topology.QuasiSeparated
 public import ReasLib.AlgebraicGeometry.FormalScheme.McQuillan.WeakIdealSystem
 
 /-!

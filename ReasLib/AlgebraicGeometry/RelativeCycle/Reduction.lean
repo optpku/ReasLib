@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Transport
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Thickening
+public import ReasLib.AlgebraicGeometry.RelativeCycle.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Reduction.Functor
 public import ReasLib.AlgebraicGeometry.Scheme.Reduction.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian

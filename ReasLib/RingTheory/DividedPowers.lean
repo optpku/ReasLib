@@ -9,8 +9,11 @@ module
 public import ReasLib.RingTheory.DividedPowers.Category
 public import ReasLib.RingTheory.DividedPowers.Category.Limits
 public import ReasLib.RingTheory.DividedPowers.Category.Colimits
-public import ReasLib.RingTheory.DividedPowers.Category.Corepresentable
-public import ReasLib.RingTheory.DividedPowers.Category.Forget
+public import Mathlib.SetTheory.Cardinal.Order
+public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Functor.Corepresentable
+public import Mathlib.CategoryTheory.Limits.Preserves.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Cospan
 public import ReasLib.RingTheory.DividedPowers.Category.Pushout
 public import ReasLib.RingTheory.DividedPowers.AdicCompletion
 public import ReasLib.RingTheory.DividedPowers.Extension
@@ -28,7 +31,8 @@ public import ReasLib.RingTheory.DividedPowers.Glue
 public import ReasLib.RingTheory.DividedPowers.LocallyNilpotent
 public import ReasLib.RingTheory.DividedPowers.Padic
 public import ReasLib.RingTheory.DividedPowers.Polynomial
-public import ReasLib.RingTheory.DividedPowers.Prime
+public import ReasLib.RingTheory.DividedPowers.Prime.Basic
+public import ReasLib.RingTheory.DividedPowers.Prime.Characterization
 public import ReasLib.RingTheory.DividedPowers.Quotient
 public import ReasLib.RingTheory.DividedPowers.TorsionFree
 public import ReasLib.RingTheory.DividedPowers.Tate.PseudoCoherent

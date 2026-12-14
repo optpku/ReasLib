@@ -62,24 +62,6 @@ theorem directions_inl {ι : Type u} {κ : Type v}
   rw [EuclideanSpace.OrthogonalSum.extendMatrix_mulVec_inl]
   simp
 
-/-- The dot product of two left-embedded Euclidean vectors is their original dot product. -/
-theorem dotProduct_inl {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ]
-    (x y : EuclideanSpace ℝ ι) :
-    WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) x) ⬝ᵥ
-        WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) y) =
-      WithLp.ofLp x ⬝ᵥ WithLp.ofLp y := by
-  exact EuclideanSpace.OrthogonalSum.dotProduct_inl (κ := κ) x y
-
-/-- Left vector multiplication by an identity-block extension stays in the left summand. -/
-theorem vecMul_extendMatrix_inl {ι : Type u} {κ : Type v}
-    [Fintype ι] [Fintype κ] [DecidableEq κ]
-    (H : Matrix ι ι ℝ) (z : EuclideanSpace ℝ ι) :
-    WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) z) ᵥ*
-        EuclideanSpace.OrthogonalSum.extendMatrix H =
-      WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl
-        (WithLp.toLp 2 (WithLp.ofLp z ᵥ* H)) : EuclideanSpace ℝ (ι ⊕ κ)) := by
-  exact EuclideanSpace.OrthogonalSum.vecMul_extendMatrix_inl (κ := κ) H z
-
 /-- An inverse-form DFP update by left-embedded secant vectors preserves the identity block.
 No nonvanishing assumption on either update denominator is needed. -/
 theorem inverseDFPUpdate_extendMatrix_inl {ι : Type u} {κ : Type v}
@@ -93,20 +75,20 @@ theorem inverseDFPUpdate_extendMatrix_inl {ι : Type u} {κ : Type v}
         (Matrix.inverseDFPUpdate H (WithLp.ofLp s) (WithLp.ofLp y)) := by
   have hmul := EuclideanSpace.OrthogonalSum.extendMatrix_mulVec_inl
     (κ := κ) H y
-  have hvec := vecMul_extendMatrix_inl (κ := κ) H y
+  have hvec := EuclideanSpace.OrthogonalSum.vecMul_extendMatrix_inl (κ := κ) H y
   have hmetric :
       WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) y) ⬝ᵥ
           (EuclideanSpace.OrthogonalSum.extendMatrix H *ᵥ
             WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) y)) =
         WithLp.ofLp y ⬝ᵥ (H *ᵥ WithLp.ofLp y) := by
     rw [hmul]
-    simpa using dotProduct_inl (κ := κ) y
+    simpa using EuclideanSpace.OrthogonalSum.dotProduct_inl (κ := κ) y
       (WithLp.toLp 2 (H *ᵥ WithLp.ofLp y))
   have hsecant :
       WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) s) ⬝ᵥ
           WithLp.ofLp (EuclideanSpace.OrthogonalSum.inl (κ := κ) y) =
         WithLp.ofLp s ⬝ᵥ WithLp.ofLp y :=
-    dotProduct_inl s y
+    EuclideanSpace.OrthogonalSum.dotProduct_inl s y
   ext i j
   rw [Matrix.inverseDFPUpdate_apply, hmetric, hsecant, hmul, hvec]
   rcases i with i | i <;> rcases j with j | j <;>

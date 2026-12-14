@@ -15,6 +15,7 @@ import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import ReasLib.Probability.Likelihood.Poisson
 
 /-!
 # Likelihood for a vector of Poisson counts
@@ -154,23 +155,8 @@ lemma convexOn_coordinateObjective
 /-- For a positive weight `a`, the scalar Poisson objective `b - a * log b` attains its
 minimum over positive `b` at `b = a`. -/
 lemma coordinateObjective_le_of_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    a - a * Real.log a ≤ b - a * Real.log b := by
-  -- Apply the standard bound `log t ≤ t - 1` to `t = b / a` and rearrange.
-  have hscaled :
-      a * Real.log (b / a) ≤ b - a := by
-    calc
-      a * Real.log (b / a) ≤ a * (b / a - 1) :=
-        mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos (div_pos hb ha)) ha.le
-      _ = b - a := by
-        calc
-          a * (b / a - 1) = a * (b / a) - a := by ring
-          _ = a * (b * a⁻¹) - a := by rw [div_eq_mul_inv]
-          _ = (a * a⁻¹) * b - a := by ring
-          _ = b - a := by rw [mul_inv_cancel₀ ha.ne', one_mul]
-  have hrearranged :
-      a * Real.log b - a * Real.log a ≤ b - a := by
-    simpa [Real.log_div hb.ne' ha.ne', mul_sub] using hscaled
-  linarith
+    a - a * Real.log a ≤ b - a * Real.log b :=
+  PoissonInverse.poissonTerm_self_le ha hb
 
 /-- When every observed count is positive, each coordinate contribution to the Poisson
 negative log-likelihood at the observed counts is at most its value at any positive rate vector. -/

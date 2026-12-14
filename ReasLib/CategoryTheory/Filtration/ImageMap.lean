@@ -20,7 +20,7 @@ open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {A : Type u₁} {B : Type u₂}
   [_root_.CategoryTheory.Category.{v₁} A] [_root_.CategoryTheory.Category.{v₂} B]
@@ -30,4 +30,4 @@ variable (F : A ⥤ B) [F.Additive]
 namespace Finite
 
 end Finite
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

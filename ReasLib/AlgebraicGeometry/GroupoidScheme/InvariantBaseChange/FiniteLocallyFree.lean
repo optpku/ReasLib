@@ -8,7 +8,8 @@ module
 
 public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.AffineIntegral
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantBaseChange.Presentation
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantBaseChange
+public import ReasLib.RingTheory.RingHom.EqLocusBaseChange
 public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 public import ReasLib.RingTheory.RingHom.ShiftPower
 

@@ -6,7 +6,6 @@ Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.OrthogonalHessenberg.Concrete
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.QR.Givens
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.QR.Householder
-import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.QR.Recursive
 
 /-!
 # Real Orthogonal Hessenberg Reduction

@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.Support.Shift
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.Support
+public import Mathlib.CategoryTheory.ObjectProperty.Shift
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute

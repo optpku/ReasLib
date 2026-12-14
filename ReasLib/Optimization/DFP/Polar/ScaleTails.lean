@@ -34,15 +34,6 @@ open scoped Topology BigOperators Asymptotics
 
 namespace DFP.Polar.ScaleTails
 
-/-- For `q < -1` and a positive natural endpoint `N`, the discrete real-power tail
-exceeds its integral over `(N, ∞)` by a nonnegative amount at most `N ^ q`. -/
-theorem rpowTail_error {q : ℝ} (hq : q < -1) (N : ℕ) (hN : 0 < N) :
-    0 ≤ (∑' n : ℕ, ((n + N : ℕ) : ℝ) ^ q) -
-        (-(N : ℝ) ^ (q + 1) / (q + 1)) ∧
-      (∑' n : ℕ, ((n + N : ℕ) : ℝ) ^ q) -
-        (-(N : ℝ) ^ (q + 1) / (q + 1)) ≤ (N : ℝ) ^ q := by
-  exact Real.rpowTail_error hq N hN
-
 /-- Every natural power of the prescribed scale equals the real power of
 `startIndex + j` with exponent `-m / 3`, including at index zero. -/
 theorem scale_pow (p : Parameters) (j m : ℕ) :
@@ -225,37 +216,6 @@ theorem quinticTail_isBigOWith (p : Parameters) (hstart : 0 < p.startIndex) :
     exact tsum_nonneg (fun l ↦ pow_nonneg (scale_nonneg p _) 5)
   simpa only [Real.norm_eq_abs, abs_of_nonneg hnonneg,
     abs_of_nonneg (sq_nonneg (p.scale j))] using quinticTail_le p hstart j
-
-/-- For `q < -1` and natural endpoints `0 < A ≤ B`, the real-power
-sum over `[A, B)` differs from the integral between its endpoints by at most
-`A ^ q`. The bound follows by subtracting the two controlled infinite tails. -/
-theorem rpowSegment_abs_error {q : ℝ} (hq : q < -1) (A B : ℕ)
-    (hA : 0 < A) (hAB : A ≤ B) :
-    |(∑ n ∈ Finset.Ico A B, (n : ℝ) ^ q) -
-      (-(A : ℝ) ^ (q + 1) / (q + 1) - -(B : ℝ) ^ (q + 1) / (q + 1))| ≤
-      (A : ℝ) ^ q := by
-  exact Real.rpowSegment_abs_error hq A B hA hAB
-
-/-- For natural numbers `N` and `m`, the real power of the natural
-cube `N ^ 3` with exponent `-m / 3` equals the integer power `N ^ (-m)`,
-including when `N = 0`. -/
-theorem cubic_rpow_neg_nat (N m : ℕ) :
-    ((N ^ 3 : ℕ) : ℝ) ^ (-(m : ℝ) / 3) = (N : ℝ) ^ (-(m : ℤ)) := by
-  exact Real.cubic_rpow_neg_nat N m
-
-/-- The real power of a natural cube with exponent `-1 / 3`
-equals the reciprocal of its natural base, including when that base is zero. -/
-theorem cubic_rpow_neg_third (N : ℕ) :
-    ((N ^ 3 : ℕ) : ℝ) ^ (-(1 : ℝ) / 3) = (N : ℝ)⁻¹ := by
-  exact Real.cubic_rpow_neg_third N
-
-/-- For every positive natural `N`, the sum of `n ^ (-4 / 3)`
-over `[N ^ 3, (N + 1) ^ 3)` differs from `3 / (N * (N + 1))` by at most
-`N ^ (-4)`, uniformly for `N ≥ 1`. -/
-theorem quarticCubicBlock_abs_error (N : ℕ) (hN : 0 < N) :
-    |(∑ n ∈ Finset.Ico (N ^ 3) ((N + 1) ^ 3), (n : ℝ) ^ (-4 / 3 : ℝ)) -
-      3 / ((N : ℝ) * (N + 1))| ≤ (N : ℝ) ^ (-4 : ℤ) := by
-  exact Real.quarticCubicBlock_abs_error N hN
 
 /-- If `startIndex ≤ N ^ 3`, the prescribed scale-power sum over
 cycle indices `[N ^ 3 - startIndex, (N + 1) ^ 3 - startIndex)` equals the

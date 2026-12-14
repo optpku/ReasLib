@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Topology.Bases.Generate
-public import ReasLib.Topology.Bases.Quotient
+public import Mathlib.Topology.Bases
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Topology.Bases.Refinement
 
 /-!

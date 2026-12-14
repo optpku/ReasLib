@@ -11,7 +11,8 @@ public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentatio
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Morphism
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Morphism.Iso
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Iso
-public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Transport
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Transport.Iso
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Transport.Property
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Presentation.Uniqueness
 
 /-!

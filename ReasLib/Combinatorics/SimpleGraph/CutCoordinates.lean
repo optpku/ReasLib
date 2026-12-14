@@ -334,12 +334,8 @@ def subtourValue
 /-- Every coordinate of the canonical cut-incidence vector is either `0` or `1`. -/
 theorem cutIncidenceVector_eq_zero_or_one
     {n : ℕ} (S : Finset (Fin n)) (e : complete_graph_edges n) :
-    completeGraphCutIncidenceVector S e = 0 ∨ completeGraphCutIncidenceVector S e = 1 := by
-  rcases e with ⟨e, he⟩
-  induction e using Sym2.ind with
-  | h u v =>
-      rw [completeGraphCutIncidenceVector_apply_pair S u v he]
-      by_cases huv : (u ∈ S) = (v ∈ S) <;> simp [huv]
+    completeGraphCutIncidenceVector S e = 0 ∨ completeGraphCutIncidenceVector S e = 1 :=
+  _root_.CompleteGraphCut.incidenceVector_eq_zero_or_one S e
 
 /-- The canonical cut-incidence vector is the indicator of the boundary-edge finset `δ(S)`. -/
 theorem cutIncidenceVector_eq_indicator_edgeBoundary

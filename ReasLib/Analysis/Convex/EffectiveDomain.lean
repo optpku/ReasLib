@@ -342,8 +342,8 @@ theorem finite_domain_nonempty_iff {f : E → EReal} :
 
 /-- Membership in the finite domain is equivalent to avoiding both infinities. -/
 @[simp] theorem mem_finite_domain_iff_ne_top {f : E → EReal} {x : E} :
-    x ∈ finite_domain f ↔ f x ≠ ⊤ ∧ f x ≠ ⊥ := by
-  rw [mem_finite_domain, mem_effective_domain_iff_ne_top]
+    x ∈ finite_domain f ↔ f x ≠ ⊤ ∧ f x ≠ ⊥ :=
+  _root_.mem_finite_domain_iff
 
 /-- A point belongs to the finite domain exactly when its function value is a real coercion. -/
 theorem mem_finite_domain_iff_exists_real {f : E → EReal} {x : E} :

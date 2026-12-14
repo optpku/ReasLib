@@ -542,7 +542,7 @@ theorem scale_lower_of_index_le_eight (p : Parameters) (hstart : 0 < p.startInde
     norm_num
   have hbound := Real.rpow_le_rpow_of_nonpos hpositive hreal hnegative
   have hEight : (8 : ℝ) ^ (-(1 : ℝ) / 3) = 1 / 2 := by
-    simpa only [Nat.reducePow, Nat.cast_ofNat, one_div] using ScaleTails.cubic_rpow_neg_third 2
+    simpa only [Nat.reducePow, Nat.cast_ofNat, one_div] using Real.cubic_rpow_neg_third 2
   have hEightNonneg : (0 : ℝ) ≤ 8 := by
     norm_num
   rw [Real.mul_rpow hEightNonneg (Nat.cast_nonneg _), hEight] at hbound

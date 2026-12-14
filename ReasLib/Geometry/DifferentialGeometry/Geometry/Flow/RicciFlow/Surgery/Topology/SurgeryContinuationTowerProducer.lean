@@ -1,0 +1,165 @@
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+universe u
+
+namespace ObservationTower
+
+theorem eventCount_observe_natCast {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : ObservationTower P g) (n : ℕ) :
+    (T.observe (n : ℝ) (Nat.cast_nonneg n)).eventCount = (T.history n).eventCount := by
+  have h0 := (T.observe_eq_atIndex n (n : ℝ) (Nat.cast_nonneg n)
+    le_rfl).count_eq
+  have h1 : (T.atIndex n (n : ℝ) (Nat.cast_nonneg n) le_rfl).eventCount =
+      ((T.history n).restrict ⟨(T.history n).horizon, (T.history n).horizon_nonneg,
+        le_rfl⟩).eventCount :=
+    congrArg (fun t : Icc (0 : ℝ) (T.history n).horizon =>
+      ((T.history n).restrict t).eventCount) (Subtype.ext (T.horizon_eq n).symm)
+  have h2 : ((T.history n).restrict ⟨(T.history n).horizon, (T.history n).horizon_nonneg,
+      le_rfl⟩).eventCount = (T.history n).eventCount := by
+    rw [ObservedHistory.restrict_eventCount, ObservedHistory.activeStage_at_horizon]
+    rfl
+  exact h0.trans (h1.trans h2)
+
+theorem eventCount_observe_eq_zero {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : ObservationTower P g) (h : ∀ n : ℕ, (T.history n).eventCount = 0)
+    (b : ℝ) (hb : 0 ≤ b) : (T.observe b hb).eventCount = 0 := by
+  rw [ObservationTower.observe, ObservationTower.atIndex, ObservedHistory.restrict_eventCount]
+  have hbound := Fin.isLt ((T.history (Nat.ceil b)).activeStage
+    ⟨b, hb, by rw [T.horizon_eq]; exact Nat.le_ceil b⟩)
+  have hzero : (T.history (Nat.ceil b)).eventCount = 0 := h (Nat.ceil b)
+  omega
+
+end ObservationTower
+
+namespace RetainedCoreObservationTower
+
+def EventFree {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) : Prop :=
+  ∀ n : ℕ, (T.history n).eventCount = 0
+
+def HasUniformCutoffRecordsAt {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) (parameters : ℝ → CutoffParameters) : Prop :=
+  Nonempty (∀ (b : ℝ) (hb : 0 < b)
+    (i : Fin (T.toObservationTower.observe b hb.le).eventCount),
+    GeometricCutoffRecord (T.toObservationTower.observe b hb.le) i (parameters b))
+
+def HasUniformCutoffRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) : Prop :=
+  ∃ parameters : ℝ → CutoffParameters, T.HasUniformCutoffRecordsAt parameters
+
+theorem eventCount_observe_eq_zero {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) (h : T.EventFree) (b : ℝ) (hb : 0 ≤ b) :
+    (T.toObservationTower.observe b hb).eventCount = 0 :=
+  ObservationTower.eventCount_observe_eq_zero T.toObservationTower (fun n => h n) b hb
+
+theorem eventFree_iff_observe_eventCount_eq_zero {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) :
+    T.EventFree ↔ ∀ (b : ℝ) (hb : 0 ≤ b),
+      (T.toObservationTower.observe b hb).eventCount = 0 := by
+  constructor
+  · intro h b hb
+    exact T.eventCount_observe_eq_zero h b hb
+  · intro h n
+    have hobs := h (n : ℝ) (Nat.cast_nonneg n)
+    rwa [ObservationTower.eventCount_observe_natCast] at hobs
+
+theorem history_zero_eventCount {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) : (T.history 0).eventCount = 0 :=
+  ObservedHistory.eventCount_eq_zero_of_horizon_zero (T.history 0).toHistory
+    (by simpa using T.horizon_eq 0)
+
+theorem hasBoundaryFrameReversing_of_eventFree {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) (h : T.EventFree) :
+    T.hasBoundaryFrameReversing := by
+  intro n j
+  have hzero : (T.history n).eventCount = 0 := h n
+  rw [hzero] at j
+  exact Fin.elim0 j
+
+theorem hasPoincareStandardDiscarded_of_eventFree {P : OrientedThreeStage.{u}}
+    {g : P.Metric} (T : RetainedCoreObservationTower P g) (h : T.EventFree) :
+    T.hasPoincareStandardDiscarded := by
+  intro n j
+  have hzero : (T.history n).eventCount = 0 := h n
+  rw [hzero] at j
+  exact Fin.elim0 j
+
+theorem hasUniformCutoffRecordsAt_of_eventFree {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) (h : T.EventFree)
+    (parameters : ℝ → CutoffParameters) : T.HasUniformCutoffRecordsAt parameters :=
+  ⟨fun b hb i => Fin.elim0 (T.eventCount_observe_eq_zero h b hb.le ▸ i)⟩
+
+theorem hasUniformCutoffRecords_of_eventFree {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : RetainedCoreObservationTower P g) (h : T.EventFree) :
+    T.HasUniformCutoffRecords :=
+  ⟨fun _ => Classical.choice nonempty_cutoffParameters,
+    T.hasUniformCutoffRecordsAt_of_eventFree h _⟩
+
+end RetainedCoreObservationTower
+
+namespace GeometricCutoffRecord
+
+def ofUniformCutoffRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {T : RetainedCoreObservationTower P g} (h : T.HasUniformCutoffRecords)
+    (b : ℝ) (hb : 0 < b)
+    (i : Fin (T.toObservationTower.observe b hb.le).eventCount) :
+    GeometricCutoffRecord (T.toObservationTower.observe b hb.le) i (Classical.choose h b) :=
+  Classical.choice (Classical.choose_spec h) b hb i
+
+end GeometricCutoffRecord
+
+def HasEventFreeSurgeryTower (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
+  ∃ T : RetainedCoreObservationTower P g, T.EventFree
+
+theorem hasSurgeryContinuationTower_of_eventFree
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (h : HasEventFreeSurgeryTower P g) :
+    HasSurgeryContinuationTower P g := by
+  obtain ⟨T, hT⟩ := h
+  obtain ⟨parameters, hrecords⟩ := T.hasUniformCutoffRecords_of_eventFree hT
+  exact ⟨T, parameters, Classical.choice hrecords, T.hasBoundaryFrameReversing_of_eventFree hT,
+    T.hasPoincareStandardDiscarded_of_eventFree hT⟩
+
+theorem hasSurgeryContinuationTower_iff
+    (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    HasSurgeryContinuationTower P g ↔
+      ∃ T : RetainedCoreObservationTower P g,
+        T.HasUniformCutoffRecords ∧ T.hasBoundaryFrameReversing ∧
+          T.hasPoincareStandardDiscarded := by
+  constructor
+  · rintro ⟨T, parameters, cutoff, hbfr, hctrl⟩
+    exact ⟨T, ⟨parameters, ⟨cutoff⟩⟩, hbfr, hctrl⟩
+  · rintro ⟨T, ⟨parameters, hrecords⟩, hbfr, hctrl⟩
+    exact ⟨T, parameters, Classical.choice hrecords, hbfr, hctrl⟩
+
+theorem hasSurgeryContinuationTower_of_uniformCutoffRecords
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
+    (hrecords : T.HasUniformCutoffRecords) (hbfr : T.hasBoundaryFrameReversing)
+    (hctrl : T.hasPoincareStandardDiscarded) : HasSurgeryContinuationTower P g :=
+  (hasSurgeryContinuationTower_iff P g).mpr ⟨T, hrecords, hbfr, hctrl⟩
+
+theorem hasEventFreeSurgeryTower_of_isEmpty (P : OrientedThreeStage.{u})
+    [IsEmpty P.Carrier] (g : P.Metric) : HasEventFreeSurgeryTower P g :=
+  ⟨RetainedCoreObservationTower.empty P g, fun n =>
+    RetainedCoreObservationTower.empty_eventCount P g n⟩
+
+theorem hasUniformCutoffRecords_empty (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+    (g : P.Metric) :
+    (RetainedCoreObservationTower.empty P g).HasUniformCutoffRecords :=
+  RetainedCoreObservationTower.hasUniformCutoffRecords_of_eventFree _
+    (fun n => RetainedCoreObservationTower.empty_eventCount P g n)
+
+theorem hasSurgeryContinuationTower_of_isEmpty_eventFree (P : OrientedThreeStage.{u})
+    [IsEmpty P.Carrier] (g : P.Metric) : HasSurgeryContinuationTower P g :=
+  _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hasSurgeryContinuationTower_of_isEmpty P g
+
+end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

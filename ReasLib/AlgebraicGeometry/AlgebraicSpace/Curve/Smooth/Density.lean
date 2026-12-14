@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Smooth.LciPlus
+public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.DeligneMumford
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.LocalCompleteIntersection.IsolatedSingularities
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Points.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Smoothing
 

@@ -26,9 +26,9 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [HasImages C] [HasPullbacks C] [HasEqualizers C]
-variable {A B D : FilteredObject C}
+variable {A B D : DecreasingFilteredObject C}
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
-public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.GroupScheme.MulBy
+public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Degree
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Surjective
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsion
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsion.Additive

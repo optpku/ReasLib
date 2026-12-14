@@ -29,7 +29,7 @@ noncomputable section
 
 universe w v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
+namespace CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence
 
 variable {A : Type u₁} {B : Type u₂}
   [_root_.CategoryTheory.Category.{v₁} A]
@@ -43,4 +43,4 @@ resolution, filtered-model, and association data remain owned by `Map.Definition
 
 end Realization.Map
 
-end CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
+end CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence

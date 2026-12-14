@@ -13,7 +13,6 @@ import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.IIDSamples
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.MarkovSamples
-import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Finite.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Trajectory
 import ReasLib.Probability.ReinforcementLearning.MarkovDecisionProcess.MarkovDecisionProcess

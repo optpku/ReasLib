@@ -12,7 +12,8 @@ public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Comparison
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Calculus
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Saturation
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Invariance
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient.Kernel

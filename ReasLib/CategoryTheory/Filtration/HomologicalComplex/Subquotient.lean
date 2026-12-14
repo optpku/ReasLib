@@ -32,7 +32,7 @@ variable {ι : Type w} {c : ComplexShape ι}
 
 /-- The filtration subquotient `F^p K / F^q K` for comparable stages `p ≤ q`. -/
 @[stacks 0BKI "filtered homological-complex subquotient"]
-abbrev complex (K : HomologicalComplex (FilteredObject C) c) {p q : ℤ}
+abbrev complex (K : HomologicalComplex (DecreasingFilteredObject C) c) {p q : ℤ}
     (hpq : p ≤ q) : HomologicalComplex C c :=
   cokernel (Stage.comparison K hpq)
 

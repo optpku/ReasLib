@@ -5,7 +5,6 @@ Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 -/
 import ReasLib.Analysis.Matrix.HermitianParts
 import ReasLib.LinearAlgebra.Matrix.Normal
-import ReasLib.LinearAlgebra.Matrix.Unitary
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
 import Mathlib.Analysis.InnerProductSpace.JointEigenspace
 import Mathlib.Data.Complex.Basic

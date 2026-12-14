@@ -25,15 +25,15 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Quotient
+namespace CategoryTheory.DecreasingFilteredObject.Quotient
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
 
 /-- The quotient projection, natural in the filtered object. -/
 @[stacks 0121 "projection to a filtration quotient"]
 def fromForget (p : ℤ) :
-    (FilteredObject.forget : FilteredObject C ⥤ C) ⟶ FilteredObject.quotientFunctor p where
+    (DecreasingFilteredObject.forget : DecreasingFilteredObject C ⥤ C) ⟶ DecreasingFilteredObject.quotientFunctor p where
   app A := cokernel.π (A.filtration.stage p).arrow
-  naturality := fun {_ _} f ↦ (FilteredObject.Hom.quotientMap_comm f p).symm
+  naturality := fun {_ _} f ↦ (DecreasingFilteredObject.Hom.quotientMap_comm f p).symm
 
-end CategoryTheory.FilteredObject.Quotient
+end CategoryTheory.DecreasingFilteredObject.Quotient

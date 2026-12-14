@@ -21,6 +21,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Topology.UniformSpace.Ascoli
+import ReasLib.Probability.Process.PathSpace.WeakConvergence
 
 /-!
 # Tightness and weak compactness of continuous path laws
@@ -716,37 +717,7 @@ theorem tendsto_iff_marginal_tendsto_and_isTight
         Tendsto (fun k ↦ marginal (Pn k) times) atTop
           (𝓝 (marginal P times))) ∧
       IsTightMeasureSet (Set.range fun n ↦ (Pn n : Measure BrownianPathSpace))) ↔
-        Tendsto Pn atTop (𝓝 P) := by
-  constructor
-  · rintro ⟨hfd, htight⟩
-    have htightRange :
-        IsTightMeasureSet (((↑) : ProbabilityMeasure BrownianPathSpace → Measure BrownianPathSpace) '' Set.range Pn) := by
-      convert htight using 1
-      ext μ
-      constructor
-      · rintro ⟨ν, ⟨n, rfl⟩, rfl⟩
-        exact ⟨n, rfl⟩
-      · rintro ⟨n, rfl⟩
-        exact ⟨Pn n, ⟨n, rfl⟩, rfl⟩
-    have hcomp : IsCompact (closure (Set.range Pn)) :=
-      isCompact_closure_of_isTightMeasureSet (S := Set.range Pn) htightRange
-    -- Tightness gives compact closure of the sequence, and the marginal hypothesis identifies all
-    -- cluster points with `P`.
-    refine hcomp.tendsto_nhds_of_unique_mapClusterPt ?_ ?_
-    · exact Filter.Eventually.of_forall fun n ↦ subset_closure ⟨n, rfl⟩
-    · intro Q _hQmem hQcluster
-      exact eq_of_mapClusterPt_of_marginal_tendsto P Pn hfd hQcluster
-  · intro hweak
-    refine ⟨?_, ?_⟩
-    · -- Weak convergence passes to every finite-time projection by continuity.
-      intro n times
-      exact tendsto_marginal hweak n times
-    · have hcompInsert : IsCompact (insert P (Set.range Pn)) := hweak.isCompact_insert_range
-      have htightInsert := ProbabilityMeasure.isTightMeasureSet_of_isCompact hcompInsert
-      -- Tightness is inherited by subsets, so we may drop the extra limit point `P`.
-      refine htightInsert.subset ?_
-      intro μ hμ
-      rcases hμ with ⟨n, rfl⟩
-      exact ⟨Pn n, Or.inr ⟨n, rfl⟩, rfl⟩
+        Tendsto Pn atTop (𝓝 P) :=
+  tendsto_iff_marginals_tendsto_and_tight P Pn
 
 end BrownianPathSpace

@@ -7,7 +7,6 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Composition
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Arbitrary
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Forget
 

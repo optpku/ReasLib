@@ -29,7 +29,7 @@ namespace CategoryTheory
 namespace HomologicalComplex.Filtered
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable (K : HomologicalComplex (FilteredObject C) (ComplexShape.refl PUnit.{1}))
+variable (K : HomologicalComplex (DecreasingFilteredObject C) (ComplexShape.refl PUnit.{1}))
 
 namespace Homology.Filtration
 

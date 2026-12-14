@@ -7,17 +7,18 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingEffectiveForcing {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-local instance effectiveForcingLocal1 : Primcodable ℚ := ratPrimcodable
-local instance effectiveForcingLocal2 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance effectiveForcingLocal3 : Primcodable ValidInput := Primcodable.subtype inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 theorem tensor_base {F : Input → ScalarField} {B : Input → ℝ → ℝ → ℝ} {h : ℝ → ℝ}
     (hb : Effective (fun p : ValidInput × BiPoint => biValue (B p.1.1) p.2))
@@ -90,7 +91,7 @@ end EffectiveFields
 
 namespace CertifiedReal
 open RecursiveArithmetic
-local instance effectiveForcingLocal4 : Primcodable ℚ := ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 theorem accuracy_as_inv (n : ℕ) : accuracy n = ((2:ℝ)^n)⁻¹ := by simp [accuracy,zpow_neg]
 
@@ -111,9 +112,11 @@ end CertifiedReal
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-local instance effectiveForcingLocal5 : Primcodable ℚ := ratPrimcodable
-local instance effectiveForcingLocal6 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance effectiveForcingLocal7 : Primcodable ValidInput := Primcodable.subtype inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 theorem time_error {t : ℝ} (ht : 0 ≤ t) (a : ℚ) : |t - time a| ≤ |t - (a:ℝ)| := by
   rw [time_eq]

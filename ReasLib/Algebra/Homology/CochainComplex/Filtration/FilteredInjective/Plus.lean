@@ -32,10 +32,10 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- Forget a bounded-below complex in the filtered-injective full subcategory to a complex of
 finite filtered objects. -/
 noncomputable abbrev fromSubcategory
-    (I : CochainComplex.Plus (FilteredObject.Finite.FilteredInjective.category C)) :
-    CochainComplex (FilteredObject.Finite.category C) ℤ :=
-  (CochainComplex.Plus.ι (FilteredObject.Finite.FilteredInjective.category C) ⋙
-    (FilteredObject.Finite.FilteredInjective.inclusion C).mapHomologicalComplex
+    (I : CochainComplex.Plus (DecreasingFilteredObject.Finite.FilteredInjective.category C)) :
+    CochainComplex (DecreasingFilteredObject.Finite.category C) ℤ :=
+  (CochainComplex.Plus.ι (DecreasingFilteredObject.Finite.FilteredInjective.category C) ⋙
+    (DecreasingFilteredObject.Finite.FilteredInjective.inclusion C).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj I
 
 end CochainComplex.FilteredInjectivePlus

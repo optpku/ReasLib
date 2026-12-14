@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Compactness.Alexander
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Topology.Compactness.Closed
 public import ReasLib.Topology.Compactness.ClosedPoints
 public import ReasLib.Topology.Compactness.LocallyCompact

@@ -30,7 +30,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable (C : Type u) [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -40,8 +40,8 @@ namespace Forget
 category. -/
 @[stacks 05S3 "finite filtered forgetful derived functor"]
 noncomputable def homotopy :
-    HomotopyCategory (FilteredObject.Finite.category C) (up ℤ) ⥤ DerivedCategory C :=
-  Functor.Homotopy.toDerived (FilteredObject.Finite.Forget.functor C)
+    HomotopyCategory (DecreasingFilteredObject.Finite.category C) (up ℤ) ⥤ DerivedCategory C :=
+  Functor.Homotopy.toDerived (DecreasingFilteredObject.Finite.Forget.functor C)
 
 /-- The finite filtered forgetful homotopy-to-derived functor commutes with integer shifts. -/
 @[stacks 05S3 "finite filtered forgetful derived functor"]
@@ -52,4 +52,4 @@ noncomputable instance Homotopy.commShift :
 
 end Forget
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

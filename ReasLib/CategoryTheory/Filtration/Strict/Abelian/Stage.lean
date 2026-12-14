@@ -28,16 +28,16 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable [Abelian C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 /-- The canonical short complex from the `(p + 1)`-st filtration stage through the `p`-th stage
 to the `p`-th graded piece. -/
-abbrev stageShortComplex (X : FilteredObject C) (p : ℤ) : ShortComplex C :=
+abbrev stageShortComplex (X : DecreasingFilteredObject C) (p : ℤ) : ShortComplex C :=
   ShortComplex.mk (X.filtration.succInclusion p)
     (cokernel.π (X.filtration.succInclusion p))
     (cokernel.condition (X.filtration.succInclusion p))
@@ -65,6 +65,6 @@ namespace IsIso
 end IsIso
 end StageMap
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 
 end CategoryTheory

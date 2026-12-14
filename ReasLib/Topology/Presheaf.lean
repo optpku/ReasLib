@@ -7,8 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Topology.Presheaf.ExtensionByInitial
-public import ReasLib.Topology.Presheaf.Stalks
-public import ReasLib.Topology.Presheaf.Cech
+public import ReasLib.Topology.Sheaves.Stalks.Filtered
+public import ReasLib.Topology.Sheaves.Stalks.Pullback
+public import ReasLib.Topology.Presheaf.Cech.Basic
+public import ReasLib.Topology.Presheaf.Cech.Comparison
+public import ReasLib.Topology.Presheaf.Cech.Ordered
+public import ReasLib.Topology.Presheaf.Cech.TermIso
 public import ReasLib.Topology.Presheaf.Flasque
 
 /-!

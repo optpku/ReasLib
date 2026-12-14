@@ -25,7 +25,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 variable [HasDerivedCategory C] [HasDerivedCategory (GradedObject ℤ C)]
@@ -35,8 +35,8 @@ namespace Plus.GradedPiece
 /-- The bounded-below homotopy-to-derived functor given by the `p`-th associated-graded piece. -/
 @[stacks 05S6 "bounded-below finite filtered graded-piece functor"]
 noncomputable def homotopy (p : ℤ) :
-    HomotopyCategory.Plus (FilteredObject.Finite.category C) ⥤ DerivedCategory.Plus C :=
-  (FilteredObject.Finite.AssociatedGraded.functor C ⋙ GradedObject.eval p).mapHomotopyCategoryPlus ⋙
+    HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category C) ⥤ DerivedCategory.Plus C :=
+  (DecreasingFilteredObject.Finite.AssociatedGraded.functor C ⋙ GradedObject.eval p).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh
 
 end Plus.GradedPiece
@@ -46,9 +46,9 @@ namespace Plus.Forget
 /-- The bounded-below homotopy-to-derived functor obtained by forgetting the filtration. -/
 @[stacks 05S6 "bounded-below finite filtered forgetful functor"]
 noncomputable def homotopy :
-    HomotopyCategory.Plus (FilteredObject.Finite.category C) ⥤ DerivedCategory.Plus C :=
-  (FilteredObject.Finite.Forget.functor C).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh
+    HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category C) ⥤ DerivedCategory.Plus C :=
+  (DecreasingFilteredObject.Finite.Forget.functor C).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh
 
 end Plus.Forget
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

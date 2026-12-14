@@ -194,7 +194,7 @@ theorem secantPairing_embed {ι : Type u} {κ : Type v}
         embed (κ := κ) (DFP.gradientChanges g k) :=
     gradientChanges_embed (κ := κ) g k
   rw [hStep, hChange]
-  exact DFP.OrthogonalSum.Transport.dotProduct_inl _ _
+  exact EuclideanSpace.OrthogonalSum.dotProduct_inl _ _
 
 /-- Identity-block extension preserves and reflects positive definiteness. -/
 theorem matrix_posDef_iff {ι : Type u} {κ : Type v} [DecidableEq κ]

@@ -12,7 +12,10 @@ public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Represented
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.ShortComplex
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Functor
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.IsOf
-public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Presentation
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Presentation.Tower
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Presentation.ShortComplex
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Presentation.Naturality
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.RepresentedHom.Presentation.Iso
 
 /-!
 # Represented Hom sequences for sequential homotopy colimits

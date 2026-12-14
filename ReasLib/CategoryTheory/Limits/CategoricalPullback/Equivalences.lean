@@ -12,8 +12,16 @@ public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Bas
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Legs
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Swap
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.LeftDomain
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.RightDomain
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Computations
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.RightDomain.Basic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.RightDomain.Computations
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.RightDomain.Equivalence.Construction
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.RightDomain.Equivalence.Computations
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.RightDomain.Equivalence.Projections
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Computations.Base
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Computations.Legs
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Computations.Swap
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Computations.LeftDomain
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Computations.RightDomain
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.LeftIdentity
 
 /-!

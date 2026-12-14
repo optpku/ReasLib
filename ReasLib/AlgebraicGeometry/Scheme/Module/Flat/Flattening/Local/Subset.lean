@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.Flattening.Local
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.Flattening
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.RingTheory.Flat.LocalAlgebra.Flattening.Corepresentability
 
 /-!
 # Flattening loci along subsets of a closed fibre

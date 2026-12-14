@@ -150,10 +150,8 @@ theorem mulY_comp_mulX (k : Type u) [Field k] : mulY k ≫ mulX k = 0 := by
 
 /-- Related degrees in the downward natural-number complex have opposite parity. -/
 theorem ambientResolutionParity (i j : ℕ) (h : (ComplexShape.down ℕ).Rel i j) :
-    Odd (i + j) := by
-  have hij : j + 1 = i := h
-  subst i
-  exact ⟨j, by omega⟩
+    Odd (i + j) :=
+  _root_.ComplexShape.down_nat_odd_add h
 
 /-- The explicit periodic chain complex
 `⋯ ⟶ A ⟶[y] A ⟶[x] A ⟶[y] A` resolving `A / (y)`. -/

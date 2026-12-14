@@ -8,7 +8,11 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.Determinant.Canonical
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.CanonicalPullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Tate.Compatibility
+public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.Determinant
+public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.Determinant.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.TraceSection
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Flat
 
 /-!
 # Imports for the Tate comparison

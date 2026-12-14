@@ -9,10 +9,14 @@ module
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality
 public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Pseudofunctor.Computations
-public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Pseudofunctor.Modification
-public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoPullbackCone.Pseudofunctor.Computations
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Pseudofunctor.Modification.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Pseudofunctor.Modification.Pseudofunctor.Computations
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoPullbackCone.Pseudofunctor.Computations.Object
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoPullbackCone.Pseudofunctor.Computations.Map
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoPullbackCone.Pseudofunctor.Computations.Coherence
 public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Equivalence
-public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Functoriality.Computations
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Functoriality.Identity.Components
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoCone.Postcompose.Functoriality.Composition.Components
 public import ReasLib.CategoryTheory.Bicategory.Limits.Bilimit.Family.Equivalence
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.ChangeCospan.Equivalence
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.ChangeCospan.TransformationFunctor

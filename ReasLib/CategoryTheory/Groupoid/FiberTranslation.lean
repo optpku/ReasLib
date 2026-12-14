@@ -464,9 +464,8 @@ is the stabilizer of the fiber point `e` under the fiber translation action. -/
 theorem mapVertexGroup_range_eq_fiberTranslation_stabilizer
     (hp : Functor.IsCovering p) {b : B} (e : p.Fiber b) :
     e.2 ▸ (Functor.mapVertexGroup p e.1).range =
-      @MulAction.stabilizer (b ⟶ b) (p.Fiber b) _ (fiberTranslationMulAction hp b) e := by
-  rcases e with ⟨e, rfl⟩
-  exact (fiberTranslation_basepoint_stabilizer_eq_mapVertexGroup_range hp e).symm
+      @MulAction.stabilizer (b ⟶ b) (p.Fiber b) _ (fiberTranslationMulAction hp b) e :=
+  (fiberTranslation_stabilizer_eq_mapVertexGroup_range hp e).symm
 
 /-- For a covering functor `p` and a point `e` in the fiber over `b`, the conjugate by a loop `g`
 of the transported vertex-group image at `e` is the transported image at a point of the same

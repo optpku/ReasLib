@@ -25,10 +25,10 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [HasImages C] [HasPullbacks C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 /-- A morphism of filtered objects is strict when, for every integer `i`, the image of the `i`-th
 filtration step is exactly the intersection of the total image with the `i`-th filtration step
@@ -38,4 +38,4 @@ def Strict (f : A ⟶ B) : Prop :=
   ∀ i : ℤ, imageSubobject ((A.filtration i).arrow ≫ f.hom) =
     imageSubobject f.hom ⊓ B.filtration i
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

@@ -681,51 +681,7 @@ lemma clusterPoint_iff_of_local_agree
 /-- The ε–δ condition for the limit within `S` implies the corresponding
 condition within `A` provided the sets coincide on a punctured neighborhood of
 `c`. -/
-lemma limitWithin_imp_of_local_agree
-    {S A : Set ℝ} {c α L : ℝ} {f : ℝ → ℝ}
-    (hα : 0 < α)
-    (hA : (A \ {c}) ∩ Set.Ioo (c - α) (c + α) =
-          (S \ {c}) ∩ Set.Ioo (c - α) (c + α))
-    (hlim : ∀ ⦃ε : ℝ⦄, 0 < ε →
-        ∃ δ > 0,
-          ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → |x - c| < δ → |f x - L| < ε) :
-    ∀ ⦃ε : ℝ⦄, 0 < ε →
-      ∃ δ > 0,
-        ∀ ⦃x : ℝ⦄, x ∈ A → x ≠ c → |x - c| < δ → |f x - L| < ε := by
-  intro ε hε
-  obtain ⟨δ, hδ_pos, hδ_cond⟩ := hlim hε
-  let δ' := min δ α
-  have hδ'_pos : 0 < δ' := lt_min hδ_pos hα
-  have hδ'_α : δ' ≤ α := min_le_right _ _
-  have hδ'_δ : δ' ≤ δ := min_le_left _ _
-  refine ⟨δ', hδ'_pos, ?_⟩
-  intro x hxA hx_ne hx_lt
-  have hx_small : x ∈ Set.Ioo (c - δ') (c + δ') := by
-    have habs := abs_lt.1 hx_lt
-    have hleft_small : c - δ' < x := by
-      simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
-        using add_lt_add_right habs.1 c
-    have hright_small : x < c + δ' := by
-      simpa [add_comm, add_left_comm, add_assoc]
-        using add_lt_add_right habs.2 c
-    exact Set.mem_Ioo.2 ⟨hleft_small, hright_small⟩
-  have hx_big : x ∈ Set.Ioo (c - α) (c + α) := by
-    have ⟨hleft_small, hright_small⟩ := Set.mem_Ioo.1 hx_small
-    have hleft : c - α < x :=
-      lt_of_le_of_lt (sub_le_sub_left hδ'_α c) hleft_small
-    have hright : x < c + α :=
-      lt_of_lt_of_le hright_small
-        (by simpa [add_comm, add_left_comm, add_assoc]
-            using add_le_add_left hδ'_α c)
-    exact Set.mem_Ioo.2 ⟨hleft, hright⟩
-  have hxA_big : x ∈ (A \ {c}) ∩ Set.Ioo (c - α) (c + α) :=
-    ⟨⟨hxA, hx_ne⟩, hx_big⟩
-  have hxS_big : x ∈ (S \ {c}) ∩ Set.Ioo (c - α) (c + α) := by
-    rwa [hA] at hxA_big
-  have hxS_diff : x ∈ S \ {c} := hxS_big.1
-  have hS_mem : x ∈ S := hxS_diff.1
-  have hδ_lt : |x - c| < δ := lt_of_lt_of_le hx_lt hδ'_δ
-  exact hδ_cond hS_mem hx_ne hδ_lt
+alias limitWithin_imp_of_local_agree := _root_.LimitAlongSet.limitWithin_imp_of_local_agree
 
 /-- Proposition 3.1.15(ii): Under the same local agreement near `c` and assuming
 `c` is a cluster point of `S`, the limit of `f` along `S` at `c` equals that of

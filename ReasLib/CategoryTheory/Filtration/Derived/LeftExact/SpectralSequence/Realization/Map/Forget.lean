@@ -27,7 +27,7 @@ noncomputable section
 
 universe w v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
+namespace CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B]
@@ -69,4 +69,4 @@ namespace Realization.Map.toWithAbutmentMap
 
 end Realization.Map.toWithAbutmentMap
 
-end CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
+end CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence

@@ -6,7 +6,7 @@ Authors: Chenyi Li, Wanli Ma, Zichen Wang
 
 module
 
-public import ReasLib.Analysis.Matrix.PosDefSpectrum
+public import ReasLib.LinearAlgebra.Matrix.PosDef.SpectralForms
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -92,7 +92,7 @@ theorem kantorovichInequality
     -- The least eigenvalue bounds the greatest one from below.
     rw [← hiMax]
     exact hLowerEig iMax
-  have hQuad := quadraticForms_in_eigenbasis (G := G) (hG := hG) x
+  have hQuad := quadratic_forms_in_eigenbasis (G := G) (hG := hG) x
   rcases hQuad with ⟨hxx, hGx, hGinvx⟩
   let U : Matrix.unitaryGroup (Fin n) ℝ := hG.isHermitian.eigenvectorUnitary
   let y : Fin n → ℝ := (star (U : Matrix (Fin n) (Fin n) ℝ)) *ᵥ x

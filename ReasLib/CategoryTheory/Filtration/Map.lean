@@ -20,8 +20,8 @@ public import ReasLib.CategoryTheory.Filtration.ZeroMorphisms
 This module constructs the filtration obtained by mapping every filtration subobject through a
 functor which preserves monomorphisms.  Finiteness needs only preservation of zero morphisms, so
 it is deliberately separate from left exactness.  The core APIs are
-`IndexedFiltration.map`, `FilteredObject.mapFunctor`, and
-`FilteredObject.Finite.mapFunctor`.
+`IndexedFiltration.map`, `DecreasingFilteredObject.mapFunctor`, and
+`DecreasingFilteredObject.Finite.mapFunctor`.
 -/
 
 universe v₁ v₂ u₁ u₂ w
@@ -60,7 +60,7 @@ end Bottom
 
 end IndexedFiltration
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 section Map
 
@@ -90,5 +90,5 @@ namespace Finite
 end Finite
 end Finite
 
-end FilteredObject
+end DecreasingFilteredObject
 end CategoryTheory

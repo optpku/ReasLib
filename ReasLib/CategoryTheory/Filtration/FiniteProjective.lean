@@ -23,17 +23,17 @@ a finite filtered finite-projective object are finite and projective.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open scoped ZeroObject FilteredObject.Finite
+open scoped ZeroObject DecreasingFilteredObject.Finite
 
 universe u v
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {R : Type u} [Ring R]
 
 /-- A filtered left `R`-module is filtered finite projective when every associated
 graded piece is a finite projective `R`-module. -/
-class IsFilteredFiniteProjective (P : FilteredObject (ModuleCat.{v} R)) : Prop where
+class IsFilteredFiniteProjective (P : DecreasingFilteredObject (ModuleCat.{v} R)) : Prop where
   /-- Every graded piece of a filtered finite-projective object is finite projective. -/
   finiteProjective (p : ℤ) : Module.FiniteProjective R (P.gradedPiece p)
 
@@ -41,4 +41,4 @@ namespace Finite
 
 end Finite
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

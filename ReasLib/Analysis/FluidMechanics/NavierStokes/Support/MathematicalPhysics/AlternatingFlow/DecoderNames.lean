@@ -15,7 +15,7 @@ attribute [local instance] Arithmetic.rationalCoding
 lemma decoderBound : Primrec₂ Quantitative.decoderBound :=
   Primrec.nat_add.comp (Primrec.const 1)
     (Primrec.nat_mul.comp
-      (nat_pow.comp (Primrec.nat_mul.comp (Primrec.const 3)
+      (Primrec.nat_pow.comp (Primrec.nat_mul.comp (Primrec.const 3)
         (Primrec.nat_sub.comp Primrec.fst (Primrec.const 1))) Primrec.snd)
       (transitionBound.comp Primrec.snd))
 

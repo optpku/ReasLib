@@ -7,14 +7,13 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingTrigonometry {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace CertifiedReal
 open Encodable Filter Topology Finset
-local instance trigonometryLocal1 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 def phaseCoeff (sinFlag : Bool) (i : ℕ) : ℤ :=
   if sinFlag then (if i % 4 = 1 then 1 else if i % 4 = 3 then -1 else 0)
@@ -129,7 +128,8 @@ end
 end CertifiedReal
 namespace CertifiedReal
 open Encodable Filter Topology
-local instance trigonometryLocal2 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 section
 variable {A : Type*} [Primcodable A]
 

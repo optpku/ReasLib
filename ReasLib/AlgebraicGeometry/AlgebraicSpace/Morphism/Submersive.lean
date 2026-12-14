@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.QuotientMap
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Submersive
 public import Mathlib.CategoryTheory.MorphismProperty.Comma

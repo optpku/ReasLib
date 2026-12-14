@@ -16,7 +16,6 @@ import ReasLib.Analysis.Convex.Function.MixedDomain
 import ReasLib.Analysis.Convex.Function.Pointwise
 import ReasLib.Analysis.Convex.IntrinsicInterior.Coordinates
 import ReasLib.Analysis.Convex.Polyhedral.AffineSubspace
-import ReasLib.Analysis.Convex.Polyhedral.Epigraph
 import ReasLib.Analysis.Convex.Polyhedral.Function.Indicator
 import ReasLib.Analysis.Convex.Polyhedral.Function.Sum
 import ReasLib.Analysis.Convex.Polyhedral.Function.Conjugate
@@ -24,7 +23,6 @@ import ReasLib.Analysis.Convex.Polyhedral.Function.InfimalConvolution
 import ReasLib.Analysis.Convex.BlockSum
 import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Data.EReal.IndependentSum
-import ReasLib.Data.EReal.Supremum
 import ReasLib.Data.Fin.Split
 import Mathlib.Tactic.FinCases
 

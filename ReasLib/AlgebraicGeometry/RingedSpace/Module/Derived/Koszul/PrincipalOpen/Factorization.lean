@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen.Quasicoherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
 /-!
 # Principal-open Koszul and quasicoherent cohomology tools

@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Domination
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.IdealPrincipalization
+public import Mathlib.AlgebraicGeometry.Properties
+public import ReasLib.AlgebraicGeometry.Scheme.Blowup.FinitePointSequenceSupport
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.UniversalProperty
 
 /-!

@@ -9,7 +9,8 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import ReasLib.AlgebraicGeometry.Hilbert.DivisorAddition
 public import ReasLib.AlgebraicGeometry.Hilbert.Representability
-public import ReasLib.AlgebraicGeometry.Hilbert.Smooth
+public import ReasLib.AlgebraicGeometry.Hilbert.AddPoint
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Descent
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties

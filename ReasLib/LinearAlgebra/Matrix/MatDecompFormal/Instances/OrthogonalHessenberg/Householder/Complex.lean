@@ -105,11 +105,7 @@ noncomputable def householderUnitaryBoundaryStepOracle :
 
 /-- Every complex square matrix indexed by a finite linear order has a unitary
 Hessenberg decomposition obtained using the Householder boundary oracle. -/
-theorem exists_unitary_hessenberg_reduction_householder
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) :
-    HasUnitaryHessenberg A :=
-  exists_unitary_hessenberg_reduction householderUnitaryBoundaryStepOracle A
+alias exists_unitary_hessenberg_reduction_householder := _root_.MatDecompFormal.Instances.exists_unitary_hessenberg_reduction_complex
 
 /-- A unitary Hessenberg decomposition of `A` together with a concrete Householder
 product factorization for the step matrix at every positive boundary input. -/

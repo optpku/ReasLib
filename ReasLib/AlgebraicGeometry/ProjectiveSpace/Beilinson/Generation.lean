@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Beilinson.DerivedGenerator
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Beilinson.Generator
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
 public import ReasLib.CategoryTheory.Pretriangulated.Generation.Orthogonal
 

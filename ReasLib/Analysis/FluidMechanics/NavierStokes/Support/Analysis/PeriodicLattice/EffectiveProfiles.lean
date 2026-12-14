@@ -8,14 +8,13 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingEffectiveProfiles {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace EffectiveProfiles
 open CertifiedReal RecursiveArithmetic ProfileJets
-local instance effectiveProfilesLocal1 : Primcodable ℚ := ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 theorem rho : Effective (fun q : ℚ => expNegInvGlue (q : ℝ)) := by
   have h := (rational (q := fun q : ℚ => -q⁻¹) (by fun_prop)).exp
@@ -58,8 +57,7 @@ theorem bump : Effective (fun q : ℚ => Profiles.bump (q : ℝ)) := by
 end EffectiveProfiles
 
 namespace RecursiveArithmetic
-@[fun_prop] theorem intToNat : Primrec Int.toNat :=
-  Primrec.int_toNat
+attribute [fun_prop] Primrec.int_toNat
 @[fun_prop] theorem int_mod : Primrec (fun p : ℤ × ℤ => p.1 % p.2) :=
   Primrec.int_emod
 @[fun_prop] theorem finVal {n : ℕ} : Primrec (fun i : Fin n => i.val) := Primrec.fin_val
@@ -163,12 +161,14 @@ end CompilerPlanar
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic CompilerPlanar
 open scoped ContDiff
-local instance effectiveProfilesLocal2 : Primcodable ℚ := ratPrimcodable
-local instance effectiveProfilesLocal3 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance effectiveProfilesLocal4 : Primcodable ValidInput := Primcodable.subtype RecursiveArithmetic.inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 @[fun_prop] theorem rat_natFloor : Primrec (fun q : ℚ => ⌊q⌋₊) :=
-  (intToNat.comp rat_floor).of_eq (fun q => Int.floor_toNat q)
+  (Primrec.int_toNat.comp rat_floor).of_eq (fun q => Int.floor_toNat q)
 
 def qepsilon (d : Input) (n : ℕ) : ℚ := ((radix d : ℚ)^Scales.exponent d.word.length n)⁻¹
 def qbeta (d : Input) (n : ℕ) : ℚ := if n=0 then 1/4 else qepsilon d n

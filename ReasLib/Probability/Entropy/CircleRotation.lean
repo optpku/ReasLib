@@ -6,6 +6,7 @@ Authors: Xuanzhi Ren
 
 module
 
+public import ReasLib.MeasureTheory.Measure.UnitAddCircle
 public import ReasLib.Probability.Entropy.Generator
 import ReasLib.Probability.Entropy.Finite
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -39,10 +40,6 @@ open scoped ProbabilityTheory BigOperators Topology
 noncomputable section
 
 namespace UnitAddCircle
-
-/-- Standard volume on the unit additive circle has total mass one. -/
-instance instIsProbabilityMeasureVolume : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  ⟨UnitAddCircle.measure_univ⟩
 
 /-- The half-circle corresponding to the interval `[1 / 2, 1)` in the `[0,1)` model. -/
 noncomputable def rightHalf : Set UnitAddCircle :=

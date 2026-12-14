@@ -8,7 +8,6 @@ import ReasLib.MeasureTheory.Integral.CoordinateAverage
 import ReasLib.StatisticalLearning.GaussianLSI.OneDimGLSI
 import ReasLib.StatisticalLearning.GaussianLSI.SubAddEnt.Subadditivity
 import ReasLib.StatisticalLearning.GaussianMeasure
-import ReasLib.StatisticalLearning.EfronStein
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Calculus.Deriv.Basic

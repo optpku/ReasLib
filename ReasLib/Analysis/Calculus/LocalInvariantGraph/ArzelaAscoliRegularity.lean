@@ -31,18 +31,6 @@ open scoped Topology BoundedContinuousFunction NNReal
 
 namespace LocalInvariantGraph
 
-/-- A uniformly bounded sequence of functions with a common Lipschitz constant on a compact
-pseudometric domain and values in a proper normed additive group has a subsequence converging
-uniformly to a bounded continuous function, by Arzelà–Ascoli. -/
-theorem uniformlyBoundedLipschitzSubsequence
-    {K E : Type*} [PseudoMetricSpace K] [CompactSpace K]
-    [NormedAddCommGroup E] [ProperSpace E]
-    (f : ℕ → K → E) (L : ℝ≥0) (B : ℝ)
-    (hlip : ∀ n, LipschitzWith L (f n)) (hbound : ∀ n x, ‖f n x‖ ≤ B) :
-    ∃ g : K →ᵇ E, ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      TendstoUniformly (fun n ↦ f (φ n)) g atTop := by
-  exact BoundedContinuousFunction.uniformlyBoundedLipschitzSubsequence f L B hlip hbound
-
 /-- A chain of consecutive derivatives on an open subset of `ℝ`, continuous through order `m`,
 has a `Cᵐ` zeroth component. -/
 theorem contDiffOn_of_derivativeChain

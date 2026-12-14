@@ -6,13 +6,18 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Smooth.Standard.BaseChange
-public import ReasLib.RingTheory.Smooth.Standard.Element
-public import ReasLib.RingTheory.Smooth.Standard.Equiv
-public import ReasLib.RingTheory.Smooth.Standard.Localization
+public import ReasLib.RingTheory.Smooth.Standard.BaseChange.Fin
+public import ReasLib.RingTheory.Smooth.Standard.BaseChange.Selected
+public import ReasLib.RingTheory.Smooth.Standard.Element.Fin
+public import ReasLib.RingTheory.Smooth.Standard.Element.Selected
+public import ReasLib.RingTheory.Smooth.Standard.Equiv.Fin
+public import ReasLib.RingTheory.Smooth.Standard.Equiv.Selected
+public import ReasLib.RingTheory.Smooth.Standard.Localization.Fin
+public import ReasLib.RingTheory.Smooth.Standard.Localization.Selected
 public import ReasLib.RingTheory.Smooth.Standard.Locus
 public import ReasLib.RingTheory.Smooth.Standard.Normalized
-public import ReasLib.RingTheory.Smooth.Standard.Presentation
+public import ReasLib.RingTheory.Smooth.Standard.Presentation.Fin
+public import ReasLib.RingTheory.Smooth.Standard.Presentation.Selected
 public import ReasLib.RingTheory.Smooth.Standard.Retraction
 
 /-!

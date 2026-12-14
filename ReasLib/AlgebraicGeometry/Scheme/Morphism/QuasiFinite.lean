@@ -189,9 +189,8 @@ theorem quasiFiniteAt_of_quasiFinite [QuasiFinite f] (x : X) :
 
 /-- Every point of a quasi-finite morphism is a quasi-finite point. -/
 theorem QuasiFinite.quasiFiniteAt (hf : QuasiFinite f) (x : X) :
-    f.QuasiFiniteAt x := by
-  haveI := hf
-  exact f.quasiFiniteAt x
+    f.QuasiFiniteAt x :=
+  _root_.AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_quasiFinite f x
 
 /-- A quasi-finite morphism is quasi-compact and quasi-finite at every source point. -/
 theorem QuasiFinite.quasiCompact_and_forall_quasiFiniteAt (hf : QuasiFinite f) :
@@ -200,11 +199,13 @@ theorem QuasiFinite.quasiCompact_and_forall_quasiFiniteAt (hf : QuasiFinite f) :
 
 /-- A quasi-finite morphism is locally of finite type. -/
 theorem QuasiFinite.locallyOfFiniteType (hf : QuasiFinite f) :
-    LocallyOfFiniteType f := hf.toFiniteType.toLocallyOfFiniteType
+    LocallyOfFiniteType f :=
+  _root_.AlgebraicGeometry.Scheme.Hom.instLocallyOfFiniteTypeOfQuasiFinite f
 
 /-- A quasi-finite morphism is quasi-compact. -/
 theorem QuasiFinite.quasiCompact (hf : QuasiFinite f) :
-    QuasiCompact f := hf.toFiniteType.toQuasiCompact
+    QuasiCompact f :=
+  _root_.AlgebraicGeometry.Scheme.Hom.instQuasiCompactOfQuasiFinite f
 
 /-- A quasi-finite morphism has finite fibres over all target points. -/
 @[stacks 02NH]

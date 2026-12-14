@@ -6,10 +6,21 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.DimensionFunction
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.Spectrum.Prime.RingHom
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleEmbedding
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension
+public import ReasLib.Topology.Specialization.Dimension
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.EssentiallyFiniteType
-public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.MinimalPrime
-public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.ResidueField
+public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Localization
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized.ZeroDimensional
+public import ReasLib.RingTheory.KrullDimension.Prime
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FiniteCoextension
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Uniqueness
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import ReasLib.RingTheory.Catenary.Universally
 public import ReasLib.RingTheory.KrullDimension.Finite
 public import ReasLib.Topology.Specialization.Dimension.Catenary

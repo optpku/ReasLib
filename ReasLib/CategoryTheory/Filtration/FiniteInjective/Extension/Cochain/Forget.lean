@@ -25,7 +25,7 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Cochain
+namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Cochain
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B] [Abelian A] [Abelian B]
@@ -35,9 +35,9 @@ complexes. -/
 @[stacks 05U1 "bounded-below cochain forgetful comparison"]
 noncomputable def forgetIso {T : A ⥤+ B} (E : Extension T) :
     E.cochain ⋙
-        (FilteredObject.Finite.Forget.functor B).mapCochainComplexPlus ≅
+        (DecreasingFilteredObject.Finite.Forget.functor B).mapCochainComplexPlus ≅
       (forget A).mapCochainComplexPlus ⋙ T.obj.mapCochainComplexPlus :=
   Functor.Cochain.Plus.compIso E.forgetIso ≪≫
     (Functor.Cochain.Plus.compIso (Iso.refl (forget A ⋙ T.obj))).symm
 
-end CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Cochain
+end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Cochain

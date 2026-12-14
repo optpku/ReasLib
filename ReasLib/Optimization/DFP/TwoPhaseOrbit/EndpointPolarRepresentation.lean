@@ -13,7 +13,6 @@ import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointNonzero
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.PhaseRadiusApproximation
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointAngleGap
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.PolarGradientAngleError
-import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradientLimit.UniformBounds
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.OrbitBounds
 import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 import ReasLib.Geometry.Euclidean.Plane.FrameOrientedAngle
@@ -563,7 +562,7 @@ private theorem slowCurveEvenPolarPhysicalCorrectionBound (p h : ℝ → ℝ)
       _ ≤ 3 * Gmax * (orbit.state j).ε ^ 2 := by
         gcongr
         exact hA.2
-  have hangle := DFP.TwoPhaseOrbit.abs_oangle_toReal_le_of_norm_perturbation
+  have hangle := Orientation.abs_toReal_oangle_le_of_norm_perturbation
     EuclideanPlane.orientation
     ((orbit.state j).amplitude • (orbit.state j).lowVector)
     (orbit.endpoint (2 * j) - Clim) (Gmin / 2)

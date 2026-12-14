@@ -24,7 +24,7 @@ reconstructing its degreewise factorization.
 
 open CategoryTheory CategoryTheory.Limits
 open ComplexShape
-open FilteredObject
+open DecreasingFilteredObject
 
 noncomputable section
 

@@ -6,6 +6,7 @@ Authors: Xuanzhi Ren
 
 module
 
+public import ReasLib.MeasureTheory.Measure.UnitAddCircle
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.NumberTheory.Real.Irrational
@@ -34,11 +35,6 @@ intersections therefore cannot converge to the square of the arc's measure.
 public section
 
 open MeasureTheory Filter
-
-/-- Volume on the additive circle of period one has total mass one. -/
-instance UnitAddCircle.instIsProbabilityMeasureVolume :
-    IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
-  ⟨UnitAddCircle.measure_univ⟩
 
 namespace AddCircle
 

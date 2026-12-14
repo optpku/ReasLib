@@ -7,11 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Cohomology.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.DeRham.LerayHirsch
+public import ReasLib.AlgebraicGeometry.Scheme.DeRham.DerivedPushforward
+public import ReasLib.CategoryTheory.DerivedCategory.Homology.Conservative
+public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.Derived.Coefficients
+public import Mathlib.AlgebraicGeometry.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.CanonicalAction
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.Equiv
 public import Mathlib.Algebra.DirectSum.Module
-public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.LinearAlgebra.Basis.Basic
 
 /-!

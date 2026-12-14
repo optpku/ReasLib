@@ -43,7 +43,7 @@ omit [F.PreservesMonomorphisms] in
 noncomputable abbrev termwiseComplex
     (I : CochainComplex.FilteredInjectivePlus A) (p : ℤ) : CochainComplex B ℤ :=
   (F.mapCochainComplexPlus.obj
-    ((FilteredObject.Finite.Plus.GradedPiece.cochain A p).obj I.obj)).obj
+    ((DecreasingFilteredObject.Finite.Plus.GradedPiece.cochain A p).obj I.obj)).obj
 
 omit [F.PreservesMonomorphisms] in
 /-- The termwise mapped graded-piece map induced by a morphism of bounded-below
@@ -53,7 +53,7 @@ noncomputable abbrev termwiseComplexMap
     {I J : CochainComplex.FilteredInjectivePlus A} (f : I ⟶ J) (p : ℤ) :
     termwiseComplex F I p ⟶ termwiseComplex F J p :=
   (F.mapHomologicalComplex (up ℤ)).map
-    (((FilteredObject.Finite.Plus.GradedPiece.cochain A p).map f.hom).hom)
+    (((DecreasingFilteredObject.Finite.Plus.GradedPiece.cochain A p).map f.hom).hom)
 
 end GradedPiece
 

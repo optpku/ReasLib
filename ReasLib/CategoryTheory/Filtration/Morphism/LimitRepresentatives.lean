@@ -25,10 +25,10 @@ noncomputable section
 universe u v
 
 namespace CategoryTheory
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {X Y : FilteredObject C}
+variable {X Y : DecreasingFilteredObject C}
 
 /-- Explicit eventual boundary and cycle representatives of a filtered morphism, together with
 their universal extremal properties.  Cycles live in the source and boundaries live in the
@@ -59,5 +59,5 @@ end Canonical
 
 end LimitRepresentatives
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 end CategoryTheory

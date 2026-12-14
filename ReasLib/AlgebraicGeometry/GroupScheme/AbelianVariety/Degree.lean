@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Dimension
-public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.MulBy
+public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Cube
+public import ReasLib.AlgebraicGeometry.GroupScheme.MulBy
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Power
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 
 /-!

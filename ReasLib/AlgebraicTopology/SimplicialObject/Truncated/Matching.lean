@@ -12,8 +12,9 @@ public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Face
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Degeneracy
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Limit
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Extension
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.SimplicialSet
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Extension.Construction
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Extension.PartialRightAdjoint
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Successor.SimplicialSet
 
 /-!
 # Matching families for truncated simplicial objects

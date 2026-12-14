@@ -7,7 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.PolarGradientAngleLift
-public import ReasLib.Optimization.DFP.TwoPhaseOrbit.PolarGradientAngleError.Basic
+public import ReasLib.Geometry.Euclidean.Angle.Oriented.Perturbation
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradientAngleGap
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.CenterTailUniform
 import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointGradientLimit
@@ -159,7 +159,7 @@ theorem radialPerturbationAngleBounds
     abel
   have hperturb : |(EuclideanPlane.orientation.oangle g (g + e)).toReal| ≤
       Real.pi * (K * ε ^ 3) / ρ := by
-    apply abs_oangle_toReal_le_of_norm_perturbation
+    apply Orientation.abs_toReal_oangle_le_of_norm_perturbation
       EuclideanPlane.orientation g (g + e) ρ (K * ε ^ 3) hρ hbase hradial
     rw [hperturbIdentity]
     exact he

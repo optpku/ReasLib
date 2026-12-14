@@ -317,74 +317,7 @@ lemma selected_subgradient_norm_le
 through iteration `N` is bounded by the initial Bregman distance to an optimizer plus
 the accumulated correction `(1 / (2σ)) ∑_{n=0}^N t_n^2 ‖g_n‖^2`. The potential’s real part
 is differentiable on its subdifferential domain. -/
-lemma weighted_gap_sum_le
-    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
-    (hω : IsBregmanPotentialOn ω C σ)
-    (hω_diff : ∀ z ∈ subdifferential_domain ω,
-      DifferentiableAt ℝ (fun w ↦ (ω w).toReal) z)
-    (h_traj :
-      is_mirror_descent_trajectory (fun y ↦ (f y).toReal) (fun y ↦ (ω y).toReal) C x g t)
-    {xStar : E} (hxStar : xStar ∈ XStar)
-    (N : ℕ) :
-    Finset.sum (Finset.range (N + 1)) (fun n ↦ t n * ((f (x n)).toReal - fOpt)) ≤
-      B[ω] xStar (x 0) +
-        (1 / (2 * σ)) *
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ (t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) := by
-  have hpointwise :
-      ∀ n ∈ Finset.range (N + 1),
-        t n * ((f (x n)).toReal - fOpt) ≤
-          B[ω] xStar (x n) - B[ω] xStar (x (n + 1)) +
-            ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ) := by
-    intro n hn
-    simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
-      mirror_descent_fundamental_inequality
-        (h_problem := h_problem) (hω := hω) (hω_diff := hω_diff)
-        (h_traj := h_traj) hxStar n
-  have hsum_le := Finset.sum_le_sum hpointwise
-  have hsplit :
-      Finset.sum (Finset.range (N + 1))
-        (fun n ↦
-          (B[ω] xStar (x n) - B[ω] xStar (x (n + 1))) +
-            ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ)) =
-        Finset.sum (Finset.range (N + 1))
-            (fun n ↦ B[ω] xStar (x n) - B[ω] xStar (x (n + 1))) +
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ)) := by
-    rw [Finset.sum_add_distrib]
-  calc
-    Finset.sum (Finset.range (N + 1)) (fun n ↦ t n * ((f (x n)).toReal - fOpt))
-      ≤ Finset.sum (Finset.range (N + 1))
-          (fun n ↦
-            (B[ω] xStar (x n) - B[ω] xStar (x (n + 1))) +
-              ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ)) := hsum_le
-    _ =
-        Finset.sum (Finset.range (N + 1))
-            (fun n ↦ B[ω] xStar (x n) - B[ω] xStar (x (n + 1))) +
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ)) := hsplit
-    _ = (B[ω] xStar (x 0) - B[ω] xStar (x (N + 1))) +
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ)) := by
-          rw [Finset.sum_range_sub' (fun n ↦ B[ω] xStar (x n)) (N + 1)]
-    _ ≤ B[ω] xStar (x 0) +
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ ((t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) / (2 * σ)) := by
-          have hxStar_data : xStar ∈ C ∧ IsMinOn f C xStar := by
-            simpa [h_problem.optimal_set_eq] using hxStar
-          have htail_nonneg :
-              0 ≤ B[ω] xStar (x (N + 1)) := by
-            exact (show 0 ≤ (σ / 2) * ‖xStar - x (N + 1)‖ ^ 2 from
-              mul_nonneg (div_nonneg hω.sigma_pos.le (by norm_num)) (sq_nonneg _)).trans
-              (bregmanDistance_lower_quadratic_bound_of_strongConvexOn hω.strongConvexOn
-                hxStar_data.1 (h_traj.mem_feasible_set (N + 1))
-                (hω_diff _ (mirrorDescent_memSubdifferentialDomain hω h_traj (N + 1))))
-          linarith
-    _ = B[ω] xStar (x 0) +
-          (1 / (2 * σ)) *
-            Finset.sum (Finset.range (N + 1))
-              (fun n ↦ (t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) := by
-          simp [div_eq_mul_inv, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+alias weighted_gap_sum_le := _root_.mirror_descent_weighted_gap_sum_le_with_norm_correction
 
 /-- For a constrained mirror-descent trajectory with a potential whose real part is
 differentiable on its subdifferential domain, the running-best gap is bounded by the initial

@@ -10,7 +10,6 @@ public import ReasLib.CategoryTheory.Fibered.FullSubcategory.Fiber
 public import ReasLib.CategoryTheory.Fibered.Stack.Basic
 import Mathlib.CategoryTheory.FiberedCategory.Fibered
 import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Choice.Basic
 
 @[expose] public section
 

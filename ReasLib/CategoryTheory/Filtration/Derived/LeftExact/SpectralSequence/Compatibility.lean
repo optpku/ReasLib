@@ -7,9 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Filtration.Derived.LeftExact.SpectralSequence.Compatibility.Targets
-public import ReasLib.CategoryTheory.Filtration.Derived.LeftExact.SpectralSequence.Compatibility.Model
+public import ReasLib.CategoryTheory.Filtration.Derived.LeftExact.SpectralSequence.Model.Comparison.Total
 public import ReasLib.CategoryTheory.Filtration.Derived.LeftExact.SpectralSequence.Compatibility.Realization
-public import ReasLib.CategoryTheory.Filtration.Derived.LeftExact.SpectralSequence.Compatibility.Map
 
 /-!
 # Finite Filtered Right-Derived Spectral-Sequence Compatibility

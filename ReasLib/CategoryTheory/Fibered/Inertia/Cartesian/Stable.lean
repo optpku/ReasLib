@@ -7,7 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Maps
-public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.Maps
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.Comparison
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.StrongTrans.Forget.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.StrongTrans.Forget.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.StrongTrans.IdentitySection.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.StrongTrans.IdentitySection.Computations
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.StrongTrans
 
 /-!

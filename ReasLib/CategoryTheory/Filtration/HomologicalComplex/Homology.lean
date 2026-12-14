@@ -38,7 +38,7 @@ variable [CategoryWithHomology C]
 /-- The homology map induced by inclusion of filtration stage `p` in degree `i`. -/
 @[stacks 012E "stagewise homology map"]
 noncomputable abbrev map
-    (K : HomologicalComplex (FilteredObject C) c) (p : ℤ) (i : ι) :
+    (K : HomologicalComplex (DecreasingFilteredObject C) c) (p : ℤ) (i : ι) :
     (Stage.complex K p).homology i ⟶ (underlying K).homology i :=
   HomologicalComplex.homologyMap (Stage.inclusion K p) i
 

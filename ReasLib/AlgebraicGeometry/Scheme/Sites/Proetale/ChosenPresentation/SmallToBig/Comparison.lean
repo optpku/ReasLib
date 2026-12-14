@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation.SmallToBig.Identity
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.ChosenPresentation.SmallToBig
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.CategoryTheory.Sites.FullyFaithful
+public import Mathlib.CategoryTheory.Whiskering
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 
 /-!

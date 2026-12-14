@@ -50,14 +50,14 @@ namespace Cohomology.Convergence
 In degree `n`, the boundary representatives are those of the incoming differential
 `K^{n-1} → K^n` and the cycle representatives are those of the outgoing differential
 `K^n → K^{n+1}`; both are subobjects of `K^n`.  These are the objects `B_∞` and `Z_∞` whose
-existence is assumed in Stacks 012Q.  By `FilteredObject.Hom.LimitRepresentatives.eq` such a
+existence is assumed in Stacks 012Q.  By `DecreasingFilteredObject.Hom.LimitRepresentatives.eq` such a
 package is unique when it exists. -/
 @[stacks 012Q "explicit eventual cycle and boundary representatives of a filtered complex"]
 structure LimitRepresentatives (K : FilteredComplex C) where
   /-- The eventual boundary representatives of the differential entering degree `n`. -/
-  boundary : ∀ n : ℤ, FilteredObject.Hom.LimitRepresentatives (K.d (n - 1) n)
+  boundary : ∀ n : ℤ, DecreasingFilteredObject.Hom.LimitRepresentatives (K.d (n - 1) n)
   /-- The eventual cycle representatives of the differential leaving degree `n`. -/
-  cycle : ∀ n : ℤ, FilteredObject.Hom.LimitRepresentatives (K.d n (n + 1))
+  cycle : ∀ n : ℤ, DecreasingFilteredObject.Hom.LimitRepresentatives (K.d n (n + 1))
 
 namespace IsWeakAlong
 
@@ -102,14 +102,14 @@ namespace HasFiniteFiltrations
 
 variable {K : FilteredComplex C} {E : CohomologicalSpectralSequence C 0}
 
-private theorem kernel_le_pullback {X Y : FilteredObject C} (f : X ⟶ Y)
+private theorem kernel_le_pullback {X Y : DecreasingFilteredObject C} (f : X ⟶ Y)
     (Z : Subobject Y.obj) :
     kernelSubobject f.hom ≤ (Subobject.pullback f.hom).obj Z := by
   apply Subobject.le_of_factors
   rw [pullback_factors_iff, Subobject.factors_iff]
   exact ⟨0, zero_comp.trans (kernelSubobject_arrow_comp f.hom).symm⟩
 
-private theorem pullback_bot_eq_kernel {X Y : FilteredObject C} (f : X ⟶ Y) :
+private theorem pullback_bot_eq_kernel {X Y : DecreasingFilteredObject C} (f : X ⟶ Y) :
     (Subobject.pullback f.hom).obj ⊥ = kernelSubobject f.hom := by
   apply le_antisymm
   · show (Subobject.pullback f.hom).obj ⊥ ≤ kernelSubobject f.hom
@@ -118,7 +118,7 @@ private theorem pullback_bot_eq_kernel {X Y : FilteredObject C} (f : X ⟶ Y) :
   · show kernelSubobject f.hom ≤ (Subobject.pullback f.hom).obj ⊥
     exact kernel_le_pullback f ⊥
 
-private theorem boundary_isLUB_of_finite {X Y : FilteredObject C} (f : X ⟶ Y)
+private theorem boundary_isLUB_of_finite {X Y : DecreasingFilteredObject C} (f : X ⟶ Y)
     (hX : X.IsFinite) (p : ℤ) :
     IsLUB (Set.range fun r : ℕ ↦ f.boundaryRepresentative r p)
       (f.imageRepresentative p) := by
@@ -135,11 +135,11 @@ private theorem boundary_isLUB_of_finite {X Y : FilteredObject C} (f : X ⟶ Y)
       top_unique (ha ▸ X.filtration.antitone (by dsimp [r]; omega))
     haveI : IsIso (X.filtration.stage (p - r + 1)).arrow :=
       (Subobject.isIso_arrow_iff_eq_top _).2 htop
-    simpa only [FilteredObject.Hom.boundaryRepresentative,
-      imageSubobject_iso_comp, FilteredObject.Hom.imageRepresentative, inf_comm]
+    simpa only [DecreasingFilteredObject.Hom.boundaryRepresentative,
+      imageSubobject_iso_comp, DecreasingFilteredObject.Hom.imageRepresentative, inf_comm]
       using hZ (Set.mem_range_self r)
 
-private theorem cycle_isGLB_of_finite {X Y : FilteredObject C} (f : X ⟶ Y)
+private theorem cycle_isGLB_of_finite {X Y : DecreasingFilteredObject C} (f : X ⟶ Y)
     (hY : Y.IsFinite) (p : ℤ) :
     IsGLB (Set.range fun r : ℕ ↦ f.cycleRepresentative r p)
       (f.kernelRepresentative p) := by
@@ -154,8 +154,8 @@ private theorem cycle_isGLB_of_finite {X Y : FilteredObject C} (f : X ⟶ Y)
     let r : ℕ := (b - p).toNat
     have hbot : Y.filtration.stage (p + r) = ⊥ :=
       le_bot_iff.mp ((Y.filtration.antitone (by dsimp [r]; omega)).trans hb.le)
-    simpa only [FilteredObject.Hom.cycleRepresentative, hbot,
-      pullback_bot_eq_kernel, FilteredObject.Hom.kernelRepresentative, inf_comm]
+    simpa only [DecreasingFilteredObject.Hom.cycleRepresentative, hbot,
+      pullback_bot_eq_kernel, DecreasingFilteredObject.Hom.kernelRepresentative, inf_comm]
       using hZ (Set.mem_range_self r)
 
 end HasFiniteFiltrations

@@ -83,7 +83,7 @@ lemma readCost_computable : Computable readCost := by
     Computable.snd.comp (Computable.fst.comp Computable.fst)
   have hs : Computable (fun z : ((Machine × ℕ) × ℕ) × ℕ => Scales.s z.1.1.2 z.2) := exponent.to_comp.comp hN Computable.snd
   have hK : Computable (fun z : ((Machine × ℕ) × ℕ) × ℕ => Scales.K z.1.1.2 z.2) := capacity.to_comp.comp hN Computable.snd
-  have hp : Computable₂ (fun z : (Machine × ℕ) × ℕ => fun n : ℕ => z.1.1.base ^ (Scales.s z.1.2 n + (z.2+1) * (Scales.s z.1.2 n + 1 + Scales.K z.1.2 n))) := nat_pow.to_comp.comp (base.to_comp.comp hM)
+  have hp : Computable₂ (fun z : (Machine × ℕ) × ℕ => fun n : ℕ => z.1.1.base ^ (Scales.s z.1.2 n + (z.2+1) * (Scales.s z.1.2 n + 1 + Scales.K z.1.2 n))) := Primrec.nat_pow.to_comp.comp (base.to_comp.comp hM)
     (Primrec.nat_add.to_comp.comp hs (Primrec.nat_mul.to_comp.comp
       (Computable.succ.comp (Computable.snd.comp Computable.fst))
       (Primrec.nat_add.to_comp.comp (Computable.succ.comp hs) hK)))

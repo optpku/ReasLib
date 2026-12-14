@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Module.RelativeDualizing.Presentation
-public import ReasLib.Algebra.Module.RelativeDualizing.Flat
+public import Mathlib.RingTheory.Flat.Basic
+public import ReasLib.Algebra.Module.RelativeDualizing.BaseChange
 public import ReasLib.Algebra.Module.RelativeDualizing.BaseChange.Bijective
 public import ReasLib.RingTheory.PicardGroup.Invertible
 public import ReasLib.RingTheory.RingHom.Fiber.Module

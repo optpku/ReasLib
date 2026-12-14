@@ -26,12 +26,12 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {A B D : FilteredObject C}
+variable {A B D : DecreasingFilteredObject C}
 
 namespace Pushout
 
@@ -41,4 +41,4 @@ namespace Pushout
 
 end Pushout
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

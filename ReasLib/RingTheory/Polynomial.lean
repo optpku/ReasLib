@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.Polynomial.Flat
+public import Mathlib.RingTheory.RingHom.Flat
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import ReasLib.RingTheory.Polynomial.CharP
 public import ReasLib.RingTheory.Polynomial.ConstantCoeff
 public import ReasLib.RingTheory.Polynomial.Evaluation
@@ -15,7 +16,8 @@ public import ReasLib.RingTheory.Polynomial.Lifting
 public import ReasLib.RingTheory.Polynomial.Local
 public import ReasLib.RingTheory.Polynomial.Numerical
 public import ReasLib.RingTheory.Polynomial.Numerical.Closure
-public import ReasLib.RingTheory.Polynomial.Numerical.Difference
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Polynomial.Numerical.Degree
 public import ReasLib.RingTheory.Polynomial.Numerical.Periodic
 public import ReasLib.RingTheory.Polynomial.Numerical.Representative

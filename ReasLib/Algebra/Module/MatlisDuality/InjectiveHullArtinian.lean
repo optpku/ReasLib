@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Module.MatlisDuality.Completion
-public import ReasLib.Algebra.Module.MatlisDuality.ArtinianCriterion
+public import ReasLib.Algebra.Module.Injective.Hull
+public import ReasLib.Algebra.Module.IdealPower.Predicate
+public import ReasLib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.Artinian.Module
 
 /-!

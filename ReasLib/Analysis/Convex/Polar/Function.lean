@@ -8,7 +8,6 @@ module
 
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.Gauge.Polar
-import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Push

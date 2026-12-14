@@ -27,12 +27,12 @@ lemma velocity_certified : Certified (fun z : Machine × List ℕ => Function.un
   have cb : Computable B := by
     have hJ : Computable (fun z : (Machine × List ℕ) × ℕ × ℕ => z.2.1) := Computable.fst.comp Computable.snd
     exact Primrec.nat_mul.to_comp.comp
-      (Primrec.nat_mul.to_comp.comp (nat_pow.to_comp.comp (Computable.const 11) hJ)
+      (Primrec.nat_mul.to_comp.comp (Primrec.nat_pow.to_comp.comp (Computable.const 11) hJ)
         (hC.comp (Computable.fst.pair (Computable.snd.comp Computable.snd))))
       (Primrec.nat_add.to_comp.comp (Computable.const 1)
         (Primrec.nat_mul.to_comp.comp
-          (Primrec.nat_mul.to_comp.comp (Computable.const 8) (nat_pow.to_comp.comp (Computable.const 2) hJ))
-          (factorial.to_comp.comp hJ)))
+          (Primrec.nat_mul.to_comp.comp (Computable.const 8) (Primrec.nat_pow.to_comp.comp (Computable.const 2) hJ))
+          (Primrec.nat_factorial.to_comp.comp hJ)))
   refine ⟨fun z => Construction.velocity_smooth z.1 z.2, B, cb, ?_⟩
   rintro ⟨M,w⟩ J r z
   have hc' (n : ℕ) : weight z ^ J * ‖iteratedFDeriv ℝ r (Bounds.pulsePiece M w n) z‖ ≤

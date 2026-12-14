@@ -9,7 +9,9 @@ module
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Above
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Below
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.TwoSided
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Naturality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Naturality.Below
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Naturality.Above
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Naturality.TwoSided
 
 /-!
 # Homology of termwise maps on bounded complexes

@@ -25,7 +25,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.Stage
+namespace CategoryTheory.DecreasingFilteredObject.Finite.Stage
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
   [Preadditive C] [HasZeroObject C]
@@ -33,8 +33,8 @@ variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
 /-- Evaluate the `p`-th filtration stage of a finite filtered object. -/
 @[stacks 05RZ "finite filtered stage functor"]
 noncomputable abbrev functor (p : ℤ) :
-    FilteredObject.Finite.category C ⥤ C :=
-  FilteredObject.Finite.inclusion C ⋙ FilteredObject.Stage.functor p
+    DecreasingFilteredObject.Finite.category C ⥤ C :=
+  DecreasingFilteredObject.Finite.inclusion C ⋙ DecreasingFilteredObject.Stage.functor p
 
 namespace functor
 
@@ -44,7 +44,7 @@ end functor
 filtered objects. -/
 @[stacks 05RZ "bounded-below finite filtered stage cochain functor"]
 noncomputable abbrev cochain (p : ℤ) :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
   (functor C p).mapCochainComplexPlus
 
 namespace cochain
@@ -55,11 +55,11 @@ end cochain
 bounded-below homotopy category. -/
 @[stacks 05RZ "bounded-below finite filtered stage homotopy functor"]
 noncomputable abbrev homotopy (p : ℤ) :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
   cochain C p ⋙ HomotopyCategory.Plus.quotient C
 
 namespace homotopy
 
 end homotopy
 
-end CategoryTheory.FilteredObject.Finite.Stage
+end CategoryTheory.DecreasingFilteredObject.Finite.Stage

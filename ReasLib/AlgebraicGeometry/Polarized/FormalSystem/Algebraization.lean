@@ -6,7 +6,15 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Polarized.FormalSystem
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.Limits.HasLimits
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+public import ReasLib.Algebra.Category.CommRingCat.InverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 
 /-!
 # Polarized formal systems for algebraization

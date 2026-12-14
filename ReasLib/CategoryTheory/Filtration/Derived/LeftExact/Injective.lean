@@ -19,7 +19,7 @@ noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Plus.LeftExact
 
 variable {A : Type u₁} {B : Type u₂}
   [_root_.CategoryTheory.Category.{v₁} A]
@@ -30,5 +30,5 @@ variable [HasDerivedCategory (GradedObject ℤ A)]
   [HasDerivedCategory (GradedObject ℤ B)]
 variable (T : A ⥤ₗ B)
 
-end CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Plus.LeftExact
 

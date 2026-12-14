@@ -6,6 +6,7 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 
 module
 
+public import ReasLib.Data.Real.Sign
 public import Mathlib.Basic.Real.Sign
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 public import ReasLib.Optimization.Proximal.Seminorm
@@ -191,17 +192,6 @@ lemma piNorm_le_one_of_abs_le_one
     exact_mod_cast hcoord
   exact_mod_cast hnnnorm
 
-/-- in `ℝ`, multiplying by `Real.sign` recovers the absolute value.
--/
-lemma real_sign_mul_self
-    (t : ℝ) :
-    Real.sign t * t = |t| := by
-  -- Split into the negative, zero, and positive scalar cases.
-  rcases lt_trichotomy t 0 with hneg | rfl | hpos
-  · simp [Real.sign_of_neg hneg, abs_of_neg hneg]
-  · simp
-  · simp [Real.sign_of_pos hpos, abs_of_pos hpos]
-
 /-- the Euclidean/Riesz pairing is the coordinate dot product. -/
 private lemma toDualMap_apply_eq_dotProduct (u v : E) :
     ((toDualMap ℝ E v) u : ℝ) = dotProduct (ofLp u) (ofLp v) := by
@@ -307,7 +297,7 @@ lemma l1_norm_le_one_of_dotProduct_le_linf
       _ = ∑ i, |ofLp z i| := by
             refine Finset.sum_congr rfl ?_
             intro i hi
-            exact real_sign_mul_self (ofLp z i)
+            exact real_sign_mul_self_eq_abs (ofLp z i)
       _ = EuclideanSpace.l1Norm z := by
             exact (EuclideanSpace.l1Norm_eq_sum_abs z).symm
   calc
@@ -480,7 +470,7 @@ lemma signed_mem_subdiff_of_mem_activeFace
                   coeff i * (Real.sign (ofLp x i) * ofLp x i) := by
                     ring
               _ = coeff i * |ofLp x i| := by
-                    rw [real_sign_mul_self]
+                    rw [real_sign_mul_self_eq_abs]
       _ = coordinatewiseMax (fun i ↦ |ofLp x i|) := hweighted
       _ = ‖ofLp x‖ := coordinatewiseMax_abs_eq_linf x
   rw [mem_euclideanSubdifferentialAt_linf_iff]
@@ -641,7 +631,7 @@ lemma absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf
           (coeff i * Real.sign (ofLp x i)) * ofLp x i = ofLp z i * ofLp x i := by
         calc
           (coeff i * Real.sign (ofLp x i)) * ofLp x i = coeff i * |ofLp x i| := by
-                rw [mul_assoc, real_sign_mul_self]
+                rw [mul_assoc, real_sign_mul_self_eq_abs]
           _ = ofLp z i * ofLp x i := by
                 simpa [mul_comm, mul_left_comm, mul_assoc] using hprod_eq
       exact (mul_right_cancel₀ hxi_ne htarget).symm

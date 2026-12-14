@@ -1,6 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/PlaneHeatSourceDerivative.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneHeatTimeLipschitz
-import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.VolterraDifferentiation
+import ReasLib.MeasureTheory.Integral.Volterra.Derivative
 
 namespace OAI
 
@@ -62,7 +62,7 @@ theorem hasDerivAt_heat_source {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
       apply Finset.sum_congr rfl
       intro j _
       rw [evolution, ite_eq_right (not_le.mpr (mul_pos hν (sub_pos.mpr hst')))]
-  convert! hasDerivAt_volterra_of_fixed F
+  convert! intervalIntegral.hasDerivAt_volterra_of_fixed F
     (fun u s => evolution F (g s) (ν*(u-s)) x) hc 0 t _ hd using 1
   simp only [sub_self, mul_zero, evolution, le_refl, ite_true]
 

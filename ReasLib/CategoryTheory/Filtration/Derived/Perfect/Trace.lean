@@ -20,14 +20,14 @@ associated-graded traces in the additive commutator quotient.
 @[expose] public section
 
 open CategoryTheory
-open FilteredObject
-open scoped FilteredObject.Finite Ring
+open DecreasingFilteredObject
+open scoped DecreasingFilteredObject.Finite Ring
 
 noncomputable section
 
 universe u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 namespace FiniteDerived
 namespace IsPerfect
 
@@ -37,4 +37,4 @@ variable {K : Quotient.Category (ModuleCat.{u} Λ)}
 
 end IsPerfect
 end FiniteDerived
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

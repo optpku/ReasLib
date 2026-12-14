@@ -14,7 +14,8 @@ public import Mathlib.CategoryTheory.Sites.Limits
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.QuotientSheaf.Invariant
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.Invariant
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.QuotientSheaf
 
 /-!
 # Base change of invariant quotient sheaves

@@ -12,7 +12,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Affine
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Admissible
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
 
 /-!
 # Changing a factor of a Fourier–Mukai fiber product
@@ -21,6 +23,48 @@ For schemes over `Spec R`, `pullbackMapFst` is the map
 `X' ×_{R} Y ⟶ X ×_{R} Y` induced by a morphism `X' ⟶ X`.
 The map `pullbackMapSnd` changes the second factor and keeps the first fixed.
 -/
+
+/-!
+## Affine projections in Fourier–Mukai constructions
+
+If `X` is affine, the projection `X ×_{R} Y ⟶ Y` of schemes over
+`Spec R` is affine. The instance `isAffineHom_pullback_snd` obtains this
+by base-changing the affine structure morphism of `X`.
+-/
+
+@[expose] public section
+
+open CategoryTheory
+open CategoryTheory.Limits
+open CategoryTheory.MonoidalCategory
+open CategoryTheory.ObjectProperty
+open AlgebraicGeometry
+open AlgebraicGeometry.Scheme
+
+noncomputable section
+
+universe u
+
+namespace AlgebraicGeometry.Scheme.QCoh
+
+variable {R : Type u} [CommRing R] {X Y : Scheme.{u}}
+variable (x : X ⟶ Spec (CommRingCat.of R)) (y : Y ⟶ Spec (CommRingCat.of R))
+
+/-- If `X` is affine, then the second projection of `Limits.pullback x y` is an
+affine morphism. -/
+instance isAffineHom_pullback_snd [IsAffine X] :
+    IsAffineHom (Limits.pullback.snd x y) := by
+  letI : MorphismProperty.IsStableUnderBaseChange
+      (@IsAffineHom : MorphismProperty Scheme.{u}) :=
+    isAffineHom_isStableUnderBaseChange
+  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
+    (IsPullback.of_hasPullback x y) (isAffineHom_of_isAffine x)
+
+end AlgebraicGeometry.Scheme.QCoh
+
+end
+
+end
 
 @[expose] public section
 

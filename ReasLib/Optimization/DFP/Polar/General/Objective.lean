@@ -34,10 +34,7 @@ theorem norm_point_sq (p : Parameters) (k : ℕ) : ‖p.point k‖ ^ 2 = p.radiu
 
 /-- The actual point norm is its positive
 tail-product radius. -/
-theorem norm_point (p : Parameters) (k : ℕ) (hr : 0 ≤ p.radius k) :
-    ‖p.point k‖ = p.radius k := by
-  rw [p.point_def, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr,
-    PointGeometry.polarUnit_norm, mul_one]
+alias norm_point := _root_.DFP.Polar.General.Parameters.point_norm
 
 /-- Interpolation at the unchanged actual
 points realizes the exact prescribed objective values, gradients and Hessians. -/
@@ -418,9 +415,7 @@ theorem ObjectiveEstimates.no_higherHolder_initialLevelSet {p : Parameters} {κ 
 
 /-- The actual polar points coincide
 with the generic geometric points at their unchanged radii and angles. -/
-theorem points_eq_geometry (p : Parameters) : p.point = Geometry.point p.radius p.angle := by
-  funext k
-  rw [p.point_def, Geometry.point_def]
+alias points_eq_geometry := _root_.DFP.Polar.General.ActualGeometry.point_eq_polarPoint
 
 /-- The perturbation Hessian norm equals
 the actual objective's Hessian deviation from identity. -/

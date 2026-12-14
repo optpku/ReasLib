@@ -14,8 +14,8 @@ public import Mathlib.Tactic.CrossRefAttribute
 # Finite Filtered-Injective Objects
 
 This module supplies the object property and full subcategory of finite filtered-injective
-objects. Its canonical owner is `FilteredObject.Finite.FilteredInjective`; the underlying
-condition remains the general `FilteredObject.IsFilteredInjective` predicate.
+objects. Its canonical owner is `DecreasingFilteredObject.Finite.FilteredInjective`; the underlying
+condition remains the general `DecreasingFilteredObject.IsFilteredInjective` predicate.
 -/
 
 @[expose] public section
@@ -26,7 +26,7 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject.Finite.FilteredInjective
+namespace DecreasingFilteredObject.Finite.FilteredInjective
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
   [HasCokernels C]
@@ -35,8 +35,8 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
 @[stacks 015P]
 abbrev property (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
     [HasCokernels C] :
-    ObjectProperty (FilteredObject.Finite.category C) :=
-  fun I => FilteredObject.IsFilteredInjective I.obj
+    ObjectProperty (DecreasingFilteredObject.Finite.category C) :=
+  fun I => DecreasingFilteredObject.IsFilteredInjective I.obj
 
 /-- The full subcategory of finite filtered objects that are filtered injective. -/
 abbrev category (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
@@ -54,14 +54,14 @@ end property
 /-- The inclusion of finite filtered-injective objects into finite filtered objects. -/
 abbrev inclusion (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
     [HasCokernels C] :
-    category C ⥤ FilteredObject.Finite.category C :=
+    category C ⥤ DecreasingFilteredObject.Finite.category C :=
   ObjectProperty.ι (property C)
 
 /-- The forgetful functor from finite filtered-injective objects to the ambient category. -/
 abbrev forget (C : Type u) [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
     [HasCokernels C] : category C ⥤ C :=
-  inclusion C ⋙ FilteredObject.Finite.Forget.functor C
+  inclusion C ⋙ DecreasingFilteredObject.Finite.Forget.functor C
 
-end FilteredObject.Finite.FilteredInjective
+end DecreasingFilteredObject.Finite.FilteredInjective
 
 end CategoryTheory

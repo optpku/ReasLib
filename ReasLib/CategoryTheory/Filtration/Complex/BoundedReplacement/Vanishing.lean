@@ -27,7 +27,7 @@ universe v u
 
 namespace CategoryTheory.FilteredComplex
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 

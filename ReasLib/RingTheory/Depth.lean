@@ -25,7 +25,7 @@ In the local case, the depth of `M` is the depth with respect to the maximal ide
 ## Main definitions
 
 * `Ideal.regularSequenceLengths` — the set of lengths of regular sequences in an ideal.
-* `Ideal.depth` — depth of a module with respect to an ideal.
+* `Ideal.regularSequenceDepth` — depth of a module with respect to an ideal.
 * `moduleDepth` — depth of a module over a local ring (with respect to the maximal ideal).
 -/
 
@@ -46,7 +46,7 @@ def regularSequenceLengths (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R
 /-- The `I`-depth of `M` is `∞` when `IM = M`, and otherwise it
 is the supremum of the lengths of `M`-regular sequences contained in `I`. -/
 @[stacks 00LI]
-noncomputable def depth (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M] : ℕ∞ :=
+noncomputable def regularSequenceDepth (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M] : ℕ∞ :=
   if I • (⊤ : Submodule R M) = ⊤ then ⊤
   else sSup (regularSequenceLengths I M)
 
@@ -62,6 +62,6 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
 @[stacks 00LI "local module depth"]
 noncomputable abbrev moduleDepth (R : Type u) [CommRing R] [IsLocalRing R]
     (M : Type v) [AddCommGroup M] [Module R M] : ℕ∞ :=
-  Ideal.depth (maximalIdeal R) M
+  Ideal.regularSequenceDepth (maximalIdeal R) M
 
 end

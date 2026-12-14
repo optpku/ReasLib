@@ -5,7 +5,6 @@ Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui
 -/
 import ReasLib.StatisticalLearning.GaussianLSI.TensorizedGLSI
 import ReasLib.StatisticalLearning.LipschitzProperty
-import ReasLib.StatisticalLearning.MeasureInfrastructure
 import ReasLib.Analysis.Convolution.ProductMollifier
 import ReasLib.StatisticalLearning.GaussianSobolevDense.LipschitzMollification
 import Mathlib.Probability.Moments.SubGaussian

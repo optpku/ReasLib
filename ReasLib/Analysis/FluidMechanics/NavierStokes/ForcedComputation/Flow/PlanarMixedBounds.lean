@@ -13,7 +13,7 @@ open ShearFlows PlanarHamiltonian Set Filter
 open scoped Topology ContDiff
 
 def planeProjection : Space →L[ℝ] Plane :=
-  ContinuousLinearMap.pi (fun j : Fin 2 => ContinuousLinearMap.proj j.castSucc)
+  _root_.OAI.ForcedComputation.horizontalLinear
 
 @[simp] theorem planeProjection_apply (x : Space) : planeProjection x = horizontal x := by
   ext j

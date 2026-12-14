@@ -77,7 +77,7 @@ lemma slotPotential_bound : JetBound slotPotential := by
   obtain ⟨C,hC,hc⟩ := potential_bound
   let S : (Machine × ℕ) × ℕ → ℕ := fun p => p.1.1.base ^
     (Scales.s p.1.2 p.2 + 1 + Scales.K p.1.2 p.2)
-  have hS : Computable S := nat_pow.to_comp.comp
+  have hS : Computable S := Primrec.nat_pow.to_comp.comp
     (base.to_comp.comp (Computable.fst.comp Computable.fst))
     (Primrec.nat_add.to_comp.comp
       (Computable.succ.comp (exponent.to_comp.comp (Computable.snd.comp Computable.fst) Computable.snd))
@@ -88,7 +88,7 @@ lemma slotPotential_bound : JetBound slotPotential := by
     Primrec.nat_mul.to_comp.comp
       (hC.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
       (Primrec.nat_add.to_comp.comp (Computable.const 1)
-        (nat_pow.to_comp.comp (hS.comp Computable.fst) Computable.snd)), ?_⟩
+        (Primrec.nat_pow.to_comp.comp (hS.comp Computable.fst) Computable.snd)), ?_⟩
   intro p r x
   have e₁ : Scales.ε p.1.1.base p.1.2 p.2 ≤ 1 :=
     (le_abs_self _).trans (Bounds.inverse_power_bound _ _)

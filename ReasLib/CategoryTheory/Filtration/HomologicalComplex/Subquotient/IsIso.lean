@@ -28,6 +28,6 @@ namespace CategoryTheory.HomologicalComplex.Filtered.Subquotient
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {ι : Type w} {c : ComplexShape ι}
-variable {K L : HomologicalComplex (FilteredObject C) c}
+variable {K L : HomologicalComplex (DecreasingFilteredObject C) c}
 
 end CategoryTheory.HomologicalComplex.Filtered.Subquotient

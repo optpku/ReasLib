@@ -9,7 +9,8 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.OverMap
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.StableContraction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Stable
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Semistable
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fiber.Point
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.HigherDirectImage
 

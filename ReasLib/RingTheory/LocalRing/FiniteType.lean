@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.LocalRing.FiniteType.Semilocal
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import Mathlib.RingTheory.QuasiFinite.Basic
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.LocalRing.FiniteType.ClosedFiber
 
 /-!

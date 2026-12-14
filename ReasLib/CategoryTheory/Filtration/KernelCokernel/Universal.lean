@@ -24,12 +24,12 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C]
-variable {X Y Z : FilteredObject C}
+variable {X Y Z : DecreasingFilteredObject C}
 
 section Cokernel
 
@@ -51,4 +51,4 @@ end
 
 end Kernel
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

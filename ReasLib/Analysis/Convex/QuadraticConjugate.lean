@@ -375,26 +375,6 @@ theorem quadratic_affine_function_conjugate_attainsMaximum
 
 /-! Explicit Euclidean positive-definite quadratic conjugate results. -/
 
-/-- A real-valued range has supremum equal to its value at `x` exactly when `x`
-is a global maximizer on the universal set. -/
-theorem ereal_sSup_coe_range_eq_iff_isMaxOn_univ
-    {α : Type*} (φ : α → ℝ) (x : α) :
-    sSup (Set.range fun z : α ↦ ((φ z : ℝ) : EReal)) = (φ x : EReal) ↔
-      IsMaxOn φ Set.univ x := by
-  rw [isMaxOn_univ_iff]
-  constructor
-  · intro hs z
-    have hz : ((φ z : ℝ) : EReal) ≤ sSup (Set.range fun w : α ↦ ((φ w : ℝ) : EReal)) :=
-      le_sSup (Set.mem_range_self z)
-    rw [hs] at hz
-    exact EReal.coe_le_coe_iff.mp hz
-  · intro hx
-    apply le_antisymm
-    · refine sSup_le ?_
-      rintro _ ⟨z, rfl⟩
-      exact EReal.coe_le_coe_iff.mpr (hx z)
-    · exact le_sSup (Set.mem_range_self x)
-
 /-- For a positive-definite matrix, the normalized quadratic objective on Euclidean
 space is maximized at the inverse solve point. -/
 theorem strictly_convex_quadratic_conjugate_isMaxOn {n : ℕ}
@@ -442,7 +422,7 @@ theorem strictly_convex_quadratic_conjugate_eq {n : ℕ}
         (((inner ℝ y z : ℝ) : EReal) -
           (quadratic_affine_function A b.ofLp c z.ofLp : EReal))) = (φ xStar : EReal) := by
     simpa [φ, EReal.coe_sub] using
-      (ereal_sSup_coe_range_eq_iff_isMaxOn_univ (φ := φ) (x := xStar)).2 hmax
+      (erealSsupCoeRangeEq_iff_isMaxOn (φ := φ) (x := xStar)).2 hmax
   have hxStar : A *ᵥ xStar.ofLp = (y - b).ofLp := by
     let _ : Invertible A := hA.isUnit.invertible
     simpa [xStar, Matrix.toLpLin_apply] using

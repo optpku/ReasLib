@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Blowup.Point
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedPoints
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Blowup.RelativeProj
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Blowup.Admissible
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Pullback
 

@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.Hom
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.PresheafFiber
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.Request
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.Separation
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Separation
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.System
 

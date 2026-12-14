@@ -12,7 +12,9 @@ public import ReasLib.CategoryTheory.Fibered.Groupoids.Forgetful
 public import ReasLib.CategoryTheory.Fibered.Groupoids.GerbeMorphism
 public import ReasLib.CategoryTheory.Fibered.Groupoids.GerbeMorphism.BaseChange
 public import ReasLib.CategoryTheory.Fibered.Groupoids.LocalEquivalence
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Pullback
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Pullback.Pseudofunctor.Construction
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Pullback.Pseudofunctor.Action
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Pullback.Pseudofunctor.Comparison
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Diagonal
 public import ReasLib.CategoryTheory.Fibered.Groupoids.SliceBaseChange
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.FullSubbicategory

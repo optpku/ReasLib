@@ -7,17 +7,18 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingMain {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-local instance mainLocal1 : Primcodable ℚ := ratPrimcodable
-local instance mainLocal2 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance mainLocal3 : Primcodable ValidInput := Primcodable.subtype inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 @[fun_prop] theorem mixedWord_recursive : Primrec (fun p : ℕ × MultiIndex => mixedWord p.1 p.2) := by
   have hr (i : Option (Fin 3)) : Primrec (fun n : ℕ => List.replicate n i) :=
@@ -57,7 +58,7 @@ theorem uniformlyEffective_of_certificate {F : Input → VectorField}
       Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))
     have hp : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint =>
         ((p.1,mixedWord p.2.1 p.2.2.1,p.2.2.2.2.2),2^(p.2.2.2.2.1+6))) :=
-      (Primrec.fst.pair (hw.pair ha)).pair (natPow.comp (Primrec.const 2) (Primrec.nat_add.comp hn (Primrec.const 6)))
+      (Primrec.fst.pair (hw.pair ha)).pair (Primrec.nat_pow.comp (Primrec.const 2) (Primrec.nat_add.comp hn (Primrec.const 6)))
     exact (hQ.comp hp.to_comp).of_eq (fun _ => rfl)
   obtain ⟨P,hP⟩ := program_of_computable hM.to_comp
   obtain ⟨R,hR⟩ := program_of_computable hE

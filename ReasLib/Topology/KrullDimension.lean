@@ -11,7 +11,7 @@ public import ReasLib.Topology.KrullDimension.FiniteChain
 public import ReasLib.Topology.KrullDimension.Hausdorff
 public import ReasLib.Topology.KrullDimension.Local
 public import ReasLib.Topology.KrullDimension.Maps
-public import ReasLib.Topology.KrullDimension.MaximalChain
+public import Mathlib.Topology.KrullDimension
 public import ReasLib.Topology.KrullDimension.Stratum
 public import ReasLib.Topology.KrullDimension.TailInterval
 

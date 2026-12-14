@@ -6,6 +6,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.DecideEntries
+
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEndpointMatrixLookups
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentMatrixEntries
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseData
@@ -13,8 +15,6 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalFullDesc
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateData
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperEndpointSupply
 import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentPivots
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrixEntries
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentEntries
 import ReasLib.Data.Fin.Numerals
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
@@ -44,19 +44,17 @@ theorem padded_sub_supply_eq_literalDescent (i j : Fin 10 × Fin 2) :
     (previousPadding literalP i j + previousPadding literalP j i) / 2 -
       (currentPadding literalP i j + currentPadding literalP j i) / 2 -
       literalQ i j = literalDescent i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  admm_decide_entries
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
 /-- The rational descent matrix at the memory-eight ADMM upper endpoint
 `47/25` annihilates both stacked constant modes. -/
 theorem literalDescent_mul_constantModes : literalDescent * constantModes 10 = 0 := by
-  ext ⟨i, a⟩ b
-  rw [mul_constantModes]
-  fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [Fin.sum_univ_succ]
+  apply Matrix.ext
+  simp_rw [mul_constantModes]
+  admm_decide_entries
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
@@ -66,9 +64,8 @@ candidate under `Fin.castSucc` on both lag coordinates. -/
 theorem literalDescent_castSucc_apply (i j : Fin 9 × Fin 2) :
     literalDescent (i.1.castSucc, i.2) (j.1.castSucc, j.2) =
       RationalCertificates.CaseThree.Upper.Descent.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  admm_decide_entries
 
 /-- At the memory-eight ADMM upper endpoint `47/25`, if the reconstructed storage
 matrix equals the literal storage matrix, the reconstructed descent matrix
@@ -111,19 +108,17 @@ theorem padded_sub_supply_eq_literalDescent (i j : Fin 10 × Fin 2) :
     (previousPadding Pilot.literalP i j + previousPadding Pilot.literalP j i) / 2 -
       (currentPadding Pilot.literalP i j + currentPadding Pilot.literalP j i) / 2 -
       Pilot.literalQ i j = literalDescent i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  admm_decide_entries
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
 /-- The full rational descent matrix at the memory-eight ADMM endpoint `377/200`
 annihilates both stacked constant modes. -/
 theorem literalDescent_mul_constantModes : literalDescent * constantModes 10 = 0 := by
-  ext ⟨i, a⟩ b
-  rw [Reconstruction.mul_constantModes]
-  fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [Fin.sum_univ_succ]
+  apply Matrix.ext
+  simp_rw [mul_constantModes]
+  admm_decide_entries
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 16000000 in
@@ -132,9 +127,8 @@ ADMM endpoint `377/200` agrees entrywise with the descent candidate when both la
 coordinates are embedded by `Fin.castSucc` and the scalar coordinates are fixed. -/
 theorem cachedDescentPrincipal (i j : Fin 9 × Fin 2) :
     literalDescent (i.1.castSucc, i.2) (j.1.castSucc, j.2) = Upper.Descent.candidateK i j := by
-  rcases i with ⟨i, a⟩
-  rcases j with ⟨j, b⟩
-  fin_cases i <;> fin_cases a <;> fin_cases j <;> fin_cases b <;> norm_num
+  revert i j
+  admm_decide_entries
 
 /-- At the memory-eight ADMM upper endpoint `377/200`, if the reconstructed storage
 matrix equals the literal storage matrix, the reconstructed descent matrix

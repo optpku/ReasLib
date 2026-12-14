@@ -15,7 +15,6 @@ import ReasLib.Analysis.Convex.Conjugate.Envelope
 import ReasLib.Analysis.Convex.Conjugate.Homogeneity
 import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 import ReasLib.Analysis.Convex.ImproperFunction
-import ReasLib.LinearAlgebra.Matrix.Dual
 import Mathlib.Tactic.NormNum
 
 /-!

@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteType.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Relative.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Relative.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Operations
 public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport.Proper
 
 /-!

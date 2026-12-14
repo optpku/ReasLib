@@ -1,5 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/Material/Decoder.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.History
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Profiles
 
 namespace OAI
 
@@ -64,11 +65,8 @@ theorem periodicDecoder_smooth {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb : b < 
     fun_prop
 
 theorem periodic_iteratedDeriv {P : ℝ → ℝ} (hP : Function.Periodic P 1) (n : ℕ) :
-    Function.Periodic (iteratedDeriv n P) 1 := by
-  have heq : (fun x => P (x + 1)) = P := funext hP
-  have h := iteratedDeriv_comp_add_const n P 1
-  rw [heq] at h
-  exact fun x => (congr_fun h x).symm
+    Function.Periodic (iteratedDeriv n P) 1 :=
+  OAI.AlternatingNS.Profiles.iteratedDeriv_periodic P hP n
 
 theorem periodicDecoder_derivatives_bounded {a b : ℝ}
     (ha : 0 < a) (hab : a < b) (hb : b < 1) (n : ℕ) :

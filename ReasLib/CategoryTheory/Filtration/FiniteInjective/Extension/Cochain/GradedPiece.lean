@@ -26,7 +26,7 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Cochain
+namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Cochain
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B] [Abelian A] [Abelian B]
@@ -36,7 +36,7 @@ cochain complexes. -/
 @[stacks 05U1 "bounded-below cochain associated-graded comparison"]
 noncomputable def gradedIso {T : A ⥤+ B} (E : Extension T) (p : ℤ) :
     E.cochain ⋙
-        (FilteredObject.Finite.AssociatedGraded.functor B ⋙
+        (DecreasingFilteredObject.Finite.AssociatedGraded.functor B ⋙
           GradedObject.eval p).mapCochainComplexPlus ≅
       (FilteredInjective.GradedPiece.functor (A := A) p).mapCochainComplexPlus ⋙
         T.obj.mapCochainComplexPlus :=
@@ -44,4 +44,4 @@ noncomputable def gradedIso {T : A ⥤+ B} (E : Extension T) (p : ℤ) :
     (Functor.Cochain.Plus.compIso
       (Iso.refl (FilteredInjective.GradedPiece.functor (A := A) p ⋙ T.obj))).symm
 
-end CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Cochain
+end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Cochain

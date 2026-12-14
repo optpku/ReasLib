@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Topology.QuasiSeparated
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChosenFppf.QuasiCompactPullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChosenFppf.QuasiCompact
 
 /-!
 # Quasi-separated algebraic spaces on a chosen big fppf site

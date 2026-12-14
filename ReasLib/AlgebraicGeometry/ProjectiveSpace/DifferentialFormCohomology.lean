@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.FiniteFree.RankOne
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.EulerSequence
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.TwistCohomology
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
 

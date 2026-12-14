@@ -17,7 +17,7 @@ public import ReasLib.CategoryTheory.Fibered.CategoryOver.Local
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.GerbeMorphism
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.GerbeMorphism.BaseChange
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomSheaf
-public import ReasLib.CategoryTheory.Fibered.CategoryOver.Slice
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Slice.Equivalence
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.TwoFibreProduct.Pseudofunctor
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.TwoFibreProduct.LocalEquivalence
 

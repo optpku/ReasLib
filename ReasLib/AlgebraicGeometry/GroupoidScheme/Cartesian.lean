@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Category
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.PreRelation
 import ReasLib.AlgebraicGeometry.GroupoidScheme.Inversion
 

@@ -8,7 +8,10 @@ module
 
 public import Mathlib.Data.List.TFAE
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.RHom
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.HomComplex.Derived.Over
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Linear
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.PseudoCoherent

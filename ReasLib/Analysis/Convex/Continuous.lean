@@ -23,6 +23,7 @@ import ReasLib.Analysis.Convex.Topology
 public import ReasLib.Topology.Semicontinuity.EReal
 import Mathlib.Topology.Order.OrderClosed
 import ReasLib.Topology.Instances.EReal.Function
+public import ReasLib.Analysis.Convex.ContinuousOnClosure
 
 /-!
 # Continuity of convex functions
@@ -619,78 +620,6 @@ theorem eq_of_eqOn_openUpperHalfSpace
         value_eq_top_of_neg_snd_of_effectiveDomain_subset_closedUpperHalfSpace hdomg hneg]
 
 end ERealFunction
-
-/-- Extend convexity to the closure under continuity. -/
-lemma ConvexOn.closure_of_continuousOn {E : Type*} [AddCommGroup E] [Module ℝ E]
-    [TopologicalSpace E] [ContinuousAdd E] [ContinuousConstSMul ℝ E]
-    {C : Set E} {f : E → ℝ} (hconv : ConvexOn ℝ C f)
-    (hcont : ContinuousOn f (closure C)) :
-    ConvexOn ℝ (closure C) f := by
-  classical
-  have hC : Convex ℝ (closure C) := by
-    intro x hx y hy a b ha hb hab
-    exact map_mem_closure₂ (f := fun x y : E => a • x + b • y)
-      ((continuous_fst.const_smul a).add (continuous_snd.const_smul b))
-      hx hy (fun _ hx' _ hy' => hconv.1 hx' hy' ha hb hab)
-  refine ⟨hC, ?_⟩
-  intro x hx y hy a b ha hb hab
-  let s : Set (E × E) := C ×ˢ C
-  let F : (E × E) → Real :=
-    fun p => f (a • p.1 + b • p.2)
-  let G : (E × E) → Real :=
-    fun p => a • f p.1 + b • f p.2
-  have hineq : ∀ p ∈ s, F p ≤ G p := by
-    intro p hp
-    rcases hp with ⟨hxC, hyC⟩
-    exact hconv.2 hxC hyC ha hb hab
-  have hfst : Set.MapsTo Prod.fst (closure s) (closure C) := by
-    intro p hp
-    have hp' : p ∈ closure C ×ˢ closure C := by
-      simpa [s, closure_prod_eq] using hp
-    exact hp'.1
-  have hsnd : Set.MapsTo Prod.snd (closure s) (closure C) := by
-    intro p hp
-    have hp' : p ∈ closure C ×ˢ closure C := by
-      simpa [s, closure_prod_eq] using hp
-    exact hp'.2
-  have hcomb_map :
-      Set.MapsTo (fun p : E × E => a • p.1 + b • p.2)
-        (closure s) (closure C) := by
-    intro p hp
-    have hp' : p ∈ closure C ×ˢ closure C := by
-      simpa [s, closure_prod_eq] using hp
-    exact hC hp'.1 hp'.2 ha hb hab
-  have hcont_combo :
-      ContinuousOn (fun p : E × E => a • p.1 + b • p.2)
-        (closure s) :=
-    ((continuous_fst.const_smul a).add (continuous_snd.const_smul b)).continuousOn
-  have hcont_F : ContinuousOn F (closure s) :=
-    hcont.comp hcont_combo hcomb_map
-  have hcont_fst : ContinuousOn (fun p : E × E => f p.1) (closure s) :=
-    hcont.comp continuous_fst.continuousOn hfst
-  have hcont_snd : ContinuousOn (fun p : E × E => f p.2) (closure s) :=
-    hcont.comp continuous_snd.continuousOn hsnd
-  have hcont_G : ContinuousOn G (closure s) := by
-    have hcont_a :
-        ContinuousOn (fun _ : E × E => a) (closure s) :=
-      continuousOn_const
-    have hcont_b :
-        ContinuousOn (fun _ : E × E => b) (closure s) :=
-      continuousOn_const
-    have hcont_a_smul :
-        ContinuousOn (fun p : E × E => a • f p.1) (closure s) :=
-      hcont_a.smul hcont_fst
-    have hcont_b_smul :
-        ContinuousOn (fun p : E × E => b • f p.2) (closure s) :=
-      hcont_b.smul hcont_snd
-    simpa only [G, Pi.add_def] using hcont_a_smul.add hcont_b_smul
-  have hxy : (x, y) ∈ closure s := by
-    have hxy' : (x, y) ∈ closure C ×ˢ closure C := by
-      exact ⟨hx, hy⟩
-    simpa [s, closure_prod_eq] using hxy'
-  have hle : F (x, y) ≤ G (x, y) :=
-    le_on_closure (s := s) hineq hcont_F hcont_G hxy
-  simpa [F, G] using hle
 
 section
 

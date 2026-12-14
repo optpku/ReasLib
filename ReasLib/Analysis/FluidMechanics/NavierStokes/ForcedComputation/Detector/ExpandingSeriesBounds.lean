@@ -13,13 +13,8 @@ open ShearFlows Recorder VelocityDetector Set Filter
 open scoped ContDiff BigOperators Topology
 
 theorem half_geometric_sum_le_two (N : ℕ) :
-    (∑ n ∈ Finset.range N, (1 / 2 : ℝ) ^ n) ≤ 2 := by
-  have he : (∑ n ∈ Finset.range N, (1 / 2 : ℝ) ^ n) = 2 * (1 - (1 / 2 : ℝ) ^ N) := by
-    induction N with
-    | zero => simp
-    | succ N ih => rw [Finset.sum_range_succ, ih, pow_succ]; ring
-  rw [he]
-  linarith [pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) N]
+    (∑ n ∈ Finset.range N, (1 / 2 : ℝ) ^ n) ≤ 2 :=
+  _root_.sum_geometric_two_le N
 
 theorem expandingDrift_jet_bound
     (M : Alternating.Machine) (hM : M.WellFormed)

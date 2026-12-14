@@ -29,10 +29,10 @@ universe v u
 
 namespace CategoryTheory.ShortComplex
 
-open FilteredObject FilteredObject.Hom
+open DecreasingFilteredObject DecreasingFilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {S : ShortComplex (FilteredObject C)}
+variable {S : ShortComplex (DecreasingFilteredObject C)}
 
 namespace Filtered
 

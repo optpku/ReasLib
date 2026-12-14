@@ -1089,11 +1089,8 @@ lemma MeasureTheory.Lebesgue.exists_not_isCaratheodory_of_exists_Icc_not_nullMea
         E ⊆ Set.Icc (0 : ℝ) 1 ∧
           ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)) :
     ∃ E : Set ℝ,
-      ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E := by
-  rcases hExists with ⟨E, _, hE_nonNull⟩
-  exact
-    ⟨E,
-      (MeasureTheory.Lebesgue.not_isCaratheodory_iff_not_nullMeasurableSet (E := E)).2 hE_nonNull⟩
+      ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E :=
+  (exists_not_nullMeasurableSet_Icc_iff_exists_not_isCaratheodory).mp hExists
 
 /-- Any bounded witness in `Set.Icc (0 : ℝ) 1` that is not
 almost-everywhere equal to a measurable set yields a non-null-measurable subset of `ℝ`

@@ -24,8 +24,8 @@ lemma primrec_rhoCoeffStep : Primrec rhoCoeffStep := by
     have h₁ : Primrec (fun p : List ℤ × ℕ => (p.2 + 1 : ℤ)) := by
       exact (primrec_int_ofNat.comp (Primrec.succ.comp Primrec.snd)).of_eq
         (fun _ => by simp)
-    exact (primrec_int_add.comp (Primrec.list_getD 0)
-      (primrec_int_neg.comp (primrec_int_mul.comp h₁
+    exact (Primrec.int_add.comp (Primrec.list_getD 0)
+      (Primrec.int_neg.comp (Primrec.int_mul.comp h₁
         ((Primrec.list_getD 0).comp Primrec.fst (Primrec.succ.comp Primrec.snd))))).of_eq
           (fun _ => (sub_eq_add_neg _ _).symm)
   exact Primrec.list_cons.comp (Primrec.const 0) (Primrec.list_cons.comp
@@ -112,9 +112,9 @@ lemma primrec_rhoBound : Primrec₂ rhoBound := by
   have hh : Primrec₂ (fun p : ℕ × ℕ => fun j =>
       ((rhoCoeffs p.1).getD j 0).natAbs * (j + p.2).factorial) :=
     Primrec.nat_mul.comp
-      (primrec_int_natAbs.comp ((Primrec.list_getD 0).comp
+      (Primrec.int_natAbs.comp ((Primrec.list_getD 0).comp
         (primrec_rhoCoeffs.comp (Primrec.fst.comp Primrec.fst)) Primrec.snd))
-      (primrec_nat_factorial.comp (Primrec.nat_add.comp Primrec.snd
+      (Primrec.nat_factorial.comp (Primrec.nat_add.comp Primrec.snd
         (Primrec.snd.comp Primrec.fst)))
   exact (primrec_sum_range_nat hh).comp Primrec.id
     (Primrec.list_length.comp (primrec_rhoCoeffs.comp Primrec.fst))
@@ -180,7 +180,7 @@ lemma computable_rhoApprox : Computable (fun s : ℕ × ℚ × ℕ => rhoApprox 
     (Computable.const 0)) (Computable.const 0)
     (computable_rat_mul.comp hv (computable_expApprox.comp (computable_rat_neg.comp hq)
       (Primrec.nat_add.to_comp.comp (Computable.snd.comp Computable.snd)
-        (primrec_int_natAbs.to_comp.comp (computable_rat_num.comp hv)))))
+        (Primrec.int_natAbs.to_comp.comp (computable_rat_num.comp hv)))))
 
 lemma rhoApprox_spec (n : ℕ) (q : ℚ) (p : ℕ) :
     |(rhoApprox n q p : ℝ) - rhoJet n (q : ℝ)| ≤ error p := by

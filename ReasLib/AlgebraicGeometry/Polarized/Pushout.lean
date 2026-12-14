@@ -8,7 +8,14 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.Equivalence
-public import ReasLib.AlgebraicGeometry.Polarized.BaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.FiberedCategory.Fiber
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Relative.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Operations
+public import ReasLib.AlgebraicGeometry.Polarized
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Pushout.Thickening
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver

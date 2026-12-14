@@ -28,7 +28,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 variable [HasDerivedCategory (GradedObject ℤ C)]
@@ -38,9 +38,9 @@ namespace Plus.AssociatedGraded
 /-- The bounded-below homotopy-to-derived associated-graded functor. -/
 @[stacks 05S6 "bounded-below finite filtered associated-graded functor"]
 noncomputable def homotopy :
-    HomotopyCategory.Plus (FilteredObject.Finite.category C) ⥤
+    HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category C) ⥤
       DerivedCategory.Plus (GradedObject ℤ C) :=
-  (FilteredObject.Finite.AssociatedGraded.functor C).mapHomotopyCategoryPlus ⋙
+  (DecreasingFilteredObject.Finite.AssociatedGraded.functor C).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh
 
 end Plus.AssociatedGraded
@@ -53,4 +53,4 @@ namespace Bounded.AssociatedGraded
 
 end Bounded.AssociatedGraded
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

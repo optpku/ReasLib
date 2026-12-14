@@ -9,7 +9,6 @@ module
 public import ReasLib.Analysis.Convex.Subdifferential.DirectionalClosure
 public import ReasLib.Analysis.Convex.LinearImage
 public import ReasLib.Topology.Semicontinuity.Envelope
-import ReasLib.Data.EReal.RealBounds
 import Mathlib.Tactic
 
 /-!

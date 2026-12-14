@@ -9,12 +9,12 @@ module
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalComputation
 
 /-!
-# Rational interpolation moments at the third upper endpoint
+# Shared rational interpolation moments for the third certificate
 
-This module tabulates the interpolation moments for blocks F and J at the
-upper endpoint of the interval `[187/100, 47/25]`. Each table has a row for
-the undelayed term and eight rows for the delays, with eighteen columns
-indexed by paired coordinates. Simplification lemmas give each entry exactly.
+Both endpoints of `[187/100, 47/25]` use the same interpolation moments for
+blocks F and J. Each table has nine rows, with the origin first, and eighteen
+columns indexed by paired coordinates. The upper-endpoint namespace provides
+the exact lookup rules for the shared tables.
 -/
 
 @[expose] public section
@@ -54,8 +54,8 @@ def literalMomentJData : List (List ℚ) := [
 paired scalar coordinates interleaved by the rank `2 * i.1 + i.2`. A missing row
 is treated as empty, and a missing entry is zero. -/
 def literalMoment (b : Block) (d : Option (Fin 8)) (i : Fin 9 × Fin 2) : ℚ :=
-  let data := match b with | .F => literalMomentFData | .J => literalMomentJData
-  (data.getD (Computation.optionIndex d).val []).getD (coordinateRank i) 0
+  Computation.blockEntryOfRows literalMomentFData literalMomentJData b
+    (Computation.optionIndex d).val (coordinateRank i)
 /-- The block F interpolation moment at zero-based row 0 and column 0 is `105005401 / 10000000000`. -/
 @[simp] theorem lookup_moment_F_0_0 : literalMoment .F none (0, 0) = (105005401 / 10000000000) := rfl
 /-- The block F interpolation moment at zero-based row 0 and column 1 is `105005401 / 10000000000`. -/

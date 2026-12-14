@@ -166,8 +166,8 @@ lemma Scaled.comp {s : A → ℕ → ℝ} (hs : ∀ a n, 0 ≤ s a n) {f : A →
     ((nat_sum_range hA.to₂).comp Computable.fst (Computable.succ.comp Computable.snd))
   refine ⟨fun a n => (sg a 0).comp (sf a n), fun z => z.2.factorial * C z * D z ^ z.2,
     Primrec.nat_mul.to_comp.comp
-      (Primrec.nat_mul.to_comp.comp (factorial.to_comp.comp Computable.snd) hC)
-      (nat_pow.to_comp.comp hD Computable.snd), fun a r n x => ?_⟩
+      (Primrec.nat_mul.to_comp.comp (Primrec.nat_factorial.to_comp.comp Computable.snd) hC)
+      (Primrec.nat_pow.to_comp.comp hD Computable.snd), fun a r n x => ?_⟩
   have hDone : (1 : ℝ) ≤ D (a,r) := by dsimp [D]; exact_mod_cast Nat.le_add_right 1 _
   have h := norm_iteratedFDeriv_comp_le (sg a 0) (sf a n)
     (WithTop.coe_le_coe.mpr le_top : (r : ℕ∞ω) ≤ ∞) x
@@ -194,7 +194,7 @@ lemma Scaled.comp_linear {s : A → ℕ → ℝ} (hs : ∀ a n, 0 ≤ s a n) {f 
     (hL : ∀ a n, ‖L a n‖ ≤ B a) : Scaled s (fun a n => f a n ∘ L a n) := by
   obtain ⟨sf,C,hC,hfC⟩ := hf
   refine ⟨fun a n => (sf a n).comp (L a n).contDiff, fun z => C z * B z.1 ^ z.2,
-    Primrec.nat_mul.to_comp.comp hC (nat_pow.to_comp.comp (hB.comp Computable.fst) Computable.snd),
+    Primrec.nat_mul.to_comp.comp hC (Primrec.nat_pow.to_comp.comp (hB.comp Computable.fst) Computable.snd),
     fun a r n x => ?_⟩
   apply (Bounds.norm_comp_linear (f a n) (sf a n) (L a n) r x).trans
   push_cast

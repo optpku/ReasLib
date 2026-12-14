@@ -21,8 +21,8 @@ Alternating traces decompose into the finitely supported sum of associated-grade
 @[expose] public section
 
 open CategoryTheory
-open FilteredObject
-open scoped FilteredObject.Finite Ring
+open DecreasingFilteredObject
+open scoped DecreasingFilteredObject.Finite Ring
 
 noncomputable section
 
@@ -30,7 +30,7 @@ universe u
 
 namespace CochainComplex.IsBoundedFilteredFiniteProjective
 
-open FilteredObject.Finite
+open DecreasingFilteredObject.Finite
 
 variable {Λ : Type u} [Ring Λ]
 variable {P : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ}

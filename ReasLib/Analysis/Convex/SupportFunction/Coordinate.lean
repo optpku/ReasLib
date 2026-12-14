@@ -526,9 +526,8 @@ lemma coordinate_translate {n : ℕ} (C : Set (Fin n → ℝ)) (a : Fin n → �
 /-- The coordinate unit polar is the sublevel set at one of the extended-real support function. -/
 lemma coordinate_polar_eq_sublevel {n : ℕ} (C : Set (Fin n → ℝ)) :
     {xStar | ∀ x ∈ C, (dotProduct x xStar : ℝ) ≤ 1} =
-      {xStar | coordinate C xStar ≤ (1 : EReal)} := by
-  ext p
-  exact (coordinate_le_coe_iff C p 1).symm
+      {xStar | coordinate C xStar ≤ (1 : EReal)} :=
+  (coordinate_sublevel_one_eq_polarSet).symm
 
 /-- Taking the image under a fixed dot product commutes with scalar dilation of the set. -/
 private lemma image_dotProduct_smul_set {n : ℕ} (C : Set (Fin n → ℝ)) (lam : ℝ)

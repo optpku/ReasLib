@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.ChosenFppf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChosenFppf.Smooth
+public import ReasLib.CategoryTheory.Sites.SheafGroupoid.Quotient
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.ChangeOfSite
 public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 

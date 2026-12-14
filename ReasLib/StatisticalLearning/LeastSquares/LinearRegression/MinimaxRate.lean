@@ -5,7 +5,6 @@ Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui
 -/
 import ReasLib.StatisticalLearning.LeastSquares.MasterErrorBound
 import ReasLib.StatisticalLearning.LeastSquares.LinearRegression.GaussianComplexity
-import ReasLib.StatisticalLearning.LeastSquares.DudleyApplication
 
 /-!
 # Gaussian least-squares prediction error for linear regression

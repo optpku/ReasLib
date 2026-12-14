@@ -407,21 +407,11 @@ namespace TimePartition
 
 /-- Every partition point that contributes to the truncated sum up to
 `T` lies strictly before `T`. -/
-lemma partitionPoint_lt_time_of_lt_truncationBoundIndex
-    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
-    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
-    P n k < T :=
-  (lt_partitionBoundIndex_iff P n k T).mp hk
+alias partitionPoint_lt_time_of_lt_truncationBoundIndex := _root_.TimePartition.point_lt_time_of_lt_boundIndex
 
 /-- Every partition point that contributes to the truncated sum up to
 `T` belongs to `Set.Icc 0 T`. -/
-lemma partitionPoint_mem_Icc_of_lt_truncationBoundIndex
-    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
-    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
-    P n k ∈ Set.Icc 0 T := by
-  constructor
-  · exact bot_le
-  · exact le_of_lt (partitionPoint_lt_time_of_lt_truncationBoundIndex P n k T hk)
+alias partitionPoint_mem_Icc_of_lt_truncationBoundIndex := _root_.TimePartition.point_mem_Icc_of_lt_boundIndex
 
 /-- Every clipped interval from `P n k` to
 `partitionNextPointUpTo P n k T` still lies in `Set.Icc 0 T`. -/
@@ -439,31 +429,8 @@ theorem partitionNextPointUpTo_mem_Icc_of_lt_partitionBoundIndex
 lemma edist_partitionPoint_partitionNextPointUpTo_le_truncationMesh
     (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
     (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
-    edist (P n k) (partitionNextPointUpTo P n k T) ≤ partitionMesh P n := by
-  have hleft : P n k ≤ partitionNextPointUpTo P n k T := by
-    rw [partitionNextPointUpTo]
-    refine le_min ?_ ?_
-    · exact le_of_lt ((instStrictMono_of_isAdmissiblePartitionSequence (P := P) n)
-        (Nat.lt_succ_self k))
-    · exact (partitionPoint_mem_Icc_of_lt_truncationBoundIndex P n k T hk).2
-  have hright : partitionNextPointUpTo P n k T ≤ P n (k + 1) := by
-    rw [partitionNextPointUpTo]
-    exact min_le_left _ _
-  have hdist :
-      edist (P n k) (partitionNextPointUpTo P n k T) ≤ edist (P n k) (P n (k + 1)) := by
-    have hsucc : P n k < P n (k + 1) := by
-      exact (instStrictMono_of_isAdmissiblePartitionSequence (P := P) n) (Nat.lt_succ_self k)
-    rw [edist_nndist, edist_nndist, NNReal.nndist_eq, NNReal.nndist_eq,
-      tsub_eq_zero_of_le hleft, tsub_eq_zero_of_le (le_of_lt hsucc), max_eq_right, max_eq_right]
-    · exact_mod_cast tsub_le_tsub_right hright _
-    · simp
-    · simp
-  calc
-    edist (P n k) (partitionNextPointUpTo P n k T)
-        ≤ edist (P n k) (P n (k + 1)) := hdist
-    _ ≤ partitionMesh P n := by
-      rw [partitionMesh]
-      exact le_iSup (fun j ↦ edist (P n j) (P n (j + 1))) k
+    edist (P n k) (partitionNextPointUpTo P n k T) ≤ partitionMesh P n :=
+  _root_.TimePartition.edist_nextPointUpTo_le_mesh P n k T hk
 
 /-- Summing the clipped increments of a continuous path along one
 partition row telescopes to the endpoint increment on `[0,T]`. -/

@@ -10,7 +10,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.BaseField
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections.IntegralClosure
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.FunctionField
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalUnits
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalUnits.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalUnits.BaseField
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.BaseChange

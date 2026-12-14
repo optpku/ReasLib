@@ -31,7 +31,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.Plus
+namespace CategoryTheory.DecreasingFilteredObject.Finite.Plus
 
 section Basic
 
@@ -42,8 +42,8 @@ variable (C : Type u) [Category.{v} C] [Preadditive C] [HasZeroObject C]
 maps are quasi-isomorphisms. -/
 @[stacks 05RZ "bounded-below finite filtered cochain quasi-isomorphism"]
 abbrev QuasiIso :
-    MorphismProperty (CochainComplex.Plus (FilteredObject.Finite.category C)) :=
-  fun _ _ f => FilteredObject.Finite.CochainComplex.quasiIso C f.hom
+    MorphismProperty (CochainComplex.Plus (DecreasingFilteredObject.Finite.category C)) :=
+  fun _ _ f => DecreasingFilteredObject.Finite.CochainComplex.quasiIso C f.hom
 
 namespace QuasiIso
 
@@ -58,8 +58,8 @@ end QuasiIso
 section Abelian
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {K L : CochainComplex.Plus (FilteredObject.Finite.category C)}
+variable {K L : CochainComplex.Plus (DecreasingFilteredObject.Finite.category C)}
 
 end Abelian
 
-end CategoryTheory.FilteredObject.Finite.Plus
+end CategoryTheory.DecreasingFilteredObject.Finite.Plus

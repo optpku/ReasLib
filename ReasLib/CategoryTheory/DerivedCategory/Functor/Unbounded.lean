@@ -6,8 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.LeftDerived
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.RightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.Acyclic.Left
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.LeftDerived.Bounds
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.Acyclic.Right
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Unbounded.RightDerived.Bounds
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy
 
 /-!
 # Unbounded Derived Functors

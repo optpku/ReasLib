@@ -1056,7 +1056,7 @@ theorem polarRadiusProducts :
 cycle endpoint is exactly `N⁻¹`. -/
 theorem scale_cubic (p : Parameters) (N : ℕ) (hstart : p.startIndex ≤ N ^ 3) :
     p.scale (N ^ 3 - p.startIndex) = (N : ℝ)⁻¹ := by
-  rw [Parameters.scale_def, Nat.add_sub_of_le hstart, ScaleTails.cubic_rpow_neg_third]
+  rw [Parameters.scale_def, Nat.add_sub_of_le hstart, Real.cubic_rpow_neg_third]
 
 /-- the quintic error summed over one complete turn
 is at most `4 N⁻³`, uniformly in the original starting index. -/

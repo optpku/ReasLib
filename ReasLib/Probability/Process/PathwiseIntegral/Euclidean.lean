@@ -93,7 +93,7 @@ theorem dyadicMultidimensionalItoApproximationUpTo_eq_sum_coordinateIntegrals
           T
           n := by
   rw [dyadicMultidimensionalItoApproximationUpTo, Finset.sum_comm]
-  simp only [partitionPathwiseItoApproximationUpTo, vectorPathComponent_apply]
+  simp only [partitionPathwiseItoApproximationUpTo, leftPartitionSum, vectorPathComponent_apply]
 
 -- Proof sketch: the previous identity rewrites the multidimensional dyadic approximations as a
 -- finite sum of the coordinate dyadic approximations. The coordinate convergence hypotheses then

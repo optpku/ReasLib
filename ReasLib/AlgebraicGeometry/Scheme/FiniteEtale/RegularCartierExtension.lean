@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.RegularExtension
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.CodimensionOneRamification
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Complement
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 

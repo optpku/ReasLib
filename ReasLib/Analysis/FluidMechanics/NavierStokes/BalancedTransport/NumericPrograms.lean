@@ -177,7 +177,7 @@ lemma computable_bound : Computable (fun z : NumericOp × ℕ × List (ℕ × �
   have hpow : Computable₂ (fun a b : ℕ => a ^ b) := by
     exact (((Primrec.nat_iff.mpr Nat.Primrec.pow).comp Primrec.encode).of_eq
       (fun p => by rcases p with ⟨a,b⟩; change (Nat.unpair (Nat.pair a b)).1 ^ (Nat.unpair (Nat.pair a b)).2 = a ^ b; rw [Nat.unpair_pair])).to_comp
-  have hn := primrec_int_natAbs.to_comp.comp (computable_rat_num.comp hq)
+  have hn := Primrec.int_natAbs.to_comp.comp (computable_rat_num.comp hq)
   have hc (j : Fin 9) : Computable (fun z : NumericOp × ℕ × List (ℕ × ℕ) =>
       boundCase j z.1 z.2.1 z.2.2) := by
     fin_cases j <;> dsimp only [boundCase, rat, left, right]
@@ -195,7 +195,7 @@ lemma computable_bound : Computable (fun z : NumericOp × ℕ × List (ℕ × �
     · simpa only [left, right, rat] using (hpow.comp (Computable.const 3) hA).pair
         (hadd.comp (Computable.const 1) (hmul.comp
           (hpow.comp (Computable.const 3) (hadd.comp hA hE)) hE))
-    · simpa only [left, right, rat] using (hadd.comp hn (primrec_int_natAbs.to_comp.comp
+    · simpa only [left, right, rat] using (hadd.comp hn (Primrec.int_natAbs.to_comp.comp
         (computable_rat_num.comp (computable_rat_inv.comp hq)))).pair (Computable.const 1)
   have H := computable_fin_cases (i := fun z => z.1.tag)
     (Computable.fst.comp Computable.fst) hc

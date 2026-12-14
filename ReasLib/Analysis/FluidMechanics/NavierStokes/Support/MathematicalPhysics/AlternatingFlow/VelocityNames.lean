@@ -85,7 +85,7 @@ lemma velocity_named : Named (fun z : ((Machine × List ℕ) × Fin 3) × Ration
   let P := ((Machine × List ℕ) × Fin 3) × RationalPoint
   have hq : Computable (fun z : P => z.2.1) := Computable.fst.comp Computable.snd
   let N : P → ℕ := fun z => z.2.1.num.natAbs+1
-  have hN : Computable N := Computable.succ.comp (Arithmetic.int_abs.to_comp.comp (Arithmetic.rat_num.to_comp.comp hq))
+  have hN : Computable N := Computable.succ.comp (Primrec.int_natAbs.to_comp.comp (Arithmetic.rat_num.to_comp.comp hq))
   have hterm : Named (fun z : P × ℕ => Profiles.pulse ((rationalPoint z.1.2).1 - z.2) *
       Construction.piece z.1.1.1.1 z.1.1.1.2 z.2 (rationalPoint z.1.2).2 z.1.1.2) := by
     have hh := pulse_rational_named.comp (Arithmetic.rat_sub.to_comp.comp

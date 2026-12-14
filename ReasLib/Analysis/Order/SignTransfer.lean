@@ -6,6 +6,7 @@ Authors: ReasBook Team
 
 module
 
+public import ReasLib.Topology.Order.Connected
 public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
@@ -15,23 +16,6 @@ public import Mathlib.Topology.Order.IntermediateValue
 public section
 
 open Set SignType
-
-/-- A continuous real-valued function that does not vanish on a preconnected set has
-the same sign at any two points of that set. -/
-lemma IsPreconnected.sign_eq_of_continuousOn {X : Type*} [TopologicalSpace X]
-    {s : Set X} (hs : IsPreconnected s) {f : X → ℝ} (hf : ContinuousOn f s)
-    (hn : ∀ x ∈ s, f x ≠ 0) {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
-    sign (f x) = sign (f y) := by
-  have noOpposite {a b : X} (ha : a ∈ s) (hb : b ∈ s) (hfa : f a < 0) (hfb : 0 < f b) :
-      False := by
-    obtain ⟨z, hz, hfz⟩ := hs.intermediate_value ha hb hf ⟨hfa.le, hfb.le⟩
-    exact hn z hz hfz
-  rcases lt_or_gt_of_ne (hn x hx) with hfx | hfx <;>
-    rcases lt_or_gt_of_ne (hn y hy) with hfy | hfy
-  · rw [sign_neg hfx, sign_neg hfy]
-  · exact (noOpposite hx hy hfx hfy).elim
-  · exact (noOpposite hy hx hfy hfx).elim
-  · rw [sign_pos hfx, sign_pos hfy]
 
 /-- The increasing affine map between two nondegenerate
 intervals sends interior points to interior points. -/

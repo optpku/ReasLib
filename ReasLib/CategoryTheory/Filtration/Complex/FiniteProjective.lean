@@ -23,7 +23,7 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open ComplexShape
-open scoped FilteredObject.Finite ZeroObject
+open scoped DecreasingFilteredObject.Finite ZeroObject
 
 universe u
 
@@ -40,11 +40,11 @@ class IsBoundedFilteredFiniteProjective
   bounded : ∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b
   /-- Each term is a filtered finite projective object. -/
   filteredFiniteProjective (n : ℤ) :
-    FilteredObject.IsFilteredFiniteProjective (P.X n).obj
+    DecreasingFilteredObject.IsFilteredFiniteProjective (P.X n).obj
 
 end CochainComplex
 
-namespace CategoryTheory.FilteredObject.Finite.GradedPiece
+namespace CategoryTheory.DecreasingFilteredObject.Finite.GradedPiece
 
 variable {Λ : Type u} [Ring Λ]
 
@@ -54,7 +54,7 @@ noncomputable abbrev cochain (p : ℤ) :
   AssociatedGraded.cochain (ModuleCat.{u} Λ) ⋙
     (GradedObject.eval p).mapHomologicalComplex (up ℤ)
 
-end CategoryTheory.FilteredObject.Finite.GradedPiece
+end CategoryTheory.DecreasingFilteredObject.Finite.GradedPiece
 
 namespace CochainComplex
 

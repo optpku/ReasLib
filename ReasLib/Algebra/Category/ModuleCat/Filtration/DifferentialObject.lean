@@ -37,7 +37,7 @@ variable {M : Type uM} [AddCommGroup M] [Module R M]
 /-- Package an antitone family of submodules as a filtered object of `ModuleCat R`. -/
 @[stacks 012B "filtered ModuleCat object from submodules"]
 noncomputable def object (F : ℤ → Submodule R M) (hF : Antitone F) :
-    CategoryTheory.FilteredObject (ModuleCat.{uM} R) where
+    CategoryTheory.DecreasingFilteredObject (ModuleCat.{uM} R) where
   obj := ModuleCat.of R M
   filtration :=
     { toFun := fun p ↦ (ModuleCat.subobjectModule (ModuleCat.of R M)).symm

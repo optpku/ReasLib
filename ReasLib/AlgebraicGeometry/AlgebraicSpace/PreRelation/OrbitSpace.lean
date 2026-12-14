@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.OrbitSeparation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.SetTheoretic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.SetTheoreticInvariant
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 

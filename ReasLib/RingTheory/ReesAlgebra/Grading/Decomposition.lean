@@ -148,8 +148,8 @@ instance gradedMonoid :
 algebra. -/
 @[stacks 052Q "Rees algebra coefficient monomial membership"]
 theorem coeffMonomial_mem (x : reesAlgebra I) (n : ℕ) :
-    monomial n (x.1.coeff n) ∈ reesAlgebra I := by
-  exact reesAlgebra.monomial_mem.mpr (x.2 n)
+    monomial n (x.1.coeff n) ∈ reesAlgebra I :=
+  _root_.reesAlgebra.monomial_coeff_mem x n
 
 /-- The Rees element represented by the degree-`n` coefficient monomial of
 `x`. -/

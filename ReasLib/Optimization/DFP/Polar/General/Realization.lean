@@ -180,7 +180,7 @@ positive definite when its actual local matrix is positive definite. -/
 theorem inverseHessian_posDef (p : Parameters) (k : ℕ)
     (hZ : (p.matrix k).PosDef) : (p.inverseHessian k).PosDef := by
   rw [inverseHessian_def]
-  exact DFP.Polar.PhysicalRealization.conjugate_posDef _ _
+  exact DFP.InverseUpdate.conjugate_posDef _ _
     (DFP.Polar.PhysicalRealization.rotation_orthogonal _) hZ.inv
 
 /-- The prescribed step length is positive

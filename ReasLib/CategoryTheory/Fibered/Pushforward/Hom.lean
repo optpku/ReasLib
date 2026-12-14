@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered.Construction
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered.Computations
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered.Choice
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered.Naturality.Source
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered.Naturality.Target
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Hom.Fibered.Equivalence
 
 /-!
 # The pushforward-pullback Hom equivalence

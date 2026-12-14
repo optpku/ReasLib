@@ -36,18 +36,18 @@ lemma exp_named : Named (fun q : ℚ => Real.exp (q : ℝ)) := by
   let N (z : ℚ × ℕ) : ℕ := 2 * z.1.num.natAbs + z.2 + 1
   have hN : Computable N := (Primrec.nat_add.comp
     (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2)
-      (Arithmetic.int_abs.comp (Arithmetic.rat_num.comp Primrec.fst))) Primrec.snd)
+      (Primrec.int_natAbs.comp (Arithmetic.rat_num.comp Primrec.fst))) Primrec.snd)
     (Primrec.const 1)).to_comp
   let a (z : ℚ × ℕ) : ℚ := ∑ i ∈ Finset.range (N z), z.1 ^ i / i.factorial
   let err (z : ℚ × ℕ) : ℚ := |z.1| ^ N z / (N z).factorial * 2
   have ht : Computable₂ (fun q : ℚ => fun i : ℕ => q ^ i / i.factorial) :=
     Arithmetic.rat_div.to_comp.comp Arithmetic.rat_pow.to_comp
-      (Arithmetic.rat_natCast.to_comp.comp (factorial.to_comp.comp Computable.snd))
+      (Arithmetic.rat_natCast.to_comp.comp (Primrec.nat_factorial.to_comp.comp Computable.snd))
   have ha : Computable a := (rat_sum_range ht).comp Computable.fst hN
   have he : Computable err := Arithmetic.rat_mul.to_comp.comp
     (Arithmetic.rat_div.to_comp.comp
       (Arithmetic.rat_pow.to_comp.comp (Arithmetic.rat_abs.to_comp.comp Computable.fst) hN)
-      (Arithmetic.rat_natCast.to_comp.comp (factorial.to_comp.comp hN))) (Computable.const 2)
+      (Arithmetic.rat_natCast.to_comp.comp (Primrec.nat_factorial.to_comp.comp hN))) (Computable.const 2)
   apply Named.of_certificate _ a err ha he
   · intro q n
     have hl : ‖(q : ℂ)‖ / (N (q,n)).succ ≤ 1 / 2 := by

@@ -40,8 +40,8 @@ theorem heatCutoff_nonneg (T : ℝ) (r : PositiveTime) : 0 ≤ heatCutoff T r :=
   le_min zero_le_one (div_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
 
 theorem heatCutoff_le (T : ℝ) (r : PositiveTime) :
-    heatCutoff T r ≤ Real.sqrt (T+1) * WeaklySingular.inverseSqrt (r : ℝ) := by
-  simpa only [heatCutoff, div_eq_mul_inv, WeaklySingular.inverseSqrt] using
+    heatCutoff T r ≤ Real.sqrt (T+1) * ReasLib.Volterra.inverseSqrt (r : ℝ) := by
+  simpa only [heatCutoff, div_eq_mul_inv, ReasLib.Volterra.inverseSqrt] using
     (min_le_right (1 : ℝ) (Real.sqrt (T+1) / Real.sqrt (r : ℝ)))
 
 theorem heatCutoff_eq_one {T : ℝ} (r : PositiveTime) (hr : (r : ℝ) ≤ T) :
@@ -103,7 +103,7 @@ theorem heatKernel_eq_raw {ν T r : ℝ} (hν : 0 < ν) (k : ℕ) (hr : r ≤ T)
 
 theorem heatKernel_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) :
     ∀ r, 0 ≤ r → ‖heatKernel hν k T r‖ ≤
-      Real.sqrt (T+1) * WeaklySingular.inverseSqrt r := by
+      Real.sqrt (T+1) * ReasLib.Volterra.inverseSqrt r := by
   intro r _
   by_cases hr : 0 < r
   · rw [heatKernel, zeroExtension, dite_eq_left hr]
@@ -115,21 +115,21 @@ theorem heatKernel_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) :
         rw [mul_one]
         exact heatCutoff_le T ⟨r,hr⟩
   · simp only [heatKernel, zeroExtension, dite_eq_right hr, ContinuousLinearMap.opNorm_zero]
-    exact mul_nonneg (Real.sqrt_nonneg _) (WeaklySingular.inverseSqrt_nonneg _)
+    exact mul_nonneg (Real.sqrt_nonneg _) (ReasLib.Volterra.inverseSqrt_nonneg _)
 
 theorem gradientKernel_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (j : Fin 2) :
     ∀ r, 0 ≤ r → ‖gradientKernel hν k j r‖ ≤
-      (2 / Real.sqrt ν) * WeaklySingular.inverseSqrt r := by
+      (2 / Real.sqrt ν) * ReasLib.Volterra.inverseSqrt r := by
   intro r _
   by_cases hr : 0 < r
   · rw [gradientKernel, zeroExtension, dite_eq_left hr]
     apply (PlaneHeat.norm_gradientOperator_le ℝ k (ν*r) (mul_pos hν hr) j).trans_eq
     rw [Real.sqrt_mul hν.le]
-    simp only [div_eq_mul_inv, mul_inv_rev, WeaklySingular.inverseSqrt]
+    simp only [div_eq_mul_inv, mul_inv_rev, ReasLib.Volterra.inverseSqrt]
     ring
   · simp only [gradientKernel, zeroExtension, dite_eq_right hr, ContinuousLinearMap.opNorm_zero]
     exact mul_nonneg (div_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg ν))
-      (WeaklySingular.inverseSqrt_nonneg r)
+      (ReasLib.Volterra.inverseSqrt_nonneg r)
 
 /-- Index zero is the heat term; the other two indices are Cartesian derivatives. -/
 def kernels {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) :
@@ -154,7 +154,7 @@ theorem kernels_continuous {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) (i : Fi
   · exact gradientKernel_continuous hν k j
 
 theorem kernels_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) (i : Fin 3) :
-    ∀ r, 0 ≤ r → ‖kernels hν k T i r‖ ≤ kernelConstants ν T i * WeaklySingular.inverseSqrt r := by
+    ∀ r, 0 ≤ r → ‖kernels hν k T i r‖ ≤ kernelConstants ν T i * ReasLib.Volterra.inverseSqrt r := by
   refine Fin.cases ?_ (fun j => ?_) i
   · exact heatKernel_bound hν k T
   · exact gradientKernel_bound hν k j

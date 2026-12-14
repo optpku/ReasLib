@@ -312,9 +312,7 @@ theorem stageSigmaAlong_continuousAt {E : Type*} [TopologicalSpace E]
 
 /-- unit multipliers give the positive
 limiting secant scalar one at every zero-scale state. -/
-theorem stageSigma_zero_unit (i : Fin 2) (x : ℝ × ℝ × ℝ) :
-    stageSigma i 0 x 1 1 = 1 := by
-  simp [stageSigma_scalar]
+alias stageSigma_zero_unit := _root_.DFP.Polar.Normalized.stageSigma_at_zero
 
 /-- the original normalized radius factor
 is continuous along regular state and scale germs at zero scale. -/

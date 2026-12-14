@@ -5,7 +5,7 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.BaseChange.Linear
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.BaseChange.Sections
 
 /-!
 # Base change for modules along an open inclusion
@@ -29,6 +29,30 @@ universe u
 namespace AlgebraicGeometry.RingedSpace.OpenSubspace.BaseChange
 
 variable {X Y : RingedSpace.{u}} (f : X ⟶ Y) (V : Opens Y.carrier)
+
+/-- The two explicitly defined additive section maps are inverse. -/
+theorem sectionInv_hom (M : X.Modules) (W : Opens (Y.restrict V.isOpenEmbedding).carrier)
+    (m : ((literalSource f V).obj M).val.obj (op W)) :
+    sectionInv f V M W (sectionHom f V M W m) = m := by
+  change (M.val.presheaf.map (eqToHom (sectionOpen_eq f V W).symm).op ≫
+    M.val.presheaf.map (eqToHom (sectionOpen_eq f V W)).op) m = m
+  rw [← Functor.map_comp]
+  have h : (eqToHom (sectionOpen_eq f V W).symm).op ≫
+      (eqToHom (sectionOpen_eq f V W)).op = 𝟙 _ := Subsingleton.elim _ _
+  rw [h]
+  exact ConcreteCategory.congr_hom (M.val.presheaf.map_id _) m
+
+/-- The reverse composite is also the identity on actual sections. -/
+theorem sectionHom_inv (M : X.Modules) (W : Opens (Y.restrict V.isOpenEmbedding).carrier)
+    (m : ((literalTarget f V).obj M).val.obj (op W)) :
+    sectionHom f V M W (sectionInv f V M W m) = m := by
+  change (M.val.presheaf.map (eqToHom (sectionOpen_eq f V W)).op ≫
+    M.val.presheaf.map (eqToHom (sectionOpen_eq f V W).symm).op) m = m
+  rw [← Functor.map_comp]
+  have h : (eqToHom (sectionOpen_eq f V W)).op ≫
+      (eqToHom (sectionOpen_eq f V W).symm).op = 𝟙 _ := Subsingleton.elim _ _
+  rw [h]
+  exact ConcreteCategory.congr_hom (M.val.presheaf.map_id _) m
 
 /-- Any two restriction paths with the same endpoints give the same section map. -/
 theorem section_path_eq (M : X.Modules) {A B C D : (Opens X.carrier)ᵒᵖ}

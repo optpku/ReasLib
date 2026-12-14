@@ -334,7 +334,7 @@ theorem scaleTail_error {β q : ℝ} (hβ : 0 < β) (hq : 1 + β < q)
   have hexponent : -q / (1 + β) < -1 := by
     apply (div_lt_iff₀ hden).mpr
     linarith
-  have herror := ScaleTails.rpowTail_error hexponent (j0 + j)
+  have herror := Real.rpowTail_error hexponent (j0 + j)
     (Nat.add_pos_left hstart j)
   have hprimitiveExponent : -q / (1 + β) + 1 = -(q - 1 - β) / (1 + β) := by
     field_simp [hden.ne']

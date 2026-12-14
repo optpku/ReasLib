@@ -6,10 +6,17 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Reindex
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Reindex.Basic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Reindex.Composition
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Reindex.Identity
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Reindex.Coherence
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Construction
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Cone
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Lift
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Lift.Fiber
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Lift.Naturality
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Lift.Construction
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Lift.Projections
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Lift.Hom
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudofunctor.Equivalence
 
 /-!

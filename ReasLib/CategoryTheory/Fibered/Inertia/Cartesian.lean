@@ -6,10 +6,14 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Detection
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Detection.Relative
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Detection.Absolute
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Forget
-public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map
-public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Naturality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Relative.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Relative.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Absolute
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Naturality.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Naturality.Computations
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.NatTrans
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Pseudofunctor
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable

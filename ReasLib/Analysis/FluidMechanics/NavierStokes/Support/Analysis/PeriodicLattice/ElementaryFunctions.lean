@@ -7,14 +7,14 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingElementaryFunctions {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace CertifiedReal
 open Encodable Filter Topology
-local instance elementaryFunctionsLocal1 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 section
 variable {A : Type*} [Primcodable A]
 
@@ -107,7 +107,8 @@ end
 end CertifiedReal
 namespace CertifiedReal
 open Encodable Filter Topology
-local instance elementaryFunctionsLocal2 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 section
 variable {A B : Type*} [Primcodable A] [Primcodable B]
 
@@ -207,7 +208,8 @@ end CertifiedReal
 
 namespace CertifiedReal
 open Encodable Filter Topology Finset
-local instance elementaryFunctionsLocal3 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 section
 variable {A : Type*} [Primcodable A]
 

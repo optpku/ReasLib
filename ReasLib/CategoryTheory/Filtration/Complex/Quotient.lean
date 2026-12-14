@@ -41,7 +41,7 @@ should use `quotientFunctor p` and its object/map computations instead of rebuil
 @[stacks 0BKI "filtered-complex quotient functor"]
 noncomputable abbrev quotientFunctor (p : ℤ) :
     FilteredComplex A ⥤ CochainComplex A ℤ :=
-  (FilteredObject.quotientFunctor (C := A) p).mapHomologicalComplex (ComplexShape.up ℤ)
+  (DecreasingFilteredObject.quotientFunctor (C := A) p).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- The quotient cochain complex `K / F^p K`, computed degreewise. -/
 @[stacks 0BKI "filtered-complex quotient"]

@@ -33,23 +33,11 @@ lemma ofNat_int (n : ℕ) : Denumerable.ofNat ℤ n =
 lemma primrec_int_ofNat : Primrec Int.ofNat :=
   Primrec.int_natCast
 
-lemma primrec_int_negSucc : Primrec Int.negSucc :=
-  Primrec.int_negSucc
-
 lemma primrec_int_cases {A B : Type} [Primcodable A] [Primcodable B]
     {f : A → ℤ} (hf : Primrec f) {p q : A → ℕ → B}
     (hp : Primrec₂ p) (hq : Primrec₂ q) :
     Primrec (fun a => Int.rec (motive := fun _ => B) (p a) (q a) (f a)) :=
   Primrec.int_casesOn hf hp hq
-
-lemma primrec_int_natAbs : Primrec Int.natAbs :=
-  Primrec.int_natAbs
-
-lemma primrec_int_toNat : Primrec Int.toNat :=
-  Primrec.int_toNat
-
-lemma primrec_int_neg : Primrec (fun z : ℤ => -z) :=
-  Primrec.int_neg
 
 end EffectiveArithmetic
 end RapidForcing

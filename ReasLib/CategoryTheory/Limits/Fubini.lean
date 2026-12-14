@@ -10,8 +10,12 @@ public import ReasLib.CategoryTheory.Limits.Fubini.DiagramOfCocones.Totalization
 public import ReasLib.CategoryTheory.Limits.Fubini.DiagramOfCocones.Equivalence
 public import ReasLib.CategoryTheory.Limits.Fubini.DiagramOfCones.Totalization
 public import ReasLib.CategoryTheory.Limits.Fubini.DiagramOfCones.Equivalence
-public import ReasLib.CategoryTheory.Limits.Fubini.Colimits
-public import ReasLib.CategoryTheory.Limits.Fubini.Limits
+public import ReasLib.CategoryTheory.Limits.Fubini.Colimits.Basic
+public import ReasLib.CategoryTheory.Limits.Fubini.Colimits.Comparison
+public import ReasLib.CategoryTheory.Limits.Fubini.Colimits.Computations
+public import ReasLib.CategoryTheory.Limits.Fubini.Limits.Basic
+public import ReasLib.CategoryTheory.Limits.Fubini.Limits.Comparison
+public import ReasLib.CategoryTheory.Limits.Fubini.Limits.Computations
 
 /-!
 # Fubini totalization for cone and cocone categories

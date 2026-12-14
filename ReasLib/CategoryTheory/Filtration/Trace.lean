@@ -26,17 +26,17 @@ base ring.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits FilteredObject ModuleCat Ring
-open FilteredObject.Finite
-open scoped FilteredObject.Finite Ring ZeroObject
+open CategoryTheory CategoryTheory.Limits DecreasingFilteredObject ModuleCat Ring
+open DecreasingFilteredObject.Finite
+open scoped DecreasingFilteredObject.Finite Ring ZeroObject
 
 noncomputable section
 
 universe u v
 
-namespace CategoryTheory.FilteredObject.Finite
+namespace CategoryTheory.DecreasingFilteredObject.Finite
 
 variable {Λ : Type u} [Ring Λ]
 variable (P : Filᶠ(ModuleCat.{v} Λ)) [IsFilteredFiniteProjective P.obj]
 
-end CategoryTheory.FilteredObject.Finite
+end CategoryTheory.DecreasingFilteredObject.Finite

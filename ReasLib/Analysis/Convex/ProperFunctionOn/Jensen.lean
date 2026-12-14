@@ -31,9 +31,7 @@ namespace ERealFunction
 /-- Properness with two-point Jensen convexity for a real vector space valued in the extended
 reals. The function avoids negative infinity and is finite somewhere. -/
 def ProperJensenConvex {V : Type*} [AddCommGroup V] [Module ℝ V] (f : V → EReal) : Prop :=
-  ((∀ x, f x ≠ ⊥) ∧ ∃ x, f x ≠ ⊤) ∧
-    ∀ ⦃x y : V⦄ ⦃a b : ℝ⦄, 0 ≤ a → 0 ≤ b → a + b = 1 →
-      f (a • x + b • y) ≤ (a : EReal) * f x + (b : EReal) * f y
+  _root_.ReasLib.IsJensenProperConvex f
 
 /-- A coordinate function satisfying properness and the two-point Jensen inequality is proper
 convex on the whole space. -/

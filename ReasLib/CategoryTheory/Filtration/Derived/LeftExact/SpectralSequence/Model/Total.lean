@@ -26,10 +26,10 @@ noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.Model
+namespace CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence.Model
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B]
   [Abelian A] [Abelian B]
 
-end CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.Model
+end CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence.Model

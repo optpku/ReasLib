@@ -143,13 +143,8 @@ theorem contDiff_value {n a : ℕ} (J : compatibleJets n a) : ContDiff ℝ a (va
   contDiff_entry J a 0 (by omega) Fin.elim0
 
 theorem compatible_ext {n : ℕ} {f g : compatible n}
-    (he : ∀ X, f.val.1 X = g.val.1 X) : f = g := by
-  apply Subtype.ext
-  apply Prod.ext
-  · ext X; exact he X
-  · apply Lp.ext
-    filter_upwards [f.property, g.property] with X hf hg
-    rw [hf, hg, he X]
+    (he : ∀ X, f.val.1 X = g.val.1 X) : f = g :=
+  _root_.OAI.VelocityDetection.TailSpace.ext_fun he
 
 theorem value_injective {n a : ℕ} : Function.Injective (@value n a) := by
   intro J K hjk

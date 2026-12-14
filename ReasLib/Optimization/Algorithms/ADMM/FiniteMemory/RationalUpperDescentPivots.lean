@@ -8,10 +8,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentEntries
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalUpperDescentMatrixEntries
-import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerMatrixEntries
 import Mathlib.Data.Fin.Tuple.Reflection
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 /-!
 # Positive LDL pivots for upper-endpoint descent blocks
@@ -40,7 +37,8 @@ theorem pivotRecurrence (i : Fin 3 × Fin 2) :
     candidateD i = candidateK i i - ∑ r : Fin 3 × Fin 2,
       if coordinateRank r < coordinateRank i then
         candidateL i r ^ 2 * candidateD r else 0 := by
-  fin_cases i <;> norm_num [finThreeMkTwo, coordinateRank, Fintype.sum_prod_type, Fin.sum_univ_succ]
+  revert i
+  decide +kernel
 
 /-- When the row has strictly higher rank than the column, the lower-table entry is the
 matrix entry minus the contributions of earlier pivots, divided by the column pivot. -/
@@ -49,16 +47,15 @@ theorem lowerRecurrence (i j : Fin 3 × Fin 2) (h : coordinateRank i < coordinat
       (candidateK j i - ∑ r : Fin 3 × Fin 2,
         if coordinateRank r < coordinateRank i then
           candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
-  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
-  all_goals norm_num [finThreeMkTwo, coordinateRank, Fintype.sum_prod_type, Fin.sum_univ_succ]
+  revert i j h
+  decide +kernel
 
 /-- Every computed rational LDL pivot of the upper-endpoint descent matrix for the
 memory-two ADMM certificate strictly exceeds `1 / 10000000`. -/
 theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
   refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
     pivotRecurrence lowerRecurrence ?_
-  intro i
-  fin_cases i <;> norm_num [finThreeMkTwo]
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.Descent
 
@@ -76,9 +73,8 @@ theorem pivotRecurrence (i : Fin 7 × Fin 2) :
     candidateD i = candidateK i i - ∑ r : Fin 7 × Fin 2,
       if coordinateRank r < coordinateRank i then
         candidateL i r ^ 2 * candidateD r else 0 := by
-  fin_cases i <;> simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
-  all_goals norm_num [finSevenMkTwo, finSevenMkThree, finSevenMkFour, finSevenMkFive,
-    finSevenMkSix, coordinateRank]
+  revert i
+  decide +kernel
 
 /-- For a row strictly later than the column in the memory-six upper-endpoint descent table,
 the lower entry is the matrix entry minus the contributions of earlier pivots, divided by
@@ -88,20 +84,15 @@ theorem lowerRecurrence (i j : Fin 7 × Fin 2) (h : coordinateRank i < coordinat
       (candidateK j i - ∑ r : Fin 7 × Fin 2,
         if coordinateRank r < coordinateRank i then
           candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
-  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
-  all_goals
-    simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
-    norm_num [finSevenMkTwo, finSevenMkThree, finSevenMkFour, finSevenMkFive,
-      finSevenMkSix, coordinateRank]
+  revert i j h
+  decide +kernel
 
 /-- Every computed rational LDL pivot of the memory-six upper-endpoint ADMM descent matrix
 strictly exceeds `1 / 10000000`. -/
 theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
   refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
     pivotRecurrence lowerRecurrence ?_
-  intro i
-  fin_cases i <;> norm_num [finSevenMkTwo, finSevenMkThree, finSevenMkFour, finSevenMkFive,
-    finSevenMkSix]
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Descent
 
@@ -114,8 +105,8 @@ theorem pivotRecurrence (i : Fin 9 × Fin 2) :
     candidateD i = candidateK i i - ∑ r : Fin 9 × Fin 2,
       if coordinateRank r < coordinateRank i then
         candidateL i r ^ 2 * candidateD r else 0 := by
-  fin_cases i <;> simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
-  all_goals norm_num [coordinateRank]
+  revert i
+  decide +kernel
 
 /-- For a row strictly later than the column in the memory-eight ADMM descent matrix at
 parameter `47 / 25`, the lower factor entry equals the matrix entry minus the sum of
@@ -126,18 +117,15 @@ theorem lowerRecurrence (i j : Fin 9 × Fin 2) (h : coordinateRank i < coordinat
       (candidateK j i - ∑ r : Fin 9 × Fin 2,
         if coordinateRank r < coordinateRank i then
           candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
-  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
-  all_goals
-    simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
-    norm_num [coordinateRank]
+  revert i j h
+  decide +kernel
 
 /-- Every computed rational LDL pivot of the memory-eight ADMM descent matrix at parameter
 `47 / 25` strictly exceeds `1 / 10000000`. -/
 theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
   refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
     pivotRecurrence lowerRecurrence ?_
-  intro i
-  fin_cases i <;> norm_num
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.Descent
 
@@ -150,8 +138,8 @@ theorem pivotRecurrence (i : Fin 9 × Fin 2) :
     candidateD i = candidateK i i - ∑ r : Fin 9 × Fin 2,
       if coordinateRank r < coordinateRank i then
         candidateL i r ^ 2 * candidateD r else 0 := by
-  fin_cases i <;> simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
-  all_goals norm_num [coordinateRank]
+  revert i
+  decide +kernel
 
 /-- For a row of strictly higher rank than the column in the memory-eight upper-endpoint
 ADMM descent table, the lower entry equals the matrix entry minus the contributions of
@@ -161,17 +149,14 @@ theorem lowerRecurrence (i j : Fin 9 × Fin 2) (h : coordinateRank i < coordinat
       (candidateK j i - ∑ r : Fin 9 × Fin 2,
         if coordinateRank r < coordinateRank i then
           candidateL j r * candidateL i r * candidateD r else 0) / candidateD i := by
-  fin_cases i <;> fin_cases j <;> norm_num [coordinateRank] at h
-  all_goals
-    simp only [Fintype.sum_prod_type, Fin.sum_univ_ofNat]
-    norm_num [coordinateRank]
+  revert i j h
+  decide +kernel
 
 /-- Every computed rational LDL pivot of the memory-eight upper-endpoint ADMM descent
 matrix strictly exceeds `1 / 10000000`. -/
 theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
   refine positivePivots_of_recurrences candidateK candidateL candidateD (1 / 10000000)
     pivotRecurrence lowerRecurrence ?_
-  intro i
-  fin_cases i <;> norm_num
+  decide +kernel
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Upper.Descent

@@ -30,7 +30,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C]
 
@@ -42,4 +42,4 @@ namespace Finite
 
 end Finite
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

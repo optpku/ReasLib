@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Dimension.SmoothChart
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.SmoothChart
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Dimension.LocalRing
 
 /-!
 # Dimension of the local ring of an algebraic stack
@@ -29,4 +30,3 @@ universe u
 namespace AlgebraicGeometry.AlgebraicStack
 
 end AlgebraicGeometry.AlgebraicStack
-

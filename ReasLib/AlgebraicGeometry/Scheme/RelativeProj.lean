@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.Functor
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.GradedPullback
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.BaseChange
 
 /-!
 # Relative projective spectra

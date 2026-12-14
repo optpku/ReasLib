@@ -186,15 +186,7 @@ theorem gradient_mapping_lipschitz_at_smoothness_constant
 /-- For a proper lower semicontinuous convex penalty, the proximal set of the penalty
 scaled by `1/L` at the forward-gradient point is the singleton containing the proximal-gradient
 update, where `L > 0`. -/
-theorem prox_gradient_operator_eq_singleton
-    (f : E → ℝ) (g : E → EReal) (L : PosReal)
-    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
-    [Fact (is_convex_function g)] (x : E) :
-    prox[((((1 / L : PosReal) : EReal) • g))] (x - (1 / (L : ℝ)) • ∇ f x) =
-      {T[L; f, g] x} := by
-  simpa [proximal_gradient_step] using!
-    (prox_grad_operator_eq_singleton f.toEReal g L
-      (interior_effective_domain_point_of_real f x))
+alias prox_gradient_operator_eq_singleton := _root_.prox_gradient_operator_real_eq_singleton_forward
 
 private theorem gradient_difference_sq_le_of_convex_l_smooth
     (f : E → ℝ) (L : PosReal)

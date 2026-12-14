@@ -203,13 +203,7 @@ theorem stageSigma_zero_unit (a : ℝ) (x : ℝ × ℝ × ℝ) :
 
 /-- The normalized slope is continuous along regular state
 germs. -/
-theorem slopeAlong_continuousAt {E : Type*} [TopologicalSpace E]
-    {X : E → ℝ × ℝ × ℝ} {z : E} (hX : ContinuousAt X z) (hC : (X z).2.1 ≠ 0) :
-    ContinuousAt (fun y ↦ DFP.Polar.Normalized.slope (X y)) z := by
-  have hCV := continuousAt_snd.comp hX
-  have hfirst := continuousAt_fst.comp hCV
-  have hsecond := continuousAt_snd.comp hCV
-  simpa only [DFP.Polar.Normalized.slope_def, Function.comp_def] using hsecond.div₀ hfirst hC
+alias slopeAlong_continuousAt := _root_.DFP.Polar.StageFeasibility.slopeAlong_continuousAt
 
 /-- The canceled cotangent is continuous at nonzero angles
 and zero scale. -/

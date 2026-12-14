@@ -7,8 +7,7 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingEffectiveReals {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
@@ -22,7 +21,7 @@ local instance effectiveRealsLocal1 : Primcodable ℚ := ratPrimcodable
   exact (Primrec.ite hn ratNeg Primrec.id).of_eq (fun q => by split_ifs with h; exact (abs_of_neg h).symm; exact (abs_of_nonneg (not_lt.mp h)).symm)
 
 theorem ratLE : PrimrecRel (fun a b : ℚ => a ≤ b) := by
-  exact (intLE.comp (by fun_prop : Primrec (fun p : ℚ × ℚ => p.1.num * p.2.den))
+  exact (Primrec.int_le.comp (by fun_prop : Primrec (fun p : ℚ × ℚ => p.1.num * p.2.den))
     (by fun_prop : Primrec (fun p : ℚ × ℚ => p.2.num * p.1.den))).of_eq (fun p => (Rat.le_iff p.1 p.2).symm)
 
 theorem ratLT : PrimrecRel (fun a b : ℚ => a < b) :=
@@ -95,7 +94,7 @@ local instance validInputCode : Primcodable ValidInput := Primcodable.subtype Re
 
 namespace CertifiedReal
 open Encodable Filter Topology
-local instance effectiveRealsLocal2 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 def error (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 def qerror (n : ℕ) : ℚ := 1 / ((n : ℚ) + 1)
@@ -178,7 +177,8 @@ attribute [fun_prop] Primrec.to_comp
 
 namespace CertifiedReal
 open Encodable Filter Topology
-local instance effectiveRealsLocal3 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 section
 variable {A B : Type*} [Primcodable A] [Primcodable B]
 

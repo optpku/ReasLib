@@ -35,8 +35,6 @@ local instance sourceMonoidal :
     MonoidalCategory (PresheafOfModules.{w} (R ⋙ forget₂ CommRingCat RingCat)) :=
   PresheafOfModulesOfCommRing.monoidalCategory (R := R)
 
-local instance targetMonoidal :
-    MonoidalCategory (PresheafOfModules.{w} (S ⋙ forget₂ CommRingCat RingCat)) :=
-  PresheafOfModulesOfCommRing.monoidalCategory (R := S)
+attribute [local instance] PresheafOfModules.SameSiteTensorExtension.sourceMonoidal
 
 end PresheafOfModules.SameSiteTensorExtension

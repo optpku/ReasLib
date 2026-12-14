@@ -90,10 +90,6 @@ theorem independentRadiusRecoveryFactors_analyticAt_of_secondFactors
 
 /-- Supporting Lemma: the independent-radius normal form is finite-smooth after
 the second-factor analytic declarations have been established. -/
-theorem independentRadiusNormalForm_contDiffAt_of_secondFactors
-    (m : ℕ) (θ : ℝ × ℝ × ℝ) :
-    ContDiffAt ℝ m (Function.uncurry independentRadiusNormalForm) (θ, 0) := by
-  exact independentRadiusNormalForm_contDiffAt_of_analyticRecovery m θ
-    (independentRadiusRecoveryFactors_analyticAt_of_secondFactors θ)
+alias independentRadiusNormalForm_contDiffAt_of_secondFactors := _root_.DFP.TwoLeg.Mixed.independentRadiusNormalForm_contDiffAt
 
 end DFP.TwoLeg.Mixed

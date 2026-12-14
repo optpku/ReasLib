@@ -24,7 +24,7 @@ theorem atom_bound : Primrec₂ Atom.bound := by
     (rat_add.comp (rat_mul.comp (rat_abs.comp (Primrec.fst.comp (Primrec.snd.comp .fst)))
         (rat_abs.comp .snd)) (rat_abs.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .fst)))))
     (Primrec.ite (Primrec.eq.comp hk (.const 1)) (.const 16)
-      (rat_nat.comp (nat_factorial.comp (Primrec.nat_sub.comp hk (.const 2)))))
+      (rat_nat.comp (Primrec.nat_factorial.comp (Primrec.nat_sub.comp hk (.const 2)))))
 
 theorem atom_approx : Primrec (fun p : Atom × (Fin 4 → ℚ) × ℕ => Atom.approx p.1 p.2.1 p.2.2) := by
   let k : Atom×(Fin 4 → ℚ)×ℕ → ℕ := fun p => p.1.2.2.2

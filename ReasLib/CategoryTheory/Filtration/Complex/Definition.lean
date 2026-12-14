@@ -28,6 +28,6 @@ variable (𝒜 : Type u) [Category.{v} 𝒜] [HasZeroMorphisms 𝒜]
 
 /-- A filtered complex is a cochain complex in the category of filtered objects. -/
 @[stacks 012L]
-abbrev FilteredComplex := CochainComplex (FilteredObject 𝒜) ℤ
+abbrev FilteredComplex := CochainComplex (DecreasingFilteredObject 𝒜) ℤ
 
 end CategoryTheory

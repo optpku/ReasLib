@@ -1,6 +1,5 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/StationaryObservation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.NormalizedSuspensionRouting
-import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarDormantZero
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarStepBranch
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.SuspensionObservation
 

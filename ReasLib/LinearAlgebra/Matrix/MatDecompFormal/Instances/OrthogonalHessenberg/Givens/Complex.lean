@@ -149,11 +149,7 @@ noncomputable def givensUnitaryBoundaryStepOracle :
 
 /-- Every complex square matrix on a finite linearly ordered index type with decidable equality
 admits a unitary Hessenberg decomposition via the complex Givens boundary oracle. -/
-theorem exists_unitary_hessenberg_reduction_givens
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) :
-    HasUnitaryHessenberg A :=
-  exists_unitary_hessenberg_reduction givensUnitaryBoundaryStepOracle A
+alias exists_unitary_hessenberg_reduction_givens := _root_.MatDecompFormal.Instances.exists_unitary_hessenberg_reduction_complex
 
 /--
 Certifies a unitary Hessenberg decomposition of `A` and, for every positive-dimensional

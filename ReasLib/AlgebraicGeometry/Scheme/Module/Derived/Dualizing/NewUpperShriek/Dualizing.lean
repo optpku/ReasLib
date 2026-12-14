@@ -8,7 +8,8 @@ module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.StructureSheaf
 
 /-!
 # Dualizing complexes and exceptional inverse image

@@ -10,8 +10,11 @@ public import ReasLib.Topology.Maps.ClosedQuotient
 public import ReasLib.Topology.Maps.Equalizer
 public import ReasLib.Topology.Maps.Minimal
 public import ReasLib.Topology.Maps.Open
-public import ReasLib.Topology.Maps.Proper
-public import ReasLib.Topology.Maps.Quotient
+public import ReasLib.Topology.Maps.Proper.Characterization
+public import ReasLib.Topology.Maps.Proper.Projection
+public import ReasLib.Topology.Maps.Proper.QuasiProper
+public import ReasLib.Topology.Maps.OpenQuotient
+public import ReasLib.Topology.Maps.Quotient.T0
 public import ReasLib.Topology.Maps.Spectral
 public import ReasLib.Topology.Maps.Specialization
 public import ReasLib.Topology.Maps.Surjective

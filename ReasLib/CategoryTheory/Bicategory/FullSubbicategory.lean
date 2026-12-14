@@ -13,8 +13,13 @@ public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalPropertie
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Equivalence
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
-public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift
-public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.StrictSlice
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Construction
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Computations
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Comparisons
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.Inverse
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Lift.LocalProperties
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.StrictSlice.Construction
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.StrictSlice.Equivalence
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Pseudofunctor
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.StrongTrans
 

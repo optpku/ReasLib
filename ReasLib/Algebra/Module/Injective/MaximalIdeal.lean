@@ -8,7 +8,9 @@ module
 
 public import ReasLib.Algebra.Module.IdealPower.Directed
 public import ReasLib.Algebra.Module.Injective.KernelAnnihilator
-public import ReasLib.Algebra.Module.Injective.Torsion
+public import ReasLib.Algebra.Module.Injective.Essential
+public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
+public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.LocalRing.Quotient
 
 /-!

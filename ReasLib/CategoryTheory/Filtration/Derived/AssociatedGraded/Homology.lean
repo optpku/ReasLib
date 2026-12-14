@@ -26,9 +26,9 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.AssociatedGraded.Homology
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.AssociatedGraded.Homology
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 variable [HasDerivedCategory (GradedObject ℤ C)]
 
-end CategoryTheory.FilteredObject.FiniteDerived.AssociatedGraded.Homology
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.AssociatedGraded.Homology

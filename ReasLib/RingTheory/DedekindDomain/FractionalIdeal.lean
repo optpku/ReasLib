@@ -104,10 +104,8 @@ variable [IsDedekindDomain R]
 
 /-- A nonzero fractional ideal is the product `∏ v ^ (count v)` over the height one primes. -/
 theorem prod_count {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
-    ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ count K v I = I := by
-  obtain ⟨a, J, ha, haJ⟩ := exists_eq_spanSingleton_mul I
-  simp_rw [fun v ↦ count_well_defined K v hI haJ]
-  exact finprod_heightOneSpectrum_factorization hI haJ
+    ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ count K v I = I :=
+  _root_.FractionalIdeal.finprod_heightOneSpectrum_factorization' K hI
 
 /-- The prime `v` as a unit of the group of fractional ideals. -/
 noncomputable def unitOfPrime (v : HeightOneSpectrum R) : (FractionalIdeal R⁰ K)ˣ :=

@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.StandardOpenCover
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Twist
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Composition
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.OpenImmersion
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.TensorProductBaseChange
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Regularity
 
 /-!

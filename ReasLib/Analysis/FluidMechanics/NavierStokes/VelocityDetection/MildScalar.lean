@@ -1,6 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/MildScalar.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.WeakVolterra
-import ReasLib.Analysis.FluidMechanics.NavierStokes.Compat.VelocityDetection.HeatKernelsIntegrableOnInvSqrt
+import ReasLib.MeasureTheory.Integral.InvSqrt
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceIntegrableCompatible
 import ReasLib.Analysis.FluidMechanics.NavierStokes.DriftKernel
 
@@ -75,7 +75,7 @@ theorem driftBound_nonneg (s : ℝ) : 0 ≤ driftBound (ν := ν) W s :=
 include hT in
 
 theorem integrableOn_driftBound : IntegrableOn (driftBound (ν := ν) W) (Ioc (0 : ℝ) T) :=
-  (integrableOn_inv_sqrt hT).const_mul _
+  (ReasLib.MeasureTheory.integrableOn_inv_sqrt hT).const_mul _
 
 include hν in
 

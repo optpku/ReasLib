@@ -30,17 +30,17 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable [Abelian C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 namespace CoimageImageComparison
 
 end CoimageImageComparison
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 
 end CategoryTheory

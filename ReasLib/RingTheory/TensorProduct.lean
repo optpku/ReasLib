@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.TensorProduct.MvPolynomial
-public import ReasLib.RingTheory.TensorProduct.Polynomial
+public import Mathlib.RingTheory.PolynomialAlgebra
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Tensor Products

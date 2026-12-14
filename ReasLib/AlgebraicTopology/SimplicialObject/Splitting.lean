@@ -117,7 +117,8 @@ This proof-form companion avoids requiring downstream users to install a tempora
 an already established splitting property. -/
 @[stacks 017P "splitness from an explicit monic splitting proof"]
 theorem isSplit_of_monic {X : SimplicialObject C} (s : Splitting X)
-    (hs : s.IsMonic) : IsSplit X := ⟨s, hs⟩
+    (hs : s.IsMonic) : IsSplit X :=
+  _root_.CategoryTheory.SimplicialObject.Splitting.isSplit s
 
 end Splitting
 

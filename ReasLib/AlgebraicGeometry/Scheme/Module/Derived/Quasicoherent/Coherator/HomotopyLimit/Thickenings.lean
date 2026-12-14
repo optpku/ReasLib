@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.HomotopyLimit.Connectivity
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.HomotopyLimit
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FormalSystem
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Topology

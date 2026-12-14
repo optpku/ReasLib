@@ -15,7 +15,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Stalk
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
 import ReasLib.AlgebraicGeometry.Scheme.Module.MeromorphicSection.NoEmbeddedPoints
 import ReasLib.AlgebraicGeometry.Scheme.Module.MeromorphicSection.Reduced
 

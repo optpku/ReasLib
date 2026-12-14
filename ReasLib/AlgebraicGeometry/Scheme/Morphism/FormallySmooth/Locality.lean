@@ -7,7 +7,7 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.Data.List.TFAE
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FormallySmooth
 
 /-!
 # Locality of formally smooth scheme morphisms

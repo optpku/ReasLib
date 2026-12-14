@@ -12,61 +12,19 @@ section
 open Encodable
 namespace Solenoidal.Computing
 
-theorem gcd_findGreatest (a b : ℕ) :
-    Nat.findGreatest (fun d => d ∣ a ∧ d ∣ b) (a+b) = Nat.gcd a b :=
-  Nat.findGreatest_dvd_eq_gcd a b
-
-theorem nat_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) :=
-  Primrec.nat_dvd
-
-theorem nat_gcd : Primrec₂ Nat.gcd :=
-  Primrec.nat_gcd
-
 @[simp] theorem encode_int_ofNat (n : ℕ) : encode (Int.ofNat n) = 2*n := rfl
 @[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2*n+1 := rfl
 
 theorem int_ofNat : Primrec Int.ofNat :=
   Primrec.int_natCast
 
-theorem int_negSucc : Primrec Int.negSucc :=
-  Primrec.int_negSucc
-
 def intToSum : ℤ → ℕ ⊕ ℕ := fun z => Int.casesOn z Sum.inl Sum.inr
 
 theorem intToSum_pr : Primrec intToSum :=
   Primrec.encode_iff.mp (Primrec.encode.of_eq (by intro z; cases z <;> rfl))
 
-theorem int_cases {α β : Type*} [Primcodable α] [Primcodable β]
-    {f : α → ℤ} {g h : α → ℕ → β} (hf : Primrec f) (hg : Primrec₂ g) (hh : Primrec₂ h) :
-    Primrec (fun a => Int.casesOn (motive := fun _ => β) (f a) (g a) (h a)) :=
-  Primrec.int_casesOn hf hg hh
-
-theorem int_natAbs : Primrec Int.natAbs :=
-  Primrec.int_natAbs
-
-theorem int_neg : Primrec ((- ·) : ℤ → ℤ) :=
-  Primrec.int_neg
-
 theorem int_subNatNat : Primrec₂ Int.subNatNat :=
   Primrec.int_subNat.of_eq (fun _ _ => Int.subNatNat_eq_coe.symm)
-
-theorem int_add : Primrec₂ ((·+·) : ℤ → ℤ → ℤ) :=
-  Primrec.int_add
-
-theorem int_mul : Primrec₂ ((·*·) : ℤ → ℤ → ℤ) :=
-  Primrec.int_mul
-
-theorem int_edivNat : Primrec₂ (fun (z : ℤ) (n : ℕ) => z / (n:ℤ)) :=
-  Primrec.int_ediv_nat
-
-theorem int_nonneg : PrimrecPred (fun z : ℤ => 0 ≤ z) :=
-  Primrec.int_nonneg
-
-theorem int_le : PrimrecRel ((· ≤ ·) : ℤ → ℤ → Prop) :=
-  Primrec.int_le
-
-theorem int_lt : PrimrecRel ((· < ·) : ℤ → ℤ → Prop) :=
-  Primrec.int_lt
 
 def ratValid (p : ℤ×ℕ) : Prop := 0 < p.2 ∧ p.1.natAbs.Coprime p.2
 
@@ -75,7 +33,7 @@ instance : DecidablePred ratValid := fun p => inferInstanceAs
 
 theorem ratValid_pr : PrimrecPred ratValid :=
   (Primrec.nat_lt.comp (.const 0) .snd).and
-    ((Primrec.eq.comp (nat_gcd.comp (int_natAbs.comp .fst) .snd) (.const 1)).of_eq
+    ((Primrec.eq.comp (Primrec.nat_gcd.comp (Primrec.int_natAbs.comp .fst) .snd) (.const 1)).of_eq
       (fun _ => Iff.rfl))
 
 instance ratPairPrimcodable : Primcodable {p : ℤ×ℕ // ratValid p} :=
@@ -108,10 +66,10 @@ theorem rat_mk : Primrec₂ mkRat := by
   apply rat_mk_iff.mpr
   constructor
   · exact (Primrec.ite (Primrec.eq.comp .snd (.const 0)) (.const 0)
-      (int_edivNat.comp .fst (nat_gcd.comp .snd (int_natAbs.comp .fst)))).of_eq
+      (Primrec.int_ediv_nat.comp .fst (Primrec.nat_gcd.comp .snd (Primrec.int_natAbs.comp .fst)))).of_eq
         (fun p => (Rat.num_mkRat p.1 p.2).symm)
   · exact (Primrec.ite (Primrec.eq.comp .snd (.const 0)) (.const 1)
-      (Primrec.nat_div.comp .snd (nat_gcd.comp .snd (int_natAbs.comp .fst)))).of_eq
+      (Primrec.nat_div.comp .snd (Primrec.nat_gcd.comp .snd (Primrec.int_natAbs.comp .fst)))).of_eq
         (fun p => (Rat.den_mkRat p.1 p.2).symm)
 
 theorem rat_int : Primrec (fun z : ℤ => (z:ℚ)) :=
@@ -120,12 +78,12 @@ theorem rat_int : Primrec (fun z : ℤ => (z:ℚ)) :=
 theorem rat_nat : Primrec (fun n : ℕ => (n:ℚ)) := rat_int.comp int_ofNat
 
 theorem rat_neg : Primrec (fun q : ℚ => -q) :=
-  rat_mk_iff.mpr ⟨int_neg.comp rat_num,rat_den⟩
+  rat_mk_iff.mpr ⟨Primrec.int_neg.comp rat_num,rat_den⟩
 
 theorem rat_add : Primrec₂ ((·+·) : ℚ → ℚ → ℚ) :=
-  (rat_mk.comp (int_add.comp
-    (int_mul.comp (rat_num.comp .fst) (int_ofNat.comp (rat_den.comp .snd)))
-    (int_mul.comp (rat_num.comp .snd) (int_ofNat.comp (rat_den.comp .fst))))
+  (rat_mk.comp (Primrec.int_add.comp
+    (Primrec.int_mul.comp (rat_num.comp .fst) (int_ofNat.comp (rat_den.comp .snd)))
+    (Primrec.int_mul.comp (rat_num.comp .snd) (int_ofNat.comp (rat_den.comp .fst))))
     (Primrec.nat_mul.comp (rat_den.comp .fst) (rat_den.comp .snd))).of_eq
       (fun p => (Rat.add_def' p.1 p.2).symm)
 
@@ -133,15 +91,15 @@ theorem rat_sub : Primrec₂ ((·-·) : ℚ → ℚ → ℚ) :=
   (rat_add.comp .fst (rat_neg.comp .snd)).of_eq (fun _ => (sub_eq_add_neg ..).symm)
 
 theorem rat_mul : Primrec₂ ((·*·) : ℚ → ℚ → ℚ) :=
-  (rat_mk.comp (int_mul.comp (rat_num.comp .fst) (rat_num.comp .snd))
+  (rat_mk.comp (Primrec.int_mul.comp (rat_num.comp .fst) (rat_num.comp .snd))
     (Primrec.nat_mul.comp (rat_den.comp .fst) (rat_den.comp .snd))).of_eq
       (fun p => by conv_rhs => rw [← Rat.mkRat_self p.1, ← Rat.mkRat_self p.2]
                    exact (Rat.mkRat_mul_mkRat ..).symm)
 
 theorem rat_le : PrimrecRel ((·≤·) : ℚ → ℚ → Prop) :=
-  (int_le.comp
-    (int_mul.comp (rat_num.comp .fst) (int_ofNat.comp (rat_den.comp .snd)))
-    (int_mul.comp (rat_num.comp .snd) (int_ofNat.comp (rat_den.comp .fst)))).of_eq
+  (Primrec.int_le.comp
+    (Primrec.int_mul.comp (rat_num.comp .fst) (int_ofNat.comp (rat_den.comp .snd)))
+    (Primrec.int_mul.comp (rat_num.comp .snd) (int_ofNat.comp (rat_den.comp .fst)))).of_eq
       (fun p => (Rat.le_iff (a := p.1) (b := p.2)).symm)
 
 theorem rat_lt : PrimrecRel ((·<·) : ℚ → ℚ → Prop) :=
@@ -157,9 +115,9 @@ theorem rat_inv : Primrec (fun q : ℚ => q⁻¹) := by
   have h : Primrec (fun q : ℚ =>
       if q.num < 0 then mkRat (-(q.den:ℤ)) q.num.natAbs
       else mkRat (q.den:ℤ) q.num.natAbs) :=
-    Primrec.ite (int_lt.comp rat_num (.const 0))
-      (rat_mk.comp (int_neg.comp (int_ofNat.comp rat_den)) (int_natAbs.comp rat_num))
-      (rat_mk.comp (int_ofNat.comp rat_den) (int_natAbs.comp rat_num))
+    Primrec.ite (Primrec.int_lt.comp rat_num (.const 0))
+      (rat_mk.comp (Primrec.int_neg.comp (int_ofNat.comp rat_den)) (Primrec.int_natAbs.comp rat_num))
+      (rat_mk.comp (int_ofNat.comp rat_den) (Primrec.int_natAbs.comp rat_num))
   refine h.of_eq ?_
   intro q
   rw [Rat.inv_def]
@@ -180,11 +138,8 @@ theorem rat_pow : Primrec₂ ((·^·) : ℚ → ℕ → ℚ) := by
         | zero => simp
         | succ n ih => simp_all [pow_succ])
 
-theorem nat_factorial : Primrec Nat.factorial :=
-  Primrec.nat_factorial
-
 theorem rat_floor : Primrec (fun q : ℚ => ⌊q⌋) :=
-  (int_edivNat.comp rat_num rat_den).of_eq (fun q => by
+  (Primrec.int_ediv_nat.comp rat_num rat_den).of_eq (fun q => by
     change q.num / (q.den:ℤ) = q.floor
     exact (Rat.floor_def q).symm)
 
@@ -226,14 +181,14 @@ theorem rat_sum_range {α : Type*} [Primcodable α] {g : α → ℕ → ℚ}
         | succ n ih => simp [Finset.sum_range_succ,ih])
 
 theorem ball_taylor : Primrec₂ QBall.taylor :=
-  rat_sum_range (rat_div.comp rat_pow (rat_nat.comp (nat_factorial.comp .snd)))
+  rat_sum_range (rat_div.comp rat_pow (rat_nat.comp (Primrec.nat_factorial.comp .snd)))
 
 theorem ball_smallExp : Primrec₂ QBall.smallExp :=
   (ball_taylor.comp .fst (Primrec.succ.comp .snd)).pair
     (rat_mul.comp (.const 2) (rat_pow.comp (.const (1/2)) (Primrec.succ.comp .snd)))
 
 theorem ball_expScale : Primrec QBall.expScale :=
-  Primrec.nat_mul.comp (.const 2) (Primrec.succ.comp (int_natAbs.comp rat_num))
+  Primrec.nat_mul.comp (.const 2) (Primrec.succ.comp (Primrec.int_natAbs.comp rat_num))
 
 theorem ball_expApprox : Primrec₂ QBall.expApprox :=
   ball_pow.comp (ball_smallExp.comp

@@ -34,11 +34,11 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 section SubobjectGraded
 
-variable (A : FilteredObject C) [Abelian C] (X : Subobject A.obj)
+variable (A : DecreasingFilteredObject C) [Abelian C] (X : Subobject A.obj)
 
 namespace Subobject.Graded
 
@@ -46,25 +46,25 @@ end Subobject.Graded
 
 end SubobjectGraded
 
-end FilteredObject
+end DecreasingFilteredObject
 
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable [Abelian C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 /-! ## Filtered coimages and images -/
 
 /-- The filtered coimage, with quotient filtration induced from the source. -/
-abbrev coimage (f : A ⟶ B) : FilteredObject C :=
+abbrev coimage (f : A ⟶ B) : DecreasingFilteredObject C :=
   { obj := Abelian.coimage f.hom
     filtration := A.filtration.quotient (Abelian.coimage.π f.hom) }
 
 /-- The filtered image, obtained by transporting the induced filtration on the image subobject to
 the canonical abelian image object. -/
-abbrev image (f : A ⟶ B) : FilteredObject C :=
+abbrev image (f : A ⟶ B) : DecreasingFilteredObject C :=
   (B.subobject (imageSubobject f.hom)).ofIso
     (imageSubobjectIso f.hom ≪≫ (Abelian.imageIsoImage f.hom).symm)
 
@@ -78,6 +78,6 @@ namespace Image
 
 end Image
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 
 end CategoryTheory

@@ -8,7 +8,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
-public import ReasLib.AlgebraicGeometry.WLocalHull.Transition
+public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.Algebra.WLocalHull.Transition
+public import ReasLib.AlgebraicGeometry.WLocalHull.Stage
 
 /-!
 # Inverse systems of finite-stage affine schemes
@@ -17,6 +19,39 @@ The directed poset of finite subsets of a ring `A` indexes the inverse systems
 `X_E = Spec(A_E)` and `Z_E = Spec(Γ(Z_E))`, using the stage algebras and
 transition maps already owned by `Algebra.WLocalHull`.
 -/
+
+/-!
+## Transitions of finite vanishing-pattern spectra
+
+Refinement of finite subsets induces contravariant morphisms of stage spectra
+preserving their distinguished closed loci.
+-/
+
+@[expose] public section
+
+open AlgebraicGeometry CategoryTheory
+
+universe u
+
+namespace Algebra.WLocalHull
+
+variable {A : Type u} [CommRing A]
+
+/-- The affine scheme morphism induced by the canonical algebra transition
+associated to refinement of finite subsets. -/
+@[stacks 0972]
+noncomputable def spectrumMap {E₁ E₂ : Finset A} (h : E₁ ⊆ E₂) :
+    spectrum A E₂ ⟶ spectrum A E₁ :=
+  Spec.map (CommRingCat.ofHom (stageMap A h))
+
+/-- The scheme transition is the spectrum map of the finite-stage ring transition. -/
+theorem spectrumMap_eq {E₁ E₂ : Finset A} (h : E₁ ⊆ E₂) :
+    spectrumMap h = Spec.map (CommRingCat.ofHom (stageMap A h)) :=
+  rfl
+
+end Algebra.WLocalHull
+
+end
 
 @[expose] public section
 

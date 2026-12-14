@@ -232,10 +232,8 @@ lemma odd_set_inequality_upper_bound_of_mem_box {n : ℕ} {x : Fin n → ℝ}
 /-- Every `0/1` vector lies in the unit box. -/
 lemma is_zero_one_vector_mem_box {n : ℕ} {x : Fin n → ℝ}
     (hx : is_zero_one_vector x) :
-    x ∈ Set.Icc (0 : Fin n → ℝ) 1 := by
-  have hCube := mem_zero_one_cube_iff.mpr (is_zero_one_vector_iff.mp hx)
-  have hBox := Set.mem_univ_pi.mp (zero_one_cube_subset_unit_box n hCube)
-  exact ⟨fun i ↦ (hBox i).1, fun i ↦ (hBox i).2⟩
+    x ∈ Set.Icc (0 : Fin n → ℝ) 1 :=
+  _root_.ReasLib.Optimization.IntegerProgramming.is_zero_one_vector.mem_unit_cube hx
 
 /-- Each odd-set inequality defines a convex halfspace. -/
 lemma convex_odd_set_halfspace {n : ℕ} (S : Finset (Fin n)) :

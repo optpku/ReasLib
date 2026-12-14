@@ -5,10 +5,6 @@ Authors: ReasLib, fixed-point-iterations-in-lean
 import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.Algorithm.Halpern.Lemma
 import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.Algorithm.Halpern.Halpern
 import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.Nonexpansive.Definitions
-import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.Nonexpansive.Properties
-import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.InnerProductSpace.WeakConverge
-import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.InnerProductSpace.Closedness
-import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.InnerProductSpace.Compact
 
 /-!
 # Halpern iteration with reciprocal weights

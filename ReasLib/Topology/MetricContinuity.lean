@@ -5,12 +5,14 @@ Authors: Zichen Wang, Zaiwen Wen
 -/
 
 module
+public import ReasLib.Analysis.Complex.Continuity
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Instances.Complex
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Order
 import ReasLib.Topology.Continuity
+import ReasLib.Topology.Compact.RealValued
 
 /-!
 # Continuity in pseudometric spaces
@@ -63,56 +65,12 @@ theorem metricContinuous_iff_continuous (f : X → Y) :
     have hc : ContinuousAt f c := (continuous_iff_continuousAt).1 h c
     exact (metricContinuousAt_iff_continuousAt (f := f) (c := c)).2 hc
 
-/-- Continuity of a complex-valued map is equivalent to continuity of its real
-and imaginary coordinate functions. -/
-theorem continuousAt_complex_iff_real_im {X : Type u} [PseudoMetricSpace X]
-    {f : X → ℂ} {c : X} :
-    ContinuousAt f c ↔
-      ContinuousAt (fun x => Complex.re (f x)) c ∧
-      ContinuousAt (fun x => Complex.im (f x)) c := by
-  constructor
-  · intro h
-    constructor
-    · -- compose with the continuous real part
-      change ContinuousAt (Complex.re ∘ f) c
-      exact Complex.continuous_re.continuousAt.comp (x := c) h
-    · -- compose with the continuous imaginary part
-      change ContinuousAt (Complex.im ∘ f) c
-      exact Complex.continuous_im.continuousAt.comp (x := c) h
-  · rintro ⟨hre, him⟩
-    -- combine the real and imaginary parts into a product
-    have hprod :
-        ContinuousAt (fun x => (Complex.re (f x), Complex.im (f x))) c :=
-      hre.prodMk him
-    have :
-        ContinuousAt
-          (fun x =>
-            Complex.equivRealProdCLM.symm (Complex.re (f x), Complex.im (f x))) c :=
-      (Complex.equivRealProdCLM.symm.continuousAt.comp (x := c) hprod)
-    simpa [Complex.equivRealProdCLM_symm_apply, Complex.re_add_im] using this
-
 /-- A continuous real-valued function on a nonempty compact pseudo-metric space
 attains both its minimum and maximum. -/
 theorem continuous_on_compact_real_extrema {X : Type u} [PseudoMetricSpace X]
     [CompactSpace X] [Nonempty X] {f : X → ℝ} (hf : Continuous f) :
-    ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max := by
-  classical
-  have hcompact :
-      IsCompact (f '' (Set.univ : Set X)) :=
-    isCompact_univ.image hf
-  have hnonempty : (f '' (Set.univ : Set X)).Nonempty := by
-    obtain ⟨x0⟩ := (inferInstance : Nonempty X)
-    exact ⟨f x0, ⟨x0, trivial, rfl⟩⟩
-  obtain ⟨ymax, hymax⟩ := hcompact.exists_isGreatest hnonempty
-  obtain ⟨ymin, hymin⟩ := hcompact.exists_isLeast hnonempty
-  rcases hymax.1 with ⟨x_max, -, rfl⟩
-  rcases hymin.1 with ⟨x_min, -, rfl⟩
-  refine ⟨x_min, x_max, ?_⟩
-  intro x
-  have hx : f x ∈ f '' (Set.univ : Set X) := ⟨x, trivial, rfl⟩
-  constructor
-  · exact hymin.2 hx
-  · exact hymax.2 hx
+    ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max :=
+  Continuous.exists_min_max hf
 
 /-- A function is continuous exactly when preimages of open sets are open. -/
 theorem continuous_iff_preimage_open {f : X → Y} :

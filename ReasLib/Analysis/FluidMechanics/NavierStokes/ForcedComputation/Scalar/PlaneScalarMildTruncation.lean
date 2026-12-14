@@ -117,16 +117,16 @@ theorem rawKernel_path_integrable {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (k 
     rw [← restrict_Ioo_eq_restrict_Ioc]
     exact hc.aestronglyMeasurable measurableSet_Ioo
   have hi : IntervalIntegrable (fun s => kernels hν k T i (t.val-s) (z s)) volume 0 t.val := by
-    apply WeaklySingular.intervalIntegrable_of_inverseSqrt_bound (Jet k) t.property.1 _
+    apply ReasLib.Volterra.intervalIntegrable_of_inverseSqrt_bound (Jet k) t.property.1 _
       (kernelConstants ν T i * ‖v‖) hm
     intro s hs
     have hr : 0 ≤ t.val-s := sub_nonneg.mpr hs.2
     calc
       _ ≤ ‖kernels hν k T i (t.val-s)‖ * ‖z s‖ := (kernels hν k T i (t.val-s)).le_opNorm _
-      _ ≤ (kernelConstants ν T i * WeaklySingular.inverseSqrt (t.val-s)) * ‖v‖ :=
+      _ ≤ (kernelConstants ν T i * ReasLib.Volterra.inverseSqrt (t.val-s)) * ‖v‖ :=
         mul_le_mul (kernels_bound hν k T i _ hr)
           (WeaklySingular.norm_extendPath_le (Jet k) hT v s) (norm_nonneg _)
-          (mul_nonneg (kernelConstants_nonneg ν T i) (WeaklySingular.inverseSqrt_nonneg _))
+          (mul_nonneg (kernelConstants_nonneg ν T i) (ReasLib.Volterra.inverseSqrt_nonneg _))
       _ = _ := by ring
   apply hi.congr
   intro s hs

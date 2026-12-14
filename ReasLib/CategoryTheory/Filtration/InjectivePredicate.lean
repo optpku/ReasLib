@@ -35,14 +35,14 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasZeroMorphisms C]
 
 /-- Filtered injectivity for a finite filtered object is the canonical filtered-object predicate.
 
-This is a thin specialization: the finite subcategory carries an underlying `FilteredObject`,
-and filtered injectivity is owned by `FilteredObject.IsFilteredInjective`. -/
-abbrev IsFilteredInjective (I : FilteredObject.Finite.category C) : Prop :=
-  FilteredObject.IsFilteredInjective I.obj
+This is a thin specialization: the finite subcategory carries an underlying `DecreasingFilteredObject`,
+and filtered injectivity is owned by `DecreasingFilteredObject.IsFilteredInjective`. -/
+abbrev IsFilteredInjective (I : DecreasingFilteredObject.Finite.category C) : Prop :=
+  DecreasingFilteredObject.IsFilteredInjective I.obj
 
 /-- A finite decreasing filtration is filtered injective exactly when all its graded pieces are
 injective. -/
-theorem isFilteredInjective_iff (I : FilteredObject.Finite.category C) :
+theorem isFilteredInjective_iff (I : DecreasingFilteredObject.Finite.category C) :
     IsFilteredInjective I ↔ ∀ p : ℤ, Injective (I.obj.gradedPiece p) :=
   ⟨fun h p => h.injective p, fun h => ⟨h⟩⟩
 

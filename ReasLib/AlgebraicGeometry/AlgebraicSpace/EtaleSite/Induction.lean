@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Fiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ElementaryDistinguishedSquare
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute

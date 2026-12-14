@@ -28,7 +28,7 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 namespace FiniteDerived
 
@@ -49,6 +49,6 @@ end Bounded
 
 end FiniteDerived
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative.SmoothCurve
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative.Sum
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Sum.Effective
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative
 
 /-!
 # Ranks of sums on smooth relative curves

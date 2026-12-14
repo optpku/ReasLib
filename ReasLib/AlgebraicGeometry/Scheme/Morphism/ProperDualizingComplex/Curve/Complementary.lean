@@ -11,7 +11,9 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Complementary
 public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ClosedImmersion.Complementary
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ClosedImmersion.InternalHom
+public import ReasLib.AlgebraicGeometry.Scheme.Immersion
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 

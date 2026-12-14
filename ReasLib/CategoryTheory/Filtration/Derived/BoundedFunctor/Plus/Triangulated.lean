@@ -26,7 +26,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 variable [HasDerivedCategory C] [HasDerivedCategory (GradedObject ℤ C)]
@@ -38,7 +38,7 @@ namespace Plus.GradedPiece.Homotopy
 noncomputable instance commShift (p : ℤ) :
     (Plus.GradedPiece.homotopy C p).CommShift ℤ :=
   inferInstanceAs
-    ((((FilteredObject.Finite.AssociatedGraded.functor C ⋙ GradedObject.eval p).mapHomotopyCategoryPlus ⋙
+    ((((DecreasingFilteredObject.Finite.AssociatedGraded.functor C ⋙ GradedObject.eval p).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh)).CommShift ℤ)
 
 end Plus.GradedPiece.Homotopy
@@ -53,7 +53,7 @@ namespace Plus.Forget.Homotopy
 @[stacks 05S6 "bounded-below finite filtered forgetful functor"]
 noncomputable instance commShift : (Plus.Forget.homotopy C).CommShift ℤ :=
   inferInstanceAs
-    (((FilteredObject.Finite.Forget.functor C).mapHomotopyCategoryPlus ⋙
+    (((DecreasingFilteredObject.Finite.Forget.functor C).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).CommShift ℤ)
 
 end Plus.Forget.Homotopy
@@ -62,4 +62,4 @@ namespace Plus.Forget.Lift
 
 end Plus.Forget.Lift
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

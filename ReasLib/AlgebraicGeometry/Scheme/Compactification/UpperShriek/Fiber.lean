@@ -7,10 +7,12 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver.Fiber
-public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Dualizing
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RelativeDualizing.ProperFlat
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.ProjectionFormula
 public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.FlatBaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
 
 /-!
 # Upper shriek and scheme fibers

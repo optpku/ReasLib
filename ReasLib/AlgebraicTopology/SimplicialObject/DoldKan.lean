@@ -10,7 +10,9 @@ public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.LowerFace
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.LowerFace.Signed
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.LowerFace.Decomposition
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.LowerFace.Acyclic
-public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.Splitting
+public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.Splitting.Decomposition
+public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.Splitting.LowerFace
+public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.Splitting.Normalized
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.Reflects
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.Homotopy
 public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.TrivialKanFibration

@@ -76,3 +76,44 @@ adapt the graph basis, Schreier covering, and index formula from
 under Apache License 2.0. The source modules were relocated and converted to
 the Lean module system. The bridge from the finite Schreier basis to
 `Group.rank` is local to ReasLib.
+
+## Cubical Sperner, Brouwer and Kakutani fixed-point theorems
+
+The cubical Sperner lemma and the fixed-point proofs are adapted from
+[harfe/fixed-point-theorems-lean4](https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838).
+They retain their [MIT license](LICENSES/FixedPointTheorems.LICENSE).
+
+## Lᵖ measure transport and Euclidean Sobolev spaces
+
+The modules on comparable measures, extension by zero, and the Euclidean H¹
+space are adapted from
+[abenenson/rellich-kondrachov](https://github.com/abenenson/rellich-kondrachov/tree/70f85d4c1bf99c6e7d61e8be4daa6f3664d08d23)
+and retain their Apache 2.0 license and original author notices.
+
+## PrimeNumberTheoremAnd
+
+Mathematical modules are adapted from [AlexKontorovich/PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0). Upstream author notices and applicable terms are retained.
+
+## differential_geometry
+
+Mathematical modules are adapted from [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry/tree/788efe97894474c032de6dfb1289d515f613d15a). Upstream author notices and applicable terms are retained.
+
+## Irrationality of ζ(3)
+
+The shifted Legendre polynomial lemmas are adapted from
+[ahhwuhu/zeta_3_irrational](https://github.com/ahhwuhu/zeta_3_irrational/tree/e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1)
+by Junqi Liu and Jujian Zhang. They retain the source’s Apache 2.0 terms.
+
+## strongpnt
+
+Mathematical modules are adapted from [math-inc/strongpnt](https://github.com/math-inc/strongpnt/tree/2f5835c322314f55f1026ec2f139d704b7c45c69). Upstream author notices and applicable terms are retained.
+
+## Riemann hypothesis and Dirichlet L-functions
+
+[GRH compact](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact)
+is integrated into ReasLib by mathematical subject. Two names were changed to resolve collisions.
+See the [public statements](ReasLib/NumberTheory/LSeries/RiemannHypothesis.lean).
+The proof is Levent Alpöge’s, with Claude. Copyright 2026 Anthropic, PBC.
+See [notice](LICENSES/GRH/NOTICE), [license](LICENSES/GRH/LICENSE) and [Mathlib credits](LICENSES/GRH/ATTRIBUTION.md).
+Import `ReasLib` for the five public
+theorems and the implication `DirichletLZerosOnLine.primitive`.

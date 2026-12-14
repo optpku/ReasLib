@@ -571,10 +571,8 @@ lemma completionViaFormalLimitsDist_wellDefined (X : Type u) [MetricSpace X] :
             (Quotient.mk (FormalLimitSetoid (X := X)) y) =
           completionViaFormalLimitsDist X
             (Quotient.mk (FormalLimitSetoid (X := X)) x')
-            (Quotient.mk (FormalLimitSetoid (X := X)) y') := by
-  intro x y x' y' hxx' hyy'
-  simpa [completionViaFormalLimitsDist] using
-    (FormalLimit.dist_congr (X := X) x y x' y' hxx' hyy')
+            (Quotient.mk (FormalLimitSetoid (X := X)) y') :=
+  (completionViaFormalLimitsDist_wellDefined_and_metricSpace X).1
 
 /-- The quotient of Cauchy sequences carries the metric defined by limits of pointwise distances. -/
 noncomputable instance completionViaFormalLimitsMetricSpace (X : Type u) [MetricSpace X] :

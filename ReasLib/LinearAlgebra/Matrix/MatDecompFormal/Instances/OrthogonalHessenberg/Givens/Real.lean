@@ -109,11 +109,6 @@ noncomputable def givensOrthogonalBoundaryStepOracle :
 
 /-- Every finite real square matrix with linearly ordered indices admits an orthogonal
 Hessenberg reduction via Givens rotations. -/
-theorem exists_orthogonal_hessenberg_reduction_givens
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℝ) :
-    HasOrthogonalHessenberg A :=
-  exists_orthogonal_hessenberg_reduction_of_oracle
-    givensOrthogonalBoundaryStepOracle A
+alias exists_orthogonal_hessenberg_reduction_givens := _root_.MatDecompFormal.Instances.exists_orthogonal_hessenberg_reduction
 
 end MatDecompFormal.Instances

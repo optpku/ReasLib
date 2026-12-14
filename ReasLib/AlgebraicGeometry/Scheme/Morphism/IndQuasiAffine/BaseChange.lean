@@ -6,8 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.IndQuasiAffine.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.IndQuasiAffine.Cancellation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.IndQuasiAffine.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.IndQuasiAffine.LocalAtTarget
 
 /-!
 # Ind-quasi-affine scheme morphisms

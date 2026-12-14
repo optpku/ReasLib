@@ -8,7 +8,8 @@ module
 
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Basic
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Computation
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Functoriality
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Functoriality.Target
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Functoriality.Source
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Projection
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Comparison
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Final

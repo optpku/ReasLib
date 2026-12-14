@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.EtaleCohomology
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.Presentation
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.EtaleCohomology
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.AbelianComparison
 
 /-!

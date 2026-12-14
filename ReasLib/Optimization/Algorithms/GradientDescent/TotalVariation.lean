@@ -6,6 +6,7 @@ Authors: Yifan Bai, Wanli Ma, Zichen Wang
 
 module
 
+public import ReasLib.Optimization.Algorithms.Initialization
 public import ReasLib.Optimization.LineSearch.Profile
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
@@ -34,7 +35,7 @@ namespace TVSteepestDescent
 
 /-- The steepest-descent trajectory starts at the initial guess `f0`. -/
 abbrev IsInitialized {n : Type u} (f0 : n → ℝ) (f : ℕ → n → ℝ) : Prop :=
-  f 0 = f0
+  _root_.Optimization.IsInitialized f0 f
 
 /-- Initialization at `f0` is equivalent to the zeroth iterate being `f0`. -/
 theorem isInitialized_iff {n : Type u} {f0 : n → ℝ} {f : ℕ → n → ℝ} :

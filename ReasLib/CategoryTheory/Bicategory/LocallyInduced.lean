@@ -17,7 +17,11 @@ public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Lift
 public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.LocalProperties
 public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Pseudofunctor
 public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Strict
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.StrongTrans
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.StrongTrans.Construction
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.StrongTrans.Lift.Computations
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.StrongTrans.LiftStrict.Computations
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.StrongTrans.ToId.Computations
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.StrongTrans.FromId.Computations
 
 /-!
 # Locally induced bicategories

@@ -13,7 +13,9 @@ public import ReasLib.RingTheory.Smooth.Resolution.Ideal
 public import ReasLib.RingTheory.Smooth.Resolution.Localization
 public import ReasLib.RingTheory.Smooth.Resolution.OverField
 public import ReasLib.RingTheory.Smooth.Resolution.Quotient
-public import ReasLib.RingTheory.Smooth.Resolution.PrincipalAnnihilator
+public import ReasLib.RingTheory.Smooth.Resolution.PrincipalAnnihilator.Factorisation
+public import ReasLib.RingTheory.Smooth.Resolution.PrincipalAnnihilator.PowerLift
+public import ReasLib.RingTheory.Smooth.Resolution.PrincipalAnnihilator.RightControl
 
 @[expose] public section
 

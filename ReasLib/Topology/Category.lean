@@ -6,12 +6,22 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Topology.Category.GrpTopCat
-public import ReasLib.Topology.Category.Profinite
-public import ReasLib.Topology.Category.ProfiniteGrp
-public import ReasLib.Topology.Category.Stonean
-public import ReasLib.Topology.Category.TopCat
-public import ReasLib.Topology.Category.TopCommRingCat
+public import ReasLib.Topology.Category.GrpTopCat.Concrete
+public import Mathlib.CategoryTheory.Limits.Preserves.Basic
+public import ReasLib.Topology.Category.GrpTopCat.Limits
+public import ReasLib.Topology.Category.Profinite.Recognition
+public import ReasLib.Topology.Category.ProfiniteGrp.Recognition
+public import ReasLib.Topology.Category.Stonean.Lift
+public import ReasLib.Topology.Category.Stonean.Minimal
+public import ReasLib.Topology.Category.TopCat.Concrete
+public import ReasLib.Topology.Category.TopCat.GenericPoint
+public import ReasLib.Topology.Category.TopCat.Limits.Cofiltered
+public import ReasLib.Topology.Category.TopCat.Limits.Recognition
+public import ReasLib.Topology.Category.TopCat.Limits.Compact
+public import ReasLib.Topology.Category.TopCat.StableSubset
+public import ReasLib.Topology.Category.TopCat.Subset
+public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Topology.Category.TopCommRingCat
 
 /-!
 # Categories of Topological Objects

@@ -6,7 +6,6 @@ Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Reductions.Submatrix
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.HeadTail
-import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.Reindex
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.RationalCanonical.Details
 
 /-!

@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.AffineOver.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AffineOver
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
+public import ReasLib.CategoryTheory.DerivedCategory.ModulesOnCategory.QuasiCoherent.Chaotic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.SiteModels
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pullback.Continuous
 public import ReasLib.CategoryTheory.Sites.AlmostCocontinuous.Exactness

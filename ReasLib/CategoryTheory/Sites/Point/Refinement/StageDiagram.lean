@@ -6,9 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.DirectLimit
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.DirectLimit.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.DirectLimit.Descent
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.DirectLimit.Cocone
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Sequential
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Telescope
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Telescope.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Telescope.Requests
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Strong
 
 /-!

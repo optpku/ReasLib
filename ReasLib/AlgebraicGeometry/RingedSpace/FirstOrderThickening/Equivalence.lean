@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.OfModule
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Trivialization
+public import ReasLib.AlgebraicGeometry.RingedSpace.SquareZeroExtension
 
 /-!
 # Equivalence between trivialized first-order thickenings and modules

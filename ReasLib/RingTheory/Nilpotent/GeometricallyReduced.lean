@@ -7,13 +7,14 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.Localization
-public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.FilteredColimits
-public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.CharZero
+public import Mathlib.Algebra.Category.CommAlgCat.Monoidal
+public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.MinimalPrime
 public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.Perfect
 public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.Polynomial
 public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.PurelyInseparable
-public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.Separable
+public import Mathlib.FieldTheory.Separable
 public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.TensorProduct
 
 /-!

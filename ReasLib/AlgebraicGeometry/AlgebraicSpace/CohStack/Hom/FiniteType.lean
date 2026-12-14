@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.LocallyOfFiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Algebraic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 
 /-!
 # Finite type morphisms of lifted groupoid fibrations

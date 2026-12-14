@@ -26,7 +26,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Forget.Homology
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Forget.Homology
 
 variable (C : Type u) [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -38,4 +38,4 @@ noncomputable def factorIso (n : ℤ) :
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactorsh C n)
 
-end CategoryTheory.FilteredObject.FiniteDerived.Forget.Homology
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Forget.Homology

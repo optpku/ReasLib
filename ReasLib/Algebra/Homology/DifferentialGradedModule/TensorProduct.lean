@@ -68,12 +68,12 @@ theorem balanceRightDegree (p i q n : ℤ) (h : (p + i) + q = n) :
   simpa only [add_assoc] using h
 
 /-- Reindex the first summand in the differential of a pure tensor. -/
-theorem differentialLeftDegree (p q : ℤ) : (p + 1) + q = (p + q) + 1 := by
-  ac_rfl
+theorem differentialLeftDegree (p q : ℤ) : (p + 1) + q = (p + q) + 1 :=
+  _root_.DifferentialGradedCategory.d_comp_right_index p q
 
 /-- Reindex the second summand in the differential of a pure tensor. -/
-theorem differentialRightDegree (p q : ℤ) : p + (q + 1) = (p + q) + 1 := by
-  ac_rfl
+theorem differentialRightDegree (p q : ℤ) : p + (q + 1) = (p + q) + 1 :=
+  _root_.DifferentialGradedCategory.d_comp_left_index p q
 
 /-- Reindex the first Leibniz summand for a degree-`k` pairing. -/
 theorem gradedDifferentialLeftDegree (p q k : ℤ) :

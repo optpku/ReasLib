@@ -26,10 +26,10 @@ epimorphism it says that the target filtration is the quotient filtration.
 -/
 
 namespace CategoryTheory
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [HasImages C] [HasPullbacks C] [HasEqualizers C]
-variable {A B : FilteredObject C} (f : A ⟶ B)
+variable {A B : DecreasingFilteredObject C} (f : A ⟶ B)
 
 -- Proof sketch: pull back the stagewise strictness identity along the monomorphism `f.hom`.
 -- Because pullback along a mono inverts the forward-map functor on subobjects, the left side
@@ -39,5 +39,5 @@ variable {A B : FilteredObject C} (f : A ⟶ B)
 -- equality becomes the statement that each target filtration stage is the image of the
 -- corresponding source filtration stage under `f.hom`.
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 end CategoryTheory

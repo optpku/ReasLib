@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.RelativeDimension
+public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 
 /-!
 # Relative dimension and base change in inverse systems

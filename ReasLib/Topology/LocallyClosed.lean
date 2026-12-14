@@ -9,7 +9,8 @@ module
 public import ReasLib.Topology.LocallyClosed.Subsets
 public import ReasLib.Topology.LocallyClosed.FiniteUnion
 public import ReasLib.Topology.LocallyClosed.LocalUnion
-public import ReasLib.Topology.LocallyClosed.Union
+public import ReasLib.Topology.LocallyClosed.Union.Basic
+public import ReasLib.Topology.LocallyClosed.Union.Finite
 
 /-!
 # Locally Closed Subsets

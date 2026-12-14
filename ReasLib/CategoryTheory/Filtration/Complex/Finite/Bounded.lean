@@ -27,7 +27,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.Plus
+namespace CategoryTheory.DecreasingFilteredObject.Finite.Plus
 
 namespace GradedPiece
 
@@ -38,8 +38,8 @@ variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
 finite filtered objects. -/
 @[stacks 05RZ "bounded-below finite filtered graded-piece cochain functor"]
 noncomputable abbrev cochain (p : ℤ) :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
-  (FilteredObject.Finite.AssociatedGraded.functor C ⋙
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
+  (DecreasingFilteredObject.Finite.AssociatedGraded.functor C ⋙
     GradedObject.eval p).mapCochainComplexPlus
 
 namespace cochain
@@ -50,7 +50,7 @@ end cochain
 it to the bounded-below homotopy category. -/
 @[stacks 05RZ "bounded-below finite filtered graded-piece homotopy functor"]
 noncomputable abbrev homotopy (p : ℤ) :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
   cochain C p ⋙ HomotopyCategory.Plus.quotient C
 
 namespace homotopy
@@ -67,8 +67,8 @@ variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
 /-- Forget finite filtrations degreewise on bounded-below cochain complexes. -/
 @[stacks 05RZ "bounded-below finite filtered forgetful cochain functor"]
 noncomputable abbrev cochain :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
-  (FilteredObject.Finite.Forget.functor C).mapCochainComplexPlus
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
+  (DecreasingFilteredObject.Finite.Forget.functor C).mapCochainComplexPlus
 
 namespace cochain
 
@@ -78,7 +78,7 @@ end cochain
 homotopy category. -/
 @[stacks 05RZ "bounded-below finite filtered forgetful homotopy functor"]
 noncomputable abbrev homotopy :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
   cochain C ⋙ HomotopyCategory.Plus.quotient C
 
 namespace homotopy
@@ -87,4 +87,4 @@ end homotopy
 
 end Forget
 
-end CategoryTheory.FilteredObject.Finite.Plus
+end CategoryTheory.DecreasingFilteredObject.Finite.Plus

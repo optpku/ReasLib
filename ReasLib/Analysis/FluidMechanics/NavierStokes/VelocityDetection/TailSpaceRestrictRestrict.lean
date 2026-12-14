@@ -1,6 +1,6 @@
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/TailSpaceRestrictRestrict.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceIntegrableKernelValue
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.IntegrableSumNormed
+import ReasLib.MeasureTheory.Integral.LinearCombination
 import ReasLib.Analysis.FluidMechanics.NavierStokes.HeatTimeChange
 import ReasLib.MeasureTheory.Integral.Parametric
 import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
@@ -59,7 +59,7 @@ private def normalAverageDerivative {a : ℕ} (J : compatibleJets 2 (a + 1))
 
 private theorem normalAverageDerivative_integrable {a : ℕ}
     (J : compatibleJets 2 (a + 1)) (r : ℝ) : Integrable (normalAverageDerivative J r) :=
-  integrable_sum_normed (fun i =>
+  MeasureTheory.integrable_fintype_sum (fun i =>
     integrable_average (integrable_momentKernel i) r (differentiate i J))
 
 private theorem norm_normalAverageDerivative {a : ℕ} (J : compatibleJets 2 (a + 1))
@@ -88,7 +88,7 @@ theorem hasDerivAt_average_normal {a : ℕ} (J : compatibleJets 2 (a + 1)) (s : 
       (bound := fun Y => (∑ i : Fin 2, ‖momentKernel i Y‖) * ‖J‖)
     · exact fun r => integrable_average (integrable_normal 2) r _
     · exact fun i => integrable_average (integrable_momentKernel i) s _
-    · exact (integrable_sum_normed (fun i : Fin 2 => (integrable_momentKernel i).norm)).mul_const ‖J‖
+    · exact (MeasureTheory.integrable_fintype_sum (fun i : Fin 2 => (integrable_momentKernel i).norm)).mul_const ‖J‖
     · exact norm_normalAverageDerivative J
     · exact hasDerivAt_normal_integrand J
 

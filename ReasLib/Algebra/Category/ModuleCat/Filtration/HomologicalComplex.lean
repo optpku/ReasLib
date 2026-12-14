@@ -68,7 +68,7 @@ variable {K L Q : HomologicalComplex (ModuleCat.{uM} R) c}
 
 /-- The filtered object carried by one term of a submodule-filtered homological complex. -/
 noncomputable def term (F : SubmoduleFiltration K) (i : ι) :
-    CategoryTheory.FilteredObject (ModuleCat.{uM} R) :=
+    CategoryTheory.DecreasingFilteredObject (ModuleCat.{uM} R) :=
   ModuleCat.SubmoduleFiltration.object (F.submodule i) (F.antitone i)
 
 /-- A complex map preserves submodule filtrations when every component preserves every stage. -/

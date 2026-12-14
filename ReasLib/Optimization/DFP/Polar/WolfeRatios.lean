@@ -218,18 +218,7 @@ theorem limitAngle_pos (i : Fin 2) : 0 < Normalized.limitAngle i := by
 
 /-- the analytic sine quotient has the source zero-scale
 value. -/
-theorem sinFactor_zero (i : Fin 2) : Normalized.sinFactor i 0 = Normalized.limitAngle i := by
-  rw [Normalized.sinFactor_def, Normalized.stageAngle_def,
-    Normalized.stageAngleFactor_def, Normalized.angleFactor_def, Normalized.unitRoot_def]
-  fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue]
-    rw [Normalized.stageWeight_zero, Normalized.limitAngle_zero]
-    norm_num
-    ring
-  · simp only [Fin.mk_one, Fin.isValue]
-    rw [Normalized.stageWeight_one, Normalized.limitAngle_one]
-    norm_num
-    ring
+alias sinFactor_zero := _root_.DFP.Polar.Normalized.sinFactor_at_zero
 
 /-- the source Armijo limit for either phase. -/
 def armijoLimit (ν : ℝ) (i : Fin 2) : ℝ :=

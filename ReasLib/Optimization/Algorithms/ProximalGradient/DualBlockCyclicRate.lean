@@ -13,7 +13,6 @@ import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
 import ReasLib.Optimization.Duality.LinearComposite
 import ReasLib.Analysis.Convex.Subdifferential.Scaling
 import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
-import ReasLib.Data.EReal.FiniteSum
 public import ReasLib.Algebra.BigOperators.FiniteSum
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Convex.Deriv

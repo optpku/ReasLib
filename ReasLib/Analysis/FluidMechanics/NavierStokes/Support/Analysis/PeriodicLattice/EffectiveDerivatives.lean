@@ -7,14 +7,14 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingEffectiveDerivatives {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace CertifiedReal
 open Encodable Filter Topology
-local instance effectiveDerivativesLocal1 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 section StencilBounds
 variable {A B I : Type*} [Primcodable A] [Primcodable B] [Primcodable I]
 variable (shift : I → B → ℕ → B) (q : (A × B) × ℕ → ℚ)
@@ -111,7 +111,8 @@ theorem quotient_error {f f' f'' : ℝ → ℝ} {h K : ℝ} (hh : 0 < h)
   exact (div_le_iff₀ hh).mpr (by simpa only [Real.norm_eq_abs, sub_zero] using hr)
 end CertifiedReal
 namespace RecursiveArithmetic
-local instance effectiveDerivativesLocal2 : Primcodable ℚ := ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 @[fun_prop] theorem ratMax : Primrec (fun p : ℚ × ℚ => max p.1 p.2) := by
   exact (Primrec.ite ratLE Primrec.snd Primrec.fst).of_eq (fun p => by
     split_ifs with h
@@ -122,9 +123,11 @@ end RecursiveArithmetic
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus
 open scoped ContDiff
-local instance effectiveDerivativesLocal3 : Primcodable ℚ := RecursiveArithmetic.ratPrimcodable
-local instance effectiveDerivativesLocal4 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance effectiveDerivativesLocal5 : Primcodable ValidInput := Primcodable.subtype RecursiveArithmetic.inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 @[fun_prop] theorem validData_recursive : Primrec (fun d : ValidInput => d.1) := Primrec.subtype_val
 
@@ -194,7 +197,8 @@ theorem bi_words {F : Input → ℝ → ℝ → ℝ} (hF : BiCertificate F)
 end EffectiveFields
 namespace CertifiedReal
 open Filter Topology RecursiveArithmetic
-local instance effectiveDerivativesLocal6 : Primcodable ℚ := ratPrimcodable
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
 variable {A : Type*} [Primcodable A]
 
 theorem quadrature_bound {f : ℝ → ℝ} (hf : Continuous f) (K : ℝ)

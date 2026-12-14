@@ -32,7 +32,7 @@ lemma computable_expAccurate :
   have ha : Computable (fun p : (ℚ × ℕ) × ℕ =>
       |p.1.1| ^ p.2 / (p.2.factorial : ℚ) * 2) :=
     computable_rat_mul.comp (computable_rat_div.comp (computable_rat_pow.comp hq Computable.snd)
-      (computable_rat_natCast.comp (primrec_nat_factorial.to_comp.comp Computable.snd)))
+      (computable_rat_natCast.comp (Primrec.nat_factorial.to_comp.comp Computable.snd)))
       (Computable.const 2)
   exact computable_decide_and
     (computable_rat_le.comp hr (Computable.const (1 / 2)))
@@ -70,7 +70,7 @@ lemma computable_expApprox : Computable₂ expApprox := by
   have hs : Computable₂ (fun q : ℚ => fun n : ℕ =>
       ∑ k ∈ Finset.range n, q ^ k / (k.factorial : ℚ)) :=
     computable_sum_range (computable_rat_div.comp computable_rat_pow
-      (computable_rat_natCast.comp (primrec_nat_factorial.to_comp.comp Computable.snd)))
+      (computable_rat_natCast.comp (Primrec.nat_factorial.to_comp.comp Computable.snd)))
   exact hs.comp Computable.fst computable_expCutoff
 
 lemma real_exp_tail_bound (x : ℝ) (k : ℕ) (h : |x| / (k + 1 : ℕ) ≤ 1 / 2) :

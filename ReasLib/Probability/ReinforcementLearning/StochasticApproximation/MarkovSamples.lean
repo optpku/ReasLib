@@ -16,7 +16,6 @@ import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.MartingaleDifference
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.CondExp
-import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.Pathwise
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.StepSize
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Finite.Defs

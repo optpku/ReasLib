@@ -27,7 +27,7 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.IntervalSplit
+namespace CategoryTheory.DecreasingFilteredObject.IntervalSplit
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -56,4 +56,4 @@ namespace InjectivePresentation
 
 end InjectivePresentation
 
-end CategoryTheory.FilteredObject.IntervalSplit
+end CategoryTheory.DecreasingFilteredObject.IntervalSplit

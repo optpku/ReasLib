@@ -280,7 +280,7 @@ lemma expectation_bound_chain_step
           refine' ⟨ _, _ ⟩;
           exact sq_nonneg _;
           refine' ⟨ _, fun t => _ ⟩;
-          · exact fun t => sub_gaussian_integrable h_sg t;
+          · exact fun t => IsSubGaussian.integrable_exp_mul h_sg t;
           · refine' le_trans ( h_sg.choose_spec.2 t ) _;
             exact Real.exp_le_exp.mpr ( by
               gcongr

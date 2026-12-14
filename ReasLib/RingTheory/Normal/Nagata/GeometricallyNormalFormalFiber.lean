@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.FormalFiber.Geometric.Normal
-public import ReasLib.RingTheory.Normal.Nagata.FormalFiber
+public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.RingTheory.FormalFiber.Geometric.Reduced
+public import ReasLib.RingTheory.FormalFiber.PRing
+public import ReasLib.RingTheory.Normal.Nagata
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

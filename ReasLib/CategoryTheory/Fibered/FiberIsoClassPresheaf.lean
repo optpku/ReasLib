@@ -10,7 +10,10 @@ public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Basic
 public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Cartesian
 public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Discrete
 public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.DiscreteTarget
-public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Equivalence
+public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Equivalence.QuasiInverse
+public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Equivalence.QuasiInverse.ULift
+public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Equivalence.Choice
+public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Equivalence.Choice.ULift
 public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.GroupoidTarget
 public import ReasLib.CategoryTheory.Fibered.FiberIsoClassPresheaf.Slice
 

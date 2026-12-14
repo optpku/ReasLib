@@ -37,11 +37,7 @@ namespace BrownianPathSpace
 -- pushforward of `μ` by the path-evaluation map `ω ↦ (ω (times i))ᵢ`.
 /-- Coercing the finite-dimensional marginal to a measure recovers the corresponding pushforward
 measure. -/
-theorem marginal_toMeasure (μ : ProbabilityMeasure BrownianPathSpace)
-    {n : ℕ} (times : Fin (n + 1) → NNReal) :
-    (marginal μ times : Measure (Fin (n + 1) → ℝ)) =
-      (μ : Measure BrownianPathSpace).map (fun ω ↦ fun i ↦ ω (times i)) := by
-  exact rfl
+alias marginal_toMeasure := _root_.BrownianPathSpace.toMeasure_marginal
 
 /-- Equality of all finite-dimensional marginals forces equality of the
 finite-coordinate pushforwards indexed by a nonempty finset of times. -/
@@ -110,49 +106,8 @@ theorem eq_of_marginals_eq
       ∀ {n : ℕ} (times : Fin (n + 1) → NNReal),
         marginal P times =
           marginal Q times) :
-    P = Q := by
-  classical
-  let E : Set (Set BrownianPathSpace) :=
-    Set.preimage ((↑) : BrownianPathSpace → NNReal → ℝ) '' measurableCylinders (fun _ : NNReal ↦ ℝ)
-  have hA : borel BrownianPathSpace = MeasurableSpace.generateFrom E := by
-    -- Pull back the product σ-algebra along the coordinate inclusion.
-    rw [← continuousPathSpace_comap_pi_eq_borel,
-      ← (generateFrom_measurableCylinders :
-        MeasurableSpace.generateFrom (measurableCylinders (fun _ : NNReal ↦ ℝ)) =
-          MeasurableSpace.pi),
-      MeasurableSpace.comap_generateFrom]
-  have hE : IsPiSystem E := by
-    exact isPiSystem_measurableCylinders.comap ((↑) : BrownianPathSpace → NNReal → ℝ)
-  have hPQ : (P : Measure BrownianPathSpace) = (Q : Measure BrownianPathSpace) := by
-    -- Equality on the generating cylinder `π`-system extends to the whole Borel `σ`-algebra.
-    refine Measure.ext_of_generateFrom_of_probability hA hE ?_
-    intro t ht
-    rcases ht with ⟨u, hu, rfl⟩
-    obtain ⟨I, S, hS, rfl⟩ := (mem_measurableCylinders u).1 hu
-    by_cases hI : I.Nonempty
-    · have hmap := map_restrict_eq_of_marginals_eq h hI
-      have hmap_apply_P :
-          (P : Measure BrownianPathSpace).map (fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) S =
-            (P : Measure BrownianPathSpace) ((fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) ⁻¹' S) :=
-        Measure.map_apply (measurable_finsetRestrict I) hS
-      have hmap_apply_Q :
-          (Q : Measure BrownianPathSpace).map (fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) S =
-            (Q : Measure BrownianPathSpace) ((fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) ⁻¹' S) :=
-        Measure.map_apply (measurable_finsetRestrict I) hS
-      rw [show ((↑) : BrownianPathSpace → NNReal → ℝ) ⁻¹' cylinder I S =
-          (fun ω : BrownianPathSpace ↦ I.restrict (ω : NNReal → ℝ)) ⁻¹' S by
-            rfl,
-        ← hmap_apply_P,
-        hmap,
-        hmap_apply_Q]
-    · have hI0 : I = ∅ := Finset.not_nonempty_iff_eq_empty.mp hI
-      subst hI0
-      have : Subsingleton ((i : (∅ : Finset NNReal)) → ℝ) := inferInstance
-      rcases Set.eq_empty_or_nonempty S with hSempty | hSnonempty
-      · simp [hSempty]
-      · have hSuniv : S = Set.univ := Subsingleton.eq_univ_of_nonempty hSnonempty
-        simp [hSuniv]
-  exact ProbabilityMeasure.toMeasure_injective hPQ
+    P = Q :=
+  ext_probabilityMeasure h
 
 /-- For a fixed finite tuple of observation times, the marginal depends continuously on
 the path law in the weak topologies. The tuple evaluation is continuous coordinatewise. -/

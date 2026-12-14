@@ -28,12 +28,12 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {A B D : FilteredObject C}
+variable {A B D : DecreasingFilteredObject C}
 
 namespace Graded
 
@@ -73,4 +73,4 @@ end ShortComplex
 
 end Graded
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Generators
-public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Contraction
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Contraction.UnderlyingSet
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Contraction.FreeResolution
 public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.AlternatingFace
 
 /-!

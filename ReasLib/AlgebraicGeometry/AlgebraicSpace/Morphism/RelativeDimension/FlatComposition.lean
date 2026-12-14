@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RelativeDimension.Composition
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.RelativeDimension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.Composition
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fiber.Composition
 
 /-!
 # Relative dimensions of composites with a flat first morphism

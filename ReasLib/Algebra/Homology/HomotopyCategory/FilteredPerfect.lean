@@ -23,7 +23,7 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open ComplexShape
-open scoped FilteredObject.Finite ZeroObject
+open scoped DecreasingFilteredObject.Finite ZeroObject
 
 universe u
 
@@ -60,8 +60,8 @@ variable [CategoryWithHomology (GradedObject ℤ (ModuleCat.{u} Λ))]
 filtered derived category. -/
 def toDerived :
     FilteredPerfect Λ ⥤
-      FilteredObject.FiniteDerived.Quotient.Category (ModuleCat.{u} Λ) :=
-  ι Λ ⋙ FilteredObject.FiniteDerived.Quotient.functor (ModuleCat.{u} Λ)
+      DecreasingFilteredObject.FiniteDerived.Quotient.Category (ModuleCat.{u} Λ) :=
+  ι Λ ⋙ DecreasingFilteredObject.FiniteDerived.Quotient.functor (ModuleCat.{u} Λ)
 
 end FilteredPerfect
 

@@ -18,7 +18,7 @@ lemma computable_fin_lam {α β : Type*} [Primcodable α] [Primcodable β]
 def rationalNatFloor (q : ℚ) : ℕ := q.num.toNat / q.den
 
 lemma computable_rationalNatFloor : Computable rationalNatFloor :=
-  Primrec.nat_div.to_comp.comp (primrec_int_toNat.to_comp.comp computable_rat_num)
+  Primrec.nat_div.to_comp.comp (Primrec.int_toNat.to_comp.comp computable_rat_num)
     computable_rat_den
 
 lemma rationalNatFloor_eq {q : ℚ} (hq : 0 ≤ q) : rationalNatFloor q = ⌊q⌋₊ := by
@@ -130,7 +130,7 @@ lemma computable_gridRadius (C : ℕ) : Computable (gridRadius C) := by
   apply Primrec.nat_add.to_comp.comp (Computable.const (C+1))
   apply computable_sum_nat
   intro i _
-  exact primrec_int_natAbs.to_comp.comp (computable_rat_num.comp
+  exact Primrec.int_natAbs.to_comp.comp (computable_rat_num.comp
     (Computable.fin_app.comp Computable.id (Computable.const i)))
 
 lemma gridRadius_bound {d : ℕ} (p : Fin d → ℚ) (t : ℚ) (x : Fin 3 → ℚ) (C : ℕ)

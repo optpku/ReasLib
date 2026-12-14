@@ -25,8 +25,8 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C]
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

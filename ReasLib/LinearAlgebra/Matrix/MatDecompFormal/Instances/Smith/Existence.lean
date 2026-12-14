@@ -124,20 +124,7 @@ Given a Gauss rank-reduction step oracle for all nonempty finite ordered axes
 over a commutative semiring, obtain Smith normal form by converting each Gauss
 step into a Smith step and applying Smith rectangular descent.
 -/
-theorem exists_smith_normal_form_framework_gauss_oracle
-    (oracle :
-      ∀ {m n : Type u} [Fintype m] [DecidableEq m] [LinearOrder m] [Nonempty m]
-        [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n],
-        GaussRankStepOracle R m n)
-    {m n : Type u} [Fintype m] [DecidableEq m] [LinearOrder m]
-    [Fintype n] [DecidableEq n] [LinearOrder n]
-    (A : Matrix m n R) :
-    HasSmithNormalForm A := by
-  exact exists_smith_normal_form_framework_oracle
-    (fun {p q} [Fintype p] [DecidableEq p] [LinearOrder p] [Nonempty p]
-      [Fintype q] [DecidableEq q] [LinearOrder q] [Nonempty q] =>
-        smithStepOracleOfGauss R p q (oracle (m := p) (n := q)))
-    A
+alias exists_smith_normal_form_framework_gauss_oracle := _root_.MatDecompFormal.Instances.exists_smith_normal_form_rank_oracle
 
 section Field
 

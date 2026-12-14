@@ -24,40 +24,40 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 /-- The zero morphism preserves every filtration stage. -/
-theorem zero_preserves (X Y : FilteredObject C) (i : ℤ) :
+theorem zero_preserves (X Y : DecreasingFilteredObject C) (i : ℤ) :
     (Y.filtration.stage i).Factors ((X.filtration.stage i).arrow ≫ (0 : X.obj ⟶ Y.obj)) := by
   simpa using
     (Subobject.factors_zero : (Y.filtration.stage i).Factors
       (0 : (X.filtration.stage i : C) ⟶ Y.obj))
 
-instance {X Y : FilteredObject C} : Zero (X ⟶ Y) where
+instance {X Y : DecreasingFilteredObject C} : Zero (X ⟶ Y) where
   zero :=
     { hom := 0
       preserves := zero_preserves X Y }
 
-@[simp] theorem zero_hom {X Y : FilteredObject C} : (0 : X ⟶ Y).hom = 0 := rfl
+@[simp] theorem zero_hom {X Y : DecreasingFilteredObject C} : (0 : X ⟶ Y).hom = 0 := rfl
 
 /- The preadditive instance supplies the canonical zero morphisms whenever available.  Keeping
    this fallback at the same low priority prevents a second zero-morphism choice from winning
    over `Preadditive.preadditiveHasZeroMorphisms` in filtered homological complexes. -/
-instance (priority := 100) : HasZeroMorphisms (FilteredObject C) where
+instance (priority := 100) : HasZeroMorphisms (DecreasingFilteredObject C) where
   zero X Y := inferInstance
   comp_zero {X Y} f Z := by
-    exact FilteredObject.forget.map_injective <| by
+    exact DecreasingFilteredObject.forget.map_injective <| by
       change f.hom ≫ 0 = 0; simp
   zero_comp X {Y Z} f := by
-    exact FilteredObject.forget.map_injective <| by
+    exact DecreasingFilteredObject.forget.map_injective <| by
       change (0 : X.obj ⟶ Y.obj) ≫ f.hom = 0; simp
 
 namespace Hom
 
-variable {X Y Z : FilteredObject C}
+variable {X Y Z : DecreasingFilteredObject C}
 
 end Hom
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

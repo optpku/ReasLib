@@ -11,7 +11,7 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Order.Bornology
 public import ReasLib.Analysis.Convex.Continuous
 public import ReasLib.Analysis.Convex.Set
-public import ReasLib.Analysis.Convex.Function.ConcaveSum
+public import ReasLib.Analysis.Convex.Function
 public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Topology.Semicontinuity.EReal
 

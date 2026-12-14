@@ -8,7 +8,9 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.FormalSystem.Derived
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.FormalSystem.SpecialFiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.FormalSystem
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Support
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Support
 
 /-!

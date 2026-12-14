@@ -8,7 +8,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.RingTheory.AdicCompletion.LocalRing
-public import ReasLib.AlgebraicGeometry.Scheme.ArtinApproximation.FiniteTypeFactorization
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.RingTheory.AdicCompletion.Congruence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Algebra
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.GradedAlgebra
 public import ReasLib.RingTheory.Algebra.TensorProduct.PolynomialResolution

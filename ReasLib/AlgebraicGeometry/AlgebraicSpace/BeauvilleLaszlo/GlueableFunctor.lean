@@ -8,7 +8,8 @@ module
 
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszlo
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszlo.Glueable
+public import ReasLib.AlgebraicGeometry.Scheme.BeauvilleLaszlo
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtalePrecoverage
 
 /-!
 # Glueable algebraic spaces and the Beauville–Laszlo functor

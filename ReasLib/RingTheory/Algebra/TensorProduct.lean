@@ -17,12 +17,15 @@ public import ReasLib.RingTheory.Algebra.TensorProduct.Flat
 public import ReasLib.RingTheory.Algebra.TensorProduct.FormallyEtale
 public import ReasLib.RingTheory.Algebra.TensorProduct.Noetherian
 public import ReasLib.RingTheory.Algebra.TensorProduct.Reduced
-public import ReasLib.RingTheory.Algebra.TensorProduct.PerfectField
+public import Mathlib.FieldTheory.Perfect
+public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced.Perfect
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Algebra.TensorProduct.FiniteStage
 public import ReasLib.RingTheory.Algebra.TensorProduct.Localization
 public import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication
 public import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication.Perfect
-public import ReasLib.RingTheory.Algebra.TensorProduct.PurelyInseparable
+public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
+public import ReasLib.FieldTheory.PurelyInseparable.Lift
 public import ReasLib.RingTheory.Algebra.TensorProduct.Retraction
 public import ReasLib.RingTheory.Algebra.TensorProduct.Surjective
 

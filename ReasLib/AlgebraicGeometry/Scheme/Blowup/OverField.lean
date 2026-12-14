@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Blowup.ExceptionalProjectiveBundle
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.SmoothCenter
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 

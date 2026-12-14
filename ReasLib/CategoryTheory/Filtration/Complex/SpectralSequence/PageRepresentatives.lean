@@ -44,7 +44,7 @@ summand in degree `p + 1`. -/
 @[stacks 012M "strict finite-page cycle representative"]
 abbrev Page.Representative.strictCycle (K : FilteredComplex C) (r : ℕ) (n p : ℤ) :
     Subobject ((K.X n).obj) :=
-  FilteredObject.Hom.Page.strictCycle (K.d n (n + 1)) r p
+  DecreasingFilteredObject.Hom.Page.strictCycle (K.d n (n + 1)) r p
 
 /-- The representative in `(K.X n).obj` of the page-boundary object. -/
 @[stacks 012M "finite-page boundary representative"]
@@ -57,14 +57,14 @@ abbrev Page.Representative.boundary (K : FilteredComplex C) (r : ℕ) (n p : ℤ
 textbook quotient `Zᵣ / Bᵣ` without making the object depend on an unfinished proof. -/
 @[stacks 012M "finite-page quotient representative"]
 noncomputable abbrev Page.Representative.quotient (K : FilteredComplex C) (r : ℕ) (n p : ℤ) : C :=
-  FilteredObject.Hom.Page.quotient (K.d (n - 1) n) (K.d n (n + 1)) r p
+  DecreasingFilteredObject.Hom.Page.quotient (K.d (n - 1) n) (K.d n (n + 1)) r p
 
 /-- The canonical quotient map from the cycle representative to
 `Page.Representative.quotient K r n p`. -/
 @[stacks 012M "finite-page quotient projection"]
 noncomputable abbrev Page.Representative.toQuotient (K : FilteredComplex C) (r : ℕ) (n p : ℤ) :
     (Page.Representative.cycle K r n p : C) ⟶ Page.Representative.quotient K r n p :=
-  FilteredObject.Hom.Page.toQuotient (K.d (n - 1) n) (K.d n (n + 1)) r p
+  DecreasingFilteredObject.Hom.Page.toQuotient (K.d (n - 1) n) (K.d n (n + 1)) r p
 
 namespace Page.Differential.IsRepresented
 
@@ -75,7 +75,7 @@ its degree-`n` component induces the corresponding generic map of a composable f
 @[stacks 012M "finite-page morphism inducedness"]
 def Page.Map.IsInduced {K L : FilteredComplex C} (α : K ⟶ L) (r : ℕ) (n p : ℤ)
     (γ : Page.Representative.quotient K r n p ⟶ Page.Representative.quotient L r n p) : Prop :=
-  FilteredObject.Hom.Page.Map.IsInduced
+  DecreasingFilteredObject.Hom.Page.Map.IsInduced
     (f0 := K.d (n - 1) n) (f1 := K.d n (n + 1))
     (g0 := L.d (n - 1) n) (g1 := L.d n (n + 1))
     (α.f n) r p γ

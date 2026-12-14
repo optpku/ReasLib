@@ -38,7 +38,7 @@ complex. -/
 @[stacks 0BKI "projection to a filtered-complex quotient"]
 abbrev fromUnderlying (p : ℤ) :
     (underlyingFunctor : FilteredComplex A ⥤ CochainComplex A ℤ) ⟶ quotientFunctor p :=
-  NatTrans.mapHomologicalComplex (FilteredObject.Quotient.fromForget p) (ComplexShape.up ℤ)
+  NatTrans.mapHomologicalComplex (DecreasingFilteredObject.Quotient.fromForget p) (ComplexShape.up ℤ)
 
 end Quotient
 

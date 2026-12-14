@@ -34,30 +34,30 @@ namespace AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.SpectralSe
 `𝒪_X`-modules. -/
 @[stacks 0BKL "graded piece of a bounded-below finite filtered complex"]
 noncomputable abbrev gradedPieceComplex (X : RingedSpace.{u})
-    (K : CochainComplex.Plus (FilteredObject.Finite.category X.Modules)) (p : ℤ) :
+    (K : CochainComplex.Plus (DecreasingFilteredObject.Finite.category X.Modules)) (p : ℤ) :
     CochainComplex.Plus X.Modules :=
-  CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.gradedPieceComplex K p
+  CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence.gradedPieceComplex K p
 
 /-- The bounded-below complex obtained by forgetting the finite filtration. -/
 @[stacks 0BKL "underlying bounded-below complex of a finite filtered complex"]
 noncomputable abbrev underlyingComplex (X : RingedSpace.{u})
-    (K : CochainComplex.Plus (FilteredObject.Finite.category X.Modules)) :
+    (K : CochainComplex.Plus (DecreasingFilteredObject.Finite.category X.Modules)) :
     CochainComplex.Plus X.Modules :=
-  CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.underlyingComplex K
+  CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence.underlyingComplex K
 
 /-- The cochain map on graded pieces induced by a map of finite filtered complexes. -/
 @[stacks 0BKL "map on a finite filtered graded piece"]
 noncomputable abbrev gradedPieceComplexMap {X : RingedSpace.{u}}
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category X.Modules)} (f : K ⟶ L)
+    {K L : CochainComplex.Plus (DecreasingFilteredObject.Finite.category X.Modules)} (f : K ⟶ L)
     (p : ℤ) : gradedPieceComplex X K p ⟶ gradedPieceComplex X L p :=
-  CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.gradedPieceComplexMap f p
+  CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence.gradedPieceComplexMap f p
 
 /-- The cochain map obtained by forgetting the filtration on a map of finite filtered complexes. -/
 @[stacks 0BKL "map on an underlying finite filtered complex"]
 noncomputable abbrev underlyingComplexMap {X : RingedSpace.{u}}
-    {K L : CochainComplex.Plus (FilteredObject.Finite.category X.Modules)} (f : K ⟶ L) :
+    {K L : CochainComplex.Plus (DecreasingFilteredObject.Finite.category X.Modules)} (f : K ⟶ L) :
     underlyingComplex X K ⟶ underlyingComplex X L :=
-  CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence.underlyingComplexMap f
+  CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence.underlyingComplexMap f
 
 namespace Realization
 

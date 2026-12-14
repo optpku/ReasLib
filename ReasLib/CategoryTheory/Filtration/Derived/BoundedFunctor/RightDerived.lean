@@ -26,7 +26,7 @@ noncomputable section
 
 universe vA vB uA uB
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable {A : Type uA} [_root_.CategoryTheory.Category.{vA} A] [Abelian A]
 variable {B : Type uB} [_root_.CategoryTheory.Category.{vB} B] [Abelian B]
@@ -38,7 +38,7 @@ namespace Plus.GradedPiece.RightDerived
 namespace canonicalIso
 
 variable (p : ℤ)
-variable {source : HomotopyCategory.Plus (FilteredObject.Finite.category A) ⥤
+variable {source : HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category A) ⥤
   DerivedCategory.Plus B}
 
 variable {ordinary : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B}
@@ -48,7 +48,7 @@ end canonicalIso
 section Computation
 
 variable (p : ℤ)  
-variable {source : HomotopyCategory.Plus (FilteredObject.Finite.category A) ⥤ DerivedCategory.Plus B}
+variable {source : HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category A) ⥤ DerivedCategory.Plus B}
 
 variable {ordinary : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B}
 
@@ -60,7 +60,7 @@ namespace Plus.Forget.RightDerived
 
 namespace canonicalIso
 
-variable {source : HomotopyCategory.Plus (FilteredObject.Finite.category A) ⥤
+variable {source : HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category A) ⥤
   DerivedCategory.Plus B}
 
 variable {ordinary : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B}
@@ -69,7 +69,7 @@ end canonicalIso
 
 section Computation
 
-variable {source : HomotopyCategory.Plus (FilteredObject.Finite.category A) ⥤ DerivedCategory.Plus B}
+variable {source : HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category A) ⥤ DerivedCategory.Plus B}
 
 variable {ordinary : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B}
 
@@ -77,4 +77,4 @@ end Computation
 
 end Plus.Forget.RightDerived
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

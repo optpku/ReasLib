@@ -210,9 +210,6 @@ def qAbs (q : QCode) : QCode := if qLe qZero q then q else qNeg q
 theorem primrec_qAbs : Primrec qAbs :=
   Primrec.ite (primrec_qLe.comp (.const qZero) .id) .id primrec_qNeg
 
-theorem primrec_factorial : Primrec Nat.factorial :=
-  Primrec.nat_factorial
-
 def qTaylor (q : QCode) (n : ℕ) : QCode :=
   ((List.range n).map fun m => qDiv (qPow q m) (qNat m.factorial)).foldr qAdd qZero
 
@@ -231,7 +228,7 @@ theorem primrec_qTaylor : Primrec₂ qTaylor := by
   apply Primrec.list_foldr (h := fun _ p => qAdd p.1 p.2)
   · exact Primrec.list_map (Primrec.list_range.comp Primrec.snd)
       (primrec_qDiv.comp (primrec_qPow.comp (Primrec.fst.comp Primrec.fst) Primrec.snd)
-        (primrec_qNat.comp (primrec_factorial.comp Primrec.snd)))
+        (primrec_qNat.comp (Primrec.nat_factorial.comp Primrec.snd)))
   · exact Primrec.const qZero
   exact primrec_qAdd.comp (Primrec.fst.comp Primrec.snd) (Primrec.snd.comp Primrec.snd)
 
@@ -251,7 +248,7 @@ theorem primrec_expStop : PrimrecRel expStop := by
     (primrec_qMul.comp
       (primrec_qDiv.comp
         (primrec_qPow.comp (primrec_qAbs.comp (Primrec.fst.comp Primrec.fst)) Primrec.snd)
-        (primrec_qNat.comp (primrec_factorial.comp Primrec.snd))) (Primrec.const _))
+        (primrec_qNat.comp (Primrec.nat_factorial.comp Primrec.snd))) (Primrec.const _))
     (primrec_qInv.comp (primrec_qNat.comp (Primrec.succ.comp (Primrec.snd.comp Primrec.fst))))
 
 theorem expStop_iff (q : QCode) (N m : ℕ) : expStop (q, N) m ↔

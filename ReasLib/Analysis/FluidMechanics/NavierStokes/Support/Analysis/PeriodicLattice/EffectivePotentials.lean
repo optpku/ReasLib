@@ -7,17 +7,18 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingEffectivePotentials {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-local instance effectivePotentialsLocal1 : Primcodable ℚ := ratPrimcodable
-local instance effectivePotentialsLocal2 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance effectivePotentialsLocal3 : Primcodable ValidInput := Primcodable.subtype inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 theorem bi_diff {F : Input → ℝ → ℝ → ℝ} (hF : BiCertificate F)
     (hf : Effective (fun p : ValidInput × BiPoint => biValue (F p.1.1) p.2)) (i : Bool) :
@@ -121,9 +122,11 @@ end EffectiveFields
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-local instance effectivePotentialsLocal4 : Primcodable ℚ := ratPrimcodable
-local instance effectivePotentialsLocal5 : DecidablePred Input.WellFormed := Classical.decPred _
-local instance effectivePotentialsLocal6 : Primcodable ValidInput := Primcodable.subtype inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
+
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 def fieldValue (F : ScalarField) (p : RationalPoint) : ℝ := F (time p.1) (torusMk (rationalVector p.2))
 

@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.AffineNorm
+public import ReasLib.Algebra.Ring.Subring.EqLocus
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
+public import ReasLib.LinearAlgebra.Determinant.Projective
+public import ReasLib.RingTheory.Flatness.LocallyFree.Finite
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.FiniteLocallyFree
 
 /-!

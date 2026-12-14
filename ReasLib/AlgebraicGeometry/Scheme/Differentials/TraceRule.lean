@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.CanonicalComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DeterminantComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RelativeDualizing.Tate
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection.Tensor
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic.Trace
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
 

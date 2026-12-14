@@ -15,7 +15,11 @@ public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Comparison
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import ReasLib.CategoryTheory.Preadditive.HomCongr
 public import ReasLib.Algebra.Category.ModuleCat.PureExt
-public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Resolution.PureExt
+public import Mathlib.Algebra.Homology.Homotopy
+public import Mathlib.Algebra.Module.FinitePresentation
+public import ReasLib.Algebra.Category.ModuleCat.PureInjective.Resolution
+public import ReasLib.Algebra.Category.ModuleCat.PureProjective.Resolution.HomComplex
+public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy.TensorExtension
 
 /-!
@@ -25,6 +29,39 @@ The initial map from a module to degree zero of its pure injective coresolution
 is killed by the first differential. This gives the augmentation as a cochain map
 from the complex concentrated in degree zero to the coresolution.
 -/
+
+/-!
+## Integer-indexed pure injective coresolutions
+
+For use with the Hom complex in pure Ext, a pure injective coresolution is viewed as an
+integer-indexed cochain complex. Its terms and differentials in nonnegative degrees come
+from the original coresolution, and its terms in negative degrees are zero.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits
+
+universe u v
+
+namespace ModuleCat.PureInjectiveCoresolution
+
+variable {A : Type u} [CommRing A]
+variable {N : ModuleCat.{v} A}
+
+/-- The integer-indexed cochain complex obtained by extending a coresolution by zero in
+negative degrees. -/
+noncomputable def cochainComplex (I : PureInjectiveCoresolution N) :
+    CochainComplex (ModuleCat.{v} A) ℤ :=
+  I.cocomplex.extend ComplexShape.embeddingUpNat
+
+end ModuleCat.PureInjectiveCoresolution
+
+end
+
+end
 
 @[expose] public section
 

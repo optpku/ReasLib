@@ -22,10 +22,10 @@ open CategoryTheory CategoryTheory.Limits
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasImages C] [HasPullbacks C]
   [HasEqualizers C] [HasBinaryBiproducts C] [Balanced C]
-variable {A B D : FilteredObject C}
+variable {A B D : DecreasingFilteredObject C}
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

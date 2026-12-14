@@ -7,11 +7,23 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Closure
-public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Objects
-public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Objects.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Objects.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality.Computations.Map
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality.Computations.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality.Computations.Functoriality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality.Comparison.Identity
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.Functoriality.Comparison.Composition
 public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsolutePseudofunctor
-public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsoluteTransformations
-public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.RelativeFunctoriality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsoluteTransformations.Maps
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsoluteTransformations.Naturality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsoluteTransformations.StrongTrans.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.AbsoluteTransformations.StrongTrans.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.RelativeFunctoriality.Map
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.RelativeFunctoriality.Naturality.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.RelativeFunctoriality.Naturality.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.RelativeFunctoriality.Stable
 public import ReasLib.CategoryTheory.Fibered.Inertia.Setoids.GroupoidCompatibility
 
 /-!

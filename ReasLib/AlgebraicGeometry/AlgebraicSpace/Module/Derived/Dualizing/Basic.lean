@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Dualizing.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian.EtaleChart
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.SchemeEtaleComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Locality
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.EtaleComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
 /-!
 # Dualizing complexes on algebraic spaces

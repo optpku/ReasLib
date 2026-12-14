@@ -497,7 +497,7 @@ private lemma rootedSubtourFace_direction_le_ambientCutKer
       ∀ ⦃x : complete_graph_edges n → ℝ⦄, x ∈ subtourFace n W → L x = 2 := by
     intro x hx
     -- Membership in the face means that the cut-incidence functional is tight at value `2`.
-    simpa [L, dotProductEquiv_apply_apply, subtourValue_eq_dotProduct] using
+    simpa [L, dotProductEquiv_apply_apply, CompleteGraphCut.subtourValue_eq_dotProduct] using
       (mem_subtourFace_iff W x).1 hx |>.2
   have hdir_le_ker :
       (affineSpan ℝ (subtourFace n W)).direction ≤ LinearMap.ker L := by

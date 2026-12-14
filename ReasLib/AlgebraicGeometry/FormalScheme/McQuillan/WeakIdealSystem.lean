@@ -10,7 +10,12 @@ public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.Order.Directed
 public import ReasLib.RingTheory.Topology.WeakIdealSystem
-public import ReasLib.AlgebraicGeometry.FormalScheme.McQuillan.WeakIdealQuotient
+public import Mathlib.CategoryTheory.Sites.Sheafification
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import ReasLib.AlgebraicGeometry.FormalScheme.McQuillan
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.ChosenFppf.Thickening
+public import Mathlib.RingTheory.Ideal.Basic
+public import ReasLib.AlgebraicGeometry.FormalScheme.McQuillan.ChosenFppf.Points
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.ChosenFppf.AlgebraicSpaceColimit
 
 /-!

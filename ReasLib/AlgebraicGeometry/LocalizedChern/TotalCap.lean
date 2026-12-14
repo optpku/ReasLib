@@ -8,7 +8,12 @@ module
 
 public import ReasLib.AlgebraicGeometry.ChowGroup.Rational
 public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
-public import ReasLib.AlgebraicGeometry.LocalizedChern.Fundamental
+public import ReasLib.AlgebraicGeometry.LocalizedChern.Classes
+public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.NormalSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.StructureSheaf.PerfectClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.QuasiCompact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Perfect
+public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Cycle
 public import ReasLib.AlgebraicGeometry.BivariantClass.Nonnegative.Rational
 
 /-!

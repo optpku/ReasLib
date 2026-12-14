@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Basic
-public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Pasting
+public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Pasting.Basic
+public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Pasting.Comparison
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.FiberComparison
 public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.InGroupoids
 

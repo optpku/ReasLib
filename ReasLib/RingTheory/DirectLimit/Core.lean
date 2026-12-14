@@ -14,7 +14,8 @@ public import ReasLib.RingTheory.DirectLimit.Lift
 public import ReasLib.RingTheory.DirectLimit.Local
 public import ReasLib.RingTheory.DirectLimit.Module.FinitePresentation
 public import ReasLib.RingTheory.DirectLimit.Module.Transport
-public import ReasLib.RingTheory.DirectLimit.Reindex
+public import ReasLib.RingTheory.DirectLimit.Reindex.Core
+public import ReasLib.RingTheory.DirectLimit.Reindex.Equiv
 public import ReasLib.RingTheory.DirectLimit.Tail
 
 /-!

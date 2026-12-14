@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt.RepresentedBy
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.RepresentedBy
 
 /-!
 # Neighbourhood étale-local properties of morphisms of algebraic spaces

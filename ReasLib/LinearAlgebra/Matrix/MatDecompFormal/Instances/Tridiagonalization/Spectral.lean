@@ -63,12 +63,7 @@ noncomputable def tridiagonalizationSpectralStepOracle
 
 /-- A Hermitian complex matrix on a finite linear order has a unitary
 tridiagonalization by descent with the Gram–Schmidt boundary step. -/
-theorem exists_unitary_tridiagonalization
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
-    HasUnitaryTridiagonalization A := by
-  exact exists_unitary_tridiagonalization_boundary_framework_oracle
-    tridiagonalizationBoundaryStepOracle A hA
+alias exists_unitary_tridiagonalization := _root_.MatDecompFormal.Instances.exists_unitary_tridiagonalization_spectral
 
 /-- The Gram–Schmidt boundary step and the boundary descent driver give a
 unitary tridiagonalization of a Hermitian complex matrix. -/
@@ -79,23 +74,13 @@ alias exists_unitary_tridiagonalization_boundary_framework :=
 Hermitian unitary tridiagonalization obtained through the complex Householder
 unitary Hessenberg boundary route.
 -/
-theorem exists_unitary_tridiagonalization_householder_boundary
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
-    HasUnitaryTridiagonalization A :=
-  exists_unitary_tridiagonalization_of_unitaryHessenbergOracle
-    householderUnitaryBoundaryStepOracle A hA
+alias exists_unitary_tridiagonalization_householder_boundary := _root_.MatDecompFormal.Instances.exists_unitary_tridiagonalization_spectral
 
 /--
 Hermitian unitary tridiagonalization obtained through the complex Givens
 unitary Hessenberg boundary route.
 -/
-theorem exists_unitary_tridiagonalization_givens_boundary
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
-    HasUnitaryTridiagonalization A :=
-  exists_unitary_tridiagonalization_of_unitaryHessenbergOracle
-    givensUnitaryBoundaryStepOracle A hA
+alias exists_unitary_tridiagonalization_givens_boundary := _root_.MatDecompFormal.Instances.exists_unitary_tridiagonalization_spectral
 
 /-- A unitary tridiagonalization whose final similarity factor is an ordered
 product of concrete complex Householder matrices. -/
@@ -245,18 +230,10 @@ theorem exists_givens_tridiagonalization_with_product_trace
 
 /-- A Hermitian matrix admits a tridiagonalization with a Householder-tagged
 product trace of the final unitary factor. -/
-theorem exists_householder_tridiagonalization_with_trace
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
-    HouseholderTridiagonalizationTrace A :=
-  exists_householder_product_tridiagonalization A hA
+alias exists_householder_tridiagonalization_with_trace := _root_.MatDecompFormal.Instances.exists_householder_tridiagonalization_with_product_trace
 
 /-- A Hermitian matrix admits a tridiagonalization with a Givens-tagged
 product trace of the final unitary factor. -/
-theorem exists_givens_tridiagonalization_with_trace
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
-    GivensTridiagonalizationTrace A :=
-  exists_givens_product_tridiagonalization A hA
+alias exists_givens_tridiagonalization_with_trace := _root_.MatDecompFormal.Instances.exists_givens_tridiagonalization_with_product_trace
 
 end MatDecompFormal.Instances

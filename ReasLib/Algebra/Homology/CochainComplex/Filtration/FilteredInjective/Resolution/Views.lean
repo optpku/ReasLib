@@ -21,7 +21,7 @@ and `Resolution.Map.targetMap`; no resolutions, lifts, or representatives are ch
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open FilteredObject.Finite.Plus
+open DecreasingFilteredObject.Finite.Plus
 
 noncomputable section
 

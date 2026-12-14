@@ -26,19 +26,19 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {A B D : FilteredObject C}
+variable {A B D : DecreasingFilteredObject C}
 
 /-- The difference morphism `(f, -g) : B ⊞ D ⟶ A` whose kernel models the pullback. -/
 private abbrev pullbackDifference (f : B ⟶ A) (g : D ⟶ A) : (B ⊞ D) ⟶ A :=
   biprod.desc f (-g)
 
 /-- The canonical filtered pullback model as the filtered kernel of `(f, -g)`. -/
-private abbrev pullbackModel (f : B ⟶ A) (g : D ⟶ A) : FilteredObject C :=
+private abbrev pullbackModel (f : B ⟶ A) (g : D ⟶ A) : DecreasingFilteredObject C :=
   kernel (pullbackDifference f g)
 
 /-- The first projection from the filtered-kernel pullback model. -/
@@ -49,4 +49,4 @@ private abbrev pullbackModelFst (f : B ⟶ A) (g : D ⟶ A) : pullbackModel f g 
 private abbrev pullbackModelSnd (f : B ⟶ A) (g : D ⟶ A) : pullbackModel f g ⟶ D :=
   kernelι (pullbackDifference f g) ≫ biprod.snd
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

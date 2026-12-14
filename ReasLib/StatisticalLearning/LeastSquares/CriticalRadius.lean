@@ -5,7 +5,6 @@ Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui
 -/
 import ReasLib.StatisticalLearning.LeastSquares.Localization
 import ReasLib.StatisticalLearning.LeastSquares.BasicInequality
-import ReasLib.StatisticalLearning.LeastSquares.SubGaussianity
 import ReasLib.StatisticalLearning.LeastSquares.DudleyApplication
 
 /-!

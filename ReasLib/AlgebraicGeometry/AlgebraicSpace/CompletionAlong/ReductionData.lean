@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CompletionAlong.Reduction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CompletionAlong
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Structure
+public import ReasLib.AlgebraicGeometry.Presheaf.Reduction
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction
 
 /-!

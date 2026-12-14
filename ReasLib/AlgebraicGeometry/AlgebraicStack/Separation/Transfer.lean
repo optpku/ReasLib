@@ -8,7 +8,6 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Separation.Object
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Separation.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Separation.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Base
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.BaseProjection
 

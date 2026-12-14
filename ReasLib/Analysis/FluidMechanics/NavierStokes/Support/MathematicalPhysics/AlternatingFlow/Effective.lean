@@ -12,16 +12,13 @@ open MeasureTheory
 namespace AlternatingNS
 namespace Effective
 
-lemma nat_pow : Primrec₂ (fun b n : ℕ => b ^ n) :=
-  Primrec.nat_pow
-
 lemma capacity : Primrec₂ Scales.K :=
   Primrec.nat_add.comp (Primrec.nat_add.comp Primrec.fst
     (Primrec.nat_mul.comp (Primrec.const 2) Primrec.snd)) (Primrec.const 2)
 
 lemma exponent : Primrec₂ Scales.s :=
   Primrec.nat_mul.comp (Primrec.nat_add.comp Primrec.fst (Primrec.const 1))
-    (nat_pow.comp (Primrec.const 2) (nat_pow.comp
+    (Primrec.nat_pow.comp (Primrec.const 2) (Primrec.nat_pow.comp
       (Primrec.nat_add.comp Primrec.snd (Primrec.const 3)) (Primrec.const 2)))
 
 lemma states : Primrec Machine.states :=

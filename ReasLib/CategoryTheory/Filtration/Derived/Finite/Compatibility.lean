@@ -13,7 +13,7 @@ public import ReasLib.CategoryTheory.Filtration.Derived.BoundedFunctor.RightDeri
 /-!
 # Short names for finite filtered derived comparisons
 
-The source-faithful owners in `FilteredObject.FiniteDerived.Plus` predate the neutral
+The source-faithful owners in `DecreasingFilteredObject.FiniteDerived.Plus` predate the neutral
 `FilteredComplex.RightDerived.Finite` vocabulary and have long namespaces.  This file is an
 export-only compatibility layer: it introduces no second construction and preserves every
 assumption and comparison theorem of the original owners.

@@ -27,7 +27,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
@@ -36,15 +36,15 @@ namespace Finite.Forget
 /-- Forget the finite filtration termwise on cochain complexes. -/
 @[stacks 05RZ "finite filtered cochain forgetful functor"]
 noncomputable abbrev cochain :
-    CochainComplex (FilteredObject.Finite.category C) ℤ ⥤ CochainComplex C ℤ :=
-  (FilteredObject.Finite.Forget.functor C).mapHomologicalComplex (up ℤ)
+    CochainComplex (DecreasingFilteredObject.Finite.category C) ℤ ⥤ CochainComplex C ℤ :=
+  (DecreasingFilteredObject.Finite.Forget.functor C).mapHomologicalComplex (up ℤ)
 
 /-- Forget the finite filtration after passing to the homotopy category. -/
 @[stacks 05RZ "finite filtered homotopy forgetful functor"]
 noncomputable def homotopy :
-    HomotopyCategory (FilteredObject.Finite.category C) (up ℤ) ⥤
+    HomotopyCategory (DecreasingFilteredObject.Finite.category C) (up ℤ) ⥤
       HomotopyCategory C (up ℤ) :=
-  (FilteredObject.Finite.Forget.functor C).mapHomotopyCategory (up ℤ)
+  (DecreasingFilteredObject.Finite.Forget.functor C).mapHomotopyCategory (up ℤ)
 
 namespace Homotopy
 
@@ -52,16 +52,16 @@ namespace Homotopy
 @[stacks 05RZ "finite filtered homotopy forgetful functor"]
 noncomputable instance commShift :
     (homotopy C).CommShift ℤ :=
-  inferInstanceAs (((FilteredObject.Finite.Forget.functor C).mapHomotopyCategory (up ℤ)).CommShift ℤ)
+  inferInstanceAs (((DecreasingFilteredObject.Finite.Forget.functor C).mapHomotopyCategory (up ℤ)).CommShift ℤ)
 
 /-- The homotopy forgetful functor factors the cochain forgetful functor through the canonical
 homotopy quotients. -/
 @[stacks 05RZ "finite filtered homotopy forgetful functor"]
 noncomputable def factors :
-    HomotopyCategory.quotient (FilteredObject.Finite.category C) (up ℤ) ⋙
+    HomotopyCategory.quotient (DecreasingFilteredObject.Finite.category C) (up ℤ) ⋙
         homotopy C ≅
       cochain C ⋙ HomotopyCategory.quotient C (up ℤ) :=
-  (FilteredObject.Finite.Forget.functor C).mapHomotopyCategoryFactors (up ℤ)
+  (DecreasingFilteredObject.Finite.Forget.functor C).mapHomotopyCategoryFactors (up ℤ)
 
 namespace Quotient
 
@@ -71,4 +71,4 @@ end Homotopy
 
 end Finite.Forget
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

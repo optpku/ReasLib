@@ -14,8 +14,10 @@ public import ReasLib.RingTheory.Completion.CohenRing
 public import ReasLib.RingTheory.Completion.CoefficientRing
 public import ReasLib.RingTheory.Completion.CoefficientField
 public import ReasLib.RingTheory.Completion.CohenStructure
-public import ReasLib.RingTheory.Completion.Nagata
-public import ReasLib.RingTheory.Completion.Noetherian
+public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.RingTheory.Normal.Nagata
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.Completion.Quotient
 public import ReasLib.RingTheory.Completion.RegularPresentation
 public import ReasLib.RingTheory.Completion.PowerSeriesPresentation

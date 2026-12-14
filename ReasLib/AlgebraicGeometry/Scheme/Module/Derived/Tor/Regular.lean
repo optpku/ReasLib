@@ -7,7 +7,10 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tor.Coherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Dimension.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.OverField

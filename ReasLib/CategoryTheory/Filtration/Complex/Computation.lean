@@ -29,7 +29,7 @@ namespace CategoryTheory
 
 namespace FilteredComplex
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [HasZeroMorphisms 𝒜]
 

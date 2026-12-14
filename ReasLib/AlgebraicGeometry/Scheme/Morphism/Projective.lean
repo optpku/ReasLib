@@ -10,7 +10,9 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Comparison
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Constructors
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Operations
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.QuasiProjective
 
 /-!

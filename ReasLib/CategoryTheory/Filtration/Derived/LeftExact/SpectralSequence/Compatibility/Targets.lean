@@ -19,7 +19,7 @@ the neutral `FilteredComplex.RightDerived.Finite` namespace.
 
 namespace CategoryTheory.FilteredComplex.RightDerived.Finite
 
-export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
+export CategoryTheory.DecreasingFilteredObject.Finite.RightDerived.SpectralSequence
   (gradedPieceComplex underlyingComplex gradedPieceComplexMap underlyingComplexMap
     gradedPieceSource underlyingSource gradedPieceSourceMap underlyingSourceMap 
          
@@ -27,13 +27,13 @@ export CategoryTheory.FilteredObject.Finite.RightDerived.SpectralSequence
 
 namespace GradedPiece
 
-export CategoryTheory.FilteredObject.Finite.Plus.GradedPiece (cochain homotopy)
+export CategoryTheory.DecreasingFilteredObject.Finite.Plus.GradedPiece (cochain homotopy)
 
 end GradedPiece
 
 namespace Underlying
 
-export CategoryTheory.FilteredObject.Finite.Plus.Forget (cochain homotopy)
+export CategoryTheory.DecreasingFilteredObject.Finite.Plus.Forget (cochain homotopy)
 
 end Underlying
 

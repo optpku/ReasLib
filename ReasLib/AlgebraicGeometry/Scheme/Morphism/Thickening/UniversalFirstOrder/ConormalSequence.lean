@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder.Conormal
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Conormal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.UniversalFirstOrder.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Differentials
 
 /-!

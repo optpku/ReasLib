@@ -38,9 +38,7 @@ variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra.{u, x} R} {B : CochainDGAlgebra.{u, y} R}
 
 /-- Reindex the second balancing summand to the same total degree as the first. -/
-theorem balanceRightDegree (p i q n : ℤ) (h : (p + i) + q = n) :
-    p + (i + q) = n := by
-  simpa only [← add_assoc] using h
+alias balanceRightDegree := _root_.DifferentialGradedModule.TensorProduct.balanceRightDegree
 
 /-- The total degree after applying a homogeneous right-`B` action in the second factor. -/
 theorem rightDegree (p q n i : ℤ) (h : p + q = n) :
@@ -48,8 +46,6 @@ theorem rightDegree (p q n i : ℤ) (h : p + q = n) :
   rw [← add_assoc, h]
 
 /-- Applying a degree-`j` map in the first factor changes total degree by `j`. -/
-theorem mapDegree (p q n j : ℤ) (h : p + q = n) :
-    (p + j) + q = n + j := by
-  rw [add_right_comm p j q, h]
+alias mapDegree := _root_.DifferentialGradedModule.TensorProduct.mapDegree
 
 end DifferentialGradedBimodule.Tensor

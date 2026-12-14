@@ -29,11 +29,11 @@ open Limits
 variable {C : Type u₁} {D : Type u₂}
   [Category.{v₁} C] [Category.{v₂} D]
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 section Additive
 
 end Additive
 
-end FilteredObject
+end DecreasingFilteredObject
 end CategoryTheory

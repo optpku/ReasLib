@@ -12,7 +12,7 @@ public import ReasLib.AlgebraicGeometry.NumericalType.Minimality
 public import ReasLib.AlgebraicGeometry.NumericalType.TopologicalGenus
 public import ReasLib.AlgebraicGeometry.NumericalType.MinusTwoIndex
 public import ReasLib.AlgebraicGeometry.NumericalType.Diagonal
-public import ReasLib.AlgebraicGeometry.NumericalType.IntersectionBounds
+public import ReasLib.AlgebraicGeometry.NumericalType
 public import ReasLib.AlgebraicGeometry.NumericalType.ProperSubgraphClassification
 
 /-!

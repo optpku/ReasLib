@@ -40,7 +40,7 @@ namespace GradedPiece
 
 /-- The categorical cokernel presentation of the `p`-th graded-piece complex. -/
 noncomputable abbrev cokernel
-    (K : HomologicalComplex (FilteredObject C) c) (p : ℤ) :
+    (K : HomologicalComplex (DecreasingFilteredObject C) c) (p : ℤ) :
     HomologicalComplex C c :=
   Limits.cokernel (Stage.comparison K (lt_add_one p).le)
 

@@ -33,7 +33,7 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 namespace FiniteDerived
 
@@ -42,19 +42,19 @@ variable (C : Type u) [CategoryTheory.Category.{v} C] [Abelian C]
 namespace Homotopy
 
 /-- The canonical homotopy category of finite filtered cochain complexes. Its additive structure
-is the one induced by `FilteredObject.Finite.preadditive`, so it is stable across downstream
+is the one induced by `DecreasingFilteredObject.Finite.preadditive`, so it is stable across downstream
 abelian assumptions. -/
 @[stacks 05TX "finite filtered homotopy category"]
 abbrev Category : Type (max u v) :=
-  HomotopyCategory (FilteredObject.Finite.category C) (ComplexShape.up ℤ)
+  HomotopyCategory (DecreasingFilteredObject.Finite.category C) (ComplexShape.up ℤ)
 
 /-- The quotient functor from finite filtered cochain complexes to their canonical homotopy
 category.  This pins the canonical finite-filtered preadditive structure once, rather than making
 downstream declarations expose an explicit `@HomotopyCategory.quotient` term. -/
 @[stacks 05TX "finite filtered homotopy category"]
 abbrev quotient :
-    CochainComplex (FilteredObject.Finite.category C) ℤ ⥤ Category C :=
-  HomotopyCategory.quotient (FilteredObject.Finite.category C) (ComplexShape.up ℤ)
+    CochainComplex (DecreasingFilteredObject.Finite.category C) ℤ ⥤ Category C :=
+  HomotopyCategory.quotient (DecreasingFilteredObject.Finite.category C) (ComplexShape.up ℤ)
 
 end Homotopy
 
@@ -86,6 +86,6 @@ end Locality
 
 end FiniteDerived
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

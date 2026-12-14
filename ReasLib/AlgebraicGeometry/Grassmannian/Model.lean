@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Grassmannian.Representability
+public import Mathlib.CategoryTheory.RepresentedBy
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 
 /-!
 # Explicit models of the Grassmannian functor

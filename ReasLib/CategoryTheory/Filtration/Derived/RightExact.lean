@@ -20,7 +20,7 @@ open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Minus.RightExact
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Minus.RightExact
 
 variable {A : Type u₁} {B : Type u₂}
   [_root_.CategoryTheory.Category.{v₁} A]
@@ -30,5 +30,5 @@ variable {A : Type u₁} {B : Type u₂}
 variable [HasDerivedCategory (GradedObject ℤ A)]
   [HasDerivedCategory (GradedObject ℤ B)]
 
-end CategoryTheory.FilteredObject.FiniteDerived.Minus.RightExact
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Minus.RightExact
 

@@ -8,7 +8,6 @@ module
 
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.Interpolation.UniformBounds
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.Interpolation.SmoothExtension
-import ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointIsolation.ShrinkingSupport
 import ReasLib.Analysis.Calculus.ContDiff.DisjointFinsumWeightedBounds
 import ReasLib.Analysis.Calculus.Gradient.HessianNorm
 

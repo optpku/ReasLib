@@ -1199,12 +1199,7 @@ noncomputable def qr_givens_framework_inst : SquareSubtypeInductionInstance ℝ 
 Every real square matrix on a finite linearly ordered index type with decidable equality
 admits a QR factorization by Givens sweeps.
 -/
-theorem exists_qr_decomposition_givens_basic
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℝ) : HasQR A :=
-  SquareSubtypeInductionInstance.prove_for_matrix (inst := qr_givens_framework_inst) A
-
-
+alias exists_qr_decomposition_givens_basic := _root_.MatDecompFormal.Instances.exists_qr_decomposition
 
 section StrongVariant
 
@@ -1767,10 +1762,7 @@ theorem exists_givens_qr_with_trace
 Ordinary QR existence for real square matrices on finite linearly ordered index types with
 decidable equality follows by retaining the factors of Givens product QR.
 -/
-theorem exists_qr_decomposition_givens_hasQR
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℝ) : HasQR A := by
-  exact hasQR_of_hasGivensQR (exists_qr_decomposition_givens A)
+alias exists_qr_decomposition_givens_hasQR := _root_.MatDecompFormal.Instances.exists_qr_decomposition
 
 end StrongVariant
 

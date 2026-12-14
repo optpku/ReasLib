@@ -636,17 +636,7 @@ theorem non_euclidean_proximal_gradient_step.isMinOn_textbook_model_univ
 /-- For a Bregman potential and a differentiable base point in `dom(g) ∩ dom(∂ω)`, a next
 iterate is admissible exactly when it lies in `dom(g)` and globally minimizes the textbook
 model. -/
-theorem non_euclidean_proximal_gradient_step_iff_textbook_model_univ
-    {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
-    (hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
-    (hfxk : is_differentiable_at f xk)
-    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω) :
-    non_euclidean_proximal_gradient_step f g ω xk Lk xNext ↔
-      xNext ∈ effective_domain g ∧
-        IsMinOn (non_euclidean_textbook_model f g ω xk Lk) Set.univ xNext := by
-  exact
-    non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ
-      hω hfxk hxk
+alias non_euclidean_proximal_gradient_step_iff_textbook_model_univ := _root_.non_euclidean_proximal_gradient_step_iff_textbook_model_argmin
 
 /-- Under the same Bregman-potential and current-iterate domain hypotheses, the non-Euclidean proximal-gradient method can
 equivalently be used through the unconstrained canonical Bregman-form objective:

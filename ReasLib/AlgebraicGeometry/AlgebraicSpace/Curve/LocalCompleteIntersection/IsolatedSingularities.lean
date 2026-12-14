@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.LocalCompleteIntersection
+public import Mathlib.Data.List.TFAE
+public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.OverField
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic.LocalCompleteIntersection
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.IsolatedSingularities
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.DeligneMumford
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Hom.Smooth

@@ -12,7 +12,6 @@ import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Probability.Moments.CovarianceBilin
 import Mathlib.Tactic.FunProp
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Convergence
-import ReasLib.Probability.Moments.CovarianceMatrix
 public import ReasLib.MeasureTheory.Measure.Measurability
 
 /-!

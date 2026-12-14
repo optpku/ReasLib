@@ -34,7 +34,7 @@ universe v u vD uD
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 namespace FiniteDerived
 
@@ -59,7 +59,7 @@ namespace RightDerived
 
 section Computation
 
-variable (source : HomotopyCategory.Plus (FilteredObject.Finite.category A) ⥤ D)
+variable (source : HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category A) ⥤ D)
 variable (onFilteredInjectives : HomotopyCategory.Plus (Finite.FilteredInjective.category A) ⥤ D)
 
 end Computation
@@ -67,7 +67,7 @@ end Computation
 namespace isoOfEnoughInjectives
 
 variable [EnoughInjectives A]
-variable {source : HomotopyCategory.Plus (FilteredObject.Finite.category A) ⥤ D}
+variable {source : HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category A) ⥤ D}
 variable {onFilteredInjectives :
   HomotopyCategory.Plus (Finite.FilteredInjective.category A) ⥤ D}
 
@@ -80,6 +80,6 @@ end Plus.FilteredInjective
 
 end FiniteDerived
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

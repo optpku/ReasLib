@@ -9,11 +9,10 @@ module
 public import Mathlib.Topology.Sober
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Decent
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Topology
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Kolmogorov
+public import Mathlib.Topology.Separation.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Inertia
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Kolmogorov
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.QuasiSober
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Noetherian
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Noetherian
+public import ReasLib.AlgebraicGeometry.Noetherian.Topology
 
 /-!
 # Sobriety of points of decent algebraic stacks

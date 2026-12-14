@@ -42,19 +42,19 @@ def rawInit (n : ℕ) : RawRun :=
   let m := (Encodable.decode (α := RawMachine) p.1).getD (0,0,0,0,[])
   (m, p.2, m.2.2.1, 0, [])
 
-@[fun_prop] lemma computable_int_toNat : Computable Int.toNat := primrec_int_toNat.to_comp
+@[fun_prop] lemma computable_int_toNat : Computable Int.toNat := Primrec.int_toNat.to_comp
 
 @[fun_prop] lemma computable_int_ofNat : Computable (Int.ofNat : ℕ → ℤ) := primrec_int_ofNat.to_comp
 
-@[fun_prop] lemma computable_int_add : Computable (fun p : ℤ × ℤ => p.1 + p.2) := primrec_int_add.to_comp
+@[fun_prop] lemma computable_int_add : Computable (fun p : ℤ × ℤ => p.1 + p.2) := Primrec.int_add.to_comp
 
 lemma primrec_rawBase : Primrec (fun p : ℕ × List ℕ × ℤ => rawBase p.1 p.2.1 p.2.2) := by
   unfold rawBase
   exact Primrec.ite
-    (Primrec.eq.comp (primrec_int_ofNat.comp (primrec_int_toNat.comp (Primrec.snd.comp Primrec.snd)))
+    (Primrec.eq.comp (primrec_int_ofNat.comp (Primrec.int_toNat.comp (Primrec.snd.comp Primrec.snd)))
       (Primrec.snd.comp Primrec.snd))
     (Primrec.option_getD.comp (Primrec.list_getElem?.comp (Primrec.fst.comp Primrec.snd)
-      (primrec_int_toNat.comp (Primrec.snd.comp Primrec.snd))) Primrec.fst)
+      (Primrec.int_toNat.comp (Primrec.snd.comp Primrec.snd))) Primrec.fst)
     Primrec.fst
 
 lemma computable_rawRead : Computable (fun p : ℕ × List ℕ × List (ℤ × ℕ) × ℤ =>
@@ -111,7 +111,7 @@ lemma computable_rawAdvanceState : Computable (fun p : RawState × RawInstructio
   have hd : Computable (fun p : RawState × RawInstruction => rawMove p.2.2.2) :=
     computable_rawMove.comp (Computable.snd.comp (Computable.snd.comp Computable.snd))
   exact (Computable.fst.comp Computable.snd).pair
-    ((primrec_int_add.to_comp.comp hh hd).pair
+    ((Primrec.int_add.to_comp.comp hh hd).pair
       (Primrec.list_append.to_comp.comp hs
         (Primrec.list_cons.to_comp.comp (hh.pair hw) (Computable.const []))))
 

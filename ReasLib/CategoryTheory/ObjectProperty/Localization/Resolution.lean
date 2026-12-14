@@ -8,8 +8,12 @@ module
 
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Map
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Monotonicity
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Map
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Map
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Map.Monotonicity
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Map.Monotonicity
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Monotonicity
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Monotonicity
 
 /-!
 # Resolutions by Objects Satisfying a Property

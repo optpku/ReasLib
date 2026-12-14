@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Descent.MorphismProperty.AffineCriterion
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Descent.MorphismProperty
 
 /-!
 # Descent for affine morphisms

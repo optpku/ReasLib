@@ -31,7 +31,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
@@ -54,7 +54,7 @@ namespace GradedPiece
 /-- Degree-`n` homology after the `p`-th associated-graded piece. -/
 @[stacks 05S0 "finite filtered graded-piece homology"]
 noncomputable def homology (p n : ℤ) :
-    HomotopyCategory (FilteredObject.Finite.category C) (up ℤ) ⥤ C :=
+    HomotopyCategory (DecreasingFilteredObject.Finite.category C) (up ℤ) ⥤ C :=
   Finite.AssociatedGraded.homotopy C ⋙
     (GradedObject.eval p).mapHomotopyCategory (up ℤ) ⋙
     HomotopyCategory.homologyFunctor C (up ℤ) n
@@ -89,7 +89,7 @@ namespace Forget
 /-- Degree-`n` homology after forgetting a finite filtration. -/
 @[stacks 05S0 "finite filtered forgetful homology"]
 noncomputable def homology (n : ℤ) :
-    HomotopyCategory (FilteredObject.Finite.category C) (up ℤ) ⥤ C :=
+    HomotopyCategory (DecreasingFilteredObject.Finite.category C) (up ℤ) ⥤ C :=
   Finite.Forget.homotopy C ⋙ HomotopyCategory.homologyFunctor C (up ℤ) n
 
 namespace Homology
@@ -118,4 +118,4 @@ end Forget
 
 end Finite
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

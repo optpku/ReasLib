@@ -40,7 +40,7 @@ variable {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcodable γ]
 
 @[fun_prop] lemma invRat : Computable (fun q : ℚ => q⁻¹) := computable_rat_inv
 
-@[fun_prop] lemma absNat : Computable Int.natAbs := primrec_int_natAbs.to_comp
+@[fun_prop] lemma absNat : Computable Int.natAbs := Primrec.int_natAbs.to_comp
 
 @[fun_prop] lemma ratNum : Computable Rat.num := computable_rat_num
 

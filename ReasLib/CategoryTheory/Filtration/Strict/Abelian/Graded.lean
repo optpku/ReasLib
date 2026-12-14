@@ -29,15 +29,15 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 namespace Graded
 
 /-- A zero composite of ambient morphisms induces a zero composite on graded pieces. -/
 theorem gradedPieceMap_comp_zero_of_hom [HasZeroMorphisms C] [HasCokernels C]
-    {A B D : FilteredObject C}
+    {A B D : DecreasingFilteredObject C}
     (f : A ⟶ B) (g : B ⟶ D) (h : f.hom ≫ g.hom = 0) (p : ℤ) :
     gradedPieceMap f p ≫ gradedPieceMap g p = 0 := by
   have hstage : f.stageMap p ≫ g.stageMap p = 0 := by
@@ -50,7 +50,7 @@ theorem gradedPieceMap_comp_zero_of_hom [HasZeroMorphisms C] [HasCokernels C]
   rw [← Category.assoc, hstage, zero_comp]
 
 variable [Abelian C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 namespace Kernel
 
@@ -139,6 +139,6 @@ end Image
 
 end Graded
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 
 end CategoryTheory

@@ -11,7 +11,17 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Irreducible
 public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.Sober
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.InfiniteProduct.Quotient
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.AlgebraicGeometry.Sites.Etale
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
+public import Mathlib.CategoryTheory.MorphismProperty.Representable
+public import Mathlib.CategoryTheory.Sites.LeftExact
+public import Mathlib.CategoryTheory.Sites.LocallySurjective
+public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientPresheaf
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.InfiniteProduct.Presentation
 
 /-!
 # Points of the infinite product quotient

@@ -7,7 +7,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Analysis.Convex.Subdifferential.NormalFace
-import ReasLib.Analysis.Convex.Subdifferential.DirectionalClosure
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Positivity

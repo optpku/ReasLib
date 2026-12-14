@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import Mathlib.FieldTheory.SeparablyGenerated
+public import Mathlib.FieldTheory.TranscendentalSeparable
 public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 public import Mathlib.Tactic.CrossRefAttribute
 
@@ -34,27 +34,6 @@ section
 variable (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K]
 
 namespace Algebra
-
-/-- A field extension `K / k` is separably generated if there exists a
-transcendence basis `s ⊆ K` over `k` such that `K / k(s)` is separable algebraic. -/
-@[stacks 030O "(1)"]
-class IsSeparablyGenerated : Prop where
-  /-- A separating transcendence basis exists. -/
-  existsSeparatingBasis :
-    ∃ s : Set K, IsTranscendenceBasis k (Subtype.val : s → K) ∧
-      Algebra.IsSeparable (IntermediateField.adjoin k s) K
-
-/-- `Algebra.IsSeparablyGenerated k K` is exactly the existence of a separating transcendence
-basis for `K / k`. -/
-@[stacks 030O "separably generated characterization"]
-theorem isSeparablyGenerated_iff :
-    IsSeparablyGenerated k K ↔
-      ∃ s : Set K, IsTranscendenceBasis k (Subtype.val : s → K) ∧
-        Algebra.IsSeparable (IntermediateField.adjoin k s) K := by
-  constructor
-  · rintro ⟨h⟩
-    exact h
-  · exact fun h ↦ ⟨h⟩
 
 /-- A field extension `K / k` is separable over `k` when every finitely
 generated intermediate extension is separably generated. -/

@@ -28,17 +28,17 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
 
 /-- A filtered object is filtered projective when every associated graded piece is projective. -/
-class IsFilteredProjective (I : FilteredObject C) : Prop where
+class IsFilteredProjective (I : DecreasingFilteredObject C) : Prop where
   /-- Every graded piece of a filtered-projective object is projective. -/
   projective (p : ℤ) : Projective (I.gradedPiece p)
 
 attribute [instance] IsFilteredProjective.projective
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

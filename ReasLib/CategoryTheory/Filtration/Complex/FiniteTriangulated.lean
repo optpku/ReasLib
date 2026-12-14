@@ -28,7 +28,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 
@@ -44,4 +44,4 @@ namespace Finite.Forget.Homotopy
 
 end Finite.Forget.Homotopy
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

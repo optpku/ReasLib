@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Zariski
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.H.Descent
+public import Mathlib.Order.Directed
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.AffineFamily.Refinement.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.H.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.ChosenCovering
 
 /-!

@@ -7,7 +7,13 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.GeometricallyIntegralFiber.EtaleNeighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.SmoothFactorization
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.ResidueField
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Cancellation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.EtaleNeighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.NoetherNormalization
+public import ReasLib.FieldTheory.Transcendence.PurelyTranscendental
 
 /-!
 # Imports for smooth factorization and geometrically integral fibers

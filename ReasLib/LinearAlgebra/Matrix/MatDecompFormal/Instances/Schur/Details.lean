@@ -5,7 +5,6 @@ Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 -/
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Normal.Details
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Properties.Triangular
-import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.UniverseDecompositionSquareSubtype
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!

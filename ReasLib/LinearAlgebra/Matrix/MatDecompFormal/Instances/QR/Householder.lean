@@ -490,7 +490,6 @@ theorem exists_householder_qr_with_trace [LinearOrder ι] (A : Matrix ι ι ℝ)
 
 /-- Every real square matrix on a finite ordered index type has a QR factorization,
 obtained by forgetting the product structure of the orthogonal factor. -/
-theorem exists_qr_decomposition_householder_hasQR [LinearOrder ι] (A : Matrix ι ι ℝ) : HasQR A :=
-  hasQR_of_hasHouseholderQR (exists_qr_decomposition_householder A)
+alias exists_qr_decomposition_householder_hasQR := _root_.MatDecompFormal.Instances.exists_qr_decomposition
 
 end MatDecompFormal.Instances

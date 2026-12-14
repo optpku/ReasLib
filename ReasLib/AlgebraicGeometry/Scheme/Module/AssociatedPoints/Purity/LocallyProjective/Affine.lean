@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.LocallyProjective
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity
+public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Module.LocallyProjective.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.LocallyProjective.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.ChangeOfRings.Pushforward

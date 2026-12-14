@@ -17,7 +17,10 @@ public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.P
 public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Symmetry.Swap
 public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Symmetry.Equivalence
 public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Bilimit
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.ObjectProperty
+public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.ObjectProperty.Equivalence
+public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.ObjectProperty.Identity
+public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.ObjectProperty.Congruence
+public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.ObjectProperty.Projection
 public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.HomProperty
 
 /-!

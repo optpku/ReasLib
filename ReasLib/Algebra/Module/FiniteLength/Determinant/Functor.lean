@@ -6,6 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.Properties
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Core
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
@@ -31,11 +32,11 @@ namespace Module.FiniteLengthDeterminant
 
 /-- The property of a module object that its underlying module has finite length. -/
 def moduleProperty (R : Type u) [CommRing R] : ObjectProperty (ModuleCat.{v} R) :=
-  fun M ↦ IsFiniteLength R M
+  _root_.Module.FiniteLengthDeterminant.Properties.moduleProperty R
 
 /-- The property of a vector-space object that its dimension is exactly one. -/
 def lineProperty (κ : Type u) [Field κ] : ObjectProperty (ModuleCat.{v} κ) :=
-  fun L ↦ Module.finrank κ L = 1
+  _root_.Module.FiniteLengthDeterminant.Properties.lineProperty κ
 
 /-- The groupoid of finite-length `R`-module objects and their isomorphisms. -/
 abbrev ModuleCore (R : Type u) [CommRing R] :=

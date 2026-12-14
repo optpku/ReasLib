@@ -7,6 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+import ReasLib.Analysis.Series.Dissipation
 
 public section
 
@@ -18,12 +19,8 @@ open Filter
 is bounded by the initial value minus the partial sum of the increments. -/
 theorem le_sub_sum_range_of_succ_add_le {u v : ℕ → ℝ}
     (hstep : ∀ n, u (n + 1) + v n ≤ u n) (n : ℕ) :
-    u n + ∑ i ∈ Finset.range n, v i ≤ u 0 := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ]
-      linarith [hstep n, ih]
+    u n + ∑ i ∈ Finset.range n, v i ≤ u 0 :=
+  Real.add_sum_range_le_initial_of_descent hstep n
 
 /- ReasLib/Analysis/Asymptotics/PartialSumDivergence.lean:
 Source project DFP-ReasBook-4-32-1, module ReasLib/Analysis/Asymptotics/PartialSumDivergence.lean,

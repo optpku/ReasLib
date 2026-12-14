@@ -434,7 +434,7 @@ attribute [fun_prop] Computable.const Computable.id Computable.fst Computable.sn
     Primrec (fun a => Code.comp (f a) (g a)) := Code.primrec₂_comp.comp hf hg
 @[fun_prop] theorem pr_prec {α} [Primcodable α] {f g : α → Expr} (hf : Primrec f) (hg : Primrec g) :
     Primrec (fun a => Code.prec (f a) (g a)) := Code.primrec₂_prec.comp hf hg
-attribute [fun_prop] Code.primrec_rfind' primrec_qNat primrec_qBound primrec_qInv primrec_qAbs primrec_qNeg primrec_factorial
+attribute [fun_prop] Code.primrec_rfind' primrec_qNat primrec_qBound primrec_qInv primrec_qAbs primrec_qNeg Primrec.nat_factorial
 
 @[fun_prop] theorem pr_qAdd {α} [Primcodable α] {f g : α → QCode} (hf : Primrec f) (hg : Primrec g) :
     Primrec (fun a => qAdd (f a) (g a)) := primrec_qAdd.comp hf hg

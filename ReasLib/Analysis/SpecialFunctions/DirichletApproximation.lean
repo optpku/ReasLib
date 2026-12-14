@@ -50,7 +50,7 @@ lemma riemannIntegral_denominatorIndicatorSeq (n : ℕ) :
     {x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
       ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ n}
   have hfin : S.Finite := by
-    simpa [S] using finite_small_denom_rationals n
+    simpa [S] using Real.finite_Icc_zero_one_rat_den_le n
   obtain ⟨hf0, hI0⟩ :=
     constant_function_riemannIntegral (c := 0) (a := 0) (b := 1) (by norm_num)
   have hI0' : riemannIntegral (fun _ : ℝ => (0 : ℝ)) 0 1 hf0 = 0 := by

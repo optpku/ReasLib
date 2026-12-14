@@ -25,8 +25,8 @@ universe u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject
 
 end

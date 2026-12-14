@@ -30,8 +30,8 @@ open CategoryTheory Limits
 
 universe v u
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C]
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

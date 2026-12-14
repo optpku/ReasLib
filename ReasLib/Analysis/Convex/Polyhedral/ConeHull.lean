@@ -12,7 +12,6 @@ public import ReasLib.Analysis.Convex.RecessionCone.Basic
 import ReasLib.Analysis.Convex.MixedHull.FiniteGeneration
 import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
 import ReasLib.Analysis.Convex.RecessionCone.Hull
-import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Coordinates
 import ReasLib.Geometry.Convex.Cone.Closed
 
 /-!

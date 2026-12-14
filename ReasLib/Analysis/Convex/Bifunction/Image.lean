@@ -11,7 +11,6 @@ public import ReasLib.Analysis.Convex.ProperFunctionOn.Univ
 public import ReasLib.Analysis.Convex.FunctionClosure.LowerSemicontinuous
 public import ReasLib.Analysis.Convex.Bifunction.Domain
 public import ReasLib.Analysis.Convex.Conjugate.Sum
-import ReasLib.Analysis.Convex.Conjugate.LinearImage
 import ReasLib.Analysis.Convex.FunctionOnOperations
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 import ReasLib.Data.EReal.Infimum

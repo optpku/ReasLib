@@ -21,13 +21,13 @@ open CategoryTheory
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.CochainComplex
+namespace CategoryTheory.DecreasingFilteredObject.Finite.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
 /-- A cochain complex of finite filtered objects is filtered acyclic when its associated-graded
 complex is acyclic. -/
-abbrev acyclic (K : CochainComplex (FilteredObject.Finite.category C) ℤ) : Prop :=
+abbrev acyclic (K : CochainComplex (DecreasingFilteredObject.Finite.category C) ℤ) : Prop :=
   ((AssociatedGraded.cochain C).obj K).Acyclic
 
-end CategoryTheory.FilteredObject.Finite.CochainComplex
+end CategoryTheory.DecreasingFilteredObject.Finite.CochainComplex

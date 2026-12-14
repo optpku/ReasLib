@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Morphism
-public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Contraction
+public import ReasLib.AlgebraicGeometry.Scheme.Model.Regular.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ExceptionalCurve.Contraction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.MinimalModel
 
 /-!
 # Contraction sequences of regular models

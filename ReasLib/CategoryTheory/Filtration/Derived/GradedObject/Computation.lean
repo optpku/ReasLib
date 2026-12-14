@@ -24,9 +24,9 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Graded.Computation
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Graded.Computation
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 variable [HasDerivedCategory C] [HasDerivedCategory (GradedObject ℤ C)]
 
-end CategoryTheory.FilteredObject.FiniteDerived.Graded.Computation
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Graded.Computation

@@ -13,7 +13,6 @@ public import Mathlib.Analysis.InnerProductSpace.Convex
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Topology.Semicontinuity.Basic
-public import ReasLib.Analysis.Convex.Function.ConcaveSum
 public import ReasLib.Lean.PrivateAccess
 
 /-!

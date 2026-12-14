@@ -7,8 +7,7 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingSolenoidal {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
@@ -291,12 +290,10 @@ theorem contDiff_gradient {p : ScalarField} (hp : ContDiff ℝ ∞ (lifted p)) :
     ContDiff ℝ ∞ (lifted (gradient p)) :=
   (contDiff_piLp _).mpr (fun i => contDiff_spaceD hp i)
 
-theorem divergence_gradient (p : ScalarField) : divergence (gradient p) = laplacian p := rfl
+alias divergence_gradient := _root_.OAI.PeriodicLattice.Residual.divergence_gradient
 
-theorem gradient_neg {p : ScalarField} : gradient (-p) = -gradient p := by
-  funext t q
-  ext i
-  exact deriv.neg
+theorem gradient_neg {p : ScalarField} : gradient (-p) = -gradient p :=
+  _root_.OAI.PeriodicLattice.Residual.gradient_neg p
 
 theorem integral_gradient {p : ScalarField} (hp : ContDiff ℝ ∞ (lifted p)) (t : ℝ) :
     (∫ q, gradient p t q ∂torusVolume) = 0 := by

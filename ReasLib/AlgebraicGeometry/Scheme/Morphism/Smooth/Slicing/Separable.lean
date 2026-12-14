@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Slicing
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative.Slicing
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.AtPoint
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
 public import ReasLib.FieldTheory.Separable.Conormal
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion

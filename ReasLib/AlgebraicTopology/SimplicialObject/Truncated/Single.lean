@@ -7,7 +7,9 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.Hom
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.KanExtension
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Single.KanExtension.Comparison
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteConnected
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteInstances
 
 /-!
 # Simplicial objects concentrated in one degree

@@ -6,8 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.DVR.Noetherian
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.DVR.Separated
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.DVR
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversallyClosed.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.DVR.GenericPoint
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ValuativeCriterion.Diagonal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Diagonal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.LocallyOfFiniteType
 
 /-!
 # Properness from DVR-valuative criteria over locally Noetherian schemes

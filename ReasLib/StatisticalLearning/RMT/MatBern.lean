@@ -9,7 +9,6 @@ import ReasLib.MeasureTheory.Matrix
 import ReasLib.Analysis.SpecialFunctions.Exponential
 import ReasLib.Analysis.Matrix.PositiveIntegral
 import ReasLib.Analysis.Matrix.FunctionalCalculus
-import ReasLib.Analysis.Matrix.Spectrum
 import Mathlib.Probability.Independence.Basic
 
 /-!

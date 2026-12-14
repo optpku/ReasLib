@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Small
 
 /-!
 # Affine Zariski site infrastructure

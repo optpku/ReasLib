@@ -6,7 +6,7 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Finite.Criteria
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.DenseOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.QuasiFinite
 

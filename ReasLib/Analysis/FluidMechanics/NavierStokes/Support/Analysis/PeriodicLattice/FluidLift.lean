@@ -7,8 +7,7 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingFluidLift {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 

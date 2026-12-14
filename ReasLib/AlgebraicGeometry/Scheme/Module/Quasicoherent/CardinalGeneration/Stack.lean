@@ -6,8 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration.Descent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CardinalGeneration
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
 public import ReasLib.CategoryTheory.Fibered.Stack.Basic
 public import Mathlib.CategoryTheory.Sites.Descent.IsStack
 public import Mathlib.SetTheory.Cardinal.Defs

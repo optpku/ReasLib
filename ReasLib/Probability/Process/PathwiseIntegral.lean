@@ -6,6 +6,7 @@ Authors: Xuanzhi Ren
 
 module
 
+public import ReasLib.Probability.Process.PartitionSum
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Separation.Hausdorff
@@ -37,8 +38,7 @@ along the `n`-th row of an admissible partition sequence `P`. -/
 noncomputable def partitionPathwiseItoApproximationUpTo
     (H : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
     [IsAdmissiblePartitionSequence P] (T : NNReal) (n : ℕ) : ℝ :=
-  Finset.sum (Finset.range (partitionBoundIndex P n T)) fun k ↦
-    H (P n k) * (X (partitionNextPointUpTo P n k T) - X (P n k))
+  _root_.ProbabilityTheory.PathwiseIto.leftPartitionSum H X P T n
 
 /-- `HasPathwiseItoIntegralAlong H X P I` means that the left-point
 partition sums of `H` against `X` converge pointwise to the chosen realization `I`. -/

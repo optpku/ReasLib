@@ -18,6 +18,7 @@ import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+import ReasLib.Combinatorics.SimpleGraph.CycleIncidence
 
 /-!
 # Determinants of unsigned incidence matrices
@@ -349,18 +350,7 @@ theorem edgeIncMatrix_abs_det_eq_two_of_odd_cycle
     (σ : V ≃ G.edgeSet) {n : ℕ} (hcycle : G ≃g cycleGraph n) (hcycle_len : 3 ≤ n)
     (hodd : Odd n) :
     |((G.edgeIncMatrix ℤ).submatrix id σ).det| = (2 : ℤ) :=
-    by
-      have hnm2 : 2 ≤ n := le_trans (by decide) hcycle_len
-      have hEven : Even (n - 1) := by
-        rcases hodd with ⟨k, hk⟩
-        refine ⟨k, ?_⟩
-        omega
-      -- Transport to the canonical cycle matrix and then evaluate its determinant by parity.
-      calc
-        |((G.edgeIncMatrix ℤ).submatrix id σ).det| = |(cycle_square_matrix n).det| := by
-            exact abs_det_incidence_submatrix_eq_abs_cycle_square (G := G) σ hcycle hcycle_len
-        _ = |1 + (-1 : ℤ) ^ (n - 1)| := by rw [cycle_square_matrix_det (n := n) hnm2]
-        _ = 2 := by simp [hEven.neg_one_pow]
+  abs_det_edgeIncMatrix_of_odd_cycle G σ hcycle hcycle_len hodd
 
 end OddCycle
 

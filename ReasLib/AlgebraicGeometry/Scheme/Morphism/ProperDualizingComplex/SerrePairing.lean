@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.PerfectPairing
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Pairing
+public import ReasLib.AlgebraicGeometry.Scheme.K0.PerfectComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Noetherian
+public import ReasLib.CategoryTheory.Monoidal.Closed.Duality
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Duality
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle
 

@@ -6,9 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Purity
-public import ReasLib.RingTheory.Smooth.Adic.Basic
+public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Purity
 public import ReasLib.RingTheory.Depth
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.RingTheory.Smooth.Adic.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 

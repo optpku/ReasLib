@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Reduction
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Substack.Noetherian
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Substack.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Noetherian
 public import Mathlib.Topology.Irreducible
 
 /-!

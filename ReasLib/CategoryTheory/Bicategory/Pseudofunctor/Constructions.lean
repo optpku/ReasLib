@@ -6,8 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Constant
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Adjunction
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Constant.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Constant.StrongTrans
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Constant.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Constant.Map
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Adjunction.Action
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.Opposite
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Constructions.AsSmall
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.GroupoidValued

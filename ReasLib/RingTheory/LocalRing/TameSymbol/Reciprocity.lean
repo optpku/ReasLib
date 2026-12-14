@@ -6,7 +6,13 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.RingTheory.LocalRing.TameSymbol.HeightOne
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.Group.Units.Equiv
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import ReasLib.RingTheory.KrullDimension.HeightOne
+public import ReasLib.RingTheory.Localization.FractionRing.HeightOne.Unit
+public import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
 import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Localization.Multiplicity
 
 /-!

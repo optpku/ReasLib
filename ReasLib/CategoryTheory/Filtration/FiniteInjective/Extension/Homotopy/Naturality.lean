@@ -25,9 +25,9 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Homotopy
+namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Homotopy
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B] [Abelian A] [Abelian B]
 
-end CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Homotopy
+end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Homotopy

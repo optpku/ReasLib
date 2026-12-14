@@ -30,11 +30,11 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 variable [HasDerivedCategory (GradedObject ℤ C)]
 
 -- These are all canonical `ObjectProperty.inverseImage` and full-subcategory instances.
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

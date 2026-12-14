@@ -21,6 +21,6 @@ open scoped DifferentialGradedCategory
 namespace DifferentialGradedModule.PropertyP.StandardDerivedShift
 variable {R : Type r} [CommRing R] {A : CochainDGAlgebra.{r, v} R}
 variable {C : Type u} [Category.{w} C] [Abelian C]
-local instance standardTarget : HasDerivedCategory.{max u w} C := HasDerivedCategory.standard C
+attribute [local instance] DifferentialGradedModule.PropertyP.StandardDerived.standardTarget
 
 end DifferentialGradedModule.PropertyP.StandardDerivedShift

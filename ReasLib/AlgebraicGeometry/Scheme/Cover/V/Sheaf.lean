@@ -7,7 +7,8 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.Refinement
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.SheafCondition
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.V.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Sheaf
 
 /-!
 # Standard sheaf tests for valuative covers
@@ -23,6 +24,13 @@ open CategoryTheory
 universe u v w
 
 namespace AlgebraicGeometry
+
+/-- A scheme presheaf satisfies the `V`-sheaf condition when it satisfies the
+fixed-family sheaf condition for every `V` covering. -/
+abbrev satisfiesVSheafProperty (F : Scheme.{u}ᵒᵖ ⥤ Type v) : Prop :=
+  ∀ {ι : Type w} {T : Scheme.{u}} (family : ι → Scheme.{u})
+    (map : ∀ i, family i ⟶ T),
+      IsVCovering T family map → satisfiesSheafPropertyForFamily F family map
 
 /-- A scheme presheaf satisfies the standard `V` sheaf condition when it
 satisfies the finite affine-family condition for every standard `V` cover. -/

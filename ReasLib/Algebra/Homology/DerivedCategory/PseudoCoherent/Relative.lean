@@ -13,7 +13,8 @@ public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.P
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Module
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.BoundedAbove
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Homology
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Noetherian
 
 /-!

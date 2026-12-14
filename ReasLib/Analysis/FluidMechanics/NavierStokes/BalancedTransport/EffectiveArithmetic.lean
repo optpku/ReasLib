@@ -13,32 +13,6 @@ open Encodable
 lemma primrec_int_ofNat : Primrec (Int.ofNat : ℕ → ℤ) :=
   Primrec.int_natCast
 
-lemma primrec_int_negSucc : Primrec (Int.negSucc : ℕ → ℤ) :=
-  Primrec.int_negSucc
-
-lemma primrec_int_cases {α β : Type*} [Primcodable α] [Primcodable β]
-    {f : α → ℤ} {g h : α → ℕ → β} (hf : Primrec f) (hg : Primrec₂ g) (hh : Primrec₂ h) :
-    Primrec fun a => Int.casesOn (motive := fun _ => β) (f a) (g a) (h a) :=
-  Primrec.int_casesOn hf hg hh
-
-lemma primrec_int_natAbs : Primrec Int.natAbs :=
-  Primrec.int_natAbs
-
-lemma primrec_int_toNat : Primrec Int.toNat :=
-  Primrec.int_toNat
-
-lemma primrec_int_neg : Primrec (fun z : ℤ => -z) :=
-  Primrec.int_neg
-
-lemma primrec_int_natSub : Primrec₂ (fun a b : ℕ => (a : ℤ) - b) :=
-  Primrec.int_subNat
-
-lemma primrec_int_add : Primrec₂ ((· + ·) : ℤ → ℤ → ℤ) :=
-  Primrec.int_add
-
-lemma primrec_int_mul : Primrec₂ ((· * ·) : ℤ → ℤ → ℤ) :=
-  Primrec.int_mul
-
 lemma computable_find {α : Type*} [Primcodable α] {p : α → ℕ → Prop}
     [DecidableRel p] (hp : Computable₂ (fun a n => decide (p a n)))
     (hex : ∀ a, ∃ n, p a n) : Computable (fun a => Nat.find (hex a)) := by
@@ -51,15 +25,6 @@ lemma computable_find {α : Type*} [Primcodable α] {p : α → ℕ → Prop}
   · intro m hm
     simpa using Nat.find_min (hex a) hm
 
-lemma primrec_nat_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) :=
-  Primrec.nat_dvd
-
-lemma primrec_nat_gcd : Primrec₂ Nat.gcd :=
-  Primrec.nat_gcd
-
-lemma primrec_nat_coprime : PrimrecRel Nat.Coprime :=
-  Primrec.nat_coprime
-
 def rawRatCode (q : ℚ) : ℕ := Nat.pair (Encodable.encode q.num) q.den
 
 def validRatCode (n : ℕ) : Prop :=
@@ -69,8 +34,8 @@ instance : DecidablePred validRatCode := fun _ => inferInstanceAs (Decidable (_ 
 
 lemma primrec_validRatCode : PrimrecPred validRatCode := by
   exact (Primrec.nat_lt.comp (Primrec.const 0) (Primrec.snd.comp Primrec.unpair)).and
-    (primrec_nat_coprime.comp
-      (primrec_int_natAbs.comp ((Primrec.ofNat ℤ).comp (Primrec.fst.comp Primrec.unpair)))
+    (Primrec.nat_coprime.comp
+      (Primrec.int_natAbs.comp ((Primrec.ofNat ℤ).comp (Primrec.fst.comp Primrec.unpair)))
       (Primrec.snd.comp Primrec.unpair))
 
 lemma rawRatCode_eq (q : ℚ) : rawRatCode q = @Encodable.encode ℚ Rat.instEncodable q := rfl
@@ -154,10 +119,10 @@ lemma computable_rat_of_parts {α : Type*} [Primcodable α]
   have hd' : Computable (fun k => ((Denumerable.ofNat ℚ k).den : ℤ)) :=
     primrec_int_ofNat.to_comp.comp (computable_rat_den.comp (Computable.ofNat ℚ))
   have hl : Computable (fun ak : α × ℕ => (Denumerable.ofNat ℚ ak.2).num * (d ak.1 : ℤ)) :=
-    primrec_int_mul.to_comp.comp (hn'.comp Computable.snd)
+    Primrec.int_mul.to_comp.comp (hn'.comp Computable.snd)
       ((primrec_int_ofNat.to_comp.comp hd).comp Computable.fst)
   have hr : Computable (fun ak : α × ℕ => n ak.1 * ((Denumerable.ofNat ℚ ak.2).den : ℤ)) :=
-    primrec_int_mul.to_comp.comp (hn.comp Computable.fst) (hd'.comp Computable.snd)
+    Primrec.int_mul.to_comp.comp (hn.comp Computable.fst) (hd'.comp Computable.snd)
   have hp : Computable₂ (fun a k => decide (p a k)) :=
     Primrec.eq.decide.to_comp.comp hl hr
   have hx : ∀ a, ∃ k, p a k := by
@@ -172,13 +137,13 @@ lemma computable_rat_of_parts {α : Type*} [Primcodable α]
 
 lemma computable_rat_add : Computable₂ ((· + ·) : ℚ → ℚ → ℚ) := by
   have ha : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ)) :=
-    primrec_int_mul.to_comp.comp (computable_rat_num.comp Computable.fst)
+    Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.fst)
       ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.snd)
   have hb : Computable (fun p : ℚ × ℚ => p.2.num * (p.1.den : ℤ)) :=
-    primrec_int_mul.to_comp.comp (computable_rat_num.comp Computable.snd)
+    Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.snd)
       ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.fst)
   have hn : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ) + p.2.num * (p.1.den : ℤ)) :=
-    primrec_int_add.to_comp.comp ha hb
+    Primrec.int_add.to_comp.comp ha hb
   have hd : Computable (fun p : ℚ × ℚ => p.1.den * p.2.den) :=
     Primrec.nat_mul.to_comp.comp (computable_rat_den.comp Computable.fst) (computable_rat_den.comp Computable.snd)
   refine (computable_rat_of_parts hn hd (fun p => mul_ne_zero p.1.den_ne_zero p.2.den_ne_zero)).of_eq ?_
@@ -191,7 +156,7 @@ lemma computable_rat_add : Computable₂ ((· + ·) : ℚ → ℚ → ℚ) := by
 
 lemma computable_rat_mul : Computable₂ ((· * ·) : ℚ → ℚ → ℚ) := by
   have hn : Computable (fun p : ℚ × ℚ => p.1.num * p.2.num) :=
-    primrec_int_mul.to_comp.comp (computable_rat_num.comp Computable.fst) (computable_rat_num.comp Computable.snd)
+    Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.fst) (computable_rat_num.comp Computable.snd)
   have hd : Computable (fun p : ℚ × ℚ => p.1.den * p.2.den) :=
     Primrec.nat_mul.to_comp.comp (computable_rat_den.comp Computable.fst) (computable_rat_den.comp Computable.snd)
   refine (computable_rat_of_parts hn hd (fun p => mul_ne_zero p.1.den_ne_zero p.2.den_ne_zero)).of_eq ?_
@@ -201,7 +166,7 @@ lemma computable_rat_mul : Computable₂ ((· * ·) : ℚ → ℚ → ℚ) := by
   rw [mul_div_mul_comm, Rat.num_div_den, Rat.num_div_den]
 
 lemma computable_rat_neg : Computable (fun q : ℚ => -q) := by
-  exact (computable_rat_of_parts (primrec_int_neg.to_comp.comp computable_rat_num)
+  exact (computable_rat_of_parts (Primrec.int_neg.to_comp.comp computable_rat_num)
     computable_rat_den Rat.den_ne_zero).of_eq (fun q => by
       push_cast
       rw [neg_div, Rat.num_div_den])

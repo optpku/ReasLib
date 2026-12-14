@@ -12,7 +12,11 @@ public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Augmentati
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.ColumnFunctoriality
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Existence
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.FilteredDerivedTotal
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.AbutmentFunctor
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.AugmentationFunctor
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.DerivedPageFunctor
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.IsIso
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Additive
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Rows.Naturality
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.SpectralSequence
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Total.Properties

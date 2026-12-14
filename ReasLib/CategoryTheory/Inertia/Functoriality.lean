@@ -6,8 +6,16 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Inertia.Functoriality.Computations
-public import ReasLib.CategoryTheory.Inertia.Functoriality.StrongTrans
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Strict.LocalAction
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Strict.Action
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Comparison.Identity
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Comparison.Composition
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Computations.Action.Objects
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Computations.Action.TwoCell
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Pseudofunctor
+public import ReasLib.CategoryTheory.Inertia.Functoriality.Computations.Naturality
+public import ReasLib.CategoryTheory.Inertia.Functoriality.StrongTrans.Forget
+public import ReasLib.CategoryTheory.Inertia.Functoriality.StrongTrans.IdentitySection
 
 /-!
 # Two-functoriality of inertia categories

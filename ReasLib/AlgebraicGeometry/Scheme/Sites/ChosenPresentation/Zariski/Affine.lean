@@ -6,7 +6,11 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Zariski
+public import Mathlib.AlgebraicGeometry.OpenImmersion
+public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+public import Mathlib.CategoryTheory.Sites.Over
+public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
 public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover
 
 /-!

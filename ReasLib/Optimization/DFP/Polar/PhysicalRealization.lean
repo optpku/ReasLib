@@ -16,6 +16,7 @@ public import ReasLib.Optimization.DFP.InverseUpdate.OrthogonalTransport
 public import ReasLib.Optimization.DFP.InverseUpdate.Scaling
 
 public import ReasLib.Optimization.DFP.InverseUpdate.FactoredHessian
+import ReasLib.Optimization.DFP.Polar.PointGeometry
 
 /-!
 # Realizing polar recurrences as planar DFP steps
@@ -51,22 +52,6 @@ theorem factoredHessianStep_def {n : Type*} [Fintype n] [DecidableEq n]
           (s ⬝ᵥ y)⁻¹ • Matrix.vecMulVec y y :=
   DFP.InverseUpdate.factoredHessianStep_def Z s y
 
-/-- Removing the secant projection from DFP leaves the metric rank correction. -/
-theorem inverseDFPUpdate_remove_secant {n : Type*} [Fintype n] [DecidableEq n]
-    (H : Matrix n n ℝ) (s y : n → ℝ)
-    (hq : y ⬝ᵥ (H *ᵥ y) ≠ 0) (hr : s ⬝ᵥ y ≠ 0) :
-    Matrix.inverseDFPUpdate H s y * (1 - (s ⬝ᵥ y)⁻¹ • Matrix.vecMulVec y s) =
-      H - (y ⬝ᵥ (H *ᵥ y))⁻¹ • Matrix.vecMulVec (H *ᵥ y) (y ᵥ* H) :=
-  DFP.InverseUpdate.inverseDFPUpdate_remove_secant H s y hq hr
-
-/-- Complementary rank projections cancel under a nonzero secant pairing. -/
-theorem complementaryProjection_product {n : Type*} [Fintype n] [DecidableEq n]
-    (s y h : n → ℝ) (q : ℝ) (hr : s ⬝ᵥ y ≠ 0) :
-    (1 - q • Matrix.vecMulVec h y) *
-        (1 - (s ⬝ᵥ y)⁻¹ • Matrix.vecMulVec s y) +
-      (s ⬝ᵥ y)⁻¹ • Matrix.vecMulVec s y = 1 :=
-  DFP.InverseUpdate.complementaryProjection_product s y h q hr
-
 /-- The inverse of a factored Hessian update is the inverse-form DFP update. -/
 theorem factoredHessianStep_inv {n : Type*} [Fintype n] [DecidableEq n]
     (Z H : Matrix n n ℝ) (s y : n → ℝ) (hHZ : H * Z = 1)
@@ -74,25 +59,11 @@ theorem factoredHessianStep_inv {n : Type*} [Fintype n] [DecidableEq n]
     (factoredHessianStep Z s y)⁻¹ = Matrix.inverseDFPUpdate H s y :=
   DFP.InverseUpdate.factoredHessianStep_inv Z H s y hHZ hq hr
 
-/-- A common nonzero scale cancels in a secant-normalized rank-one term. -/
-theorem secantRankTerm_smul {n : Type*} [Fintype n]
-    (s y v w : n → ℝ) {c : ℝ} (hc : c ≠ 0) :
-    ((c • s) ⬝ᵥ (c • y))⁻¹ • Matrix.vecMulVec (c • v) (c • w) =
-      (s ⬝ᵥ y)⁻¹ • Matrix.vecMulVec v w :=
-  DFP.InverseUpdate.secantRankTerm_smul s y v w hc
-
 /-- The factored Hessian update is invariant under a common nonzero scale. -/
 theorem factoredHessianStep_smul_pair {n : Type*} [Fintype n] [DecidableEq n]
     (Z : Matrix n n ℝ) (s y : n → ℝ) {c : ℝ} (hc : c ≠ 0) :
     factoredHessianStep Z (c • s) (c • y) = factoredHessianStep Z s y :=
   DFP.InverseUpdate.factoredHessianStep_smul_pair Z s y hc
-
-/-- Orthogonal transport carries outer products by transporting both vectors. -/
-theorem conjugate_outer {n : Type*} [Fintype n]
-    (R : Matrix n n ℝ) (v w : n → ℝ) :
-    R * Matrix.vecMulVec v w * R.transpose =
-      Matrix.vecMulVec (R *ᵥ v) (R *ᵥ w) :=
-  DFP.InverseUpdate.conjugate_outer R v w
 
 /-- The factored Hessian update commutes with orthogonal conjugation. -/
 theorem factoredHessianStep_conjugate {n : Type*} [Fintype n] [DecidableEq n]
@@ -101,24 +72,6 @@ theorem factoredHessianStep_conjugate {n : Type*} [Fintype n] [DecidableEq n]
     R * factoredHessianStep Z s y * R.transpose =
       factoredHessianStep (R * Z * R.transpose) (R *ᵥ s) (R *ᵥ y) :=
   DFP.InverseUpdate.factoredHessianStep_conjugate R Z s y hR
-
-/-- Matrix inversion commutes with orthogonal conjugation. -/
-theorem conjugate_inv {n : Type*} [Fintype n] [DecidableEq n]
-    (R Z : Matrix n n ℝ) (hR : R ∈ Matrix.orthogonalGroup n ℝ) :
-    (R * Z * R.transpose)⁻¹ = R * Z⁻¹ * R.transpose :=
-  DFP.InverseUpdate.conjugate_inv R Z hR
-
-/-- Products of orthogonally conjugated matrices conjugate the product. -/
-theorem conjugate_mul {n : Type*} [Fintype n] [DecidableEq n]
-    (R A B : Matrix n n ℝ) (hR : R ∈ Matrix.orthogonalGroup n ℝ) :
-    (R * A * R.transpose) * (R * B * R.transpose) = R * (A * B) * R.transpose :=
-  DFP.InverseUpdate.conjugate_mul R A B hR
-
-/-- Orthogonal conjugation preserves positive definiteness. -/
-theorem conjugate_posDef {n : Type*} [Fintype n] [DecidableEq n]
-    (R Z : Matrix n n ℝ) (hR : R ∈ Matrix.orthogonalGroup n ℝ) (hZ : Z.PosDef) :
-    (R * Z * R.transpose).PosDef :=
-  DFP.InverseUpdate.conjugate_posDef R Z hR hZ
 
 /-- real polar rotations are orthogonal. -/
 theorem rotation_orthogonal (θ : ℝ) :
@@ -357,13 +310,13 @@ theorem physicalInverseHessian_step (Z : Matrix (Fin 2) (Fin 2) ℝ)
   have hHZ :
       (rotationMatrix θ * Z⁻¹ * (rotationMatrix θ).transpose) *
         (rotationMatrix θ * Z * (rotationMatrix θ).transpose) = 1 := by
-    rw [conjugate_mul _ _ _ (rotation_orthogonal θ), Matrix.nonsing_inv_mul Z hunit,
+    rw [DFP.InverseUpdate.conjugate_mul _ _ _ (rotation_orthogonal θ), Matrix.nonsing_inv_mul Z hunit,
       Matrix.mul_one]
     exact (Matrix.mem_orthogonalGroup_iff _ _).mp (rotation_orthogonal θ)
   have hcurvature := secant_pairing_pos Z θ δ r rNext ζ ζNext hr hrNext hsin hσ
-  have hH := conjugate_posDef _ _ (rotation_orthogonal θ) hZ.inv
+  have hH := DFP.InverseUpdate.conjugate_posDef _ _ (rotation_orthogonal θ) hZ.inv
   have hq := hH.inverseDFPUpdate_denominator_pos hcurvature
-  rw [← conjugate_inv _ _ (rotation_orthogonal (θ + δ)),
+  rw [← DFP.InverseUpdate.conjugate_inv _ _ (rotation_orthogonal (θ + δ)),
     physicalHessian_step Z θ δ r rNext ζ ζNext hr (ne_of_gt hrNext) (ne_of_gt hsin)]
   exact factoredHessianStep_inv _ _ _ _ hHZ (ne_of_gt hq) (ne_of_gt hcurvature)
 
@@ -489,7 +442,7 @@ definite whenever its original local matrix is positive definite. -/
 theorem prescribed_inverseHessian_posDef (p : Parameters) (k : ℕ)
     (hZ : (p.matrix k).PosDef) : (p.inverseHessian k).PosDef := by
   rw [Parameters.inverseHessian_def]
-  exact conjugate_posDef _ _ (rotation_orthogonal _) hZ.inv
+  exact DFP.InverseUpdate.conjugate_posDef _ _ (rotation_orthogonal _) hZ.inv
 
 /-- the explicit original step length is
 positive under the previously established matrix and radius-factor feasibility. -/
@@ -642,11 +595,8 @@ theorem gradient_correction_odd (p : Parameters) (j : ℕ) :
 
 /-- the original unreduced polar vector
 has Euclidean norm exactly one. -/
-theorem polarUnit_norm (θ : ℝ) : ‖polarUnit θ‖ = 1 := by
-  have hnorm := EuclideanSpace.real_norm_sq_eq (polarUnit θ)
-  simp only [Fin.sum_univ_two, polarUnit_apply_zero, polarUnit_apply_one,
-    Real.cos_sq_add_sin_sq] at hnorm
-  nlinarith [norm_nonneg (polarUnit θ)]
+theorem polarUnit_norm (θ : ℝ) : ‖polarUnit θ‖ = 1 :=
+  DFP.Polar.PointGeometry.polarUnit_norm θ
 
 /-- the original point norm is its
 positive radius, without changing the tail-product construction. -/

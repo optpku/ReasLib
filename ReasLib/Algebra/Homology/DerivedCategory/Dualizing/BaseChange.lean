@@ -6,7 +6,9 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.FaithfullyFlat
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.RingTheory.RingHom.Syntomic.LocalCompleteIntersection
 public import ReasLib.RingTheory.Gorenstein.Ring
 

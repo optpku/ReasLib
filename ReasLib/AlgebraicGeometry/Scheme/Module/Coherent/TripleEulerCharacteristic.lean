@@ -6,7 +6,12 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.ComparisonEulerCharacteristic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Length
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import Mathlib.Algebra.Regular.Defs
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.PuncturedSpectrum
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 

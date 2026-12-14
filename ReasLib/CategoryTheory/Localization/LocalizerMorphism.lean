@@ -9,7 +9,14 @@ module
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Basic
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Computation
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Map.Displayed
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Map.Displayed
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Total.Preadditive
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Total.Preadditive
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Total.Functorial.Preadditive
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Left.Total.Functorial.Preadditive
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Shift
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Triangulated
 

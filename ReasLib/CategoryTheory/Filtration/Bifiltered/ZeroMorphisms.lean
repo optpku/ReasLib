@@ -30,12 +30,12 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 theorem zero_preservesFirst (X Y : BifilteredObject C) (i : ℤ) :
     (Y.firstFiltration.stage i).Factors
       ((X.firstFiltration.stage i).arrow ≫ (0 : X.obj ⟶ Y.obj)) := by
-  exact FilteredObject.zero_preserves X.firstObj Y.firstObj i
+  exact DecreasingFilteredObject.zero_preserves X.firstObj Y.firstObj i
 
 /-- The zero underlying morphism preserves the second filtration. -/
 theorem zero_preservesSecond (X Y : BifilteredObject C) (i : ℤ) :
     (Y.secondFiltration.stage i).Factors
       ((X.secondFiltration.stage i).arrow ≫ (0 : X.obj ⟶ Y.obj)) := by
-  exact FilteredObject.zero_preserves X.secondObj Y.secondObj i
+  exact DecreasingFilteredObject.zero_preserves X.secondObj Y.secondObj i
 
 end CategoryTheory.BifilteredObject

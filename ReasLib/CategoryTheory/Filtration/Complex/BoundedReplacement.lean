@@ -30,7 +30,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.CochainComplex
+namespace CategoryTheory.DecreasingFilteredObject.Finite.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -54,4 +54,4 @@ end Bounded
 
 end Replace
 
-end CategoryTheory.FilteredObject.Finite.CochainComplex
+end CategoryTheory.DecreasingFilteredObject.Finite.CochainComplex

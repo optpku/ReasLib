@@ -11,7 +11,9 @@ public import ReasLib.AlgebraicGeometry.Scheme.GermProperty.GeometricBranch
 public import ReasLib.AlgebraicGeometry.Scheme.Branch
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricBranch
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricBranch.Characterization
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.GermProperty
+public import ReasLib.AlgebraicGeometry.Scheme.GermProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GermProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Comparison
 
 /-!
 # Geometric branch numbers of algebraic stacks at a point

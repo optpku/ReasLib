@@ -6,7 +6,8 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Module
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 
 /-!

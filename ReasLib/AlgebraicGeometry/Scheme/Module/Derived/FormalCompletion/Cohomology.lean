@@ -8,7 +8,10 @@ module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.DerivedTower.PseudoCoherent
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion.Boundedness
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.FormalCompletion
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Coherator.HomotopyLimit
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Topology
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.FlatPullbackSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.PseudoCoherent.Pushforward.FlatCoefficients
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Tensor

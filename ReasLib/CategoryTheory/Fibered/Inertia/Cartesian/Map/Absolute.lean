@@ -8,7 +8,8 @@ module
 
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Absolute.Construction
 public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Absolute.Computations
-public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Absolute.Comparisons
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Absolute.Comparisons.Identity
+public import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Map.Absolute.Comparisons.Composition
 
 /-!
 # Cartesian maps for absolute inertia

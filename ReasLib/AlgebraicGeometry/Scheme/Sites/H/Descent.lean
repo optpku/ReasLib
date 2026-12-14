@@ -8,7 +8,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.Sheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.AlmostBlowup
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.ChosenPresentation.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.AlmostBlowup
 
 /-!
 # Descent criteria for sheaves on a chosen big h site

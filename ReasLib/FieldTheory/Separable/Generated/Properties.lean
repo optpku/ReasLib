@@ -36,54 +36,22 @@ namespace IsSeparablyGenerated
 variable {k' : Type u} {K' : Type v} [Field k'] [Field K'] [Algebra k' K']
 variable {L : Type w} [Field L] [Algebra k' L]
 
-/-- Separably generatedness is invariant under equivalence of field extensions over the base. -/
-@[stacks 030O "equivalence transport"]
-theorem of_algEquiv [IsSeparablyGenerated k' K'] (e : K' ≃ₐ[k'] L) :
-    IsSeparablyGenerated k' L := by
-  obtain ⟨s, hs, hsep⟩ := IsSeparablyGenerated.existsSeparatingBasis (k := k') (K := K')
-  letI := hsep
-  refine ⟨⟨e '' s, (isTranscendenceBasis_image e.injective.injOn).mp
-    (e.isTranscendenceBasis hs), ?_⟩⟩
-  let e' : IntermediateField.adjoin k' s ≃ₐ[k'] IntermediateField.adjoin k' (e '' s) :=
-    (IntermediateField.intermediateFieldMap e _).trans
-      (IntermediateField.equivOfEq (IntermediateField.adjoin_map k' s e.toAlgHom))
-  exact Algebra.IsSeparable.of_equiv_equiv e'.toRingEquiv e.toRingEquiv (by
-    ext x
-    rfl)
-
-/-- Explicit-hypothesis form of `of_algEquiv`; use this bridge when the source predicate is held
+/-- Explicit-hypothesis form of `AlgEquiv.isSeparablyGenerated`; use this bridge when the source predicate is held
 as a proposition value rather than an installed instance. -/
 @[stacks 030O "explicit equivalence transport bridge"]
 theorem of_algEquiv_of (hK : IsSeparablyGenerated k' K') (e : K' ≃ₐ[k'] L) :
     IsSeparablyGenerated k' L := by
   letI := hK
-  exact of_algEquiv e
+  exact e.isSeparablyGenerated
 
-/-- For algebraic extensions, separably generatedness gives the usual separability predicate. -/
-@[stacks 030X "algebraic specialization"]
-theorem isSeparable [IsSeparablyGenerated k' K'] [Algebra.IsAlgebraic k' K'] :
-    Algebra.IsSeparable k' K' := by
-  obtain ⟨s, hs, hsep⟩ := IsSeparablyGenerated.existsSeparatingBasis (k := k') (K := K')
-  haveI : IsEmpty s := hs.1.isEmpty_of_isAlgebraic
-  have hs0 : s = ∅ := Set.isEmpty_coe_sort.mp inferInstance
-  letI := hsep
-  haveI : Algebra.IsSeparable (⊥ : IntermediateField k' K') K' :=
-    Algebra.IsSeparable.of_equiv_equiv
-      (IntermediateField.equivOfEq (show IntermediateField.adjoin k' s = ⊥ by
-        rw [hs0, IntermediateField.adjoin_empty])).toRingEquiv
-      (RingEquiv.refl K') (by
-        ext x
-        rfl)
-  exact Algebra.isSeparable_tower_top_of_isSeparable (⊥ : IntermediateField k' K') k' K'
-
-/-- Explicit-hypothesis form of `isSeparable`; use this bridge when separably generatedness is
+/-- Explicit-hypothesis algebraic specialization; use this bridge when separably generatedness is
 available as a proposition rather than an installed instance. -/
 @[stacks 030X "algebraic specialization bridge"]
 theorem isSeparable_of
     (hK : IsSeparablyGenerated k' K') [Algebra.IsAlgebraic k' K'] :
     Algebra.IsSeparable k' K' := by
-  letI := hK
-  exact isSeparable
+  exact (Algebra.isSeparable_iff_isSeparablyGenerated_and_isAlgebraic k' K').mpr
+    ⟨hK, inferInstance⟩
 
 end IsSeparablyGenerated
 
@@ -108,7 +76,7 @@ theorem of_algEquiv [IsSeparableOver F E] (e : E ≃ₐ[F] L) :
     (IsSeparableOver.isSeparablyGenerated_of_fg (M.map e.symm.toAlgHom) hmap)
     (M.equivMap e.symm.toAlgHom).symm
 
-/-- Explicit-hypothesis form of `of_algEquiv`; use this bridge when separability over the base is
+/-- Explicit-hypothesis form of `AlgEquiv.isSeparablyGenerated`; use this bridge when separability over the base is
 available as a proposition value rather than an installed instance. -/
 @[stacks 030P "explicit equivalence transport bridge"]
 theorem of_algEquiv_of (hK : IsSeparableOver F E) (e : E ≃ₐ[F] L) :
@@ -164,7 +132,8 @@ theorem isSeparable [IsSeparableOver F E] [Algebra.IsAlgebraic F E] :
   haveI : IsSeparablyGenerated F M :=
     IsSeparableOver.isSeparablyGenerated_of_fg M
       (IntermediateField.fg_adjoin_of_finite (Set.finite_singleton x))
-  haveI : Algebra.IsSeparable F M := IsSeparablyGenerated.isSeparable
+  haveI : Algebra.IsSeparable F M :=
+    IsSeparablyGenerated.isSeparable_of (inferInstance : IsSeparablyGenerated F M)
   exact (Algebra.IsSeparable.isSeparable F (⟨x, IntermediateField.mem_adjoin_simple_self F x⟩ : M)).map
     M.val M.val.injective
 
@@ -205,31 +174,6 @@ theorem of_isSeparableOver
 
 end IsSeparablyGenerated
 
-namespace IsSeparablyGenerated
-
-/-- A separable algebraic field extension is separably generated. -/
-@[stacks 030X "separable algebraic instance"]
-instance instOfIsSeparable [Algebra.IsSeparable k K] :
-    IsSeparablyGenerated k K := by
-  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k K
-  haveI : IsEmpty s := hs.1.isEmpty_of_isAlgebraic
-  have hs0 : s = ∅ := Set.isEmpty_coe_sort.mp inferInstance
-  subst s
-  refine ⟨⟨∅, hs, ?_⟩⟩
-  exact Algebra.isSeparable_tower_top_of_isSeparable k (IntermediateField.adjoin k ∅) K
-
-/-- A finitely generated extension of a perfect field is separably generated. -/
-@[stacks 030Y "perfect-field finitely generated instance", instance low]
-instance instOfPerfectField
-    [PerfectField k] [EssFiniteType k K] : IsSeparablyGenerated k K := by
-  obtain ⟨s, hs, hsep⟩ :=
-    exists_isTranscendenceBasis_and_isSeparable_of_perfectField k K
-  have hs' : IsTranscendenceBasis k (fun x : (s : Set K) ↦ (x : K)) := by
-    convert hs using 1 <;> simp only [Finset.coe_sort_coe]
-  exact ⟨⟨(s : Set K), hs', hsep⟩⟩
-
-end IsSeparablyGenerated
-
 namespace IsSeparableOver
 
 /-- A separable algebraic field extension is separable over its base. -/
@@ -240,7 +184,7 @@ instance instOfIsSeparable [Algebra.IsSeparable k K] :
   intro L _
   haveI : Algebra.IsSeparable k L :=
     Algebra.isSeparable_tower_bot_of_isSeparable k L K
-  exact IsSeparablyGenerated.instOfIsSeparable k L
+  infer_instance
 
 /-- Every extension of a perfect field is separable over its base. -/
 @[stacks 030Y "perfect-field instance", instance low]

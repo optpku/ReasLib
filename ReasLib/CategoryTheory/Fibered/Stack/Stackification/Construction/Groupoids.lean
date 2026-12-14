@@ -42,14 +42,8 @@ theorem originalStrong (hG : Functor.IsFibered.InGroupoids p)
 /-- Evaluating the quotient representative preserves its displayed lift. -/
 theorem separatedRepresentativeLift {a b : Separated J p χ} {R S : C}
     (f : R ⟶ S) (τ : a ⟶ b) (hτ : (Separated.projection J p χ).IsHomLift f τ) :
-    p.IsHomLift f (Quotient.out τ) := by
-  have h := congrArg ((Separated.projection J p χ).map) (Quotient.out_eq τ)
-  change p.map (Quotient.out τ) = (Separated.projection J p χ).map τ at h
-  letI := hτ
-  exact IsHomLift.of_fac' p f _
-    (IsHomLift.domain_eq (Separated.projection J p χ) f τ)
-    (IsHomLift.codomain_eq (Separated.projection J p χ) f τ)
-    (h.trans (IsHomLift.fac' (Separated.projection J p χ) f τ))
+    p.IsHomLift f (Quotient.out τ) :=
+  _root_.CategoryTheory.Functor.StackificationConstruction.Separated.representative_isHomLift J p χ f τ
 
 private theorem separatedMapLift {a b : X} {R S : C}
     (f : R ⟶ S) (φ : a ⟶ b) (hφ : p.IsHomLift f φ) :

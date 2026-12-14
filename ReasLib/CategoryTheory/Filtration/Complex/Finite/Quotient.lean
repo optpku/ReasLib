@@ -24,15 +24,15 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.Quotient
+namespace CategoryTheory.DecreasingFilteredObject.Finite.Quotient
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
   [Preadditive C] [HasZeroObject C] [HasCokernels C]
 
 /-- Evaluate the `p`-th filtration quotient of a finite filtered object. -/
 noncomputable abbrev functor (p : ℤ) :
-    FilteredObject.Finite.category C ⥤ C :=
-  FilteredObject.Finite.inclusion C ⋙ FilteredObject.quotientFunctor p
+    DecreasingFilteredObject.Finite.category C ⥤ C :=
+  DecreasingFilteredObject.Finite.inclusion C ⋙ DecreasingFilteredObject.quotientFunctor p
 
 namespace functor
 
@@ -41,11 +41,11 @@ end functor
 /-- Evaluate the `p`-th filtration quotient degreewise on bounded-below complexes of finite
 filtered objects. -/
 noncomputable abbrev cochain (p : ℤ) :
-    CochainComplex.Plus (FilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
+    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
   (functor C p).mapCochainComplexPlus
 
 namespace cochain
 
 end cochain
 
-end CategoryTheory.FilteredObject.Finite.Quotient
+end CategoryTheory.DecreasingFilteredObject.Finite.Quotient

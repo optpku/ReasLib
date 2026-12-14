@@ -29,9 +29,9 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C]
 
-namespace FilteredObject.Hom
+namespace DecreasingFilteredObject.Hom
 
-variable {X Y Z : FilteredObject C}
+variable {X Y Z : DecreasingFilteredObject C}
 
 /-- A filtered morphism raises the filtration by `r` when it maps stage `p` into stage `p+r` for
 every integer `p`. -/
@@ -60,6 +60,6 @@ end GradedPiece
 
 end RaisesFiltrationBy
 
-end FilteredObject.Hom
+end DecreasingFilteredObject.Hom
 
 end CategoryTheory

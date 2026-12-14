@@ -23,7 +23,7 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
   [HasFiniteBiproducts C]
@@ -41,4 +41,4 @@ namespace IntervalSplit.Stage
 
 end IntervalSplit.Stage
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

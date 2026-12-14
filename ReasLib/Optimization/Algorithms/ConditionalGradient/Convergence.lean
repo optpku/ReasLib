@@ -6,6 +6,7 @@ Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wa
 
 module
 
+public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib
 
 /-!
@@ -84,26 +85,6 @@ lemma objective_difference_tendsto_zero_of_antitone_bddBelow
     simpa [ℓ] using! hlim.comp hsucc
   -- Subtract the shifted copy of the convergent monotone sequence.
   simpa [ℓ] using hlim.sub hshift
-
-section
-
-variable {E : Type u} [TopologicalSpace E]
-
-/-- lower semicontinuity bounds the value at the limit point by the
-`liminf` along a convergent sequence. -/
-lemma lowerSemicontinuous_value_le_liminf_along_subsequence
-    {h : E → EReal} (hclosed : LowerSemicontinuous h) {b : ℕ → E} {bBar : E}
-    (hb : Filter.Tendsto b Filter.atTop (nhds bBar)) :
-    h bBar ≤ Filter.liminf (fun k ↦ h (b k)) Filter.atTop := by
-  -- Compare the neighborhood-filter liminf at `bBar` with the mapped sequence filter.
-  calc
-    h bBar ≤ Filter.liminf h (nhds bBar) := hclosed.le_liminf bBar
-    _ ≤ Filter.liminf h (Filter.map b Filter.atTop) := Filter.liminf_le_liminf_of_le hb
-    _ = Filter.liminf (fun k ↦ h (b k)) Filter.atTop := by
-      rw [← Filter.liminf_comp]
-      rfl
-
-end
 
 /-- adding a finite real constant on the right is continuous on `EReal`
 at every base point. -/

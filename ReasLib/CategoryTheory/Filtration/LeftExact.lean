@@ -24,7 +24,7 @@ support module supplies the corresponding additivity instance.
 
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.LeftExact
+namespace CategoryTheory.DecreasingFilteredObject.LeftExact
 
 open Limits
 
@@ -43,4 +43,4 @@ variable (T : C ⥤ₗ D)
 
 end ReusableInference
 
-end CategoryTheory.FilteredObject.LeftExact
+end CategoryTheory.DecreasingFilteredObject.LeftExact

@@ -27,8 +27,8 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

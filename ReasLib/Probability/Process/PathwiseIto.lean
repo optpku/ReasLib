@@ -6,6 +6,7 @@ Authors: Xuanzhi Ren
 
 module
 
+public import ReasLib.Probability.Process.PartitionSum
 public import ReasLib.Probability.Process.PathVariation
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -45,8 +46,7 @@ def partitionPathwiseItoApproximationUpTo
     (H : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
     [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) : ℝ :=
-  Finset.sum (Finset.range (partitionBoundIndex P n T)) fun k ↦
-    H (P n k) * (X (partitionNextPointUpTo P n k T) - X (P n k))
+  _root_.ProbabilityTheory.PathwiseIto.leftPartitionSum H X P T n
 
 /-- `HasPathwiseItoIntegralAlong H X P I` means that the left-point partition sums of `H` against
 `X` along the admissible partition sequence `P` converge pointwise to the chosen realization `I`.
@@ -220,7 +220,8 @@ private lemma dyadicProductRowDecomposition
             partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n +
             partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n := by
               -- Proof comment: regroup the three finite sums back into the owner declarations.
-              simp [partitionPathwiseItoApproximationUpTo, partitionQuadraticCovariationSum, m,
+              simp [partitionPathwiseItoApproximationUpTo, ProbabilityTheory.PathwiseIto.leftPartitionSum,
+                partitionQuadraticCovariationSum, m,
                 Finset.sum_add_distrib, add_assoc]
   linarith only [hprod]
 

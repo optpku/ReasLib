@@ -28,7 +28,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
 variable [HasDerivedCategory (GradedObject ℤ C)]
@@ -38,9 +38,9 @@ namespace AssociatedGraded
 /-- The finite associated-graded homotopy functor followed by ordinary derived localization. -/
 @[stacks 05S3 "finite filtered associated graded derived functor"]
 noncomputable def homotopy :
-    HomotopyCategory (FilteredObject.Finite.category C) (ComplexShape.up ℤ) ⥤
+    HomotopyCategory (DecreasingFilteredObject.Finite.category C) (ComplexShape.up ℤ) ⥤
       DerivedCategory (GradedObject ℤ C) :=
-  Functor.Homotopy.toDerived (FilteredObject.Finite.AssociatedGraded.functor C)
+  Functor.Homotopy.toDerived (DecreasingFilteredObject.Finite.AssociatedGraded.functor C)
 
 /-- The finite associated-graded homotopy-to-derived functor commutes with integer shifts. -/
 @[stacks 05S3 "finite filtered associated graded derived functor"]
@@ -58,9 +58,9 @@ variable [HasDerivedCategory C]
 /-- The `p`-th finite associated-graded piece, followed by ordinary derived localization. -/
 @[stacks 05S3 "finite filtered derived graded piece"]
 noncomputable def homotopy (p : ℤ) :
-    HomotopyCategory (FilteredObject.Finite.category C) (ComplexShape.up ℤ) ⥤ DerivedCategory C :=
+    HomotopyCategory (DecreasingFilteredObject.Finite.category C) (ComplexShape.up ℤ) ⥤ DerivedCategory C :=
   Functor.Homotopy.Comp.toDerived
-    (FilteredObject.Finite.AssociatedGraded.functor C) (GradedObject.eval p)
+    (DecreasingFilteredObject.Finite.AssociatedGraded.functor C) (GradedObject.eval p)
 
 /-- Derived evaluation of the associated-graded homotopy functor agrees with the direct
 homotopy-level `p`-th graded-piece functor. -/
@@ -73,4 +73,4 @@ noncomputable def compIso (p : ℤ) :
 
 end GradedPiece
 
-end CategoryTheory.FilteredObject.FiniteDerived
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived

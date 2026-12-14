@@ -944,9 +944,8 @@ theorem iso_unique_of_isSmallest {p q : FieldValuedPoint X}
 /-- Equivalent field-valued points have the same image. -/
 @[stacks 01J9 "equivalent field-valued points have equal image"]
 theorem image_eq_of_equivalent {p q : FieldValuedPoint X}
-    (h : Equivalent p q) : p.image = q.image := by
-  obtain ⟨e⟩ := h
-  exact (image_eq_of_hom e.left).symm.trans (image_eq_of_hom e.right)
+    (h : Equivalent p q) : p.image = q.image :=
+  (equivalent_iff_image_eq p q).mp h
 
 /-- The kernel setoid records exactly the textbook common-extension
 equivalence relation. -/

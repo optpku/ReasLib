@@ -8,7 +8,10 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Effectivity.Local
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
+public import Mathlib.AlgebraicGeometry.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.DescentData.Effectivity
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PointsOver
 

@@ -14,13 +14,16 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetri
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Exterior
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.TensorPower.Properties
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower.Graded
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Graded
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower.Multiplication
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Sequence
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Properties
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SymmetricPower.Properties
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.SymmetricPower
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.SymmetricPower.Graded.Functor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SymmetricPower.Graded.Functor
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.SymmetricPower.Graded
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SymmetricPower.Sequence
 
 /-!
@@ -35,4 +38,3 @@ comparisons are deliberately separate leaves, imported as
 presentation.
 -/
 @[expose] public section
-

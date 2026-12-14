@@ -30,7 +30,7 @@ noncomputable section
 
 namespace CategoryTheory
 
-namespace FilteredObject.Finite.FilteredInjective
+namespace DecreasingFilteredObject.Finite.FilteredInjective
 
 variable {C : Type u} [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 
@@ -42,6 +42,6 @@ namespace category
 
 end category
 
-end FilteredObject.Finite.FilteredInjective
+end DecreasingFilteredObject.Finite.FilteredInjective
 
 end CategoryTheory

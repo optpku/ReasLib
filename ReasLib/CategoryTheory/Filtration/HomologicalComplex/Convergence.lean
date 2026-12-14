@@ -30,7 +30,7 @@ namespace CategoryTheory
 namespace HomologicalComplex.Filtered
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable (K : HomologicalComplex (FilteredObject C) (ComplexShape.refl PUnit.{1}))
+variable (K : HomologicalComplex (DecreasingFilteredObject C) (ComplexShape.refl PUnit.{1}))
 
 section CompleteSubobjects
 
@@ -52,7 +52,7 @@ to homology when the eventual boundary and cycle representatives agree with the 
 homology representatives in every filtration degree. -/
 @[stacks 012I "weak convergence along explicit limit representatives"]
 def IsWeakAlong
-    (L : FilteredObject.Hom.LimitRepresentatives (differential K)) : Prop :=
+    (L : DecreasingFilteredObject.Hom.LimitRepresentatives (differential K)) : Prop :=
   ∀ p : ℤ,
     L.boundary p = Homology.Representative.boundary K p ∧
       Homology.Representative.cycle K p = L.cycle p
@@ -65,7 +65,7 @@ end IsWeakAlong
 eventual representatives satisfying the intrinsic boundary and cycle equalities. -/
 @[stacks 012I "weak convergence of a filtered differential object"]
 def IsWeak : Prop :=
-  ∃ L : FilteredObject.Hom.LimitRepresentatives (differential K), IsWeakAlong K L
+  ∃ L : DecreasingFilteredObject.Hom.LimitRepresentatives (differential K), IsWeakAlong K L
 
 namespace IsWeak
 
@@ -73,14 +73,14 @@ end IsWeak
 
 namespace AbutsAlong
 
-variable {K : HomologicalComplex (FilteredObject C) (ComplexShape.refl PUnit.{1})}
-variable {L : FilteredObject.Hom.LimitRepresentatives (differential K)}
+variable {K : HomologicalComplex (DecreasingFilteredObject C) (ComplexShape.refl PUnit.{1})}
+variable {L : DecreasingFilteredObject.Hom.LimitRepresentatives (differential K)}
 
 end AbutsAlong
 
 namespace Abuts
 
-variable {K : HomologicalComplex (FilteredObject C) (ComplexShape.refl PUnit.{1})}
+variable {K : HomologicalComplex (DecreasingFilteredObject C) (ComplexShape.refl PUnit.{1})}
 
 end Abuts
 

@@ -39,20 +39,20 @@ noncomputable abbrev gradedPiece (F : DecreasingFiltration A) (p : ℤ) : C :=
 
 end DecreasingFiltration
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
 
 /-- The graded piece of a filtered object at index `p`. -/
 @[stacks 0121 "graded pieces of filtered objects"]
-noncomputable abbrev gradedPiece (A : FilteredObject C) (p : ℤ) : C :=
+noncomputable abbrev gradedPiece (A : DecreasingFilteredObject C) (p : ℤ) : C :=
   A.filtration.gradedPiece p
 
 /-- The associated graded object of a filtered object, as a `ℤ`-graded object. -/
 @[stacks 0121 "associated graded object"]
-noncomputable def associatedGraded (A : FilteredObject C) : GradedObject ℤ C :=
+noncomputable def associatedGraded (A : DecreasingFilteredObject C) : GradedObject ℤ C :=
   fun p ↦ A.gradedPiece p
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

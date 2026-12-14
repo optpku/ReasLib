@@ -8,7 +8,13 @@ module
 
 public import Mathlib.Order.Lattice.Nat
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.SmoothModels
+public import Mathlib.FieldTheory.Perfect
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Reduced.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Normalization.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Regularity
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Model
 
 /-!
 # Genus and smooth models of curves

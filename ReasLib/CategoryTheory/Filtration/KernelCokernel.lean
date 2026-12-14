@@ -24,19 +24,19 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Hom
+namespace CategoryTheory.DecreasingFilteredObject.Hom
 
-open FilteredObject
+open DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C]
-variable {A B : FilteredObject C}
+variable {A B : DecreasingFilteredObject C}
 
 section Kernel
 
 variable [HasZeroMorphisms C] [HasPullbacks C] [HasKernels C]
 
 /-- The filtered kernel of a morphism, with the filtration induced from its source. -/
-noncomputable def kernel (f : A ⟶ B) : FilteredObject C :=
+noncomputable def kernel (f : A ⟶ B) : DecreasingFilteredObject C :=
   A.subobject (kernelSubobject f.hom)
 
 /-- The canonical inclusion of a filtered kernel into its source. -/
@@ -50,7 +50,7 @@ section Cokernel
 variable [HasZeroMorphisms C] [HasImages C] [HasCokernels C]
 
 /-- The filtered cokernel of a morphism, with the quotient filtration induced from its target. -/
-noncomputable def cokernel (f : A ⟶ B) : FilteredObject C :=
+noncomputable def cokernel (f : A ⟶ B) : DecreasingFilteredObject C :=
   B.pushforward (Limits.cokernel.π f.hom)
 
 /-- The canonical projection from the target to its filtered cokernel. -/
@@ -59,4 +59,4 @@ noncomputable def toCokernel (f : A ⟶ B) : B ⟶ cokernel f :=
 
 end Cokernel
 
-end CategoryTheory.FilteredObject.Hom
+end CategoryTheory.DecreasingFilteredObject.Hom

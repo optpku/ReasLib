@@ -12,7 +12,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Proper.FiniteUnio
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteType
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Exact
 import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 import Mathlib.Topology.Sheaves.Abelian

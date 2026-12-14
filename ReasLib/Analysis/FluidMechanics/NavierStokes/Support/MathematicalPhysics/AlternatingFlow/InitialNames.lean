@@ -75,7 +75,7 @@ lemma loadingPotential_scaled : Scaled (fun _ : Machine × List ℕ => fun _ => 
       Spatial.shearPotential 2 1 0 (fun _ => Scales.ε z.1.base z.2.length 0 * z.1.recordedBlock z.2 0)
         (fun _ => 1 - Scales.ε z.1.base z.2.length 0) x) := by
   let B := fun z : Machine × List ℕ => (initialBlock z.1 z.2).num.natAbs
-  have hB : Computable B := Arithmetic.int_abs.to_comp.comp
+  have hB : Computable B := Primrec.int_natAbs.to_comp.comp
     (Arithmetic.rat_num.to_comp.comp initialBlock_primrec.to_comp)
   have he (z : Machine × List ℕ) : 0 ≤ Scales.ε z.1.base z.2.length 0 ∧
       Scales.ε z.1.base z.2.length 0 ≤ 1 := by

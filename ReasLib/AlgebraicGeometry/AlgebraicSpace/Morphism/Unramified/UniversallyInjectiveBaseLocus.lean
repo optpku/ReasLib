@@ -8,7 +8,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.UniversallyInjective
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified.BaseLocus
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified.SourceLocus
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversallyClosed
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Factorization
 
 /-!
 # Unramified-and-universally-injective base locus of a triangle of algebraic spaces

@@ -27,15 +27,15 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 /-- The filtered object whose ambient object is zero and every stage is maximal. -/
-noncomputable abbrev zeroObject : FilteredObject C where
+noncomputable abbrev zeroObject : DecreasingFilteredObject C where
   obj := (0 : C)
   filtration :=
     { toFun := fun _ ↦ ⊤
       monotone' := fun _ _ _ ↦ le_rfl }
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

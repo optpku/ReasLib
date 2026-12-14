@@ -16,7 +16,7 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 This module isolates the property of a filtered object whose associated graded pieces are
 injective.  It is deliberately stated for arbitrary filtered objects; finite-filtered and other
 full-subcategory specializations should use this owner through their inclusion into
-`FilteredObject`.
+`DecreasingFilteredObject`.
 -/
 
 @[expose] public section
@@ -27,17 +27,17 @@ universe v u
 
 namespace CategoryTheory
 
-namespace FilteredObject
+namespace DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
 
 /-- A filtered object is filtered injective when every associated graded piece is injective. -/
-class IsFilteredInjective (I : FilteredObject C) : Prop where
+class IsFilteredInjective (I : DecreasingFilteredObject C) : Prop where
   /-- Every graded piece of a filtered-injective object is injective. -/
   injective (p : ℤ) : Injective (I.gradedPiece p)
 
 attribute [instance] IsFilteredInjective.injective
 
-end FilteredObject
+end DecreasingFilteredObject
 
 end CategoryTheory

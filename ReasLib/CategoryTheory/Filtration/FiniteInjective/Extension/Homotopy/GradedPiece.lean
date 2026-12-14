@@ -26,7 +26,7 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Homotopy
+namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Homotopy
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B] [Abelian A] [Abelian B]
@@ -36,7 +36,7 @@ homotopy categories. -/
 @[stacks 05U1 "bounded-below associated-graded comparison"]
 noncomputable def gradedIso {T : A ⥤+ B} (E : Extension T) (p : ℤ) :
     E.homotopy ⋙
-        (FilteredObject.Finite.AssociatedGraded.functor B ⋙
+        (DecreasingFilteredObject.Finite.AssociatedGraded.functor B ⋙
           GradedObject.eval p).mapHomotopyCategoryPlus ≅
       (FilteredInjective.GradedPiece.functor (A := A) p).mapHomotopyCategoryPlus ⋙
         T.obj.mapHomotopyCategoryPlus :=
@@ -44,4 +44,4 @@ noncomputable def gradedIso {T : A ⥤+ B} (E : Extension T) (p : ℤ) :
     (Functor.mapHomotopyCategoryPlusCompIso
       (Iso.refl (FilteredInjective.GradedPiece.functor (A := A) p ⋙ T.obj))).symm
 
-end CategoryTheory.FilteredObject.Finite.FilteredInjective.Extension.Homotopy
+end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective.Extension.Homotopy

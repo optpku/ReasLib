@@ -25,13 +25,13 @@ open CategoryTheory
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
+namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective
 
 variable {C : Type u} [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 
 /-- A strict monomorphism from a finite filtered object into a finite filtered-injective object. -/
 @[stacks 05TS "strict filtered-injective embedding"]
-structure Embedding (A : FilteredObject.Finite.category C) where
+structure Embedding (A : DecreasingFilteredObject.Finite.category C) where
   /-- The finite filtered-injective target. -/
   target : category C
   /-- The embedding into the underlying finite filtered object of `target`. -/
@@ -39,14 +39,14 @@ structure Embedding (A : FilteredObject.Finite.category C) where
   /-- The underlying ambient morphism is a monomorphism. -/
   mono : Mono hom.hom.hom
   /-- The underlying morphism of filtered objects is strict. -/
-  strict : FilteredObject.Hom.Strict hom.hom
+  strict : DecreasingFilteredObject.Hom.Strict hom.hom
 
 namespace Embedding
 
 /-- The ambient morphism underlying a strict filtered-injective embedding. -/
-def underlying {A : FilteredObject.Finite.category C} (e : Embedding A) :
+def underlying {A : DecreasingFilteredObject.Finite.category C} (e : Embedding A) :
     A.obj.obj ⟶ e.target.obj.obj.obj := e.hom.hom.hom
 
 end Embedding
 
-end CategoryTheory.FilteredObject.Finite.FilteredInjective
+end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective

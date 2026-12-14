@@ -6,7 +6,6 @@ Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui
 import ReasLib.StatisticalLearning.CoveringNumber
 import ReasLib.StatisticalLearning.MeasureInfrastructure
 import ReasLib.Analysis.SpecialFunctions.Logarithm
-import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.MeasureTheory.Integral.LIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

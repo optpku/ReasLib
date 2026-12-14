@@ -10,7 +10,9 @@ public import Mathlib.CategoryTheory.IsomorphismClasses
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Derived
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Ph.EtaleComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Ph.InverseImage
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
 /-!

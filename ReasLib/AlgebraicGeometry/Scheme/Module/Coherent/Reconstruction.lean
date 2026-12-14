@@ -6,7 +6,10 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.FunctorExtension
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.ProRealization
+public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Reconstruction
 
 /-!

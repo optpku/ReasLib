@@ -18,7 +18,7 @@ public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable
 
 An even cell has homogeneous coefficient pieces
 `A_m T^[0] ⊕ A_{m-d} T^[1] ⊕ ⋯`.  This file filters those pieces by an upper bound
-on the divided-monomial exponent.  Since `FilteredObject` uses decreasing integer filtrations,
+on the divided-monomial exponent.  Since `DecreasingFilteredObject` uses decreasing integer filtrations,
 the stage indexed by `p : ℤ` consists of the terms with exponent `i ≤ -p`.
 
 The construction is made on the natural-degree restriction of the actual chain DGA and is then

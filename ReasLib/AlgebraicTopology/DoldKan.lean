@@ -16,8 +16,8 @@ public import ReasLib.AlgebraicTopology.DoldKan.DegenerateSubobject
 public import ReasLib.AlgebraicTopology.DoldKan.DegenerateImages
 public import ReasLib.AlgebraicTopology.DoldKan.QInftyImage
 public import ReasLib.AlgebraicTopology.DoldKan.QInftyImage.Evaluation
-public import ReasLib.AlgebraicTopology.DoldKan.DegenerateComplex
-public import ReasLib.AlgebraicTopology.DoldKan.DegenerateDecomposition
+public import ReasLib.AlgebraicTopology.DoldKan.DegenerateComplex.Comparison
+public import ReasLib.AlgebraicTopology.DoldKan.DegenerateDecomposition.Comparison
 public import ReasLib.AlgebraicTopology.DoldKan.ProjectionHomotopy
 public import ReasLib.AlgebraicTopology.DoldKan.DegenerateContractible
 public import ReasLib.AlgebraicTopology.DoldKan.DegenerateAcyclic

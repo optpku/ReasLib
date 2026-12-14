@@ -32,16 +32,16 @@ variable {I : Type*} [Preorder I] {A B : C}
 
 end IndexedFiltration.IsFinite
 
-namespace FilteredObject.IsFinite
+namespace DecreasingFilteredObject.IsFinite
 
 variable {C : Type u} [Category.{v} C]
 
 section Abelian
 
-variable [Abelian C] {A B : FilteredObject C}
+variable [Abelian C] {A B : DecreasingFilteredObject C}
 
 end Abelian
 
-end FilteredObject.IsFinite
+end DecreasingFilteredObject.IsFinite
 
 end CategoryTheory

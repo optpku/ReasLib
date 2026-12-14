@@ -7,7 +7,11 @@ Authors: Zichen Wang, Zaiwen Wen
 module
 
 public import ReasLib.RingTheory.LocalRing.Nodal
-public import ReasLib.RingTheory.LocalRing.Nodal.Normalization
+public import ReasLib.RingTheory.LocalRing.Branches
+public import ReasLib.RingTheory.LocalRing.ResidueField.MaximalIdeal
+public import ReasLib.RingTheory.Normal.Nagata
+public import ReasLib.RingTheory.Normalization.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 /-!
 # Quadratic algebras and normalization of nodal local rings

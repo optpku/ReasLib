@@ -8,7 +8,9 @@ module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.EtaleNeighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.EtaleProjectiveOpen
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat.EtaleProjectiveCover
+public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Purity.LocallyProjective.Affine
 public import ReasLib.Algebra.Module.Projective.LocalRing
 
 /-!

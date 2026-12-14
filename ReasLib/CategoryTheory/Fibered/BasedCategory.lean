@@ -14,7 +14,12 @@ public import ReasLib.CategoryTheory.Functor.OverIso
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Postcomposition
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
-public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Fiber
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.FullSubbicategory
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Precomposition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Postcomposition
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Factorization
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalIso
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.NaturalTransformation

@@ -28,18 +28,18 @@ universe v u
 
 noncomputable section
 
-namespace CategoryTheory.FilteredObject
+namespace CategoryTheory.DecreasingFilteredObject
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 namespace Subobject.Subquotient
 
-variable (A : FilteredObject C) {X Y : CategoryTheory.Subobject A.obj}
+variable (A : DecreasingFilteredObject C) {X Y : CategoryTheory.Subobject A.obj}
 
 /-- The subquotient `Y / X`, equipped with the filtration induced from `A / X`. -/
-abbrev object (hXY : X ≤ Y) : FilteredObject C :=
-  (FilteredObject.Subobject.quotient A X).subobject
+abbrev object (hXY : X ≤ Y) : DecreasingFilteredObject C :=
+  (DecreasingFilteredObject.Subobject.quotient A X).subobject
     (CategoryTheory.subobjectSubquotientSubobject hXY)
 
 end Subobject.Subquotient
 
-end CategoryTheory.FilteredObject
+end CategoryTheory.DecreasingFilteredObject

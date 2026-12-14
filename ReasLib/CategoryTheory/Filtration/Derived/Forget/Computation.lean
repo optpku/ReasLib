@@ -24,8 +24,8 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Forget.Computation
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Forget.Computation
 
 variable (C : Type u) [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
-end CategoryTheory.FilteredObject.FiniteDerived.Forget.Computation
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Forget.Computation

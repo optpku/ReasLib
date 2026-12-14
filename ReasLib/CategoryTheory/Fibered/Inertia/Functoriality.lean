@@ -6,14 +6,36 @@ Authors: Zichen Wang, Zaiwen Wen
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Naturality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Naturality.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Naturality.Computations
 public import ReasLib.CategoryTheory.Fibered.Inertia.Computations
 public import ReasLib.CategoryTheory.Fibered.Inertia.ToInertia.Computations
-public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Computations.Action.Objects
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Computations.Action.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Computations.Action.LocalAction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Computations.Naturality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Computations.Comparisons
 public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Strict
-public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Action.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Action.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Comparison.Identity.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Comparison.Identity.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Comparison.Composition.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Comparison.Composition.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.ToInertia.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.ToInertia.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.ToInertia.Naturality
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.StrongTrans.Forget.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.StrongTrans.Forget.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.StrongTrans.IdentitySection.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.StrongTrans.IdentitySection.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.StrongTrans.ToInertia.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.StrongTrans.ToInertia.Computations
 public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Relative.Pseudofunctor.Computations
-public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.StrongTrans
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.StrongTrans.Forget.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.StrongTrans.Forget.Computations
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.StrongTrans.IdentitySection.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.StrongTrans.IdentitySection.Computations
 
 /-!
 # Functoriality of inertia over a base

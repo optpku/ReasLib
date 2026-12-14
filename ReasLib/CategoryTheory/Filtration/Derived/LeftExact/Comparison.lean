@@ -30,7 +30,7 @@ noncomputable section
 
 universe v₁ v₂ u₁ u₂
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact.GradedPiece
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Plus.LeftExact.GradedPiece
 
 variable {A : Type u₁} {B : Type u₂}
   [_root_.CategoryTheory.Category.{v₁} A]
@@ -40,8 +40,8 @@ variable {A : Type u₁} {B : Type u₂}
 /-- The functor sending a finite filtered object to the image under a left-exact functor of
 its `p`-th graded piece. -/
 noncomputable abbrev termwiseFunctor (T : A ⥤ₗ B) (p : ℤ) :
-    FilteredObject.Finite.category A ⥤ B :=
-  FilteredObject.Finite.AssociatedGraded.functor A ⋙ GradedObject.eval p ⋙ T.obj
+    DecreasingFilteredObject.Finite.category A ⥤ B :=
+  DecreasingFilteredObject.Finite.AssociatedGraded.functor A ⋙ GradedObject.eval p ⋙ T.obj
 
 variable [HasDerivedCategory A] [HasDerivedCategory B]
 variable [HasDerivedCategory (GradedObject ℤ A)]
@@ -53,9 +53,9 @@ variable (T : A ⥤ₗ B) [EnoughInjectives A] (p : ℤ)
 
 end gradedPieceIso
 
-end CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact.GradedPiece
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Plus.LeftExact.GradedPiece
 
-namespace CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact.Forget
+namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Plus.LeftExact.Forget
 
 variable {A : Type u₁} {B : Type u₂}
   [_root_.CategoryTheory.Category.{v₁} A]
@@ -71,4 +71,4 @@ variable (T : A ⥤ₗ B) [EnoughInjectives A]
 
 end forgetIso
 
-end CategoryTheory.FilteredObject.FiniteDerived.Plus.LeftExact.Forget
+end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Plus.LeftExact.Forget
