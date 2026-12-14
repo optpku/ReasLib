@@ -50,7 +50,7 @@ versions in dimension three, with proofs drawing on Ricci flow and surgery.
 all lie in the closed unit disk, each root lies within distance one of a
 zero of the derivative. [Lean source](ReasLib/Analysis/Polynomial/Sendov.lean)
 
-**Navier–Stokes equations (Lean 4.35).** The `lean-4.35` branch includes
+**Navier–Stokes equations.** The `lean-4.35` branch includes
 formalizations of universal computation and velocity-field detection in
 forced three-dimensional incompressible flows. [Lean source](https://github.com/optpku/ReasLib/tree/lean-4.35/ReasLib/Analysis/FluidMechanics/NavierStokes)
 
