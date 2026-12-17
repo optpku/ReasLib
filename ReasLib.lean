@@ -6913,6 +6913,23 @@ public import ReasLib.Topology.UniformSpace.UniformConvergence
 
 public import ReasLib.Analysis.Complex.PolarChord
 public import ReasLib.Analysis.Convex.HessianLowerBound
+public import ReasLib.Analysis.Convex.StrongConvex.SublevelRadius
+public import ReasLib.Analysis.Convex.UniformConvexity.Growth
+public import ReasLib.Analysis.Convex.UniformConvexity.PowerDistance
+public import ReasLib.Analysis.Normed.PrimalInner
+public import ReasLib.Optimization.Algorithms.TrustRegion.LinearComparison
+public import ReasLib.Optimization.SR1.Stability
+public import ReasLib.Optimization.QuasiNewton.ExactLineSearch
+public import ReasLib.Optimization.QuasiNewton.ScaledSecant
+public import ReasLib.Optimization.QuasiNewton.Wolfe
+public import ReasLib.Analysis.Convex.ClosedLinearTilt
+public import ReasLib.Optimization.InteriorPoint.ParameterDecay
+public import ReasLib.Analysis.Convex.SelfConcordantOmegaInverse
+public import ReasLib.Analysis.Normed.EigenvalueLimit
+public import ReasLib.Optimization.LineSearch.NegativeCurvature.ScaledDirection
+public import ReasLib.Analysis.Convex.ScalarMultiplier
+public import ReasLib.Analysis.Convex.Subdifferential.ScalarComposition
+public import ReasLib.Analysis.Convex.TiltedSublevel
 
 /-!
 # ReasLib
