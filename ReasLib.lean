@@ -6947,6 +6947,36 @@ public import ReasLib.Analysis.Calculus.StrictIncrement
 public import ReasLib.Analysis.InnerProductSpace.QuadraticActionBounds
 public import ReasLib.Optimization.LineSearch.ApproximateMinimum
 public import ReasLib.Optimization.TrustRegion.CauchyDecrease
+public import ReasLib.Optimization.Optimality.ConstraintPenalty
+public import ReasLib.Optimization.Optimality.SmoothFritzJohn
+public import ReasLib.Optimization.Optimality.VanishingPenalty
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Block
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Comparison
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Direction
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Gradient
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.LocalEstimates
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Quadratic
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Restart
+public import ReasLib.Optimization.Algorithms.ConjugateGradient.Superquadratic
+public import ReasLib.Optimization.TrustRegion.NullSpaceDecrease
+public import ReasLib.Optimization.TrustRegion.PenaltyModel
+public import ReasLib.Optimization.TrustRegion.RadiusPotential
+public import ReasLib.Optimization.TrustRegion.Residual
+public import ReasLib.Analysis.Calculus.LipschitzSegment
+public import ReasLib.Optimization.Bundle.DirectionDecrease
+public import ReasLib.Optimization.Bundle.Iterates
+public import ReasLib.Optimization.Bundle.ApproximateSupport
+public import ReasLib.Analysis.Convex.GradientStep
+public import ReasLib.Optimization.Algorithms.AcceleratedGradient.Correction
+public import ReasLib.Optimization.Algorithms.AcceleratedGradient.CorrectionRate
+public import ReasLib.Optimization.Algorithms.AcceleratedGradient.InverseCurvature
+public import ReasLib.Analysis.Convex.Ellipsoid.Scalar
+public import ReasLib.Analysis.Convex.Volume.BrunnMinkowski
+public import ReasLib.Analysis.Convex.Volume.Cut
+public import ReasLib.Analysis.Convex.Volume.Finite
+public import ReasLib.Analysis.Convex.Volume.Grid
+public import ReasLib.Analysis.Convex.Volume.CenteredTail
+public import ReasLib.Analysis.Convex.Volume.Grunbaum
 
 /-!
 # ReasLib
