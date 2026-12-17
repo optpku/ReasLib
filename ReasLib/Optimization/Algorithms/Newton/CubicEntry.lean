@@ -58,21 +58,30 @@ theorem Model.step (h : Model f x K) (hσ : 0 < σ)
   field_simp
   linarith only [mul_le_mul_of_nonneg_left hi (sq_nonneg K)]
 
-/-- Two phases, including both boundary crossings and the first iteration. -/
-theorem Model.entry (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
+/-- A bound on distances is used only for steps in the initial phase, and
+only while the objective gap exceeds the stated threshold. -/
+theorem Model.entry_of_prefix (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
     (hs : StrongConvexOn Set.univ σ f) (hz : IsMinOn f Set.univ z)
-    {D : ℝ} (hd : 1 ≤ K * D / σ) (hb : ∀ k, ‖x k - z‖ ≤ D) :
-    ∃ k : ℕ, (k : ℝ) ≤ 25 / 4 * Real.sqrt (K * D / σ) ∧ K * ‖x k - z‖ / σ < 1 := by
+    {D : ℝ} (hd : 1 ≤ K * D / σ)
+    (hb : ∀ k : ℕ, (k : ℝ) + 1 ≤ 3 * Real.sqrt (K * D / σ) →
+      σ / 2 * D^2 < f (x k) - f z → ‖x k - z‖ ≤ D) :
+    ∃ k : ℕ, (k : ℝ) ≤ 25 / 4 * Real.sqrt (K * D / σ) ∧ K * ‖x k - z‖ / σ < 3 / 4 := by
   let s := Real.sqrt (K * D / σ)
   have hs' : 1 ≤ s := by
     simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hd
-  have hu (i : ℕ) : K * ‖x i - z‖ / σ ≤ s ^ 2 := by
-    rw [show s ^ 2 = K * D / σ from Real.sq_sqrt (by linarith)]
-    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (hb i) hK.le) hσ.le
-  obtain ⟨n, hn, hg⟩ := high_phase
+  have he : s ^ 2 = K * D / σ := Real.sq_sqrt (by linarith)
+  have hu (i : ℕ) (hi : (i : ℝ) + 1 ≤ 3 * s)
+      (hg : s ^ 4 < gap f z σ K (x i)) : K * ‖x i - z‖ / σ ≤ s ^ 2 := by
+    have ht : σ / 2 * D^2 < f (x i) - f z := by
+      rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul, he, gap] at hg
+      field_simp at hg
+      linarith only [hg]
+    rw [he]
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (hb i hi ht) hK.le) hσ.le
+  obtain ⟨n, hn, hg⟩ := high_phase_of_prefix
     (Q := fun i => gap f z σ K (x i)) (U := fun i => K * ‖x i - z‖ / σ)
     hs' (fun _ => by positivity) (fun i => growth hσ hs hz (x i)) (h.step hσ hs z) hu
-  obtain ⟨j, hj, ht⟩ := low_phase
+  obtain ⟨j, hj, ht⟩ := low_phase_three_quarters
     (Q := fun i => gap f z σ K (x (n+i))) (U := fun i => K * ‖x (n+i) - z‖ / σ)
     (show 0 ≤ s from Real.sqrt_nonneg _) (fun _ => by positivity)
     (fun i => growth hσ hs hz _) (fun i => h.step hσ hs z (n+i)) hg
@@ -81,20 +90,43 @@ theorem Model.entry (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
   push_cast
   linarith only [hn, hj]
 
+/-- Two phases, including both boundary crossings and the first iteration. -/
+theorem Model.entry_three_quarters (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
+    (hs : StrongConvexOn Set.univ σ f) (hz : IsMinOn f Set.univ z)
+    {D : ℝ} (hd : 1 ≤ K * D / σ) (hb : ∀ k, ‖x k - z‖ ≤ D) :
+    ∃ k : ℕ, (k : ℝ) ≤ 25 / 4 * Real.sqrt (K * D / σ) ∧ K * ‖x k - z‖ / σ < 3 / 4 :=
+  h.entry_of_prefix hσ hK hs hz hd fun k _ _ => hb k
+
+/-- Uniform radius estimate with a unit target. -/
+theorem Model.entry (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
+    (hs : StrongConvexOn Set.univ σ f) (hz : IsMinOn f Set.univ z)
+    {D : ℝ} (hd : 1 ≤ K * D / σ) (hb : ∀ k, ‖x k - z‖ ≤ D) :
+    ∃ k : ℕ, (k : ℝ) ≤ 25 / 4 * Real.sqrt (K * D / σ) ∧ K * ‖x k - z‖ / σ < 1 := by
+  obtain ⟨k, hc, hu⟩ := h.entry_three_quarters hσ hK hs hz hd hb
+  exact ⟨k, hc, by linarith⟩
+
 /-- An independent bound without any radius or sublevel-set assumption. -/
-theorem Model.entry_initial (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
+theorem Model.entry_initial_three_quarters (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
     (hs : StrongConvexOn Set.univ σ f) (hz : IsMinOn f Set.univ z) :
     ∃ k : ℕ, (k : ℝ) ≤ 1 + 13 / 4 *
-        Real.sqrt (Real.sqrt (2 / 3 * (K * ‖x 0 - z‖ / σ) ^ 3)) ∧ K * ‖x k - z‖ / σ < 1 := by
+        Real.sqrt (Real.sqrt (2 / 3 * (K * ‖x 0 - z‖ / σ) ^ 3)) ∧ K * ‖x k - z‖ / σ < 3 / 4 := by
   let y := 2 / 3 * (K * ‖x 0 - z‖ / σ) ^ 3
   have he : Real.sqrt (Real.sqrt y) ^ 4 = y := by
     rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul, Real.sq_sqrt (Real.sqrt_nonneg _),
       Real.sq_sqrt (show 0 ≤ y by unfold y; positivity)]
   have hg := (h.step hσ hs z 0).full
-  obtain ⟨j, hj, ht⟩ := low_phase
+  obtain ⟨j, hj, ht⟩ := low_phase_three_quarters
     (Q := fun i => gap f z σ K (x (1+i))) (U := fun i => K * ‖x (1+i) - z‖ / σ)
     (Real.sqrt_nonneg (Real.sqrt y)) (fun _ => by positivity)
     (fun i => growth hσ hs hz _) (fun i => h.step hσ hs z (1+i)) (hg.trans he.ge)
   exact ⟨1+j, by push_cast; exact add_le_add le_rfl hj, ht⟩
+
+/-- An independent bound without any radius or sublevel-set assumption. -/
+theorem Model.entry_initial (h : Model f x K) (hσ : 0 < σ) (hK : 0 < K)
+    (hs : StrongConvexOn Set.univ σ f) (hz : IsMinOn f Set.univ z) :
+    ∃ k : ℕ, (k : ℝ) ≤ 1 + 13 / 4 *
+        Real.sqrt (Real.sqrt (2 / 3 * (K * ‖x 0 - z‖ / σ) ^ 3)) ∧ K * ‖x k - z‖ / σ < 1 := by
+  obtain ⟨k, hc, hu⟩ := h.entry_initial_three_quarters hσ hK hs hz
+  exact ⟨k, hc, by linarith⟩
 
 end CubicComparison

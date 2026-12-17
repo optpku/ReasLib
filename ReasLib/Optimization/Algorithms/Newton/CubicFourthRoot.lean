@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The fourth-root phase of the cubic comparison
 
-The strong-convexity growth bound gives a changing radius `√q`. Three
+The strong-convexity growth bound gives a changing radius `√q`. Four
 linear pieces account for the slower decrease of the fourth root near 1.
 -/
 
@@ -53,6 +53,14 @@ theorem Comparison.quarter (h : Comparison (t ^ 4) u r)
   linarith only [h a ⟨ha, ha'⟩, he,
     mul_le_mul_of_nonneg_left hb' (show 0 ≤ a * u ^ 2 by positivity)]
 
+private theorem intermediate_polynomial (ht : 23 / 10 ≤ t) :
+    t ^ 4 - 4 / 3 * t ^ 3 + t ^ 2 ≤ (t - 4 / 15) ^ 4 := by
+  let x := t - 23 / 10
+  have hx : 0 ≤ x := sub_nonneg.mpr ht
+  rw [← sub_nonneg, show t = x + 23 / 10 by unfold x; ring]
+  ring_nf
+  positivity
+
 private theorem medium_polynomial (ht : 3 ≤ t) :
     t ^ 4 - 4 / 3 * t ^ 3 + t ^ 2 ≤ (t - 2 / 7) ^ 4 := by
   let x := t - 3
@@ -69,7 +77,7 @@ private theorem large_polynomial (ht : 9 / 2 ≤ t) :
   ring_nf
   positivity
 
-/-- The common estimate above the last two breakpoints. -/
+/-- The common estimate above the first breakpoint. -/
 theorem Comparison.fourth (h : Comparison (t ^ 4) u r)
     (ht : 1 ≤ t) (hu : 0 ≤ u) (hub : u ≤ t ^ 2) :
     r ≤ t ^ 4 - 4 / 3 * t ^ 3 + t ^ 2 := by
@@ -82,13 +90,16 @@ theorem Comparison.fourth (h : Comparison (t ^ 4) u r)
     field_simp
     ring
 
-/-- The potential has slopes 4, 7/2 and 13/4 on successive intervals. -/
+/-- The potential has slopes 4, 15/4, 7/2 and 13/4 on successive intervals. -/
 noncomputable def potential (t : ℝ) : ℝ :=
-  min (13 / 4 * t) (min (7 / 2 * t - 9 / 8) (4 * t - 21 / 8))
+  min (13 / 4 * t) (min (7 / 2 * t - 9 / 8) (min (15 / 4 * t - 15 / 8) (4 * t - 49 / 20)))
 
-theorem potential_lower (ht : 1 ≤ t) : 1 ≤ potential t := by
+private theorem potential_lower_aux (ht : 173 / 200 ≤ t) : 1 ≤ potential t := by
   unfold potential
-  exact le_min (by linarith) (le_min (by linarith) (by linarith))
+  exact le_min (by linarith) (le_min (by linarith) (le_min (by linarith) (by linarith)))
+
+theorem potential_lower (ht : 1 ≤ t) : 1 ≤ potential t :=
+  potential_lower_aux (by linarith)
 
 theorem potential_upper (t : ℝ) : potential t ≤ 13 / 4 * t := min_le_left _ _
 
@@ -102,25 +113,32 @@ theorem potential_step {v : ℝ} (h : Comparison (t ^ 4) u (v ^ 4))
     potential v + 1 ≤ potential t := by
   have h₁ := potential_upper v
   have h₂ : potential v ≤ 7 / 2 * v - 9 / 8 := (min_le_right _ _).trans (min_le_left _ _)
-  have h₃ : potential v ≤ 4 * v - 21 / 8 := (min_le_right _ _).trans (min_le_right _ _)
+  have h₃ : potential v ≤ 15 / 4 * v - 15 / 8 :=
+    (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  have h₄ : potential v ≤ 4 * v - 49 / 20 :=
+    (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   by_cases hb : 9 / 2 ≤ t
   · have hd := fourth_mono (by linarith)
       ((h.fourth ht hu hub).trans (large_polynomial hb))
-    exact le_min (by linarith) (le_min (by linarith) (by linarith))
+    exact le_min (by linarith) (le_min (by linarith) (le_min (by linarith) (by linarith)))
   by_cases hm : 3 ≤ t
   · have hd := fourth_mono (by linarith)
       ((h.fourth ht hu hub).trans (medium_polynomial hm))
-    exact le_min (by linarith) (le_min (by linarith) (by linarith))
+    exact le_min (by linarith) (le_min (by linarith) (le_min (by linarith) (by linarith)))
+  by_cases hi : 23 / 10 ≤ t
+  · have hd := fourth_mono (by linarith)
+      ((h.fourth ht hu hub).trans (intermediate_polynomial hi))
+    exact le_min (by linarith) (le_min (by linarith) (le_min (by linarith) (by linarith)))
   have hd := fourth_mono (by linarith) (h.quarter ht hub)
-  exact le_min (by linarith) (le_min (by linarith) (by linarith))
+  exact le_min (by linarith) (le_min (by linarith) (le_min (by linarith) (by linarith)))
 
 /-- The number of steps from a bounded gap until the scaled distance is
-strictly below one. The last step across the boundary is included. -/
-theorem low_phase {Q U : ℕ → ℝ} {s : ℝ} (hs : 0 ≤ s)
+strictly below three quarters. The last step across the boundary is included. -/
+theorem low_phase_three_quarters {Q U : ℕ → ℝ} {s : ℝ} (hs : 0 ≤ s)
     (hn : ∀ k, 0 ≤ U k)
     (hg : ∀ k, U k ^ 2 ≤ Q k)
     (h : ∀ k, Comparison (Q k) (U k) (Q (k+1))) (h₀ : Q 0 ≤ s ^ 4) :
-    ∃ n : ℕ, (n : ℝ) ≤ 13 / 4 * s ∧ U n < 1 := by
+    ∃ n : ℕ, (n : ℝ) ≤ 13 / 4 * s ∧ U n < 3 / 4 := by
   let t := fun k => Real.sqrt (Real.sqrt (Q k))
   have he (k : ℕ) : t k ^ 4 = Q k := by
     have hp := (sq_nonneg _).trans (hg k)
@@ -132,23 +150,49 @@ theorem low_phase {Q U : ℕ → ℝ} {s : ℝ} (hs : 0 ≤ s)
     rw [← he k, show (4 : ℕ) = 2 * 2 by decide, pow_mul] at hh
     exact le_of_sq_le_sq hh (sq_nonneg _)
   by_contra hnone
-  have aux (k : ℕ) : 1 ≤ t k ∧ (k : ℝ) + potential (t k) ≤ 13 / 4 * s := by
+  have aux (k : ℕ) (hb : (k : ℝ) ≤ 13 / 4 * s)
+      (hp : (k : ℝ) + potential (t k) ≤ 13 / 4 * s) : 1 ≤ t k := by
+    have hmin : 3 / 4 ≤ U k := le_of_not_gt fun hu => hnone ⟨k, hb, hu⟩
+    have ht : 173 / 200 ≤ t k := by
+      have hn' : 0 ≤ t k := Real.sqrt_nonneg _
+      nlinarith [hu k]
+    by_contra! hk
+    -- One half step puts Q below 1/2, hence U below 3/4.
+    have hs' := h k (1/2) ⟨by norm_num, by norm_num⟩
+    have hq : Q k < 1 := by
+      rw [← he]
+      exact pow_lt_one₀ (Real.sqrt_nonneg _) hk (by decide)
+    have hu' : U k ≤ 1 := (hu k).trans (pow_le_one₀ (Real.sqrt_nonneg _) hk.le)
+    have hm := mul_le_mul_of_nonneg_right hu' (sq_nonneg (U k))
+    refine hnone ⟨k+1, by push_cast; linarith [potential_lower_aux ht], ?_⟩
+    nlinarith only [hs', hq, hm, hg (k+1), sq_nonneg (U k)]
+  have budget (k : ℕ) : 1 ≤ t k ∧ (k : ℝ) + potential (t k) ≤ 13 / 4 * s := by
     induction k with
     | zero =>
       have hs' := fourth_mono hs ((he 0).le.trans h₀)
-      have hu' : 1 ≤ U 0 :=
-        le_of_not_gt fun hf => hnone ⟨0, by push_cast; positivity, hf⟩
-      exact ⟨by nlinarith [hu 0, show 0 ≤ t 0 from Real.sqrt_nonneg _],
-        by push_cast; linarith [potential_upper (t 0)]⟩
+      have hp : ((0 : ℕ) : ℝ) + potential (t 0) ≤ 13 / 4 * s := by
+        push_cast
+        linarith [potential_upper (t 0)]
+      exact ⟨aux 0 (by push_cast; positivity) hp, hp⟩
     | succ k ih =>
       have hstep := h k
       rw [← he k, ← he (k+1)] at hstep
-      have hp := potential_step hstep ih.1 (hn k) (hu k)
-      have hu' : 1 ≤ U (k+1) := le_of_not_gt fun hf =>
-        hnone ⟨k+1, by push_cast; linarith [ih.2, potential_lower ih.1], hf⟩
-      exact ⟨by nlinarith [hu (k+1), show 0 ≤ t (k+1) from Real.sqrt_nonneg _],
-        by push_cast; linarith [ih.2]⟩
+      have hd := potential_step hstep ih.1 (hn k) (hu k)
+      have hp : ((k+1 : ℕ) : ℝ) + potential (t (k+1)) ≤ 13 / 4 * s := by
+        push_cast
+        linarith [ih.2]
+      exact ⟨aux (k+1) (by push_cast; linarith [ih.2, potential_lower ih.1]) hp, hp⟩
   obtain ⟨k, hk⟩ := exists_nat_gt (13 / 4 * s)
-  linarith [(aux k).2, potential_lower (aux k).1]
+  linarith [(budget k).2, potential_lower (budget k).1]
+
+/-- The number of steps from a bounded gap until the scaled distance is
+strictly below one. The last step across the boundary is included. -/
+theorem low_phase {Q U : ℕ → ℝ} {s : ℝ} (hs : 0 ≤ s)
+    (hn : ∀ k, 0 ≤ U k)
+    (hg : ∀ k, U k ^ 2 ≤ Q k)
+    (h : ∀ k, Comparison (Q k) (U k) (Q (k+1))) (h₀ : Q 0 ≤ s ^ 4) :
+    ∃ n : ℕ, (n : ℝ) ≤ 13 / 4 * s ∧ U n < 1 := by
+  obtain ⟨n, hb, hu⟩ := low_phase_three_quarters hs hn hg h h₀
+  exact ⟨n, hb, by linarith⟩
 
 end CubicComparison

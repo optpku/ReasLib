@@ -107,19 +107,22 @@ private theorem budget {n : ℝ} (hs : 1 ≤ s)
 
 /-- The count of at most `3s` includes the first trial at the solution and
 the step that takes the gap down to `s⁴`. -/
-theorem high_phase {Q U : ℕ → ℝ} (hs : 1 ≤ s)
+theorem high_phase_of_prefix {Q U : ℕ → ℝ} (hs : 1 ≤ s)
     (hn : ∀ k, 0 ≤ U k)
     (hg : ∀ k, U k ^ 2 ≤ Q k)
-    (h : ∀ k, Comparison (Q k) (U k) (Q (k+1))) (hb : ∀ k, U k ≤ s ^ 2) :
+    (h : ∀ k, Comparison (Q k) (U k) (Q (k+1)))
+    (hb : ∀ k : ℕ, (k : ℝ) + 1 ≤ 3 * s → s ^ 4 < Q k → U k ≤ s ^ 2) :
     ∃ n : ℕ, (n : ℝ) ≤ 3 * s ∧ Q n ≤ s ^ 4 := by
   have hp : 0 < s := by linarith
   have hq (k : ℕ) : 0 ≤ Q k := (sq_nonneg _).trans (hg k)
+  by_contra hnone
+  have hu (k : ℕ) (hk : (k : ℝ) + 1 ≤ 3 * s) : U k ≤ s ^ 2 :=
+    hb k hk (lt_of_not_ge fun he => hnone ⟨k, by linarith, he⟩)
   have hi : Q 1 ≤ 2 / 3 * s ^ 6 := by
     have he : (s ^ 2) ^ 3 = s ^ 6 := by ring
     rw [← he]
     exact (h 0).full.trans (mul_le_mul_of_nonneg_left
-      (pow_le_pow_left₀ (hn 0) (hb 0) 3) (by norm_num))
-  by_contra hnone
+      (pow_le_pow_left₀ (hn 0) (hu 0 (by push_cast; linarith)) 3) (by norm_num))
   have aux (k : ℕ) :
       s ^ 4 ≤ Q (k+1) ∧ Q (k+1) ≤ 2 / 3 * s ^ 6 ∧
       3 / 2 - 1 / (2 * s) + (k : ℝ) * (1 / 3 - 1 / (4 * s)) ≤ z s (Q (k+1)) := by
@@ -130,12 +133,20 @@ theorem high_phase {Q U : ℕ → ℝ} (hs : 1 ≤ s)
     | succ k ih =>
       obtain ⟨hl, ht, hz⟩ := ih
       have hk := budget hs (hz.trans (z_upper hp hl))
-      have hstep := z_step hs (h (k+1)) (hn _) (hb _) hl ht (hq _)
+      have hstep := z_step hs (h (k+1)) (hn _) (hu _ (by push_cast; linarith)) hl ht (hq _)
       refine ⟨le_of_not_gt (fun he => hnone ⟨k+1+1, by push_cast; linarith, he.le⟩),
         (h _).antitone.trans ht, ?_⟩
       push_cast
       linarith only [hstep, hz]
   obtain ⟨k, hk⟩ := exists_nat_gt (3 * s)
   linarith [budget hs ((aux k).2.2.trans (z_upper hp (aux k).1))]
+
+/-- Uniform bounds are a sufficient special case of the prefix criterion. -/
+theorem high_phase {Q U : ℕ → ℝ} (hs : 1 ≤ s)
+    (hn : ∀ k, 0 ≤ U k)
+    (hg : ∀ k, U k ^ 2 ≤ Q k)
+    (h : ∀ k, Comparison (Q k) (U k) (Q (k+1))) (hb : ∀ k, U k ≤ s ^ 2) :
+    ∃ n : ℕ, (n : ℝ) ≤ 3 * s ∧ Q n ≤ s ^ 4 :=
+  high_phase_of_prefix hs hn hg h fun k _ _ => hb k
 
 end CubicComparison

@@ -7020,6 +7020,29 @@ public import ReasLib.Optimization.Algorithms.Subgradient.BarrierEstimate
 public import ReasLib.Optimization.Algorithms.Subgradient.BarrierSchedule
 public import ReasLib.Optimization.Algorithms.Subgradient.BarrierIterations
 public import ReasLib.Analysis.Convex.Subdifferential.PositiveMaximum
+public import ReasLib.LinearAlgebra.Krylov.Recurrence
+public import ReasLib.Analysis.Calculus.LocalExtension
+public import ReasLib.Analysis.Convergence.TwoStepProduct
+public import ReasLib.Optimization.InexactNewton.Superlinear
+public import ReasLib.Optimization.LineSearch.SteepestContraction
+public import ReasLib.Analysis.InnerProductSpace.PositiveLimit
+public import ReasLib.Optimization.LineSearch.Goldfarb
+public import ReasLib.Optimization.LineSearch.HarmonicDecrease
+public import ReasLib.Optimization.LineSearch.SublevelDecrease
+public import ReasLib.Optimization.QuasiNewton.BFGSDirectional
+public import ReasLib.Analysis.Calculus.UniformLeastSquares
+public import ReasLib.Optimization.Algorithms.AugmentedLagrangian.Convergence
+public import ReasLib.Optimization.Algorithms.AugmentedLagrangian.PenaltyWindow
+public import ReasLib.Optimization.Constraints.MixedAugmentedLagrangian.Energy
+public import ReasLib.Analysis.Calculus.BoundedTaylor
+public import ReasLib.Optimization.EqualityConstrained.GeneralizedReducedGradient.Regularity
+public import ReasLib.Optimization.LineSearch.GradientLimit
+public import ReasLib.Analysis.Matrix.ShiftedGramSolve
+public import ReasLib.Optimization.TrustRegion.StepLowerBound
+public import ReasLib.Analysis.Convex.CompactSupportBound
+public import ReasLib.Analysis.Convergence.TwoSidedGeometric
+public import ReasLib.Optimization.BFGS.InverseUpdate.Transport
+public import ReasLib.Optimization.Algorithms.Newton.CubicTrial
 
 /-!
 # ReasLib
