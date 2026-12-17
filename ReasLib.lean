@@ -6930,6 +6930,23 @@ public import ReasLib.Optimization.LineSearch.NegativeCurvature.ScaledDirection
 public import ReasLib.Analysis.Convex.ScalarMultiplier
 public import ReasLib.Analysis.Convex.Subdifferential.ScalarComposition
 public import ReasLib.Analysis.Convex.TiltedSublevel
+public import ReasLib.Analysis.Matrix.OrderedEigenvalue
+public import ReasLib.Analysis.Matrix.ColumnSpaceLimit
+public import ReasLib.Optimization.Algorithms.TrustRegion.TangentTrial
+public import ReasLib.Optimization.Algorithms.TrustRegion.RadiusLimit
+public import ReasLib.Analysis.InnerProductSpace.LeastSquaresVariation
+public import ReasLib.Analysis.Normed.CompactEstimates
+public import ReasLib.Optimization.InteriorPoint.ParameterGrowth
+public import ReasLib.Analysis.Convex.ClosedLogBarrier
+public import ReasLib.Optimization.Broyden.ScaledTrace
+public import ReasLib.Optimization.QuasiNewton.BroydenConvergence
+public import ReasLib.Optimization.QuasiNewton.BroydenPotential
+public import ReasLib.Optimization.QuasiNewton.BroydenCriterion
+public import ReasLib.Optimization.QuasiNewton.BroydenSecants
+public import ReasLib.Analysis.Calculus.StrictIncrement
+public import ReasLib.Analysis.InnerProductSpace.QuadraticActionBounds
+public import ReasLib.Optimization.LineSearch.ApproximateMinimum
+public import ReasLib.Optimization.TrustRegion.CauchyDecrease
 
 /-!
 # ReasLib
