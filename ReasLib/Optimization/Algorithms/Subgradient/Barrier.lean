@@ -44,11 +44,12 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- The barrier subgradient penalty at iteration `k` is the sum of the square roots of
-`v` and `k + 1`, divided by the square root of their product. -/
+/-- The penalty per unit weight in the averaged barrier subgradient objective.
+Multiplication by `k + 1` recovers the smoothing parameter for the next
+iterate with unit bound on the dual norms. -/
 def barrierSubgradientPenaltyWeight (v : NNRealˣ) (k : ℕ) : ℝ :=
   (Real.sqrt (v : ℝ) + Real.sqrt ((k + 1 : ℕ) : ℝ)) /
-    Real.sqrt ((v : ℝ) * ((k + 1 : ℕ) : ℝ))
+    (Real.sqrt (v : ℝ) * ((k + 1 : ℕ) : ℝ))
 
 /-- The scaled barrier gradient `∇ ψ(x) / ψ(x)` appearing in the relative-scale linearization. -/
 def barrierSubgradientDirection (ψ : E → ℝ) (x : E) : E :=
