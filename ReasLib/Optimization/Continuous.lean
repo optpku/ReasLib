@@ -186,6 +186,7 @@ public import ReasLib.Analysis.InnerProductSpace.AffineOrthogonal
 public import ReasLib.Analysis.InnerProductSpace.CoordinateLipschitz
 public import ReasLib.Analysis.InnerProductSpace.HyperplaneSeparation
 public import ReasLib.Analysis.InnerProductSpace.LeastSquaresVariation
+public import ReasLib.Analysis.InnerProductSpace.OperatorBounds
 public import ReasLib.Analysis.InnerProductSpace.PositiveLimit
 public import ReasLib.Analysis.InnerProductSpace.QuadraticActionBounds
 public import ReasLib.Analysis.InnerProductSpace.RelativeError
@@ -213,6 +214,7 @@ public import ReasLib.Analysis.Matrix.ShiftedGramSolve
 public import ReasLib.Analysis.Matrix.SpectralRadiusObjective
 public import ReasLib.Analysis.Matrix.SpectralSeriesBound
 public import ReasLib.Analysis.Matrix.SpectralSmoothing.Hessian
+public import ReasLib.Analysis.Matrix.SymmetricPart
 public import ReasLib.Analysis.Matrix.WeightedGramDualNorm
 public import ReasLib.Analysis.Normed.CompactEstimates
 public import ReasLib.Analysis.Normed.Convergence
@@ -258,6 +260,7 @@ public import ReasLib.LinearAlgebra.Matrix.GramWork
 public import ReasLib.LinearAlgebra.Matrix.LDLRankOneUpdate
 public import ReasLib.LinearAlgebra.Matrix.MoorePenrose
 public import ReasLib.LinearAlgebra.Matrix.NullSpaceCorrection
+public import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
 public import ReasLib.LinearAlgebra.Matrix.PosDef.Kantorovich
 public import ReasLib.LinearAlgebra.Matrix.PosSemidef.ConvexCombination
 public import ReasLib.LinearAlgebra.Matrix.PosSemidef.Trace
@@ -269,6 +272,7 @@ public import ReasLib.MeasureTheory.Lebesgue.BoxBisection
 
 public import ReasLib.NumberTheory.PowerSums
 
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Balance
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Estimate
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Local
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.QuadraticEstimate
@@ -414,7 +418,6 @@ public import ReasLib.Optimization.Constraints.SublevelFeasibility
 public import ReasLib.Optimization.ContinuousLocation.OperatorNorm
 public import ReasLib.Optimization.ConvexChangeOfVariables
 public import ReasLib.Optimization.CubicChain.Smoothness
-public import ReasLib.Optimization.DFP.PlanarConvergence
 public import ReasLib.Optimization.DFP.StoppedRun
 public import ReasLib.Optimization.DiagonalSemidefiniteRelaxation
 public import ReasLib.Optimization.DifferentialOracle
@@ -435,7 +438,7 @@ public import ReasLib.Optimization.EqualityConstrained.GeneralizedEliminationRun
 public import ReasLib.Optimization.EqualityConstrained.GeneralizedReducedGradient.Convergence
 public import ReasLib.Optimization.EqualityConstrained.GeneralizedReducedGradient.Method
 public import ReasLib.Optimization.EqualityConstrained.GeneralizedReducedGradient.Regularity
-public import ReasLib.Optimization.EqualityConstrained.LagrangeNewton
+public import ReasLib.Optimization.EqualityConstrained.LagrangeNewton.Progress
 public import ReasLib.Optimization.EqualityConstrained.LinearProjectedGradient
 public import ReasLib.Optimization.EqualityConstrained.LinearStationarity
 public import ReasLib.Optimization.EqualityConstrained.Problem.Gradient
@@ -458,6 +461,7 @@ public import ReasLib.Optimization.LBFGS.Run
 public import ReasLib.Optimization.LeastSquares.DampedAngle
 public import ReasLib.Optimization.LeastSquares.Damping
 public import ReasLib.Optimization.LeastSquares.GaussNewton
+public import ReasLib.Optimization.LeastSquares.GaussNewton.ModelResidual
 public import ReasLib.Optimization.LeastSquares.GaussNewton.QuadraticDynamics
 public import ReasLib.Optimization.LeastSquares.GaussNewtonIteration
 public import ReasLib.Optimization.LeastSquares.LevenbergMarquardt.Convergence
@@ -470,7 +474,6 @@ public import ReasLib.Optimization.LeastSquares.QuadraticModel
 public import ReasLib.Optimization.LeastSquares.Secant
 public import ReasLib.Optimization.LeastSquares.TrustRegion
 public import ReasLib.Optimization.LineSearch.Accumulation
-public import ReasLib.Optimization.LineSearch.ApproximateMinimum
 public import ReasLib.Optimization.LineSearch.ArmijoDecrease
 public import ReasLib.Optimization.LineSearch.Benchmark
 public import ReasLib.Optimization.LineSearch.ConicModel
@@ -485,6 +488,7 @@ public import ReasLib.Optimization.LineSearch.HarmonicDecrease
 public import ReasLib.Optimization.LineSearch.Inexact
 public import ReasLib.Optimization.LineSearch.LocalConvergence
 public import ReasLib.Optimization.LineSearch.NegativeCurvature.Accumulation
+public import ReasLib.Optimization.LineSearch.NegativeCurvature.QuadraticDisplacement
 public import ReasLib.Optimization.LineSearch.NegativeCurvature.ScaledDirection
 public import ReasLib.Optimization.LineSearch.PolyhedralDirection
 public import ReasLib.Optimization.LineSearch.PolynomialInterpolation
@@ -493,6 +497,8 @@ public import ReasLib.Optimization.LineSearch.QuarticWolfe
 public import ReasLib.Optimization.LineSearch.SteepestContraction
 public import ReasLib.Optimization.LineSearch.SublevelDecrease
 public import ReasLib.Optimization.LineSearch.Taylor
+public import ReasLib.Optimization.LineSearch.UniformCurvature
+public import ReasLib.Optimization.LineSearch.VanishingDirections
 public import ReasLib.Optimization.LineSearch.WatchdogMerit
 public import ReasLib.Optimization.LineSearch.Wolfe.Decrease
 public import ReasLib.Optimization.LineSearch.Wolfe.Nonexistence
@@ -515,7 +521,8 @@ public import ReasLib.Optimization.Optimality.ObjectiveGap
 public import ReasLib.Optimization.Optimality.QuadraticGapAccuracy
 public import ReasLib.Optimization.Optimality.RelativeScaleAccuracy
 public import ReasLib.Optimization.Optimality.SmoothFritzJohn
-public import ReasLib.Optimization.Oracle.ValueLowerBound
+public import ReasLib.Optimization.Oracle.Orthogonal.Dimension
+public import ReasLib.Optimization.Oracle.Scalar.Scale
 public import ReasLib.Optimization.OracleLocality
 public import ReasLib.Optimization.Portfolio
 public import ReasLib.Optimization.Problems.BilinearSaddle
@@ -523,20 +530,26 @@ public import ReasLib.Optimization.Problems.BlackBox.Smooth
 public import ReasLib.Optimization.Problems.BoxQuadratic
 public import ReasLib.Optimization.Problems.ConvexComposite.LocalMin
 public import ReasLib.Optimization.Problems.ConvexComposite.ModelDecrease
+public import ReasLib.Optimization.Problems.CubicProgram
 public import ReasLib.Optimization.Problems.EllipticSection
+public import ReasLib.Optimization.Problems.EntropyProgram
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.ConvexKKT
 public import ReasLib.Optimization.Problems.IndexedConstraintProblem.SecondOrder
-public import ReasLib.Optimization.Problems.PowellSingular
+public import ReasLib.Optimization.Problems.PowellSingular.Minimum
 public import ReasLib.Optimization.Problems.QuadraticProgram.LogBarrier
+public import ReasLib.Optimization.Problems.Quartic.Benchmark
+public import ReasLib.Optimization.Problems.Rosenbrock.Chain
 public import ReasLib.Optimization.Problems.Rosenbrock.LeastSquares
+public import ReasLib.Optimization.Problems.Rosenbrock.Newton
+public import ReasLib.Optimization.Problems.Rosenbrock.Steepest
 public import ReasLib.Optimization.Problems.SimplexSaddlePoint
 public import ReasLib.Optimization.Problems.SimplexSaddlePoint.EntropyGap
 public import ReasLib.Optimization.Problems.SimplexSaddlePoint.OracleWork
 public import ReasLib.Optimization.Problems.StructuredObjective.Fenchel
 public import ReasLib.Optimization.Problems.WilsonHanPowell.Iteration
 public import ReasLib.Optimization.Problems.WilsonHanPowell.Relaxation
+public import ReasLib.Optimization.Problems.Wood
 public import ReasLib.Optimization.ProjectedGradient
-public import ReasLib.Optimization.QuarticBenchmark
 public import ReasLib.Optimization.QuasiNewton.AbsoluteAccuracy
 public import ReasLib.Optimization.QuasiNewton.BFGSDirectional
 public import ReasLib.Optimization.QuasiNewton.BroydenCriterion

@@ -78,9 +78,20 @@ theorem contract {L σ d e A g : ℝ} (hL : 0 < L) (hd : 0 ≤ d)
   linarith only [hh, mul_le_mul_of_nonneg_right hsize (pow_nonneg he 3),
     mul_nonneg hL.le (pow_nonneg hd 3)]
 
-/-- A contraction by 9/10 needs at most this many blocks to reach scaled radius one. -/
-theorem enter {e : ℕ → ℝ}
-    (hc : ∀ k, e (k + 1) ≤ (9 / 10 : ℝ) * e k) :
+/-- A short block can be checked by comparing the unrounded parameters. -/
+theorem block_length_le {L σ : ℝ} (hσ : 0 < σ) (hL : 0 ≤ L)
+    {m M : ℕ} (hm : m = ⌈(24 * Real.exp 1 * L / σ) ^ (1 / 3 : ℝ)⌉₊)
+    (hc : 24 * Real.exp 1 * L ≤ σ * (M : ℝ) ^ 3) : m ≤ M := by
+  rw [hm, Nat.ceil_le]
+  apply (pow_le_pow_iff_left₀ (by positivity) (by positivity) (show 3 ≠ 0 by decide)).mp
+  rw [← Real.rpow_mul_natCast (by positivity)]
+  norm_num
+  rwa [div_le_iff₀ hσ, mul_comm _ σ]
+
+/-- It suffices to establish contraction on a finite prefix of the sequence. -/
+theorem enter_until {e : ℕ → ℝ}
+    (hc : ∀ k : ℕ, (k : ℝ) ≤ 1 + max 0 (Real.log (e 0) / Real.log (10 / 9)) →
+      e (k + 1) ≤ (9 / 10 : ℝ) * e k) :
     ∃ k : ℕ, (k : ℝ) ≤ 1 + max 0 (Real.log (e 0) / Real.log (10 / 9)) ∧ e k ≤ 1 := by
   by_cases h : e 0 ≤ 1
   · exact ⟨0, by simpa using show (0 : ℝ) ≤ 1 + max 0 (Real.log (e 0) / Real.log (10 / 9)) by positivity, h⟩
@@ -88,22 +99,30 @@ theorem enter {e : ℕ → ℝ}
   let t := Real.log (e 0) / Real.log (10 / 9)
   have ht : 0 < t := div_pos (Real.log_pos h₀) (Real.log_pos (by norm_num))
   let k : ℕ := ⌈t⌉₊
-  have hbound (n : ℕ) : e n * (10 / 9) ^ n ≤ e 0 := by
+  have hk : (k : ℝ) ≤ 1 + max 0 t := by
+    rw [max_eq_right ht.le, add_comm]
+    exact (Nat.ceil_lt_add_one ht.le).le
+  have hbound (n : ℕ) (hn : n ≤ k) : e n * (10 / 9) ^ n ≤ e 0 := by
     induction n with
     | zero => simp
     | succ n ih =>
       rw [pow_succ]
-      linarith only [ih, mul_le_mul_of_nonneg_right (hc n)
+      have hn' := Nat.le_of_succ_le hn
+      have ht' : (n : ℝ) ≤ 1 + max 0 t := le_trans (by exact_mod_cast hn') hk
+      linarith only [ih hn', mul_le_mul_of_nonneg_right (hc n ht')
         (show 0 ≤ (10 / 9 : ℝ) ^ n by positivity)]
-  refine ⟨k, ?_, ?_⟩
-  · change (k : ℝ) ≤ 1 + max 0 t
-    rw [max_eq_right ht.le, add_comm]
-    exact (Nat.ceil_lt_add_one ht.le).le
+  refine ⟨k, hk, ?_⟩
   · have hpow : e 0 ≤ (10 / 9 : ℝ) ^ k := by
       rw [← Real.rpow_natCast, ← Real.logb_le_iff_le_rpow
         (show (1 : ℝ) < 10 / 9 by norm_num) (lt_trans zero_lt_one h₀)]
       exact Nat.le_ceil t
     apply le_of_mul_le_mul_right _ (show 0 < (10 / 9 : ℝ) ^ k by positivity)
-    simpa only [one_mul] using (hbound k).trans hpow
+    simpa only [one_mul] using (hbound k le_rfl).trans hpow
+
+/-- A contraction by 9/10 needs at most this many blocks to reach scaled radius one. -/
+theorem enter {e : ℕ → ℝ}
+    (hc : ∀ k, e (k + 1) ≤ (9 / 10 : ℝ) * e k) :
+    ∃ k : ℕ, (k : ℝ) ≤ 1 + max 0 (Real.log (e 0) / Real.log (10 / 9)) ∧ e k ≤ 1 :=
+  enter_until (fun k _ => hc k)
 
 end AcceleratedCubic

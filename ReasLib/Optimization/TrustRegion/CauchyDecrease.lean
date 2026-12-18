@@ -27,6 +27,37 @@ theorem decreaseFactor_pos {β μ B : ℝ} (hβ : 0 < β) (hm : 0 < μ) (hB : 0 
   unfold decreaseFactor
   positivity
 
+private theorem cauchy_decrease_of_norm_le {β B g H r p : ℝ}
+    (hβ : 0 < β) (hg : 0 < g) (hH : 0 ≤ H) (hHB : H ≤ B)
+    (hcauchy : (if H = 0 then 1 / 2 * β * g * r
+      else 1 / 2 * β * g * min r (g / H)) ≤ p) :
+    1 / 2 * β * g * min r (g / B) ≤ p := by
+  apply le_trans _ hcauchy
+  split
+  · exact mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)
+  · rename_i hn
+    have hpos := hH.lt_of_ne (Ne.symm hn)
+    exact mul_le_mul_of_nonneg_left
+      (min_le_min_left _ (div_le_div_of_nonneg_left hg.le hpos hHB)) (by positivity)
+
+/-- A step achieving a fixed fraction of Cauchy decrease cannot be small
+relative to both the gradient and the radius when the quadratic term is
+nonnegative and its operator norm is bounded. -/
+theorem gradient_bound_of_small_step {β B g H r p s : ℝ}
+    (hβ : 0 < β) (hg : 0 < g) (hB : 0 < B) (hH : 0 ≤ H) (hHB : H ≤ B)
+    (hupper : p ≤ g * s)
+    (hcauchy : (if H = 0 then 1 / 2 * β * g * r
+      else 1 / 2 * β * g * min r (g / H)) ≤ p)
+    (hsmall : s < 1 / 2 * β * r) :
+    1 / 2 * β * g ≤ B * s := by
+  have h := (cauchy_decrease_of_norm_le hβ hg hH hHB hcauchy).trans hupper
+  have hm : 1 / 2 * β * min r (g / B) ≤ s := by
+    apply le_of_mul_le_mul_left _ hg
+    linarith only [h]
+  rw [mul_min_of_nonneg _ _ (show 0 ≤ 1 / 2 * β by positivity)] at hm
+  have hdiv := (min_le_iff.mp hm).resolve_left (not_le.mpr hsmall)
+  rwa [← mul_div_assoc, div_le_iff₀ hB, mul_comm s] at hdiv
+
 /-- In a uniformly positive quadratic model, even an approximate step with
 fractional Cauchy decrease has model decrease bounded below by a constant
 times the squared step length. Here g is the gradient norm, H the matrix
@@ -38,14 +69,7 @@ theorem predicted_decrease_bound {β μ B g H s r p : ℝ}
     (hcauchy : (if H = 0 then 1 / 2 * β * g * r
       else 1 / 2 * β * g * min r (g / H)) ≤ p) :
     0 < p ∧ decreaseFactor β μ B * s ^ 2 ≤ p := by
-  have hl : 1 / 2 * β * g * min r (g / B) ≤ p := by
-    apply le_trans _ hcauchy
-    split
-    · exact mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)
-    · rename_i hn
-      have hpos := hH.lt_of_ne (Ne.symm hn)
-      exact mul_le_mul_of_nonneg_left
-        (min_le_min_left _ (div_le_div_of_nonneg_left hg.le hpos hHB)) (by positivity)
+  have hl := cauchy_decrease_of_norm_le hβ hg hH hHB hcauchy
   have hp : 0 < p := lt_of_lt_of_le (by positivity) hl
   have hspos : 0 < s := hs.lt_of_ne (fun he => by rw [← he] at hupper; linarith)
   have hgrad : μ / 2 * s ≤ g := by
