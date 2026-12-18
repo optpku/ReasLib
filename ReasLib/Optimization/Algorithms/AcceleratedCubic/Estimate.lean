@@ -55,8 +55,48 @@ theorem young {a A β L G z : ℝ}
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
+/-- Any local growth estimate may be used to balance the gradient term. -/
+theorem compensation_of_growth {l : E →ᵃ[ℝ] ℝ} {o v w g : E} {a A L σ β P : ℝ}
+    (ha : 0 ≤ a) (hA : 0 ≤ A) (hL : 0 ≤ L) (hβ : 0 ≤ β)
+    (hmin : IsMinOn (fun x => l x + σ * L * ‖x - o‖ ^ 3) Set.univ v)
+    (hzero : L = 0 → ‖g‖ = 0)
+    (hP : Real.sqrt (2 / (L + 2 * L)) * ‖g‖ ^ (3 / 2 : ℝ) ≤ P)
+    (hw : 2 * a ^ 3 ≤ 9 * β * A ^ 2)
+    (hg : β * ‖w - v‖^3 ≤ σ *
+      (‖v - o + (w - v)‖^3 - ‖v - o‖^3 - 3 * ‖v - o‖ * inner ℝ (v - o) (w - v))) :
+    0 ≤ l w + σ * L * ‖w - o‖ ^ 3 - (l v + σ * L * ‖v - o‖ ^ 3) +
+      A * P + a * inner ℝ g (w - v) := by
+  have hcs := mul_le_mul_of_nonneg_left (neg_le_of_abs_le
+    (abs_real_inner_le_norm g (w - v))) ha
+  have hp := mul_le_mul_of_nonneg_left hP hA
+  rw [CubicGrowth.difference hmin w]
+  have hy := young ha hA hβ hL (norm_nonneg g) (norm_nonneg (w - v)) hzero hw
+  linarith only [hy, hcs, hp, mul_le_mul_of_nonneg_left hg hL]
+
 /-- A nonnegative estimate increment. The first branch checks the weights only.
 The second and third branches can use the tighter growth bound. -/
+theorem compensation_sharp {l : E →ᵃ[ℝ] ℝ} {o v w g : E} {a A L σ P : ℝ}
+    (ha : 0 ≤ a) (hA : 0 ≤ A) (hL : 0 ≤ L) (hσ : 0 ≤ σ)
+    (hmin : IsMinOn (fun x => l x + σ * L * ‖x - o‖ ^ 3) Set.univ v)
+    (hzero : L = 0 → ‖g‖ = 0)
+    (hP : Real.sqrt (2 / (L + 2 * L)) * ‖g‖ ^ (3 / 2 : ℝ) ≤ P)
+    (hw : 2 * a ^ 3 ≤ 9 * σ * A ^ 2)
+    (h : 2 * a ^ 3 ≤ 9 * (σ * CubicGrowth.modulus) * A ^ 2 ∨
+      2 * ‖w - v‖ ≤ 3 * ‖v - o‖ ∨ ‖w - v‖ ≤ ‖w - o‖) :
+    0 ≤ l w + σ * L * ‖w - o‖ ^ 3 - (l v + σ * L * ‖v - o‖ ^ 3) +
+      A * P + a * inner ℝ g (w - v) := by
+  rcases h with h | h
+  · apply compensation_of_growth ha hA hL (mul_nonneg hσ CubicGrowth.modulus_pos.le)
+      hmin hzero hP h
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left (CubicGrowth.sharp _ _) hσ
+  · apply compensation_of_growth ha hA hL hσ hmin hzero hP hw
+    apply mul_le_mul_of_nonneg_left _ hσ
+    apply CubicGrowth.full_of_radius
+    rw [add_comm (v-o), sub_add_sub_cancel]
+    exact h
+
+/-- A convenient weakening using only rational weights and the radial sign. -/
 theorem compensation {l : E →ᵃ[ℝ] ℝ} {o v w g : E} {a A L σ P : ℝ}
     (ha : 0 ≤ a) (hA : 0 ≤ A) (hL : 0 ≤ L) (hσ : 0 ≤ σ)
     (hmin : IsMinOn (fun x => l x + σ * L * ‖x - o‖ ^ 3) Set.univ v)
@@ -67,17 +107,17 @@ theorem compensation {l : E →ᵃ[ℝ] ℝ} {o v w g : E} {a A L σ P : ℝ}
       2 * ‖w - v‖ ≤ 3 * ‖v - o‖ ∨ 0 ≤ inner ℝ (v - o) (w - v)) :
     0 ≤ l w + σ * L * ‖w - o‖ ^ 3 - (l v + σ * L * ‖v - o‖ ^ 3) +
       A * P + a * inner ℝ g (w - v) := by
-  have hcs := mul_le_mul_of_nonneg_left (neg_le_of_abs_le
-    (abs_real_inner_le_norm g (w - v))) ha
-  have hp := mul_le_mul_of_nonneg_left hP hA
-  rw [CubicGrowth.difference hmin w]
-  rcases h with h | h
-  · have hy := young ha hA (show 0 ≤ σ / 2 by positivity) hL
-      (norm_nonneg g) (norm_nonneg (w - v)) hzero h
-    have hg := mul_le_mul_of_nonneg_left (CubicGrowth.half (v - o) (w - v)) (mul_nonneg hσ hL)
-    linarith only [hy, hcs, hp, hg]
-  · have hy := young ha hA hσ hL (norm_nonneg g) (norm_nonneg (w - v)) hzero hw
-    have hg := mul_le_mul_of_nonneg_left (CubicGrowth.full (v - o) (w - v) h) (mul_nonneg hσ hL)
-    linarith only [hy, hcs, hp, hg]
+  apply compensation_sharp ha hA hL hσ hmin hzero hP hw
+  rcases h with h | h | h
+  · left
+    linarith only [h, mul_le_mul_of_nonneg_right CubicGrowth.half_le_modulus
+      (show 0 ≤ σ * A^2 by positivity)]
+  · exact Or.inr (Or.inl h)
+  · right
+    right
+    apply le_of_sq_le_sq _ (norm_nonneg _)
+    have hn := norm_add_sq_real (v - o) (w - v)
+    rw [add_comm (v-o), sub_add_sub_cancel] at hn
+    linarith only [hn,h,sq_nonneg ‖v-o‖]
 
 end AcceleratedCubic

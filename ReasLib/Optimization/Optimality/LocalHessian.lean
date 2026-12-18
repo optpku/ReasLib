@@ -200,7 +200,7 @@ lemma value_sub_eq_integral_weighted_hessian
     segment_center_subset_ball (xStar := xStar) (ε := ε) hx
   have h_segment_line : segment ℝ xStar (xStar + (1 : ℝ) • d) ⊆ Metric.ball xStar ε := by
     simpa [d, one_smul, sub_eq_add_neg, add_assoc] using h_segment
-  have hgrad0 : ∇ f xStar = 0 := IsLocalMin.gradient_eq_zero hMin
+  have hgrad0 : ∇ f xStar = 0 := hMin.gradient_eq_zero
   have hTaylor :=
     LineSearch.profile_eq_taylor_integral (D := Metric.ball xStar ε) f xStar d 1 Metric.isOpen_ball
       h_segment_line hC2
@@ -241,7 +241,7 @@ lemma inner_gradient_eq_integral_hessian
     refine intervalIntegral.integral_eq_sub_of_hasDerivAt ?_ hψ_int
     intro t ht
     exact hasDerivAt_inner_gradient_on_ball_segment f xStar ε hC2 hx ht
-  have hgrad0 : ∇ f xStar = 0 := IsLocalMin.gradient_eq_zero hMin
+  have hgrad0 : ∇ f xStar = 0 := hMin.gradient_eq_zero
   have hψ0 : ψ 0 = 0 := by
     calc
       ψ 0 = inner ℝ (∇ f xStar) d := by

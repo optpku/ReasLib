@@ -6,16 +6,15 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Real.Basic
+public import ReasLib.LinearAlgebra.Matrix.Pseudoinverse
 
 /-!
-# Moore–Penrose pseudoinverses
+# Symmetry of the Moore–Penrose inverse relation
 
-For a rectangular real matrix `A`, `Matrix.IsMoorePenroseInverse B A` states that
-`A * B * A = A` and `B * A * B = B`, with both `A * B` and `B * A`
-symmetric. `Matrix.isMoorePenroseInverse_iff` exposes the four identities for use
-in either direction.
+The matrix library writes `Matrix.IsMoorePenroseInverse A B` for a
+pseudoinverse `B` of `A`. Algorithms which supply the inverse first can
+use `Matrix.isMoorePenroseInverse_iff_inverse_first`. It lists the four
+identities in the same order as the formulation with `A` first.
 -/
 
 public section
@@ -24,23 +23,23 @@ namespace Matrix
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- A rectangular real matrix `B` is a Moore–Penrose pseudoinverse of `A` when
-`A * B * A = A` and `B * A * B = B`, and both products `A * B` and `B * A`
-are symmetric. -/
-@[expose] def IsMoorePenroseInverse (B : Matrix κ ι ℝ) (A : Matrix ι κ ℝ) : Prop :=
-  A * B * A = A ∧
-    B * A * B = B ∧
-    (A * B).transpose = A * B ∧
-    (B * A).transpose = B * A
+/-- Interchanging the matrices permutes the Penrose equations in pairs. -/
+theorem IsMoorePenroseInverse.symm {A : Matrix ι κ ℝ} {B : Matrix κ ι ℝ}
+    (h : IsMoorePenroseInverse A B) : IsMoorePenroseInverse B A :=
+  ⟨h.2.1,h.1,h.2.2.2,h.2.2.1⟩
 
-/-- For rectangular real matrices, `B` is a Moore–Penrose pseudoinverse of `A`
-if and only if the four Penrose identities hold. -/
-theorem isMoorePenroseInverse_iff (B : Matrix κ ι ℝ) (A : Matrix ι κ ℝ) :
+theorem isMoorePenroseInverse_comm (A : Matrix ι κ ℝ) (B : Matrix κ ι ℝ) :
+    IsMoorePenroseInverse A B ↔ IsMoorePenroseInverse B A :=
+  ⟨IsMoorePenroseInverse.symm,IsMoorePenroseInverse.symm⟩
+
+/-- The inverse-first statement, with the equations for `A` preceding
+those for `B`. -/
+theorem isMoorePenroseInverse_iff_inverse_first (B : Matrix κ ι ℝ) (A : Matrix ι κ ℝ) :
     IsMoorePenroseInverse B A ↔
       A * B * A = A ∧
         B * A * B = B ∧
         (A * B).transpose = A * B ∧
         (B * A).transpose = B * A :=
-  Iff.rfl
+  (isMoorePenroseInverse_comm B A).trans (isMoorePenroseInverse_iff A B)
 
 end Matrix

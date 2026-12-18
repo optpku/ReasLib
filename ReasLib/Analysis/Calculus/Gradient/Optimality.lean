@@ -6,8 +6,7 @@ Authors: ReasBook Team
 
 module
 
-public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import ReasLib.Analysis.Calculus.Gradient.LocalExtr
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
 /-!
@@ -30,18 +29,6 @@ public section
 universe u
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-
-/-- A local minimizer of a real-valued function on a complete real inner-product space has
-vanishing totalized gradient. -/
-theorem IsLocalMin.gradient_eq_zero
-    {f : E → ℝ} {xStar : E} (hmin : IsLocalMin f xStar) :
-    ∇ f xStar = 0 := by
-  by_cases hf : DifferentiableAt ℝ f xStar
-  · have hstationary : HasGradientAt f 0 xStar := by
-      rw [hasGradientAt_iff_hasFDerivAt]
-      simpa [IsLocalMin.fderiv_eq_zero hmin] using hf.hasFDerivAt
-    exact hstationary.gradient
-  · simpa using gradient_eq_zero_of_not_differentiableAt hf
 
 /-- A differentiable local minimizer carries the canonical zero-gradient witness. -/
 theorem IsLocalMin.hasGradientAt_zero_of_differentiableAt

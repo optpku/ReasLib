@@ -7043,6 +7043,18 @@ public import ReasLib.Analysis.Convex.CompactSupportBound
 public import ReasLib.Analysis.Convergence.TwoSidedGeometric
 public import ReasLib.Optimization.BFGS.InverseUpdate.Transport
 public import ReasLib.Optimization.Algorithms.Newton.CubicTrial
+public import ReasLib.Optimization.Algorithms.Newton.CubicMinimizer
+public import ReasLib.Optimization.Algorithms.SQP.PowellYuan.Penalty
+public import ReasLib.Analysis.Calculus.TruncatedCubic
+public import ReasLib.Analysis.InnerProductSpace.GramLeftInverse
+public import ReasLib.Optimization.Algorithms.SQP.PowellYuan.Slope
+public import ReasLib.Optimization.EqualityConstrained.Problem.Gradient
+public import ReasLib.Optimization.EqualityConstrained.SQP.Bounds
+public import ReasLib.Analysis.Matrix.PosDefSpectrum
+public import ReasLib.LinearAlgebra.Matrix.MoorePenrose
+public import ReasLib.Analysis.Calculus.Gradient.Optimality
+public import ReasLib.Optimization.Continuous
+public import ReasLib.Optimization.Optimality.LocalHessian
 
 /-!
 # ReasLib

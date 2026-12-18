@@ -67,15 +67,15 @@ theorem taylor_lower (hf : HessianLipschitzOn L Set.univ f)
     map_add, inner_add_right, inner_add_left, inner_add_left, inner_add_right, inner_add_right]
   linarith only [he, hn]
 
-/-- Any accepted stationary cubic step obeys the comparison with coefficient
-`L / 4`. Stationarity is measured at the base point, and acceptance compares
-the actual value and the regularized model at the new point. -/
-theorem accepted_step_le (hf : HessianLipschitzOn L Set.univ f)
+private theorem trial_bounds (hf : HessianLipschitzOn L Set.univ f)
     (hc : ConvexOn ℝ Set.univ f)
-    (hm : 0 ≤ M) (hM : M ≤ 2 * (L : ℝ))
     (he : ∇ f x + hessian f x (z - x) = -((M / 2 * ‖z - x‖) • (z - x)))
     (hacc : f z ≤ secondOrderTaylorModelAt f x z + M / 6 * ‖z - x‖ ^ 3)
-    (y : E) : f z ≤ f y + (L : ℝ) / 4 * ‖y - x‖ ^ 3 := by
+    (y : E) :
+    f z - f y ≤ M / 4 * ‖z-x‖ * (‖y-x‖^2 - ‖z-x‖^2 - ‖y-z‖^2) +
+        (L : ℝ) / 2 * ‖z-x‖^2 * ‖y-z‖ ∧
+    f z - f y ≤ (L : ℝ) / 6 * ‖y-x‖^3 +
+        M / 12 * ‖z-x‖ * (3 * ‖y-x‖^2 - ‖z-x‖^2 - 3 * ‖y-z‖^2) := by
   have hp : 2 * inner ℝ (z - x) (y - z) =
       ‖y - x‖ ^ 2 - ‖z - x‖ ^ 2 - ‖y - z‖ ^ 2 := by
     have h := norm_add_sq_real (z - x) (y - z)
@@ -85,14 +85,9 @@ theorem accepted_step_le (hf : HessianLipschitzOn L Set.univ f)
   rw [he, inner_neg_left, real_inner_smul_left] at hq
   have hty := (abs_le.mp (hf.secondOrderTaylorModel_error_le x y (Set.mem_univ _)
     (Set.mem_univ _))).1
-  have hb : f z - f y ≤ (L : ℝ) / 6 * ‖y - x‖ ^ 3 + M / 12 * ‖z - x‖ *
-      (3 * ‖y - x‖ ^ 2 - ‖z - x‖ ^ 2 - 3 * ‖y - z‖ ^ 2) := by
+  constructor
+  case right =>
     linarith only [hacc, hq, hty, congrArg (fun v => M * ‖z - x‖ * v) hp]
-  rcases L.coe_nonneg.eq_or_lt with hL | hL
-  · have hMz : M = 0 := by linarith
-    rw [hMz, ← hL] at hb
-    rw [← hL]
-    linarith only [hb]
   have hh := hf.gradient_deviation_le x z (Set.mem_univ _) (Set.mem_univ _)
   rw [sub_sub, he, sub_neg_eq_add] at hh
   have hl := hc.lower_tangent_plane_of_hasGradientWithinAt z (Set.mem_univ _) (∇ f z)
@@ -101,9 +96,38 @@ theorem accepted_step_le (hf : HessianLipschitzOn L Set.univ f)
   have hu := (neg_le_of_abs_le (abs_real_inner_le_norm
     (∇ f z + (M / 2 * ‖z - x‖) • (z - x)) (y - z)))
   rw [inner_add_left, real_inner_smul_left] at hu
-  apply sub_le_iff_le_add'.mp
-  apply scalar _ M ‖z - x‖ ‖y - z‖ _ _ hL hm hM (norm_nonneg _) (norm_nonneg _) _ hb
   linarith only [hl, hu, mul_le_mul_of_nonneg_right hh (norm_nonneg (y - z)),
     congrArg (fun v => M * ‖z - x‖ * v) hp]
+
+/-- Any accepted stationary cubic step obeys the comparison with coefficient
+`L / 4`. Stationarity is measured at the base point, and acceptance compares
+the actual value and the regularized model at the new point. -/
+theorem accepted_step_le (hf : HessianLipschitzOn L Set.univ f)
+    (hc : ConvexOn ℝ Set.univ f)
+    (hm : 0 ≤ M) (hM : M ≤ 2 * (L : ℝ))
+    (he : ∇ f x + hessian f x (z - x) = -((M / 2 * ‖z - x‖) • (z - x)))
+    (hacc : f z ≤ secondOrderTaylorModelAt f x z + M / 6 * ‖z - x‖ ^ 3)
+    (y : E) : f z ≤ f y + (L : ℝ) / 4 * ‖y - x‖ ^ 3 := by
+  obtain ⟨ha, hb⟩ := trial_bounds hf hc he hacc y
+  rcases L.coe_nonneg.eq_or_lt with hL | hL
+  · have hMz : M = 0 := by linarith
+    rw [hMz, ← hL] at hb
+    rw [← hL]
+    linarith only [hb]
+  exact sub_le_iff_le_add'.mp
+    (scalar _ M _ _ _ _ hL hm hM (norm_nonneg _) (norm_nonneg _) ha hb)
+
+/-- With the exact coefficient `M = L`, the weight two thirds on the
+gradient comparison gives a smaller constant than the uniform bound. -/
+theorem unit_step_le (hf : HessianLipschitzOn L Set.univ f)
+    (hc : ConvexOn ℝ Set.univ f)
+    (he : ∇ f x + hessian f x (z - x) = -(((L : ℝ) / 2 * ‖z - x‖) • (z - x)))
+    (hacc : f z ≤ secondOrderTaylorModelAt f x z + (L : ℝ) / 6 * ‖z - x‖ ^ 3)
+    (y : E) :
+    f z ≤ f y + (2 / 9 : ℝ) * L * ‖y - x‖ ^ 3 := by
+  obtain ⟨ha, hb⟩ := trial_bounds hf hc he hacc y
+  have h₁ : 0 ≤ (L : ℝ) * ‖z-x‖ * (3 * ‖y-z‖ - 2 * ‖z-x‖)^2 := by positivity
+  have h₂ : 0 ≤ (L : ℝ) * (‖y-x‖-‖z-x‖)^2 * (2*‖y-x‖ + ‖z-x‖) := by positivity
+  linarith only [ha, hb, h₁, h₂]
 
 end CubicComparison
