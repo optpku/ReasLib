@@ -67,7 +67,8 @@ theorem taylor_lower (hf : HessianLipschitzOn L Set.univ f)
     map_add, inner_add_right, inner_add_left, inner_add_left, inner_add_right, inner_add_right]
   linarith only [he, hn]
 
-private theorem trial_bounds (hf : HessianLipschitzOn L Set.univ f)
+/-- Bounds from the tangent at the accepted point and the quadratic model. -/
+theorem trial_bounds (hf : HessianLipschitzOn L Set.univ f)
     (hc : ConvexOn ℝ Set.univ f)
     (he : ∇ f x + hessian f x (z - x) = -((M / 2 * ‖z - x‖) • (z - x)))
     (hacc : f z ≤ secondOrderTaylorModelAt f x z + M / 6 * ‖z - x‖ ^ 3)

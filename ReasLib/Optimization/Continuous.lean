@@ -21,15 +21,14 @@ public import ReasLib.Analysis.Calculus.Gateaux.Counterexample
 public import ReasLib.Analysis.Calculus.Gateaux.Euclidean
 public import ReasLib.Analysis.Calculus.Gateaux.Holder
 public import ReasLib.Analysis.Calculus.Gradient
-public import ReasLib.Analysis.Calculus.Gradient.Add
 public import ReasLib.Analysis.Calculus.Gradient.Affine
 public import ReasLib.Analysis.Calculus.Gradient.FiniteDifference
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.FiniteDifference
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Optimality
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.ProdSlice
+public import ReasLib.Analysis.Calculus.Gradient.Hessian.Separable
 public import ReasLib.Analysis.Calculus.Gradient.LevelSet
 public import ReasLib.Analysis.Calculus.Gradient.Lipschitz
-public import ReasLib.Analysis.Calculus.Gradient.PowerDistance.Cubic
 public import ReasLib.Analysis.Calculus.Gradient.QuadraticRemainder
 public import ReasLib.Analysis.Calculus.Gradient.Taylor
 public import ReasLib.Analysis.Calculus.Gradient.Weighted
@@ -177,7 +176,6 @@ public import ReasLib.Analysis.Convex.TangentNormalCone
 public import ReasLib.Analysis.Convex.TernaryQuadratic
 public import ReasLib.Analysis.Convex.TiltedSublevel
 public import ReasLib.Analysis.Convex.UniformConvexity.Growth
-public import ReasLib.Analysis.Convex.UniformConvexity.PowerDistance
 public import ReasLib.Analysis.Convex.UniqueMinimum
 public import ReasLib.Analysis.Convex.UnitBallBoundaryExtension
 public import ReasLib.Analysis.Convex.VolumeRadius
@@ -272,12 +270,18 @@ public import ReasLib.MeasureTheory.Lebesgue.BoxBisection
 
 public import ReasLib.NumberTheory.PowerSums
 
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Acute
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.AxisProjection
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Balance
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Estimate
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Initial
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.LineOrientation
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Local
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.PairHessian
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.QuadraticEstimate
 public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Residual
-public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Restart
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.SharpRestart
+public import ReasLib.Optimization.Algorithms.AcceleratedCubic.Terminal
 public import ReasLib.Optimization.Algorithms.AcceleratedGradient.CorrectionRate
 public import ReasLib.Optimization.Algorithms.AcceleratedGradient.FixedStep
 public import ReasLib.Optimization.Algorithms.AdjointGradient
@@ -316,8 +320,9 @@ public import ReasLib.Optimization.Algorithms.MultistageAcceleration
 public import ReasLib.Optimization.Algorithms.NegativeCurvatureArc
 public import ReasLib.Optimization.Algorithms.NegativeCurvatureDirection.Convergence
 public import ReasLib.Optimization.Algorithms.Newton.Convergence
-public import ReasLib.Optimization.Algorithms.Newton.CubicEntry
 public import ReasLib.Optimization.Algorithms.Newton.CubicMinimizer
+public import ReasLib.Optimization.Algorithms.Newton.CubicPerturbation
+public import ReasLib.Optimization.Algorithms.Newton.CubicRate
 public import ReasLib.Optimization.Algorithms.Newton.EuclideanLocalConvergence
 public import ReasLib.Optimization.Algorithms.Newton.FiniteDifference.LocalConvergence
 public import ReasLib.Optimization.Algorithms.Newton.GradientDecrease
@@ -399,7 +404,7 @@ public import ReasLib.Optimization.Broyden.Specializations
 public import ReasLib.Optimization.Bundle.ApproximateSupport
 public import ReasLib.Optimization.Bundle.DirectionDecrease
 public import ReasLib.Optimization.Bundle.Iterates
-public import ReasLib.Optimization.ConditionNumber.HigherOrder
+public import ReasLib.Optimization.ConditionNumber.Regularization
 public import ReasLib.Optimization.ConicModel
 public import ReasLib.Optimization.Constraints.CubicCusp
 public import ReasLib.Optimization.Constraints.ExactPenalty.SecondOrder
@@ -478,6 +483,7 @@ public import ReasLib.Optimization.LineSearch.ArmijoDecrease
 public import ReasLib.Optimization.LineSearch.Benchmark
 public import ReasLib.Optimization.LineSearch.ConicModel
 public import ReasLib.Optimization.LineSearch.CubicAcceptance
+public import ReasLib.Optimization.LineSearch.EscapingGradient.Steps
 public import ReasLib.Optimization.LineSearch.ExactDecrease
 public import ReasLib.Optimization.LineSearch.FeasibleArmijo
 public import ReasLib.Optimization.LineSearch.FeasibleRun
@@ -521,7 +527,8 @@ public import ReasLib.Optimization.Optimality.ObjectiveGap
 public import ReasLib.Optimization.Optimality.QuadraticGapAccuracy
 public import ReasLib.Optimization.Optimality.RelativeScaleAccuracy
 public import ReasLib.Optimization.Optimality.SmoothFritzJohn
-public import ReasLib.Optimization.Oracle.Orthogonal.Dimension
+public import ReasLib.Optimization.Oracle.Deferred.Price
+public import ReasLib.Optimization.Oracle.Orthogonal.CenterLimit
 public import ReasLib.Optimization.Oracle.Scalar.Scale
 public import ReasLib.Optimization.OracleLocality
 public import ReasLib.Optimization.Portfolio
